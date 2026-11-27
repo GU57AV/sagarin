@@ -14,8 +14,10 @@ import urllib.request
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 
+from . import league
+
 BASE = ("https://github.com/sportsdataverse/sportsdataverse-data/releases/download/"
-        "espn_mens_college_basketball_schedules/mbb_schedule_{season}.csv")
+        "espn_{sdv}_schedules/{file}_schedule_{season}.csv")
 CACHE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".cache", "sagarin")
 UA = {"User-Agent": "sagarin-replica/1.0"}
 
@@ -58,7 +60,7 @@ def _fresh(path: str, max_age_h: float) -> bool:
 
 def _reduced(season: int) -> list[dict]:
     os.makedirs(CACHE, exist_ok=True)
-    path = os.path.join(CACHE, f"games_{season}.csv")
+    path = os.path.join(CACHE, league.cache_name(f"games_{season}.csv"))
     max_age = 6 if season >= current_season() else 24 * 365
     if _fresh(path, max_age):
         with open(path, encoding="utf-8") as f:
@@ -67,7 +69,7 @@ def _reduced(season: int) -> list[dict]:
             os.remove(path)                   # cache from before conference names were kept
     if not _fresh(path, max_age):
         csv.field_size_limit(1 << 30)
-        text = download(BASE.format(season=season)).decode("utf-8")
+        text = download(BASE.format(sdv=league.current.sdv, file=league.current.sdv_file, season=season)).decode("utf-8")
         with open(path, "w", encoding="utf-8", newline="") as f:
             w = csv.DictWriter(f, fieldnames=COLS)
             w.writeheader()

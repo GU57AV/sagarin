@@ -13,14 +13,15 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
+from . import league
 from .data import CACHE, UA, Season
 
-SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event={id}"
+SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/basketball/{league}/summary?event={id}"
 FIELDS = ["id", "provider", "spread", "total"]
 
 
 def _path(season: int) -> str:
-    return os.path.join(CACHE, f"lines_{season}.csv")
+    return os.path.join(CACHE, league.cache_name(f"lines_{season}.csv"))
 
 
 def load(season: int) -> dict[str, float]:
@@ -36,7 +37,7 @@ def load(season: int) -> dict[str, float]:
     return out
 
 
-CORE = ("https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/events/{id}/"
+CORE = ("https://sports.core.api.espn.com/v2/sports/basketball/leagues/{league}/events/{id}/"
         "competitions/{id}/odds?limit=50")
 
 
@@ -68,12 +69,12 @@ def _pick(items) -> tuple[str, float] | None:
 
 def _one(gid: str) -> dict:
     """ESPN core odds (2023-24 on), falling back to the game summary's pickcenter (older seasons)."""
-    d = _get(CORE.format(id=gid))
+    d = _get(CORE.format(league=league.current.espn, id=gid))
     if d is None:
         return {}                     # network trouble: retry on the next run
     got = _pick(d.get("items") or [])
     if got is None:
-        s = _get(SUMMARY.format(id=gid))
+        s = _get(SUMMARY.format(league=league.current.espn, id=gid))
         if s is None:
             return {}
         got = _pick(s.get("pickcenter") or [])

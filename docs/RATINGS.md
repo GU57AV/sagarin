@@ -3,7 +3,8 @@
 The table on the [front page](../README.md) shows five numbers for every team: the overall **RATING** and four
 component ratings, **PREDICTOR**, **GOLDEN_MEAN**, **RECENT** and **ELO_CHESS**, each with its own rank and home edge.
 They answer different questions. This page explains what each one counts, how to use it, and when it is the right
-one to look at. The numbers in the tables come from walk-forward tests on 2021-22 to 2025-26, 28,448 games, where
+one to look at. It applies to the [women's table](../WOMEN.md) too (its settings are in [WOMEN.md](WOMEN.md)). The numbers in
+the tables below are the men's, from walk-forward tests on 2021-22 to 2025-26, 28,448 games, where
 every game was predicted using only games played on earlier days ([METHOD.md](METHOD.md)).
 
 | rating | counts | answers | best for |

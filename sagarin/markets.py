@@ -24,12 +24,12 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
+from . import league
 from .data import CACHE, Game, Season
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 GAMMA = "https://gamma-api.polymarket.com"
 CLOB = "https://clob.polymarket.com"
-PM_SERIES = 10470          # Polymarket "College Basketball"
 UA = {"User-Agent": "sagarin-replica/1.0", "Accept-Encoding": "gzip"}
 
 FIELDS = ["venue", "id", "game_id", "flip", "tip", "team_a", "team_b", "a_won", "bid", "ask", "last", "volume",
@@ -98,7 +98,7 @@ def _kalshi_listings() -> list[Listing]:
     hist: set[str] = set()
     cur = ""
     while True:                                   # recent: events with their markets
-        d = _get(f"{KALSHI}/events?series_ticker=KXNCAAMBGAME&status=settled&limit=200&with_nested_markets=true"
+        d = _get(f"{KALSHI}/events?series_ticker={league.current.kalshi}&status=settled&limit=200&with_nested_markets=true"
                  + (f"&cursor={cur}" if cur else ""))
         ev = (d or {}).get("events") or []
         for e in ev:
@@ -109,7 +109,7 @@ def _kalshi_listings() -> list[Listing]:
             break
     cur = ""
     while True:                                   # older: the historical archive, market by market
-        d = _get(f"{KALSHI}/historical/markets?series_ticker=KXNCAAMBGAME&limit=1000" + (f"&cursor={cur}" if cur else ""))
+        d = _get(f"{KALSHI}/historical/markets?series_ticker={league.current.kalshi}&limit=1000" + (f"&cursor={cur}" if cur else ""))
         ms = (d or {}).get("markets") or []
         for m in ms:
             if m.get("event_ticker") not in by_event or m["event_ticker"] in hist:
@@ -150,7 +150,7 @@ def _pm_fee(m: dict) -> tuple[float, float]:
 def _pm_listings() -> list[Listing]:
     out, cur = [], None
     while True:
-        d = _get(f"{GAMMA}/events/keyset?series_id={PM_SERIES}&closed=true&limit=100" + (f"&after_cursor={cur}" if cur else ""))
+        d = _get(f"{GAMMA}/events/keyset?series_id={league.current.polymarket}&closed=true&limit=100" + (f"&after_cursor={cur}" if cur else ""))
         ev = (d or {}).get("events") or []
         for e in ev:
             ms = [m for m in e.get("markets") or [] if (m.get("sportsMarketType") or "") == "moneyline"]
@@ -241,7 +241,7 @@ def match(items: list[Listing], sea: Season, min_score: float = 0.80) -> list[tu
 
 def _kalshi_quote(it: Listing, tip: dt.datetime) -> tuple | None:
     end = int(tip.timestamp())
-    path = f"historical/markets/{it.ref}" if it.historical else f"series/KXNCAAMBGAME/markets/{it.ref}"
+    path = f"historical/markets/{it.ref}" if it.historical else f"series/{league.current.kalshi}/markets/{it.ref}"
     c = _get(f"{KALSHI}/{path}/candlesticks?start_ts={end - 2 * 86400}&end_ts={end}&period_interval=60")
     for cs in reversed((c or {}).get("candlesticks") or []):
         if cs.get("end_period_ts", 0) > end:
@@ -265,7 +265,7 @@ def _pm_quote(it: Listing, tip: dt.datetime) -> tuple | None:
 # ----------------------------------------------------------------------------- cache
 
 def _path(venue: str, season: int) -> str:
-    return os.path.join(CACHE, f"{venue}_{season}.csv")
+    return os.path.join(CACHE, league.cache_name(f"{venue}_{season}.csv"))
 
 
 def load(venue: str, season: int) -> list[dict]:
@@ -335,10 +335,28 @@ class Quote:
     volume: float | None
 
 
-def quotes(venue: str, season: int) -> list[Quote]:
+MIN_PM_VOLUME = 1000.0     # dollars traded over the market's life; thinner Polymarket games are dropped
+MAX_SPREAD = 0.10          # Kalshi quotes wider than this aren't a price anyone agreed on
+
+
+def quotes(venue: str, season: int, dropped: dict | None = None) -> list[Quote]:
+    """Tradeable pre-tip quotes. Dropped as untradeable (counted in `dropped`): Polymarket prices still at the 50c
+    starting price (nobody traded) or with under MIN_PM_VOLUME traded, and Kalshi spreads wider than MAX_SPREAD."""
     out = []
     for r in load(venue, season):
         bid, ask, last = _f(r["bid"]), _f(r["ask"]), _f(r["last"])
+        why = None
+        if venue == "polymarket":
+            if last is not None and abs(last - 0.5) < 0.005:
+                why = "price still at 50c"
+            elif (_f(r["volume"]) or 0) < MIN_PM_VOLUME:
+                why = f"under ${MIN_PM_VOLUME:,.0f} traded"
+        elif bid and ask and ask - bid > MAX_SPREAD:
+            why = f"spread over {MAX_SPREAD * 100:.0f}c"
+        if why:
+            if dropped is not None:
+                dropped[why] = dropped.get(why, 0) + 1
+            continue
         if bid and ask and 0 < bid <= ask < 1:
             pa, a_ask, b_ask = (bid + ask) / 2, ask, 1 - bid
         elif last and 0 < last < 1:

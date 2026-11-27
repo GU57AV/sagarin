@@ -1,5 +1,7 @@
 # How the ratings do against prediction markets
 
+Men's college basketball. For the women's game, see [WOMEN.md](WOMEN.md#against-kalshi-and-polymarket).
+
 **Short answer: the markets are better.** Kalshi, Polymarket and the sportsbook line all predict college basketball
 games more accurately than this rating, by about the same margin. The rating adds no information on top of a market
 price, and betting its disagreements with the market would have lost money at every threshold tried. Where the two
@@ -24,8 +26,11 @@ Reproduce with:
   end-of-game estimate, so later candles include in-game trading. The median bid-ask spread was 1¢. 5,837 games
   matched, 5,828 (99.8%) with a quote.
 - **Polymarket:** the College Basketball series, moneyline market. We use the last point of the price history
-  before tip-off; Polymarket's API has no bid/ask history. 6,208 games matched, 6,202 with a price.
+  before tip-off; Polymarket's API has no bid/ask history. 6,208 games matched; 5,223 kept after the liquidity filter.
 - **Sportsbook line:** ESPN's consensus or median closing spread, turned into a probability the same way as the rating's margin.
+- **Liquidity filter:** prices nobody could really trade at are dropped. That means Polymarket games still at the
+  50¢ starting price or with under $1,000 traded (985 men's games, mostly small-conference), and Kalshi quotes with a
+  spread over 10¢ (1 game).
 - **Not matched:** 9% of Kalshi's games and 22% of Polymarket's. Almost all are against non-D-I schools, which Polymarket
   lists a lot of and which aren't in the D-I-only data. The rest are a few dozen duplicate Polymarket listings.
 
@@ -36,13 +41,13 @@ Probability that the home team wins. Lower log loss and Brier score are better.
 | | games | log loss | Brier | accuracy |
 |---|---:|---:|---:|---:|
 | **Kalshi games** | | | | |
-| Sagarin replica | 5,823 | 0.5166 | 0.1754 | 72.4% |
-| Kalshi (pre-tip mid) | 5,823 | **0.4960** | **0.1678** | 73.0% |
-| sportsbook line | 5,823 | 0.4967 | 0.1685 | **73.1%** |
+| Sagarin replica | 5,822 | 0.5165 | 0.1754 | 72.4% |
+| Kalshi (pre-tip mid) | 5,822 | **0.4959** | **0.1677** | 73.0% |
+| sportsbook line | 5,822 | 0.4966 | 0.1685 | **73.1%** |
 | **Polymarket games** | | | | |
-| Sagarin replica | 6,192 | 0.5219 | 0.1774 | 72.2% |
-| Polymarket (pre-tip price) | 6,192 | 0.5009 | 0.1695 | 72.7% |
-| sportsbook line | 6,192 | **0.4991** | **0.1691** | **73.1%** |
+| Sagarin replica | 5,214 | 0.5304 | 0.1807 | 71.6% |
+| Polymarket (pre-tip price) | 5,214 | 0.5079 | **0.1722** | 72.4% |
+| sportsbook line | 5,214 | **0.5073** | 0.1724 | **72.5%** |
 
 By season the picture is the same. In 2025-26 on Kalshi's games: replica 0.527, Kalshi 0.512, line 0.513. In 2026-27 to
 date: replica 0.470, Kalshi 0.422, line 0.425. The gap is bigger in November because the rating still leans on last
@@ -58,12 +63,12 @@ weight each deserves:
 
 | | weight on market | weight on rating | log loss, market alone | market + rating |
 |---|---:|---:|---:|---:|
-| Kalshi, all games (in-sample) | 1.18 | −0.17 | 0.4959 | 0.4954 |
+| Kalshi, all games (in-sample) | 1.18 | −0.17 | 0.4958 | 0.4954 |
 | Kalshi, fitted on 2025-26, tested on 2026-27 | | | 0.4225 | 0.4210 |
-| Polymarket, all games (in-sample) | 1.03 | 0.02 | 0.5008 | 0.5006 |
-| Polymarket, fitted on 2025-26, tested on 2026-27 | | | 0.4252 | 0.4276 |
+| Polymarket, all games (in-sample) | 1.10 | −0.09 | 0.5078 | 0.5076 |
+| Polymarket, fitted on 2025-26, tested on 2026-27 | | | 0.4842 | 0.4854 |
 
-**The rating's weight is close to zero, and slightly negative on Kalshi.** Adding it barely changes the log loss, and makes it worse out of
+**The rating's weight is close to zero, and slightly negative on both venues.** Adding it barely changes the log loss, and makes it worse out of
 sample on Polymarket. Everything the rating knows, the market already knows.
 
 ## Who is right when they disagree?
@@ -72,13 +77,13 @@ Games grouped by how far the rating's home-win probability is from the market's 
 
 | rating minus market | games | rating said | market said | home team actually won |
 |---|---:|---:|---:|---:|
-| −15 points or more | 226 | 46.8% | 67.6% | **72.1%** |
-| −8 to −15 | 765 | 53.3% | 64.0% | **64.4%** |
-| −3 to −8 | 1,932 | 58.9% | 64.0% | **65.9%** |
-| within 3 | 5,274 | 72.6% | 72.5% | 72.7% |
-| +3 to +8 | 2,192 | 65.8% | 60.6% | **58.5%** |
-| +8 to +15 | 1,085 | 64.0% | 53.3% | **51.4%** |
-| +15 or more | 556 | 69.0% | 46.6% | **43.9%** |
+| −15 points or more | 201 | 47.4% | 67.8% | **74.1%** |
+| −8 to −15 | 689 | 52.9% | 63.6% | **64.3%** |
+| −3 to −8 | 1,788 | 58.7% | 63.8% | **65.5%** |
+| within 3 | 4,879 | 72.2% | 72.1% | 72.2% |
+| +3 to +8 | 1,999 | 65.5% | 60.3% | **58.4%** |
+| +8 to +15 | 1,007 | 63.8% | 53.0% | **50.8%** |
+| +15 or more | 487 | 68.1% | 46.4% | **42.1%** |
 
 In every bucket the result lands at or beyond the market's number, never toward the rating's. When the rating is far
 from the market, the rating is the one that's missing something: an injury, a suspension, a lineup change, or simply that
@@ -99,13 +104,13 @@ least the threshold.
 | Kalshi | 5% | 1,469 | 41.3% | 0.46 | −73.6 | −10.8% |
 | Kalshi | 8% | 788 | 38.3% | 0.44 | −41.8 | −12.2% |
 | Kalshi | 12% | 377 | 34.2% | 0.43 | −31.5 | −19.6% |
-| Polymarket | 0% | 5,220 | 50.1% | 0.52 | −113.6 | −4.2% |
-| Polymarket | 2% | 3,473 | 46.5% | 0.49 | −101.7 | −5.9% |
-| Polymarket | 5% | 2,040 | 45.0% | 0.48 | −62.9 | −6.4% |
-| Polymarket | 8% | 1,178 | 43.3% | 0.46 | −33.7 | −6.2% |
-| Polymarket | 12% | 607 | 41.0% | 0.45 | −22.2 | −8.2% |
+| Polymarket | 0% | 4,406 | 49.5% | 0.52 | −107.1 | −4.7% |
+| Polymarket | 2% | 2,916 | 46.2% | 0.49 | −97.1 | −6.7% |
+| Polymarket | 5% | 1,699 | 44.4% | 0.48 | −63.9 | −7.8% |
+| Polymarket | 8% | 974 | 42.4% | 0.47 | −40.0 | −8.8% |
+| Polymarket | 12% | 488 | 38.9% | 0.45 | −28.3 | −13.0% |
 
-**On Kalshi, the bigger the "edge", the bigger the loss.** That is the signature of a model that is missing information rather
+**On both venues, the bigger the "edge", the bigger the loss.** That is the signature of a model that is missing information rather
 than one that has found mispricings. Both seasons lose at every threshold. The losses are steepest in 2026-27
 to date (−8% to −20%), when the rating leans most on last season.
 

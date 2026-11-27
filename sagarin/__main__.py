@@ -8,6 +8,7 @@
   python -m sagarin markets  [--seasons 2026:2027] [--fetch]                    vs Kalshi, Polymarket and the line
   python -m sagarin lines    [--season ...]                                     download ESPN lines (about 5 min a season)
 
+Add --league womens to any command for women's basketball (Sagarin only rated the men; the method carries over).
 Seasons are named by the year they end (2027 = 2026-27); "2026-27" works too. Run from the repository root.
 Data: ESPN results via sportsdataverse, cached in .cache/sagarin.
 """
@@ -19,7 +20,7 @@ import math
 import sys
 import time
 
-from . import data, lines, markets, model, page, published, vsmarket
+from . import data, league, lines, markets, model, page, published, vsmarket
 from .model import CENTER, Params, Phi
 
 LABEL = {"rating": "RATING", "predictor": "PREDICTOR", "golden_mean": "GOLDEN_MEAN", "recent": "RECENT",
@@ -27,8 +28,18 @@ LABEL = {"rating": "RATING", "predictor": "PREDICTOR", "golden_mean": "GOLDEN_ME
 ALL = ("predictor", "golden_mean", "recent", "elo_chess")
 
 
+# Settings tuned per league (the men's ones in model.Params; the women's on 2015-16..2018-19, see docs/WOMEN.md).
+LEAGUE_PARAMS = {
+    "mens": {},
+    # Tuned on women's 2014-15..2018-19 walk-forward (flat optimum). Women's team strength is spread about 1.45x
+    # wider than the men's (sd of final PREDICTOR 14-15 vs 9-11 points), so the Elo prior and new-team start scale.
+    "womens": {"sigma": 11.8, "prior_weight": 4.0, "prior_games": 40.0, "carry": 0.9,
+               "elo_sigma": 11.0, "elo_tau": 17.5, "new_team": -17.0},
+}
+
+
 def params_for(season: int, blend: str) -> Params:
-    p = Params()
+    p = Params(**LEAGUE_PARAMS[league.current.key])
     if blend == "season" and season in model.SEASON_BLEND:
         p.blend = dict(model.SEASON_BLEND[season])
     elif blend == "classic":
@@ -43,7 +54,7 @@ _prior_cache: dict = {}
 
 def preseason_prior(season: int, p: Params) -> dict[str, float]:
     """carry * last season's final RATING; teams new to D-I start at p.new_team."""
-    key = (season, p.carry, p.new_team, tuple(sorted(p.blend.items())))
+    key = (league.current.key, season, p.carry, p.new_team, p.prior_weight, tuple(sorted(p.blend.items())))
     if key in _prior_cache:
         return _prior_cache[key]
     sea = data.load(season)
@@ -227,6 +238,8 @@ def cmd_backtest(a):
 
 
 def cmd_compare(a):
+    if league.current.key != "mens":
+        raise SystemExit("Sagarin never published women's ratings, so there is nothing to compare against.")
     season = data.parse_season(a.season)
     pub = published.parse(season)
     sea = data.load(season)
@@ -277,6 +290,8 @@ def cmd_markets(a):
 
 
 def cmd_lines(a):
+    if league.current.key == "womens":
+        raise SystemExit("ESPN publishes no women's college basketball lines; use the markets command (Kalshi, Polymarket) instead.")
     season = data.parse_season(a.season)
     n = lines.fetch(data.load(season), workers=a.workers)
     print(f"fetched {n}; {len(lines.load(season))} games with a line cached for {data.label(season)}")
@@ -292,22 +307,25 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m sagarin", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--league", choices=sorted(league.LEAGUES), default="mens",
+                        help="mens (default) or womens")
     blend_help = "RATING blend: modern (default), classic (ELO_CHESS+PREDICTOR) or season (Sagarin's weights that year)"
 
-    r = sub.add_parser("ratings", help="ranked table")
+    r = sub.add_parser("ratings", parents=[common], help="ranked table")
     r.add_argument("--season")
     r.add_argument("--asof", help="only games before this date")
     r.add_argument("--top", type=int, default=50)
     r.add_argument("--blend", default="modern", help=blend_help)
     r.set_defaults(fn=cmd_ratings)
 
-    pg = sub.add_parser("page", help="full table laid out like Sagarin's old page")
+    pg = sub.add_parser("page", parents=[common], help="full table laid out like Sagarin's old page")
     pg.add_argument("--season")
     pg.add_argument("--blend", default="modern", help=blend_help)
     pg.add_argument("--markdown", action="store_true", help="wrap it as the repo README")
     pg.set_defaults(fn=cmd_page)
 
-    p = sub.add_parser("predict", help="one game")
+    p = sub.add_parser("predict", parents=[common], help="one game")
     p.add_argument("home")
     p.add_argument("away")
     p.add_argument("--neutral", action="store_true")
@@ -315,7 +333,7 @@ def main(argv=None):
     p.add_argument("--blend", default="modern", help=blend_help)
     p.set_defaults(fn=cmd_predict)
 
-    b = sub.add_parser("backtest", help="walk-forward")
+    b = sub.add_parser("backtest", parents=[common], help="walk-forward")
     b.add_argument("--seasons", default="2022:2026",
                    help="e.g. 2022:2026 (end years; 2020 and 2021 are skipped inside a range)")
     b.add_argument("--lines", action="store_true", help="compare with cached ESPN lines (run `lines` first)")
@@ -326,24 +344,25 @@ def main(argv=None):
         b.add_argument("--" + k.replace("_", "-"), dest=k, type=float)
     b.set_defaults(fn=cmd_backtest)
 
-    c = sub.add_parser("compare", help="vs Sagarin's published final ratings")
+    c = sub.add_parser("compare", parents=[common], help="vs Sagarin's published final ratings")
     c.add_argument("--season", default="2023")
     c.add_argument("--show", type=int, default=0, help="list the top N side by side")
     c.set_defaults(fn=cmd_compare)
 
-    mk = sub.add_parser("markets", help="score the ratings against Kalshi, Polymarket and the line")
+    mk = sub.add_parser("markets", parents=[common], help="score the ratings against Kalshi, Polymarket and the line")
     mk.add_argument("--seasons", default="2026:2027", help="markets have full coverage from 2025-26 (2026) on")
     mk.add_argument("--fetch", action="store_true", help="download/refresh market prices first (resumable)")
     mk.add_argument("--workers", type=int, default=4, help="Kalshi threads (Polymarket uses twice as many)")
     mk.add_argument("--blend", default="modern", help=blend_help)
     mk.set_defaults(fn=cmd_markets)
 
-    l = sub.add_parser("lines", help="download ESPN closing lines for a season")
+    l = sub.add_parser("lines", parents=[common], help="download ESPN closing lines for a season")
     l.add_argument("--season")
     l.add_argument("--workers", type=int, default=12)
     l.set_defaults(fn=cmd_lines)
 
     a = ap.parse_args(argv)
+    league.use(a.league)
     a.fn(a)
 
 

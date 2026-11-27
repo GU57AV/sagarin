@@ -67,8 +67,11 @@ def run(seasons: list[int], walk, p, out=print, thresholds=(0.0, 0.02, 0.05, 0.0
         lk = lines.load(s)
         for venue in ("kalshi", "polymarket"):
             raw = markets.load(venue, s)
-            qs = markets.quotes(venue, s)
-            out(f"{data.label(s)} {venue}: {len(raw)} games matched to ESPN D-I games, {len(qs)} with a pre-tip quote")
+            dropped: dict = {}
+            qs = markets.quotes(venue, s, dropped)
+            why = ", ".join(f"{n} {k}" for k, n in dropped.items())
+            out(f"{data.label(s)} {venue}: {len(raw)} games matched to ESPN D-I games, {len(qs)} with a tradeable pre-tip "
+                f"quote" + (f" (dropped: {why})" if why else ""))
             for q in qs:
                 if q.game_id not in preds:
                     continue
@@ -84,11 +87,13 @@ def run(seasons: list[int], walk, p, out=print, thresholds=(0.0, 0.02, 0.05, 0.0
     out(f"{'':38} {'games':>6} {'log loss':>9} {'Brier':>7} {'accuracy':>9}")
     for venue in ("kalshi", "polymarket"):
         for s in seasons + [None]:
-            sub = [r for r in rows if r["venue"] == venue and (s is None or r["season"] == s) and r["book"] is not None]
+            has_book = any(r["book"] is not None for r in rows)
+            sub = [r for r in rows if r["venue"] == venue and (s is None or r["season"] == s)
+                   and (r["book"] is not None or not has_book)]
             if not sub:
                 continue
             tag = f"{venue} {data.label(s) if s else 'all'}"
-            for name, key in (("Sagarin replica", "model"), (venue.capitalize(), None), ("sportsbook line", "book")):
+            for name, key in (("Sagarin replica", "model"), (venue.capitalize(), None)) +                     ((("sportsbook line", "book"),) if has_book else ()):
                 pr = [((r["q"].home_prob if key is None else r[key]), r["y"]) for r in sub]
                 sc = score(pr)
                 out(f"{tag + ': ' + name:<38} {sc['n']:6d} {sc['ll']:9.4f} {sc['brier']:7.4f} {sc['acc']:9.1%}")

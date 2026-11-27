@@ -2,7 +2,8 @@
 
 This is the technical reference: the method, data, sources, how close it gets to Sagarin's published ratings, and
 backtests. For a plain-language guide to each rating and when to use it, see [RATINGS.md](RATINGS.md). For how the
-ratings do against Kalshi, Polymarket and the sportsbooks, see [MARKETS.md](MARKETS.md).
+ratings do against Kalshi, Polymarket and the sportsbooks, see [MARKETS.md](MARKETS.md). The women's version (same method,
+its own settings, no Sagarin original to compare with) is described in [WOMEN.md](WOMEN.md).
 
 A rebuild of Jeff Sagarin's men's college basketball ratings, which ran in USA Today from 1985 to 2023,
 were used by the NCAA tournament selection committee, and were last updated with the 2022-23 final. It uses ESPN results
