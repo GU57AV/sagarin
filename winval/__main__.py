@@ -4,6 +4,7 @@
   python -m winval page     [--season ...] [--markdown]          full table in the Sagarin page layout (WINVAL.md)
   python -m winval backtest [--seasons 2022:2026]                 tune the ridge: first half of a season -> second half
 
+Add --league mens / --league womens for college basketball (2009-10 on; ratings per 40 minutes).
 Seasons are named by the year they end (2027 = 2026-27). Data: NBA Stats possessions via sportsdataverse,
 cached in .cache/winval. Run from the repository root.
 """
@@ -25,8 +26,8 @@ def _season_range(s: str) -> list[int]:
     return list(range(a, data.parse_season(b) + 1)) if b else [a]
 
 
-def fit_season(season: int, ridge: float, garbage: bool = True):
-    se = data.load(season)
+def fit_season(season: int, ridge: float, garbage: bool = True, league: str = "nba"):
+    se = data.load_league(league, season)
     f = model.fit(se.possessions, ridge=ridge, garbage=garbage, minutes=se.minutes, pace=model.season_pace(se))
     return se, f
 
@@ -40,21 +41,24 @@ def min_minutes(se, given: float | None) -> float:
 
 
 def cmd_ratings(a):
-    se, f = fit_season(data.parse_season(a.season), a.ridge, not a.no_garbage)
+    se, f = fit_season(data.parse_season(a.season), a.ridge, not a.no_garbage, a.league)
     cut = min_minutes(se, a.min)
     ps = sorted((p for p in f.players if f.minutes[p] >= cut), key=lambda p: -f.net(p))
-    print(f"{data.label(se.season)} NBA, {len({q.game for q in se.possessions})} games, ridge {a.ridge:g}, "
+    lg = {"nba": "NBA", "mens": "men's D-I", "womens": "women's D-I"}[a.league]
+    print(f"{data.label(se.season)} {lg}, {len({q.game for q in se.possessions})} games, ridge {a.ridge:g}, "
           f"home court {f.home * 100:+.1f} per 100, pace {f.pace:.1f}; players with {cut:.0f}+ minutes")
-    print(f"{'':>4} {'player':<26} {'team':<4} {'min':>5} {'net/48':>7} {'off/48':>7} {'def/48':>7} {'raw/48':>7}")
+    u = se.game_minutes
+    print(f"{'':>4} {'player':<26} {'team':<12} {'min':>5} {'net/' + str(u):>7} {'off/' + str(u):>7} {'def/' + str(u):>7} "
+          f"{'raw/' + str(u):>7}")
     for i, p in enumerate(ps[: a.top], 1):
-        print(f"{i:4d} {se.names.get(p, p)[:26]:<26} {se.team_of.get(p, ''):<4} {f.minutes[p]:5.0f} "
+        print(f"{i:4d} {se.names.get(p, p)[:26]:<26} {se.team_of.get(p, '')[:12]:<12} {f.minutes[p]:5.0f} "
               f"{f.per48(f.net(p)):+7.1f} {f.per48(f.off[p]):+7.1f} {f.per48(f.dfn[p]):+7.1f} {f.per48(f.raw[p]):+7.1f}")
 
 
 def cmd_page(a):
     from . import page
     season = data.parse_season(a.season)
-    se, f = fit_season(season, a.ridge)
+    se, f = fit_season(season, a.ridge, league=a.league)
     out = page.build(se, f, min_minutes(se, a.min), a.ridge)
     sys.stdout.write(page.markdown(out, se) if a.markdown else "\n".join(out) + "\n")
 
@@ -81,8 +85,8 @@ def cmd_backtest(a):
     ridges = [float(x) for x in a.ridges.split(",")]
     res = {}
     for s in _season_range(a.seasons):
-        se = data.load(s)
-        reg = [q for q in se.possessions if q.game[:3] == "002"]
+        se = data.load_league(a.league, s)
+        reg = [q for q in se.possessions if a.league != "nba" or q.game[:3] == "002"]
         dates = sorted({q.date for q in reg})
         cut = dates[len(dates) // 2]
         train = [q for q in se.possessions if q.date < cut]
@@ -90,11 +94,12 @@ def cmd_backtest(a):
         pace = model.season_pace(se)
         rows = {}
         # team-only ratings: the same regression with each team as one "player"
-        tq = [data.Possession(q.game, q.date, (q.off_team,), (q.def_team,), q.off_home, q.points, q.seconds, q.garbage)
+        tq = [data.Possession(q.game, q.date, (q.off_team,), (q.def_team,), q.off_home, q.points, q.seconds, q.garbage,
+                              neutral=q.neutral)
               for q in train]
         tf = model.fit(tq, ridge=a.team_ridge, pace=pace)
         rows["team ratings only"] = _game_margins(test, lambda q: model.predict_possession(
-            tf, data.Possession(q.game, q.date, (q.off_team,), (q.def_team,), q.off_home, 0, 0, False)))
+            tf, data.Possession(q.game, q.date, (q.off_team,), (q.def_team,), q.off_home, 0, 0, False, neutral=q.neutral)))
         # raw plus-minus, scaled by one factor fitted on the training half
         f0 = model.fit(train, ridge=1e9, pace=pace)          # huge ridge: ratings ~0, gives mu, h and raw
         rawsum = lambda q: (sum(f0.raw.get(p, 0) for p in q.off) - sum(f0.raw.get(p, 0) for p in q.dfn)) / 100
@@ -127,25 +132,30 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m winval", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    r = sub.add_parser("ratings", help="ranked players")
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--league", choices=["nba", "mens", "womens"], default="nba",
+                        help="nba (default), or men's / women's college basketball")
+    r = sub.add_parser("ratings", parents=[common], help="ranked players")
     r.add_argument("--season")
     r.add_argument("--min", type=float, help="minimum minutes (default: 500, less early in the season)")
     r.add_argument("--top", type=int, default=50)
-    r.add_argument("--ridge", type=float, default=RIDGE, help="0 = plain least squares, closest to the 2002 method")
+    r.add_argument("--ridge", type=float, default=None, help="0 = plain least squares, closest to the 2002 method")
     r.add_argument("--no-garbage", action="store_true", help="drop garbage-time possessions")
     r.set_defaults(fn=cmd_ratings)
-    pg = sub.add_parser("page", help="full table in the Sagarin page layout")
+    pg = sub.add_parser("page", parents=[common], help="full table in the Sagarin page layout")
     pg.add_argument("--season")
     pg.add_argument("--min", type=float)
-    pg.add_argument("--ridge", type=float, default=RIDGE)
+    pg.add_argument("--ridge", type=float, default=None)
     pg.add_argument("--markdown", action="store_true")
     pg.set_defaults(fn=cmd_page)
-    b = sub.add_parser("backtest", help="tune the ridge penalty out of sample")
+    b = sub.add_parser("backtest", parents=[common], help="tune the ridge penalty out of sample")
     b.add_argument("--seasons", default="2022:2026")
     b.add_argument("--ridges", default="0,250,1000,2000,4000,8000,16000")
     b.add_argument("--team-ridge", type=float, default=500.0)
     b.set_defaults(fn=cmd_backtest)
     a = ap.parse_args(argv)
+    if getattr(a, "ridge", 0) is None:      # tuned out of sample: NBA 2000, college 1000 (docs/WINVAL.md)
+        a.ridge = RIDGE if a.league == "nba" else 1000.0
     a.fn(a)
 
 

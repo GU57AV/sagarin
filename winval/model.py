@@ -45,7 +45,7 @@ def pool(poss: list[Possession], garbage: bool = True):
     for q in poss:
         if not garbage and q.garbage:
             continue
-        k = (tuple(sorted(q.off)), tuple(sorted(q.dfn)), q.off_home)
+        k = (tuple(sorted(q.off)), tuple(sorted(q.dfn)), q.side)
         agg[k][0] += 1
         agg[k][1] += q.points
     return agg
@@ -62,7 +62,7 @@ def fit(poss: list[Possession], ridge: float = 2000.0, garbage: bool = True, tol
     M = 2 * n + 2
     rows = []
     for (o, d, home), (cnt, pts) in agg.items():
-        rows.append(([ix[p] for p in o], [n + ix[p] for p in d], 0.5 if home else -0.5, cnt, pts / cnt))
+        rows.append(([ix[p] for p in o], [n + ix[p] for p in d], home, cnt, pts / cnt))
     reg = [max(ridge, 1e-6)] * (2 * n) + [1e-9, 1e-9]   # a whisker of ridge keeps unseen ends at zero
 
     def A(v):
@@ -168,12 +168,14 @@ def fit(poss: list[Possession], ridge: float = 2000.0, garbage: bool = True, tol
 def season_pace(se) -> float:
     """Possessions per team per 48 minutes. Each possession belongs to one team-game, and a team-game's minutes in
     the logs are player-minutes (240 for a regulation game, i.e. 48 game minutes), so divide by 240."""
+    if getattr(se, "pace", None):
+        return se.pace
     return len(se.possessions) / (se.team_minutes / 240) if se.team_minutes else 100.0
 
 
 def predict_possession(f: Fit, q: Possession) -> float:
     """Expected points for the offense on this possession, from the fitted ratings (unknown players = average)."""
-    e = f.mu + f.home * (0.5 if q.off_home else -0.5)
+    e = f.mu + f.home * q.side
     e += sum(f.off.get(p, 0.0) for p in q.off) / 100
     e -= sum(f.dfn.get(p, 0.0) for p in q.dfn) / 100
     return e
