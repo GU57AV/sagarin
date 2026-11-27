@@ -1,6 +1,10 @@
 # Sagarin-method college basketball ratings, 2026-27
 
-An independent replica of Jeff Sagarin's men's college basketball ratings, laid out the way his page was. **Not affiliated with or endorsed by Jeff Sagarin**; he stopped publishing after 2022-23. How it works, how close it gets to his published ratings, and backtests: [METHOD.md](METHOD.md).
+An independent replica of Jeff Sagarin's men's college basketball ratings, laid out the way his page was. **Not affiliated with or endorsed by Jeff Sagarin**; he stopped publishing after 2022-23. How it works and how good it is:
+
+- [What each rating means and when to use it](docs/RATINGS.md)
+- [How it does against Kalshi, Polymarket and the sportsbooks](docs/MARKETS.md)
+- [Method, sources, comparison with his published ratings, backtests](docs/METHOD.md)
 
 Ratings through 2026-11-26. Regenerate with `python -m sagarin page --markdown > README.md` (Python 3.10+, standard library only).
 
@@ -9,7 +13,8 @@ SAGARIN-METHOD COLLEGE BASKETBALL RATINGS 2026-27 - an independent replica
 
 This is NOT Jeff Sagarin's own rating. He stopped publishing after the 2022-23 season; this rebuilds
 his method from what he described on his pages, and matches his published finals (2010-11 through
-2022-23) at a rank correlation of 0.987 to 0.999. Method, sources and tests: METHOD.md
+2022-23) at a rank correlation of 0.987 to 0.999. What each column means: docs/RATINGS.md;
+against the betting markets: docs/MARKETS.md; method and tests: docs/METHOD.md
 
 Through games of 2026 November 26 Thursday.
 

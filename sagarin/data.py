@@ -21,7 +21,7 @@ UA = {"User-Agent": "sagarin-replica/1.0"}
 
 COLS = ["id", "game_date", "season_type", "neutral_site", "completed", "notes",
         "home_id", "home_name", "home_conf", "home_score",
-        "away_id", "away_name", "away_conf", "away_score", "group_id", "group_name"]
+        "away_id", "away_name", "away_conf", "away_score", "group_id", "group_name", "start"]
 
 MIN_D1_GAMES = 8   # a team needs this many games against other D-I candidates to count as D-I
 
@@ -62,7 +62,7 @@ def _reduced(season: int) -> list[dict]:
     max_age = 6 if season >= current_season() else 24 * 365
     if _fresh(path, max_age):
         with open(path, encoding="utf-8") as f:
-            stale = "group_name" not in f.readline()
+            stale = "start" not in f.readline()
         if stale:
             os.remove(path)                   # cache from before conference names were kept
     if not _fresh(path, max_age):
@@ -81,6 +81,7 @@ def _reduced(season: int) -> list[dict]:
                     "away_id": r["away_id"], "away_name": r["away_location"] or r["away_display_name"],
                     "away_conf": r["away_conference_id"], "away_score": r["away_score"],
                     "group_id": r.get("groups_id", ""), "group_name": r.get("groups_short_name", ""),
+                    "start": r.get("date", ""),
                 })
     with open(path, encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
@@ -97,6 +98,7 @@ class Game:
     neutral: bool
     home_score: int | None
     away_score: int | None
+    start: dt.datetime | None = None   # scheduled tip-off, UTC
 
     @property
     def played(self) -> bool:
@@ -128,6 +130,16 @@ class Season:
         return [g for g in self.games if g.played and (before is None or g.date < before)]
 
 
+def _utc(s: str | None) -> dt.datetime | None:
+    if not s:
+        return None
+    try:
+        t = dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+
+
 def load(season: int) -> Season:
     rows = _reduced(season)
     seen, raw = set(), []
@@ -144,7 +156,7 @@ def load(season: int) -> Season:
             hs = as_ = None          # cancelled / forfeits come through as 0-0
         raw.append((r, Game(r["id"], dt.date.fromisoformat(r["game_date"][:10]), season,
                             r["season_type"] == "3", r["home_id"], r["away_id"],
-                            r["neutral_site"] == "true", hs, as_)))
+                            r["neutral_site"] == "true", hs, as_, _utc(r.get("start")))))
 
     # Division I: ESPN tags D-I teams with a conference id, but with today's affiliation, so a school that
     # moved up later still looks D-I in old seasons. Prune teams that don't play a D-I schedule.

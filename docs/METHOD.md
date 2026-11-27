@@ -1,10 +1,15 @@
 # Sagarin-method ratings: how they work
 
+This is the technical reference: the method, data, sources, how close it gets to Sagarin's published ratings, and
+backtests. For a plain-language guide to each rating and when to use it, see [RATINGS.md](RATINGS.md). For how the
+ratings do against Kalshi, Polymarket and the sportsbooks, see [MARKETS.md](MARKETS.md).
+
 A rebuild of Jeff Sagarin's men's college basketball ratings, which ran in USA Today from 1985 to 2023,
 were used by the NCAA tournament selection committee, and were last updated with the 2022-23 final. It uses ESPN results
 and only the Python standard library. Run it from the repository root:
 
     python -m sagarin page     [--season 2026-27] [--markdown]      the full table in Sagarin's layout (the README)
+    python -m sagarin markets  [--seasons 2026:2027] [--fetch]      score against Kalshi, Polymarket and the line
     python -m sagarin ratings  [--season 2026-27] [--top 50] [--asof 2027-01-15] [--blend modern|classic|season]
     python -m sagarin predict  Duke "North Carolina" [--neutral]
     python -m sagarin backtest [--seasons 2022:2026] [--lines]     walk-forward, day by day
@@ -16,12 +21,13 @@ Ratings are printed on Sagarin's scale: the D-I average is 72, and expected marg
 
 | file | what |
 |---|---|
-| [data.py](sagarin/data.py) | ESPN results via sportsdataverse, D-I filter, cache |
-| [model.py](sagarin/model.py) | the rating engines, schedule strength, blend weights |
-| [published.py](sagarin/published.py) | Sagarin's published pages: fetch, parse, name matching, statistics |
-| [lines.py](sagarin/lines.py) | ESPN consensus spreads (optional) |
-| [page.py](sagarin/page.py) | the README table, laid out like Sagarin's old page |
-| [\_\_main\_\_.py](sagarin/__main__.py) | CLI |
+| [data.py](../sagarin/data.py) | ESPN results via sportsdataverse, D-I filter, cache |
+| [model.py](../sagarin/model.py) | the rating engines, schedule strength, blend weights |
+| [published.py](../sagarin/published.py) | Sagarin's published pages: fetch, parse, name matching, statistics |
+| [lines.py](../sagarin/lines.py) | ESPN consensus spreads (optional) |
+| [page.py](../sagarin/page.py) | the README table, laid out like Sagarin's old page |
+| [markets.py](../sagarin/markets.py), [vsmarket.py](../sagarin/vsmarket.py) | Kalshi and Polymarket prices, and the comparison in [MARKETS.md](MARKETS.md) |
+| [\_\_main\_\_.py](../sagarin/__main__.py) | CLI |
 
 ## How close it gets to Sagarin
 
@@ -165,7 +171,7 @@ years. Quotes are from his archived pages (Sources).
 - how the columns are blended into RATING
 - how strong and how long the preseason prior is
 
-## How this replication works ([model.py](sagarin/model.py))
+## How this replication works ([model.py](../sagarin/model.py))
 
 All ratings are in points: expected margin = home rating − away rating + home edge (no edge on a neutral floor).
 
@@ -222,7 +228,7 @@ The table also shows each team's record against the current top 25 and top 50, a
   near-closing market line, not a timestamped close from one book.
 - **Sagarin's published ratings:** [sagarin.com/sports/cbsend.htm](http://sagarin.com/sports/cbsend.htm) still
   shows the 2022-23 final (his last; "my ratings are no longer updated on the USA Today website"). Earlier
-  finals come from the Wayback Machine (snapshot dates in [published.py](sagarin/published.py)). The pages are cached in
+  finals come from the Wayback Machine (snapshot dates in [published.py](../sagarin/published.py)). The pages are cached in
   `.cache/sagarin/published_<season>.htm` and never committed.
 
 ## Sources

@@ -5,6 +5,7 @@
   python -m sagarin predict  HOME AWAY [--neutral] [--season ...]               margin and win probability
   python -m sagarin backtest [--seasons 2022-2026] [--lines]                    walk-forward, day by day
   python -m sagarin compare  [--season 2023]                                    vs Sagarin's published final
+  python -m sagarin markets  [--seasons 2026:2027] [--fetch]                    vs Kalshi, Polymarket and the line
   python -m sagarin lines    [--season ...]                                     download ESPN lines (about 5 min a season)
 
 Seasons are named by the year they end (2027 = 2026-27); "2026-27" works too. Run from the repository root.
@@ -18,7 +19,7 @@ import math
 import sys
 import time
 
-from . import data, lines, model, page, published
+from . import data, lines, markets, model, page, published, vsmarket
 from .model import CENTER, Params, Phi
 
 LABEL = {"rating": "RATING", "predictor": "PREDICTOR", "golden_mean": "GOLDEN_MEAN", "recent": "RECENT",
@@ -268,6 +269,13 @@ def cmd_compare(a):
           f"{published.spearman([sched[n] for n in names], [pub.rows[n]['SCHEDL'] for n in names]):.4f}")
 
 
+def cmd_markets(a):
+    seasons = _range(a.seasons)
+    if a.fetch:
+        markets.fetch(seasons, data.load, workers=a.workers)
+    vsmarket.run(seasons, walk, params_for(seasons[0], a.blend))
+
+
 def cmd_lines(a):
     season = data.parse_season(a.season)
     n = lines.fetch(data.load(season), workers=a.workers)
@@ -322,6 +330,13 @@ def main(argv=None):
     c.add_argument("--season", default="2023")
     c.add_argument("--show", type=int, default=0, help="list the top N side by side")
     c.set_defaults(fn=cmd_compare)
+
+    mk = sub.add_parser("markets", help="score the ratings against Kalshi, Polymarket and the line")
+    mk.add_argument("--seasons", default="2026:2027", help="markets have full coverage from 2025-26 (2026) on")
+    mk.add_argument("--fetch", action="store_true", help="download/refresh market prices first (resumable)")
+    mk.add_argument("--workers", type=int, default=4, help="Kalshi threads (Polymarket uses twice as many)")
+    mk.add_argument("--blend", default="modern", help=blend_help)
+    mk.set_defaults(fn=cmd_markets)
 
     l = sub.add_parser("lines", help="download ESPN closing lines for a season")
     l.add_argument("--season")
