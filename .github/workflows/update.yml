@@ -1,0 +1,61 @@
+# Regenerate the rating pages from the latest data and commit them if anything changed.
+#
+# The sources (sportsdataverse exports of ESPN and NBA/NCAA play-by-play) post at different times. Observed
+# 2026-11-27, in UTC: men's college results ~11:25, college possessions ~12:40-13:00, NBA possessions ~15:15,
+# NBA game logs ~17:10, women's college results anywhere from ~12:00 to ~17:30. So: one run after the college
+# data, one after the NBA data. Cron times are UTC (9:30 am / 2 pm US Eastern standard time).
+name: Update ratings
+
+on:
+  schedule:
+    - cron: "30 14 * * *"
+    - cron: "0 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-ratings
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Past seasons' files never change; keep them between runs. Current-season files refresh themselves after 6 hours.
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+
+      - name: College team ratings (men's, women's)
+        run: |
+          python -m sagarin page --markdown > README.md
+          python -m sagarin page --league womens --markdown > WOMEN.md
+
+      - name: WINVAL-style player ratings (NBA, men's and women's college)
+        run: |
+          python -m winval page --markdown > WINVAL.md
+          python -m winval page --league mens --markdown > WINVAL_MEN.md
+          python -m winval page --league womens --markdown > WINVAL_WOMEN.md
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md WOMEN.md WINVAL.md WINVAL_MEN.md WINVAL_WOMEN.md
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Daily ratings update $(date -u +%Y-%m-%d)"
+            git push
+          fi

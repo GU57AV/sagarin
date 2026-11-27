@@ -1,5 +1,9 @@
 # Sagarin-method ratings: how they work
 
+The pages at the top of the repository (README, WOMEN, WINVAL, WINVAL_MEN, WINVAL_WOMEN) are regenerated automatically
+twice a day by a GitHub Action ([.github/workflows/update.yml](../.github/workflows/update.yml)), at 14:30 and 19:00 UTC, after
+the day's college and NBA data have been posted. A commit is made only when something changed.
+
 This is the technical reference: the method, data, sources, how close it gets to Sagarin's published ratings, and
 backtests. For a plain-language guide to each rating and when to use it, see [RATINGS.md](RATINGS.md). For how the
 ratings do against Kalshi, Polymarket and the sportsbooks, see [MARKETS.md](MARKETS.md). The women's version (same method,
