@@ -141,6 +141,7 @@ def markdown(lines: list[str], season: int, last: dt.date | None) -> str:
         "- [How it does against Kalshi, Polymarket and the sportsbooks](docs/MARKETS.md)",
         "- [Method, sources, comparison with his published ratings, backtests](docs/METHOD.md)",
         "- [Women's ratings, same method](WOMEN.md)",
+        "- [NBA player ratings in the style of WINVAL, the Winston-Sagarin system](WINVAL.md)",
         "",
         f"Ratings through {stamp}. Regenerate with `python -m sagarin page --markdown > README.md` "
         "(Python 3.10+, standard library only).",

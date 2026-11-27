@@ -6,6 +6,7 @@ An independent replica of Jeff Sagarin's men's college basketball ratings, laid 
 - [How it does against Kalshi, Polymarket and the sportsbooks](docs/MARKETS.md)
 - [Method, sources, comparison with his published ratings, backtests](docs/METHOD.md)
 - [Women's ratings, same method](WOMEN.md)
+- [NBA player ratings in the style of WINVAL, the Winston-Sagarin system](WINVAL.md)
 
 Ratings through 2026-11-26. Regenerate with `python -m sagarin page --markdown > README.md` (Python 3.10+, standard library only).
 
