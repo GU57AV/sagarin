@@ -1,0 +1,336 @@
+"""Sagarin-style men's college basketball ratings, command line.
+
+  python -m sagarin ratings  [--season 2026-27] [--top 50] [--asof YYYY-MM-DD]   ranked table
+  python -m sagarin page     [--season ...] [--markdown]                       full table, Sagarin's old layout
+  python -m sagarin predict  HOME AWAY [--neutral] [--season ...]               margin and win probability
+  python -m sagarin backtest [--seasons 2022-2026] [--lines]                    walk-forward, day by day
+  python -m sagarin compare  [--season 2023]                                    vs Sagarin's published final
+  python -m sagarin lines    [--season ...]                                     download ESPN lines (about 5 min a season)
+
+Seasons are named by the year they end (2027 = 2026-27); "2026-27" works too. Run from the repository root.
+Data: ESPN results via sportsdataverse, cached in .cache/sagarin.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import math
+import sys
+import time
+
+from . import data, lines, model, page, published
+from .model import CENTER, Params, Phi
+
+LABEL = {"rating": "RATING", "predictor": "PREDICTOR", "golden_mean": "GOLDEN_MEAN", "recent": "RECENT",
+         "elo_chess": "ELO_CHESS", "elo_score": "ELO_SCORE"}
+ALL = ("predictor", "golden_mean", "recent", "elo_chess")
+
+
+def params_for(season: int, blend: str) -> Params:
+    p = Params()
+    if blend == "season" and season in model.SEASON_BLEND:
+        p.blend = dict(model.SEASON_BLEND[season])
+    elif blend == "classic":
+        p.blend = dict(model.BLEND_CLASSIC)
+    else:
+        p.blend = dict(model.BLEND_MODERN)
+    return p
+
+
+_prior_cache: dict = {}
+
+
+def preseason_prior(season: int, p: Params) -> dict[str, float]:
+    """carry * last season's final RATING; teams new to D-I start at p.new_team."""
+    key = (season, p.carry, p.new_team, tuple(sorted(p.blend.items())))
+    if key in _prior_cache:
+        return _prior_cache[key]
+    sea = data.load(season)
+    try:
+        last = data.load(season - 1)
+    except Exception:
+        last = None
+    out = {}
+    if last and last.played():
+        q = Params(**{**p.__dict__, "prior_weight": 0.0})
+        rt = model.fit(last.teams, last.played(), q, components=set(p.blend))
+        for t in sea.teams:
+            out[t] = p.carry * rt.rating[t] if t in rt.rating else p.new_team
+    _prior_cache[key] = out
+    return out
+
+
+def current_ratings(sea: data.Season, p: Params, asof: dt.date | None, comps) -> model.Ratings:
+    games = sea.played(asof)
+    prior = preseason_prior(sea.season, p)
+    return model.fit(sea.teams, games, p, prior, asof=asof, components=set(comps) | set(p.blend))
+
+
+# ----------------------------------------------------------------------------- commands
+
+def cmd_ratings(a):
+    season = data.parse_season(a.season)
+    sea = data.load(season)
+    p = params_for(season, a.blend)
+    asof = dt.date.fromisoformat(a.asof) if a.asof else None
+    rt = current_ratings(sea, p, asof, ALL)
+    order = sorted(sea.teams, key=lambda t: -rt.rating[t])
+    rank = {k: {t: i + 1 for i, t in enumerate(sorted(sea.teams, key=lambda t: -rt.comp[k][t]))} for k in ALL}
+    top25, top50 = set(order[:25]), set(order[:50])
+    wl = data.records(rt.games)
+    sched = {t: model.schedule_strength(t, rt, p.sigma) for t in sea.teams}
+    srank = {t: i + 1 for i, t in enumerate(sorted((t for t in sea.teams if sched[t] is not None),
+                                                    key=lambda t: -sched[t]))}
+    last = max((g.date for g in rt.games), default=None)
+    blend = " + ".join(f"{w:.2f} {LABEL[k]}" for k, w in p.blend.items())
+    print(f"{data.label(season)} men's D-I, {len(rt.games)} D-I games through {last}   RATING = {blend}")
+    hdr = (f"{'':>4} {'team':<22} {'RATING':>6} {'W':>3} {'L':>3} {'SCHEDL':>12} {'top25':>5} {'top50':>5} | "
+           + " | ".join(f"{LABEL[k]:>14}" for k in ALL))
+    homes = (f"{'':>4} {'home edge':<22} {rt.home_rating:6.2f} {'':>32} | "
+             + " | ".join(f"{rt.home[k]:14.2f}" for k in ALL))
+    print(hdr)
+    print(homes)
+    for i, t in enumerate(order[: a.top], 1):
+        w, l = wl.get(t, (0, 0))
+        s = sched[t]
+        sc = f"{s + CENTER:6.2f}({srank[t]:3d})" if s is not None else f"{'':>12}"
+        t25 = "%d-%d" % model.record_vs_top(t, rt, top25 - {t})
+        t50 = "%d-%d" % model.record_vs_top(t, rt, top50 - {t})
+        comps = " | ".join(f"{rt.comp[k][t] + CENTER:9.2f} {rank[k][t]:4d}" for k in ALL)
+        print(f"{i:4d} {sea.names[t][:22]:<22} {rt.rating[t] + CENTER:6.2f} {w:3d} {l:3d} {sc} {t25:>5} {t50:>5} | {comps}")
+
+
+def cmd_page(a):
+    season = data.parse_season(a.season)
+    p = params_for(season, a.blend)
+    out, last = page.build(season, p, current_ratings)
+    text = page.markdown(out, season, last) if a.markdown else "\n".join(out) + "\n"
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stdout.write(text)
+
+
+def cmd_predict(a):
+    season = data.parse_season(a.season)
+    sea = data.load(season)
+    p = params_for(season, a.blend)
+    h, w = data.find_team(sea, a.home), data.find_team(sea, a.away)
+    rt = current_ratings(sea, p, None, ALL)
+    print(f"{sea.names[h]} {'vs' if a.neutral else 'hosting'} {sea.names[w]}"
+          f"{' (neutral floor)' if a.neutral else ''}, ratings through {max((g.date for g in rt.games), default='-')}")
+    for k in ("rating",) + ALL:
+        m = rt.margin(h, w, a.neutral, k)
+        print(f"  {LABEL[k]:<12} expected margin {m:+6.1f} for {sea.names[h]:<20} "
+              f"win prob {model.win_prob(m, p.sigma):6.1%}")
+
+
+def walk(season: int, p: Params, comps, progress=None):
+    """(game, {component: predicted margin}) for every played game, rated only on earlier days."""
+    sea = data.load(season)
+    prior = preseason_prior(season, p)
+    teams = sea.teams
+    played = sea.played()
+    dates = sorted({g.date for g in played})
+    out, prev = [], None
+    for i, d in enumerate(dates):
+        train = [g for g in played if g.date < d]
+        rt = model.fit(teams, train, p, prior, asof=d, warm=prev, components=set(comps) | set(p.blend))
+        prev = rt
+        for g in played:
+            if g.date == d:
+                out.append((g, {k: rt.margin(g.home, g.away, g.neutral, k) for k in ("rating",) + tuple(comps)},
+                            len(train)))
+        if progress and i % 20 == 0:
+            progress(f"  {season} {d} ({i + 1}/{len(dates)})")
+    return out
+
+
+def _metrics(rows, sigma):
+    n = len(rows)
+    if not n:
+        return None
+    se = ae = ll = br = acc = 0.0
+    for m, pred in rows:
+        e = m - pred
+        se += e * e
+        ae += abs(e)
+        pr = min(max(Phi(pred / sigma), 1e-6), 1 - 1e-6)
+        y = 1.0 if m > 0 else 0.0
+        ll -= y * math.log(pr) + (1 - y) * math.log(1 - pr)
+        br += (pr - y) ** 2
+        acc += (pr > 0.5) == (y == 1.0)
+    return {"n": n, "rmse": (se / n) ** 0.5, "mae": ae / n, "ll": ll / n, "brier": br / n, "acc": acc / n}
+
+
+def cmd_backtest(a):
+    seasons = _range(a.seasons)
+    p = params_for(seasons[0], a.blend)
+    for k in ("dr_c", "recent_half_life", "sigma", "prior_weight", "prior_games", "carry", "gm_k", "elo_tau"):
+        v = getattr(a, k)
+        if v is not None:
+            setattr(p, k, v)
+    comps = ALL if not a.fast else ("predictor",)
+    if a.fast:
+        p.blend = {"predictor": 1.0}
+    t0 = time.time()
+    allrows = []
+    for s in seasons:
+        rows = walk(s, p, comps, progress=(lambda m: print(m, file=sys.stderr)) if a.verbose else None)
+        lk = lines.load(s) if a.lines else {}
+        allrows += [(s, g, pr, n, lk.get(g.id)) for g, pr, n in rows]
+    print(f"walk-forward {seasons[0]}-{seasons[-1]} ({data.label(seasons[0])} .. {data.label(seasons[-1])}),"
+          f" sigma {p.sigma}, {time.time() - t0:.0f}s")
+    print(f"params: dr_c={p.dr_c} half_life={p.recent_half_life} gm_k={p.gm_k} elo_tau={p.elo_tau} "
+          f"prior={p.prior_weight}x{p.prior_games} carry={p.carry} blend={p.blend}")
+    late = lambda g: (g.date.month, g.date.day) >= (1, 1) and g.date.month < 8
+    sets = [("all games", lambda r: True), ("from Jan 1", lambda r: late(r[1]))]
+    keys = ("rating",) + tuple(comps)
+    print(f"\n{'':<14}{'':<12} {'games':>6} {'RMSE':>6} {'MAE':>6} {'logloss':>8} {'Brier':>6} {'acc':>6}")
+    for name, f in sets:
+        sub = [r for r in allrows if f(r)]
+        if not sub:
+            continue
+        for k in keys:
+            m = _metrics([(r[1].margin, r[2][k]) for r in sub], p.sigma)
+            print(f"{name:<14}{LABEL[k]:<12} {m['n']:6d} {m['rmse']:6.2f} {m['mae']:6.2f} {m['ll']:8.4f} "
+                  f"{m['brier']:6.4f} {m['acc']:6.1%}")
+        if a.lines:
+            wl = [r for r in sub if r[4] is not None]
+            if wl:
+                mm = _metrics([(r[1].margin, r[2]["rating"]) for r in wl], p.sigma)
+                ml = _metrics([(r[1].margin, -r[4]) for r in wl], p.sigma)
+                print(f"{name:<14}{'  same games':<12} {mm['n']:6d} {mm['rmse']:6.2f} {mm['mae']:6.2f} "
+                      f"{mm['ll']:8.4f} {mm['brier']:6.4f} {mm['acc']:6.1%}   (RATING)")
+                print(f"{name:<14}{'  ESPN line':<12} {ml['n']:6d} {ml['rmse']:6.2f} {ml['mae']:6.2f} "
+                      f"{ml['ll']:8.4f} {ml['brier']:6.4f} {ml['acc']:6.1%}")
+                for edge in (0, 3, 6):
+                    w = l = 0
+                    for r in wl:
+                        line_m = -r[4]
+                        d = r[2]["rating"] - line_m
+                        res = r[1].margin - line_m
+                        if abs(d) < max(edge, 0.5) or res == 0:
+                            continue
+                        w, l = (w + 1, l) if (d > 0) == (res > 0) else (w, l + 1)
+                    if w + l:
+                        print(f"{'':<14}  vs spread, model off line by >= {max(edge, 0.5):g}: "
+                              f"{w}-{l} ({w / (w + l):.1%}), break-even at -110 is 52.4%")
+    if len(seasons) > 1:
+        print("\nby season (RATING):")
+        for s in seasons:
+            m = _metrics([(r[1].margin, r[2]["rating"]) for r in allrows if r[0] == s], p.sigma)
+            wl = [r for r in allrows if r[0] == s and r[4] is not None]
+            ml = _metrics([(r[1].margin, -r[4]) for r in wl], p.sigma) if wl else None
+            extra = f"   line RMSE {ml['rmse']:.2f} on {ml['n']}" if ml else ""
+            print(f"  {data.label(s)} {m['n']:5d} games  RMSE {m['rmse']:5.2f}  logloss {m['ll']:.4f}  "
+                  f"acc {m['acc']:.1%}{extra}")
+
+
+def cmd_compare(a):
+    season = data.parse_season(a.season)
+    pub = published.parse(season)
+    sea = data.load(season)
+    p = params_for(season, "season")
+    comps = {model.PUB_NAMES[c] for c in pub.components if c in model.PUB_NAMES}
+    rt = model.fit(sea.teams, sea.played(), Params(**{**p.__dict__, "prior_weight": 0.0}),
+                   components=comps | set(ALL))
+    mp, un, fz = published.match(list(pub.rows), sea.names)
+    print(f"Sagarin: {pub.title}")
+    print(f"matched {len(mp)} of {len(pub.rows)} published teams ({len(sea.names)} D-I teams in the ESPN data)"
+          + (f"; unmatched: {', '.join(un)}" if un else ""))
+    print(f"RATING blend used here: {p.blend}")
+    print(f"\n{'column':<12} {'Spearman':>8} {'Pearson':>8} {'RMSE pts':>8} {'top-25 overlap':>15} "
+          f"{'home edge ours / his':>22}")
+    cols = [("RATING", "rating")] + [(c, model.PUB_NAMES[c]) for c in pub.components if c in model.PUB_NAMES]
+    for pc, k in cols:
+        names = [n for n in mp if pc in pub.rows[n]]
+        his = [pub.rows[n][pc] for n in names]
+        ours = [(rt.rating if k == "rating" else rt.comp[k])[mp[n]] for n in names]
+        mh = sum(his) / len(his)
+        rmse = (sum((o - (h - mh)) ** 2 for o, h in zip(ours, his)) / len(his)) ** 0.5
+        top_h = set(sorted(names, key=lambda n: -pub.rows[n][pc])[:25])
+        top_o = set(sorted(names, key=lambda n: -ours[names.index(n)])[:25])
+        h_ours = rt.home_rating if k == "rating" else rt.home[k]
+        h_his = pub.home.get(pc, pub.home.get("RATING"))
+        print(f"{pc:<12} {published.spearman(ours, his):8.4f} {published.pearson(ours, his):8.4f} {rmse:8.2f} "
+              f"{len(top_h & top_o):>12}/25 {h_ours:>12.2f} / {h_his:.2f}")
+    if a.show:
+        names = sorted(mp, key=lambda n: pub.rows[n]["rank"])
+        our_rank = {t: i + 1 for i, t in enumerate(sorted(sea.teams, key=lambda t: -rt.rating[t]))}
+        print(f"\n{'his':>4} {'ours':>4} {'team':<24} {'his':>6} {'ours':>6}")
+        for n in names[: a.show]:
+            print(f"{pub.rows[n]['rank']:4d} {our_rank[mp[n]]:4d} {n[:24]:<24} {pub.rows[n]['RATING']:6.2f} "
+                  f"{rt.rating[mp[n]] + CENTER:6.2f}")
+    # schedule strength: compare ranks
+    names = [n for n in mp]
+    sched = {n: model.schedule_strength(mp[n], rt, p.sigma) for n in names}
+    names = [n for n in names if sched[n] is not None]
+    print(f"\nSCHEDL (schedule strength) Spearman vs his: "
+          f"{published.spearman([sched[n] for n in names], [pub.rows[n]['SCHEDL'] for n in names]):.4f}")
+
+
+def cmd_lines(a):
+    season = data.parse_season(a.season)
+    n = lines.fetch(data.load(season), workers=a.workers)
+    print(f"fetched {n}; {len(lines.load(season))} games with a line cached for {data.label(season)}")
+
+
+def _range(s: str) -> list[int]:
+    a, _, b = s.partition(":") if ":" in s else s.partition("-") if len(s) == 9 and s[4] == "-" else (s, "", "")
+    a, b = data.parse_season(a), data.parse_season(b) if b else data.parse_season(a)
+    return [y for y in range(a, b + 1) if y not in (2020, 2021) or a == b]
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="python -m sagarin", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    blend_help = "RATING blend: modern (default), classic (ELO_CHESS+PREDICTOR) or season (Sagarin's weights that year)"
+
+    r = sub.add_parser("ratings", help="ranked table")
+    r.add_argument("--season")
+    r.add_argument("--asof", help="only games before this date")
+    r.add_argument("--top", type=int, default=50)
+    r.add_argument("--blend", default="modern", help=blend_help)
+    r.set_defaults(fn=cmd_ratings)
+
+    pg = sub.add_parser("page", help="full table laid out like Sagarin's old page")
+    pg.add_argument("--season")
+    pg.add_argument("--blend", default="modern", help=blend_help)
+    pg.add_argument("--markdown", action="store_true", help="wrap it as the repo README")
+    pg.set_defaults(fn=cmd_page)
+
+    p = sub.add_parser("predict", help="one game")
+    p.add_argument("home")
+    p.add_argument("away")
+    p.add_argument("--neutral", action="store_true")
+    p.add_argument("--season")
+    p.add_argument("--blend", default="modern", help=blend_help)
+    p.set_defaults(fn=cmd_predict)
+
+    b = sub.add_parser("backtest", help="walk-forward")
+    b.add_argument("--seasons", default="2022:2026",
+                   help="e.g. 2022:2026 (end years; 2020 and 2021 are skipped inside a range)")
+    b.add_argument("--lines", action="store_true", help="compare with cached ESPN lines (run `lines` first)")
+    b.add_argument("--blend", default="modern", help=blend_help)
+    b.add_argument("--fast", action="store_true", help="PREDICTOR only")
+    b.add_argument("-v", "--verbose", action="store_true")
+    for k in ("dr_c", "recent_half_life", "sigma", "prior_weight", "prior_games", "carry", "gm_k", "elo_tau"):
+        b.add_argument("--" + k.replace("_", "-"), dest=k, type=float)
+    b.set_defaults(fn=cmd_backtest)
+
+    c = sub.add_parser("compare", help="vs Sagarin's published final ratings")
+    c.add_argument("--season", default="2023")
+    c.add_argument("--show", type=int, default=0, help="list the top N side by side")
+    c.set_defaults(fn=cmd_compare)
+
+    l = sub.add_parser("lines", help="download ESPN closing lines for a season")
+    l.add_argument("--season")
+    l.add_argument("--workers", type=int, default=12)
+    l.set_defaults(fn=cmd_lines)
+
+    a = ap.parse_args(argv)
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()
