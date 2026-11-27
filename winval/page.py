@@ -73,7 +73,7 @@ def markdown(lines: list[str], se) -> str:
     last = _last(se)
     _, small, fname = LEAGUE[se.league]
     lg = "" if se.league == "nba" else f" --league {se.league}"
-    head = "NBA" if se.league == "nba" else small.replace("D-I", "college basketball")
+    head = "NBA" if se.league == "nba" else small.replace("D-I", "college basketball").lower()
     others = " · ".join(f"[{LEAGUE[k][1]}]({LEAGUE[k][2]})" for k in LEAGUE if k != se.league)
     return "\n".join([
         f"# WINVAL-style {head} player ratings, {data.label(se.season)}",

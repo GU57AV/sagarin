@@ -176,6 +176,9 @@ def load_college(league: str, season: int) -> Season:
     minutes = {p: (n / 2) / pace * 40 for p, n in on.items()}
     return Season(season, poss, names, team_of, tname, games, minutes, 0.0, pace, league, 40)
 
+
+def load(season: int, include_playoffs: bool = True) -> Season:
+    """NBA season: possessions with lineups, home teams, names and minutes from the game logs."""
     home, dates, abbr, gpts = {}, {}, {}, defaultdict(dict)
     team_min = 0.0
     for r in _rows(_fetch("teams", season)):

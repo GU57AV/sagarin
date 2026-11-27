@@ -52,8 +52,18 @@ def pool(poss: list[Possession], garbage: bool = True):
 
 
 def fit(poss: list[Possession], ridge: float = 2000.0, garbage: bool = True, tol: float = 1e-8,
-        max_iter: int = 600, init: Fit | None = None, minutes: dict | None = None, pace: float | None = None) -> Fit:
-    """minutes and pace come from the game logs when given (the possession time stamps undercount time)."""
+        max_iter: int = 600, init: Fit | None = None, minutes: dict | None = None, pace: float | None = None,
+        home: float | None = None) -> Fit:
+    """minutes and pace come from the game logs when given (the possession time stamps undercount time).
+
+    Home court is estimated first from a team-level fit and then held fixed (pass `home` to set it). Fitted
+    jointly with heavily shrunk player ratings, it soaks up lopsided home wins early in the season (college home
+    court came out 9.7 points a game in November instead of about 3.8)."""
+    if home is None and ridge > 0 and poss and poss[0].off_team:
+        tq = [Possession(q.game, q.date, (q.off_team,), (q.def_team,), q.off_home, q.points, q.seconds, q.garbage,
+                         neutral=q.neutral) for q in poss]
+        home = fit(tq, ridge=50.0, garbage=garbage, pace=pace, home=float("nan")).home
+    fixed = home is not None and home == home          # NaN means "estimate it freely"
     agg = pool(poss, garbage)
     players = sorted({p for (o, d, _) in agg for p in o + d})
     ix = {p: i for i, p in enumerate(players)}
@@ -61,9 +71,9 @@ def fit(poss: list[Possession], ridge: float = 2000.0, garbage: bool = True, tol
     # unknowns: x[0..n-1] OFF, x[n..2n-1] DEF, x[2n] mu, x[2n+1] h
     M = 2 * n + 2
     rows = []
-    for (o, d, home), (cnt, pts) in agg.items():
-        rows.append(([ix[p] for p in o], [n + ix[p] for p in d], home, cnt, pts / cnt))
-    reg = [max(ridge, 1e-6)] * (2 * n) + [1e-9, 1e-9]   # a whisker of ridge keeps unseen ends at zero
+    for (o, d, side), (cnt, pts) in agg.items():
+        rows.append(([ix[p] for p in o], [n + ix[p] for p in d], side, cnt, pts / cnt - (home * side if fixed else 0.0)))
+    reg = [max(ridge, 1e-6)] * (2 * n) + [1e-9, 1e12 if fixed else 1e-9]   # whisker of ridge keeps unseen ends at 0
 
     def A(v):
         out = [reg[i] * v[i] for i in range(M)]
@@ -162,7 +172,7 @@ def fit(poss: list[Possession], ridge: float = 2000.0, garbage: bool = True, tol
         pace = len(poss) / (total_secs / 2880) / 2 if total_secs else 100.0
     mins = {p: (minutes or {}).get(p, secs[p] / 60) for p in players}
     return Fit(players, {p: 100 * v for p, v in off.items()}, {p: 100 * v for p, v in dfn.items()}, x[2 * n],
-               x[2 * n + 1], {p: int(po[p] + pd[p]) for p in players}, mins, raw, pace)
+               home if fixed else x[2 * n + 1], {p: int(po[p] + pd[p]) for p in players}, mins, raw, pace)
 
 
 def season_pace(se) -> float:
