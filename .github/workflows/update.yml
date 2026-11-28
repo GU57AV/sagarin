@@ -3,13 +3,14 @@
 # The sources (sportsdataverse exports of ESPN and NBA/NCAA play-by-play) post at different times. Observed
 # 2026-11-27, in UTC: men's college results ~11:25, college possessions ~12:40-13:00, NBA possessions ~15:15,
 # NBA game logs ~17:10, women's college results anywhere from ~12:00 to ~17:30. So: one run after the college
-# data, one after the NBA data. Cron times are UTC (9:30 am / 2 pm US Eastern standard time).
+# data, one after the NBA data. Cron times are UTC (about 9:40 am / 2:15 pm US Eastern standard time), set off
+# the top of the hour: GitHub delays or drops scheduled runs at :00 when it is busy.
 name: Update ratings
 
 on:
   schedule:
-    - cron: "30 14 * * *"
-    - cron: "0 19 * * *"
+    - cron: "37 14 * * *"
+    - cron: "13 19 * * *"
   workflow_dispatch:
 
 permissions:
