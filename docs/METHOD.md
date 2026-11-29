@@ -249,5 +249,6 @@ The table also shows each team's record against the current top 25 and top 50, a
 - [Jeff Sagarin on Wikipedia](https://en.wikipedia.org/wiki/Jeff_Sagarin): USA Today 1985–2023, and the
   "diminishing returns" claim
 - [Brady West's March Madness page](https://public.websites.umich.edu/~bwest/march.html), which notes that Sagarin
-  stopped computing his ratings in 2024
+  stopped computing his ratings in 2024; his OLRE tournament rating, which used Sagarin's schedule strength, is
+  rebuilt in [OLRE.md](OLRE.md)
 - [sportsdataverse ESPN men's college basketball schedules](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mens_college_basketball_schedules)

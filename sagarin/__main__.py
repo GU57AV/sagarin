@@ -7,6 +7,7 @@
   python -m sagarin compare  [--season 2023]                                    vs Sagarin's published final
   python -m sagarin markets  [--seasons 2026:2027] [--fetch]                    vs Kalshi, Polymarket and the line
   python -m sagarin lines    [--season ...]                                     download ESPN lines (about 5 min a season)
+  python -m sagarin olre     [--season 2026] [--backtest]                       Brady West's NCAA tournament rating
 
 Add --league womens to any command for women's basketball (Sagarin only rated the men; the method carries over).
 Seasons are named by the year they end (2027 = 2026-27); "2026-27" works too. Run from the repository root.
@@ -20,7 +21,7 @@ import math
 import sys
 import time
 
-from . import data, league, lines, markets, model, page, published, vsmarket
+from . import data, league, lines, markets, model, olre, page, published, vsmarket
 from .model import CENTER, Params, Phi
 
 LABEL = {"rating": "RATING", "predictor": "PREDICTOR", "golden_mean": "GOLDEN_MEAN", "recent": "RECENT",
@@ -297,6 +298,73 @@ def cmd_lines(a):
     print(f"fetched {n}; {len(lines.load(season))} games with a line cached for {data.label(season)}")
 
 
+OLRE_FIRST = {"mens": 2011, "womens": 2014}     # first season of cached results
+
+
+def cmd_olre(a):
+    """West's OLRE: fitted on every earlier tournament, then the expected wins of each team in the bracket."""
+    last = data.parse_season(a.season) if a.season else data.current_season()
+    sds = {}
+    for y in range(OLRE_FIRST[league.current.key], last + 1):
+        if y == 2020:
+            continue                                     # no tournament
+        sd = olre.season_data(y, params_for, current_ratings, ALL)
+        if sd:
+            sds[y] = sd
+        print(f"  {data.label(y)}: {'bracket' if sd and sd.br.root else 'field only' if sd else 'no tournament yet'}",
+              file=sys.stderr, flush=True)
+    yrs = sorted(sds)
+    if a.backtest:
+        done = [y for y in yrs if sds[y].br.root]
+        print(f"OLRE walk-forward ({league.current.label}): each tournament predicted from the earlier ones only")
+        print("Sum of squared errors, expected vs actual wins over the 64 teams (lower is better); "
+              "last row: mean correlation")
+        print(f"{'season':<8}" + "".join(f"{m:>20}" for m in olre.METHODS))
+        tot, cor, n = {m: 0.0 for m in olre.METHODS}, {m: 0.0 for m in olre.METHODS}, 0
+        for i, y in enumerate(done):
+            if i < a.min_years:
+                continue
+            r = olre.predict(sds[y], [sds[z] for z in done[:i]])
+            w = sds[y].br.wins
+            n += 1
+            for m in olre.METHODS:
+                tot[m] += olre.sse(r.ew[m], w)
+                cor[m] += olre.corr(r.ew[m], w)
+            print(f"{data.label(y):<8}" + "".join(f"{olre.sse(r.ew[m], w):20.1f}" for m in olre.METHODS))
+        if n:
+            print(f"{'mean':<8}" + "".join(f"{tot[m] / n:20.1f}" for m in olre.METHODS))
+            print(f"{'corr':<8}" + "".join(f"{cor[m] / n:20.3f}" for m in olre.METHODS))
+        return
+    target = yrs[-1] if not a.season else data.parse_season(a.season)
+    if target not in sds:
+        sys.exit(f"no {data.label(target)} tournament in the data (yet)")
+    train = [sds[y] for y in yrs if y < target and sds[y].br.root]
+    if len(train) < 3:
+        sys.exit("need at least three earlier tournaments to fit the model")
+    sd = sds[target]
+    r = olre.predict(sd, train)
+    names = data.load(target).names
+    done = sd.br.root is not None
+    print(f"OLRE, {data.label(target)} {league.current.label} tournament: model fitted on "
+          f"{len(train)} earlier tournaments ({len(train) * 64} teams); inputs as of {sd.br.start - dt.timedelta(days=1)}")
+    print("P(WINS <= j) = logistic(alpha_j + " + " + ".join(f"{b:.4g} {f}" for b, f in zip(r.fit.beta, olre.FEATURES))
+          + "), alpha = " + ", ".join(f"{x:.3f}" for x in r.fit.alpha))
+    hdr = f"{'':>3} {'team':<22} {'WINPCT':>6} {'DIFF':>5} {'SAGSOS':>6} {'TOP30W':>6} |" +           "".join(f"{'P' + str(j):>6}" for j in range(7)) + f" | {'OLRE':>5} {'raked':>5}"
+    if done:
+        hdr += f" {'RATING':>6} {'actual':>6}"
+    print("P0..P6: the model's probabilities of 0..6 wins, before the adjustment to the bracket's totals")
+    print(hdr)
+    for i, t in enumerate(sorted(sd.br.field, key=lambda t: -r.ew["OLRE"][t]), 1):
+        x = sd.X[t]
+        line = (f"{i:3d} {names.get(t, sd.br.names.get(t, t))[:22]:<22} {x[0]:6.3f} {x[1]:5.0f} {x[2]:6.2f} {x[3]:6.0f} |"
+                + "".join(f"{p:6.3f}" for p in r.P[t]) + f" | {r.ew['OLRE'][t]:5.2f} {r.ew['OLRE raked'][t]:5.2f}")
+        if done:
+            line += f" {r.ew['RATING'][t]:6.2f} {sd.br.wins[t]:6d}"
+        print(line)
+    if done:
+        print("SSE vs actual wins: " + ", ".join(f"{m} {olre.sse(r.ew[m], sd.br.wins):.1f}" for m in olre.METHODS))
+
+
 def _range(s: str) -> list[int]:
     a, _, b = s.partition(":") if ":" in s else s.partition("-") if len(s) == 9 and s[4] == "-" else (s, "", "")
     a, b = data.parse_season(a), data.parse_season(b) if b else data.parse_season(a)
@@ -360,6 +428,12 @@ def main(argv=None):
     l.add_argument("--season")
     l.add_argument("--workers", type=int, default=12)
     l.set_defaults(fn=cmd_lines)
+
+    o = sub.add_parser("olre", parents=[common], help="Brady West's OLRE tournament rating (expected NCAA wins)")
+    o.add_argument("--season", help="tournament to rate (default: the latest in the data)")
+    o.add_argument("--backtest", action="store_true", help="walk forward over every tournament instead")
+    o.add_argument("--min-years", dest="min_years", type=int, default=3, help="earlier tournaments needed (default 3)")
+    o.set_defaults(fn=cmd_olre)
 
     a = ap.parse_args(argv)
     league.use(a.league)
