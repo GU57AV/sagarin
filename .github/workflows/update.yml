@@ -38,6 +38,14 @@ jobs:
           key: data-${{ github.run_id }}
           restore-keys: data-
 
+      # The package treats a current-season file as fresh for 6 hours, and the restored cache keeps download times,
+      # so a run within 6 hours of the last download would reuse it and miss data posted in between (2026-12-03).
+      # Always re-download this season's files; earlier seasons stay cached.
+      - name: Drop this season's cached files
+        run: |
+          y=$(date -u +%Y); [ "$(date -u +%m)" -ge 8 ] && y=$((y + 1))
+          find .cache -type f -name "*_${y}.*" -print -delete || true
+
       - name: College team ratings (men's, women's)
         run: |
           python -m sagarin page --markdown > README.md
