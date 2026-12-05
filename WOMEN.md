@@ -5,7 +5,7 @@ Jeff Sagarin's method, as rebuilt from his men's ratings, applied to women's col
 - [What each rating means and when to use it](docs/RATINGS.md)
 - [The women's version: settings, backtests, and how it does against Kalshi and Polymarket](docs/WOMEN.md)
 
-Ratings through 2026-12-03. Regenerate with `python -m sagarin page --league womens --markdown > WOMEN.md` (Python 3.10+, standard library only).
+Ratings through 2026-12-04. Regenerate with `python -m sagarin page --league womens --markdown > WOMEN.md` (Python 3.10+, standard library only).
 
 ```
 SAGARIN-METHOD WOMEN'S COLLEGE BASKETBALL RATINGS 2026-27
@@ -14,14 +14,14 @@ Jeff Sagarin never published women's ratings. This applies the method rebuilt fr
 ratings to the women's game, with its own tuned settings. There is no Sagarin original to check it
 against; docs/WOMEN.md shows how well it predicts. What each column means: docs/RATINGS.md
 
-Through games of 2026 December 03 Thursday.
+Through games of 2026 December 04 Friday.
 
 RATINGS, WON-LOST records and SCHEDULE strengths count only games between the 363 Division I
 teams listed here.
 
 TO PREDICT A GAME, subtract the visitor's RATING from the home team's and add the HOME ADVANTAGE
 shown above the column (nothing on a neutral floor). For example, a home team rated 85 playing a
-visitor rated 80 is favoured by 5 + 3.86 = 8.9 points. The chance of winning is about
+visitor rated 80 is favoured by 5 + 3.85 = 8.9 points. The chance of winning is about
 NORMDIST(margin / 11.8): favoured by 8.9, the home team wins 77% of the time.
 
 SCHEDL is the rating a team would need to expect to win exactly half of the games it has played,
@@ -35,552 +35,552 @@ Early in the season every team leans on last season's rating; that pull is gone 
 Each column has its own HOME ADVANTAGE, shown in brackets above it.
 
 ________________________________________________________________________________________________________________________________________
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
-   1  LSU                     = 121.96   10   0   68.08( 262)    1   0  |    3   0  |  122.46    1 |  121.27    1 |  121.08    1 |  115.89    4  SEC
-   2  South Carolina          = 120.77   10   0   92.87(   4)    5   0  |    6   0  |  120.93    2 |  120.53    2 |  120.53    2 |  119.77    1  SEC
-   3  Michigan                = 115.72    8   0   75.22( 108)    1   0  |    3   0  |  115.82    3 |  115.75    5 |  115.23    5 |  110.32    6  BIG TEN
-   4  UConn                   = 115.56    6   3  100.71(   1)    3   3  |    3   3  |  115.49    4 |  115.76    4 |  115.46    3 |  111.75    5  BIG EAST
-   5  Texas                   = 115.34    9   0   75.14( 112)    2   0  |    3   0  |  115.12    5 |  115.82    3 |  115.37    4 |  116.21    3  SEC
-   6  USC                     = 109.47    7   1   80.44(  45)    1   1  |    2   1  |  109.95    6 |  109.19    6 |  107.95    7 |   99.85   16  BIG TEN
-   7  Kentucky                = 108.64    9   0   70.91( 203)    0   0  |    3   0  |  108.60    7 |  108.73    7 |  108.67    6 |  103.36    9  SEC
-   8  UCLA                    = 107.42    8   0   78.40(  61)    1   0  |    2   0  |  107.39    8 |  107.32    8 |  107.73    8 |  116.51    2  BIG TEN
-   9  Duke                    = 107.03    6   2   80.21(  49)    0   2  |    1   2  |  107.10    9 |  107.05    9 |  106.68    9 |  102.67   10  ACC
-  10  Notre Dame              = 106.50    8   0   77.58(  68)    1   0  |    3   0  |  106.74   10 |  106.39   10 |  105.68   10 |  103.69    8  ACC
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+   1  LSU                     = 121.94   10   0   68.05( 261)    1   0  |    3   0  |  122.45    1 |  121.26    1 |  121.04    1 |  115.89    4  SEC
+   2  South Carolina          = 120.80   10   0   92.92(   3)    5   0  |    6   0  |  120.97    2 |  120.57    2 |  120.51    2 |  119.77    1  SEC
+   3  Michigan                = 115.71    8   0   75.22( 108)    1   0  |    3   0  |  115.82    3 |  115.74    5 |  115.17    5 |  110.32    6  BIG TEN
+   4  UConn                   = 115.57    6   3  100.71(   1)    3   3  |    3   3  |  115.51    4 |  115.78    4 |  115.46    3 |  111.75    5  BIG EAST
+   5  Texas                   = 115.34    9   0   75.14( 111)    2   0  |    3   0  |  115.12    5 |  115.82    3 |  115.36    4 |  116.21    3  SEC
+   6  USC                     = 109.48    7   1   80.44(  44)    1   1  |    2   1  |  109.97    6 |  109.21    6 |  107.87    7 |   99.85   16  BIG TEN
+   7  Kentucky                = 108.63    9   0   70.90( 202)    0   0  |    3   0  |  108.59    7 |  108.73    7 |  108.63    6 |  103.35    9  SEC
+   8  UCLA                    = 107.40    8   0   78.36(  62)    1   0  |    2   0  |  107.36    8 |  107.30    8 |  107.75    8 |  116.51    2  BIG TEN
+   9  Duke                    = 107.03    6   2   80.22(  51)    0   2  |    1   2  |  107.10    9 |  107.07    9 |  106.65    9 |  102.67   10  ACC
+  10  Notre Dame              = 106.55    8   0   77.63(  67)    1   0  |    3   0  |  106.79   10 |  106.44   10 |  105.69   10 |  103.73    8  ACC
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
-  11  Oklahoma                = 105.36    8   1   68.23( 259)    1   0  |    2   1  |  105.41   11 |  105.59   11 |  104.69   11 |  101.21   14  SEC
-  12  TCU                     = 104.87   11   0   66.60( 292)    0   0  |    1   0  |  104.96   12 |  104.91   12 |  104.40   12 |  102.36   11  BIG 12
-  13  Louisville              = 103.56   10   1   67.32( 270)    1   1  |    1   1  |  103.73   13 |  103.31   13 |  103.32   13 |  104.60    7  ACC
-  14  Nebraska                = 103.26    8   0   63.56( 335)    0   0  |    0   0  |  103.52   15 |  103.07   15 |  102.46   15 |   97.53   23  BIG TEN
-  15  Illinois                = 103.24    6   0   68.99( 243)    0   0  |    0   0  |  103.70   14 |  102.70   17 |  102.30   16 |   95.88   26  BIG TEN
-  16  Maryland                = 103.10    7   1   74.01( 138)    0   1  |    1   1  |  103.26   16 |  103.17   14 |  102.26   17 |  101.00   15  BIG TEN
-  17  Iowa                    = 102.86    8   1   76.28(  89)    1   1  |    1   1  |  102.92   17 |  102.80   16 |  102.72   14 |  101.59   12  BIG TEN
-  18  Ohio State              = 102.36    7   2   72.74( 167)    0   2  |    1   2  |  102.39   18 |  102.49   18 |  101.95   18 |   99.64   17  BIG TEN
-  19  Vanderbilt              = 102.15    8   2   66.68( 289)    0   2  |    0   2  |  102.26   19 |  102.27   19 |  101.42   19 |   97.74   22  SEC
-  20  Tennessee               = 100.96    8   2   74.75( 123)    0   1  |    0   2  |  101.10   20 |  101.05   20 |  100.18   21 |   95.45   28  SEC
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+  11  Oklahoma                = 105.55    8   1   68.42( 255)    1   0  |    2   1  |  105.60   11 |  105.79   11 |  104.84   11 |  101.20   14  SEC
+  12  TCU                     = 104.86   11   0   66.59( 291)    0   0  |    1   0  |  104.96   12 |  104.91   12 |  104.37   12 |  102.37   11  BIG 12
+  13  Louisville              = 103.52   10   1   67.26( 273)    1   1  |    1   1  |  103.70   13 |  103.26   14 |  103.26   13 |  104.58    7  ACC
+  14  Maryland                = 103.27    7   1   74.01( 137)    0   1  |    1   1  |  103.43   16 |  103.36   13 |  102.42   16 |  100.99   15  BIG TEN
+  15  Nebraska                = 103.24    8   0   63.54( 334)    0   0  |    0   0  |  103.51   15 |  103.05   15 |  102.43   15 |   97.53   23  BIG TEN
+  16  Illinois                = 103.16    6   0   68.87( 245)    0   0  |    0   0  |  103.63   14 |  102.61   17 |  102.15   17 |   95.72   26  BIG TEN
+  17  Iowa                    = 102.87    8   1   76.30(  90)    1   1  |    1   1  |  102.93   17 |  102.81   16 |  102.70   14 |  101.59   12  BIG TEN
+  18  Ohio State              = 102.39    7   2   72.79( 162)    0   2  |    1   2  |  102.43   18 |  102.53   18 |  101.97   18 |   99.64   17  BIG TEN
+  19  Vanderbilt              = 102.16    8   2   66.70( 288)    0   2  |    0   2  |  102.28   19 |  102.28   19 |  101.43   19 |   97.75   22  SEC
+  20  Tennessee               = 100.95    8   2   74.75( 120)    0   1  |    0   2  |  101.10   20 |  101.05   20 |  100.15   21 |   95.45   28  SEC
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
-  21  Washington              = 100.16    8   0   71.69( 184)    1   0  |    1   0  |  100.39   21 |   99.39   21 |  100.61   20 |   97.97   20  BIG TEN
-  22  North Carolina          =  99.08    7   3   86.29(  12)    0   3  |    1   3  |   99.01   22 |   99.20   22 |   99.12   22 |   99.07   19  ACC
-  23  Oklahoma State          =  98.23    9   2   69.37( 240)    0   1  |    2   1  |   98.14   24 |   98.39   23 |   98.33   23 |   90.08   42  BIG 12
-  24  Baylor                  =  98.12    9   1   66.51( 293)    0   1  |    0   1  |   98.38   23 |   97.79   25 |   97.64   26 |   93.42   30  BIG 12
-  25  Michigan State          =  97.87    8   1   66.92( 277)    0   0  |    0   1  |   97.93   25 |   97.85   24 |   97.67   24 |   97.41   24  BIG TEN
-  26  Minnesota               =  97.66    9   0   75.62(  98)    0   0  |    0   0  |   97.68   26 |   97.61   26 |   97.66   25 |  101.57   13  BIG TEN
-  27  NC State                =  96.34    7   3   81.47(  34)    0   2  |    0   3  |   96.39   27 |   96.17   27 |   96.42   27 |   94.80   29  ACC
-  28  West Virginia           =  95.58    8   1   74.71( 125)    0   1  |    0   1  |   95.48   28 |   95.57   28 |   96.03   28 |   99.26   18  BIG 12
-  29  Alabama                 =  95.05    9   2   63.65( 334)    0   1  |    0   1  |   94.98   30 |   95.19   29 |   95.08   29 |   90.46   40  SEC
-  30  Mississippi State       =  94.97    8   1   72.99( 162)    0   1  |    2   1  |   95.08   29 |   95.12   30 |   94.19   31 |   93.26   31  SEC
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+  21  Washington              = 100.18    8   0   71.73( 181)    1   0  |    1   0  |  100.42   21 |   99.40   21 |  100.59   20 |   97.98   20  BIG TEN
+  22  North Carolina          =  99.07    7   3   86.23(  11)    0   3  |    1   3  |   99.01   22 |   99.19   22 |   99.11   22 |   99.07   19  ACC
+  23  Oklahoma State          =  98.38    9   2   69.46( 234)    0   1  |    2   1  |   98.29   24 |   98.53   23 |   98.45   23 |   90.13   42  BIG 12
+  24  Baylor                  =  98.29    9   1   66.50( 294)    0   1  |    0   1  |   98.55   23 |   97.98   24 |   97.75   24 |   93.34   30  BIG 12
+  25  Michigan State          =  97.82    8   1   66.90( 281)    0   0  |    0   1  |   97.88   25 |   97.80   25 |   97.63   25 |   97.39   24  BIG TEN
+  26  Minnesota               =  97.59    9   0   75.52( 100)    0   0  |    0   0  |   97.61   26 |   97.54   26 |   97.62   26 |  101.49   13  BIG TEN
+  27  NC State                =  96.36    7   3   81.52(  34)    0   2  |    0   3  |   96.42   27 |   96.20   27 |   96.43   28 |   94.71   29  ACC
+  28  West Virginia           =  96.16    9   1   75.98(  95)    0   1  |    0   1  |   96.08   28 |   96.09   28 |   96.64   27 |   99.54   18  BIG 12
+  29  Alabama                 =  95.06    9   2   63.66( 331)    0   1  |    0   1  |   94.99   30 |   95.20   29 |   95.08   29 |   90.47   40  SEC
+  30  Mississippi State       =  94.96    8   1   72.99( 161)    0   1  |    2   1  |   95.08   29 |   95.12   30 |   94.17   32 |   93.27   31  SEC
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
-  31  Virginia Tech           =  94.79    9   0   70.40( 215)    2   0  |    2   0  |   94.85   31 |   94.82   31 |   94.46   30 |   96.84   25  ACC
-  32  Ole Miss                =  94.00    7   1   70.00( 222)    0   1  |    1   1  |   93.96   32 |   94.01   32 |   94.17   32 |   97.83   21  SEC
-  33  Indiana                 =  92.75    9   1   70.66( 208)    0   0  |    0   1  |   92.93   33 |   92.86   33 |   91.76   35 |   88.39   45  BIG TEN
-  34  Miami                   =  92.54    9   1   65.58( 310)    0   1  |    0   1  |   92.82   34 |   91.57   36 |   93.14   33 |   91.23   37  ACC
-  35  Oregon                  =  92.39    9   2   75.10( 115)    0   0  |    1   1  |   92.35   35 |   92.17   34 |   92.96   34 |   91.96   35  BIG TEN
-  36  Butler                  =  91.58    9   0   65.12( 317)    0   0  |    0   0  |   91.78   36 |   91.43   37 |   91.00   36 |   84.21   61  BIG EAST
-  37  Virginia                =  91.54    7   3   76.74(  80)    0   1  |    0   2  |   91.63   37 |   91.81   35 |   90.62   37 |   87.71   47  ACC
-  38  Arizona State           =  90.83    9   0   65.70( 307)    0   0  |    0   0  |   90.92   38 |   90.84   38 |   90.41   38 |   90.98   38  BIG 12
-  39  Clemson                 =  90.44    9   2   67.57( 267)    0   2  |    0   2  |   90.52   40 |   90.44   39 |   90.06   39 |   90.40   41  ACC
-  40  California              =  90.40   10   0   70.01( 221)    0   0  |    0   0  |   90.61   39 |   90.25   40 |   89.76   40 |   93.01   32  ACC
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+  31  Virginia Tech           =  94.79    9   0   70.43( 213)    2   0  |    2   0  |   94.86   31 |   94.83   31 |   94.45   30 |   96.84   25  ACC
+  32  Ole Miss                =  94.03    7   1   70.04( 221)    0   1  |    1   1  |   93.98   32 |   94.03   32 |   94.21   31 |   97.82   21  SEC
+  33  Indiana                 =  92.74    9   1   70.66( 206)    0   0  |    0   1  |   92.93   33 |   92.85   33 |   91.71   35 |   88.39   45  BIG TEN
+  34  Miami                   =  92.51    9   1   65.55( 311)    0   1  |    0   1  |   92.80   34 |   91.56   36 |   93.07   33 |   91.23   37  ACC
+  35  Oregon                  =  92.43    9   2   75.15( 110)    0   0  |    1   1  |   92.39   35 |   92.21   34 |   93.01   34 |   91.96   35  BIG TEN
+  36  Virginia                =  91.56    7   3   76.76(  80)    0   1  |    0   2  |   91.66   36 |   91.84   35 |   90.64   37 |   87.73   47  ACC
+  37  Butler                  =  91.40   10   0   66.56( 293)    0   0  |    0   0  |   91.60   37 |   91.26   37 |   90.79   36 |   85.47   58  BIG EAST
+  38  Arizona State           =  90.82    9   0   65.69( 308)    0   0  |    0   0  |   90.92   38 |   90.84   38 |   90.38   38 |   91.03   38  BIG 12
+  39  California              =  90.53   10   0   70.15( 217)    0   0  |    0   0  |   90.74   39 |   90.39   40 |   89.91   40 |   93.07   32  ACC
+  40  Clemson                 =  90.45    9   2   67.58( 267)    0   2  |    0   2  |   90.54   40 |   90.46   39 |   90.06   39 |   90.40   41  ACC
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
-  41  St. John's              =  89.94    5   3   76.18(  91)    0   2  |    0   2  |   90.11   41 |   90.17   41 |   88.79   45 |   80.26   90  BIG EAST
-  42  BYU                     =  89.57    9   1   69.79( 228)    0   0  |    0   0  |   89.58   42 |   89.60   42 |   89.47   43 |   87.18   48  BIG 12
-  43  Georgia                 =  89.14    8   3   71.58( 186)    0   0  |    0   2  |   89.11   43 |   89.22   43 |   89.15   44 |   88.26   46  SEC
-  44  Syracuse                =  88.95    8   1   71.64( 185)    1   0  |    2   0  |   88.88   44 |   88.80   45 |   89.53   42 |   92.85   33  ACC
-  45  Iowa State              =  88.79    9   1   66.40( 296)    0   1  |    0   1  |   88.72   46 |   88.56   47 |   89.54   41 |   92.24   34  BIG 12
-  46  Columbia                =  88.79    7   3   84.10(  17)    0   3  |    0   3  |   88.81   45 |   88.89   44 |   88.51   46 |   91.75   36  IVY
-  47  Wisconsin               =  88.56    7   3   68.96( 244)    0   0  |    0   1  |   88.67   47 |   88.56   48 |   88.06   49 |   80.88   85  BIG TEN
-  48  Colorado                =  88.51    9   0   72.61( 169)    0   0  |    2   0  |   88.50   48 |   88.59   46 |   88.45   47 |   95.48   27  BIG 12
-  49  South Dakota State      =  88.05    4   4   86.34(  11)    0   3  |    0   3  |   87.99   49 |   88.12   49 |   88.20   48 |   85.53   56  SUMMIT
-  50  Villanova               =  87.79    5   5   83.20(  22)    0   2  |    0   2  |   87.82   50 |   87.76   50 |   87.68   50 |   86.00   52  BIG EAST
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+  41  St. John's              =  89.74    6   3   74.19( 130)    0   2  |    0   2  |   89.90   41 |   89.93   41 |   88.67   45 |   80.63   88  BIG EAST
+  42  BYU                     =  89.59    9   1   69.82( 226)    0   0  |    0   0  |   89.60   42 |   89.63   42 |   89.45   43 |   87.17   48  BIG 12
+  43  Georgia                 =  89.18    8   3   71.61( 184)    0   0  |    0   2  |   89.15   43 |   89.26   43 |   89.21   44 |   88.28   46  SEC
+  44  Syracuse                =  88.91    8   1   71.59( 185)    1   0  |    2   0  |   88.84   44 |   88.74   46 |   89.48   42 |   92.80   33  ACC
+  45  Columbia                =  88.81    7   3   84.11(  16)    0   3  |    0   3  |   88.83   45 |   88.91   44 |   88.54   47 |   91.75   36  IVY
+  46  Iowa State              =  88.77    9   1   66.35( 297)    0   1  |    0   1  |   88.69   47 |   88.55   47 |   89.51   41 |   92.22   34  BIG 12
+  47  Colorado                =  88.70    9   0   72.67( 165)    0   0  |    2   0  |   88.69   46 |   88.78   45 |   88.62   46 |   95.49   27  BIG 12
+  48  Wisconsin               =  88.51    7   3   68.90( 244)    0   0  |    0   1  |   88.64   48 |   88.52   48 |   87.98   49 |   80.69   86  BIG TEN
+  49  South Dakota State      =  88.07    4   4   86.37(  10)    0   3  |    0   3  |   88.01   49 |   88.13   49 |   88.20   48 |   85.54   55  SUMMIT
+  50  Villanova               =  87.79    5   5   83.20(  22)    0   2  |    0   2  |   87.83   50 |   87.76   50 |   87.68   50 |   85.97   52  BIG EAST
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
-  51  Utah                    =  87.60    7   2   70.25( 217)    0   1  |    0   2  |   87.61   51 |   87.56   52 |   87.58   51 |   85.31   58  BIG 12
-  52  Rhode Island            =  87.48    4   4   81.60(  32)    0   0  |    0   3  |   87.49   52 |   87.64   51 |   87.17   54 |   82.63   72  A10
-  53  Texas Tech              =  87.34    8   2   71.82( 182)    0   1  |    0   1  |   87.41   53 |   87.18   54 |   87.34   52 |   90.79   39  BIG 12
-  54  Princeton               =  87.31    7   3   82.73(  25)    0   1  |    1   1  |   87.33   54 |   87.31   53 |   87.27   53 |   88.96   44  IVY
-  55  Fairfield               =  86.82    6   3   81.73(  31)    0   0  |    1   2  |   86.81   56 |   86.76   55 |   86.95   55 |   85.63   54  METRO
-  56  Harvard                 =  86.71    7   4   80.02(  51)    0   1  |    1   2  |   87.07   55 |   86.08   58 |   86.33   56 |   84.17   62  IVY
-  57  Rutgers                 =  86.02   10   1   64.80( 319)    0   0  |    0   1  |   86.05   57 |   86.20   57 |   85.58   59 |   83.15   69  BIG TEN
-  58  Kansas                  =  85.92    6   3   77.55(  71)    0   1  |    0   3  |   86.04   58 |   85.72   59 |   85.80   58 |   86.48   50  BIG 12
-  59  Florida                 =  85.60    5   4   77.89(  66)    0   0  |    0   2  |   85.33   60 |   86.57   56 |   85.01   61 |   83.58   67  SEC
-  60  James Madison           =  85.50    5   5   75.52( 101)    0   0  |    0   2  |   85.47   59 |   85.33   60 |   85.96   57 |   81.58   80  SUN BELT
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+  51  Utah                    =  87.63    7   2   70.34( 215)    0   1  |    0   2  |   87.65   51 |   87.60   51 |   87.57   51 |   85.25   59  BIG 12
+  52  Rhode Island            =  87.33    4   4   81.18(  35)    0   0  |    0   3  |   87.33   52 |   87.49   52 |   87.02   54 |   82.68   72  A10
+  53  Princeton               =  87.31    7   3   82.73(  25)    0   1  |    1   1  |   87.32   53 |   87.31   53 |   87.28   52 |   88.86   44  IVY
+  54  Texas Tech              =  87.21    8   2   71.62( 183)    0   1  |    0   1  |   87.27   54 |   87.05   54 |   87.21   53 |   90.79   39  BIG 12
+  55  Fairfield               =  86.83    6   3   81.76(  31)    0   0  |    1   2  |   86.82   55 |   86.78   55 |   86.94   55 |   85.54   54  METRO
+  56  Harvard                 =  86.13    7   5   81.54(  33)    0   1  |    1   3  |   86.50   56 |   85.51   59 |   85.73   58 |   84.00   63  IVY
+  57  Rutgers                 =  86.03   10   1   64.81( 319)    0   0  |    0   1  |   86.06   57 |   86.21   57 |   85.54   59 |   83.14   69  BIG TEN
+  58  Kansas                  =  85.91    6   3   77.55(  70)    0   1  |    0   3  |   86.04   58 |   85.69   58 |   85.81   57 |   86.47   50  BIG 12
+  59  James Madison           =  85.50    5   5   75.50( 101)    0   0  |    0   2  |   85.47   59 |   85.32   60 |   85.98   56 |   81.59   81  SUN BELT
+  60  Florida                 =  85.49    5   4   77.60(  68)    0   0  |    0   2  |   85.22   60 |   86.44   56 |   84.93   61 |   83.57   67  SEC
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
-  61  Green Bay               =  84.87    5   3   80.41(  47)    0   2  |    1   2  |   84.95   61 |   85.03   61 |   84.25   62 |   81.98   77  HORIZON
-  62  Richmond                =  84.56    8   2   71.55( 188)    0   0  |    1   0  |   84.46   62 |   84.49   62 |   85.08   60 |   86.24   51  A10
-  63  Auburn                  =  84.27    8   2   74.94( 117)    0   0  |    1   1  |   84.31   63 |   84.37   63 |   83.90   65 |   86.70   49  SEC
-  64  Rice                    =  84.16    9   0   65.40( 313)    0   0  |    0   0  |   84.16   66 |   84.23   64 |   84.00   63 |   89.77   43  AMERICAN
-  65  Florida State           =  84.14    9   1   68.22( 260)    0   0  |    0   0  |   84.23   65 |   84.12   65 |   83.84   66 |   83.67   66  ACC
-  66  Kansas State            =  83.86    8   3   73.79( 143)    0   0  |    0   3  |   83.86   67 |   83.80   66 |   83.94   64 |   85.56   55  BIG 12
-  67  Miami (OH)              =  83.69    6   1   71.37( 191)    0   0  |    0   0  |   83.83   68 |   83.58   70 |   83.26   68 |   83.89   64  MAC
-  68  South Florida           =  83.68    7   3   74.87( 120)    0   0  |    0   0  |   83.69   69 |   83.72   68 |   83.57   67 |   83.06   70  AMERICAN
-  69  Montana State           =  83.55    1   3   91.72(   5)    0   2  |    0   2  |   83.62   70 |   83.63   69 |   83.12   70 |   79.87   92  BIG SKY
-  70  Idaho                   =  83.14    5   1   74.12( 132)    0   0  |    0   0  |   82.90   74 |   83.75   67 |   83.02   71 |   81.92   78  BIG SKY
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+  61  Green Bay               =  84.85    5   3   80.38(  47)    0   2  |    1   2  |   84.94   61 |   85.02   61 |   84.20   62 |   81.96   76  HORIZON
+  62  Richmond                =  84.53    8   2   71.54( 187)    0   0  |    1   0  |   84.44   62 |   84.46   62 |   85.08   60 |   86.27   51  A10
+  63  Auburn                  =  84.27    8   2   74.96( 115)    0   0  |    1   1  |   84.31   63 |   84.37   63 |   83.89   65 |   86.61   49  SEC
+  64  Rice                    =  84.16    9   0   65.42( 312)    0   0  |    0   0  |   84.17   65 |   84.24   64 |   84.00   63 |   89.80   43  AMERICAN
+  65  Florida State           =  84.02    9   1   67.99( 262)    0   0  |    0   0  |   84.10   66 |   83.99   65 |   83.72   66 |   83.58   66  ACC
+  66  Kansas State            =  83.88    8   3   73.82( 141)    0   0  |    0   3  |   83.89   67 |   83.82   67 |   83.96   64 |   85.53   56  BIG 12
+  67  Miami (OH)              =  83.69    6   1   71.39( 189)    0   0  |    0   0  |   83.84   68 |   83.58   69 |   83.26   67 |   83.99   64  MAC
+  68  Montana State           =  83.58    1   3   91.78(   4)    0   2  |    0   2  |   83.65   69 |   83.66   68 |   83.12   70 |   79.87   92  BIG SKY
+  69  Idaho                   =  83.33    5   1   74.38( 128)    0   0  |    0   0  |   83.10   70 |   83.97   66 |   83.14   68 |   81.94   77  BIG SKY
+  70  Illinois State          =  82.98    8   1   70.01( 222)    0   0  |    0   0  |   83.04   71 |   83.00   71 |   82.69   73 |   82.20   74  MVC
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
-  71  Pennsylvania            =  83.08    7   2   74.59( 127)    0   2  |    0   2  |   83.10   71 |   83.16   71 |   82.82   72 |   84.91   59  IVY
-  72  Illinois State          =  83.03    8   1   70.04( 220)    0   0  |    0   0  |   83.09   72 |   83.05   72 |   82.78   73 |   82.21   75  MVC
-  73  Pittsburgh              =  82.97    6   2   58.78( 360)    0   0  |    0   0  |   84.30   64 |   80.82   89 |   81.24   83 |   68.34  206  ACC
-  74  Georgia Tech            =  82.91    5   5   81.89(  30)    0   1  |    1   4  |   82.85   75 |   82.90   74 |   83.18   69 |   82.04   76  ACC
-  75  Louisiana Tech          =  82.87    5   3   72.77( 165)    0   0  |    0   2  |   82.91   73 |   82.96   73 |   82.57   75 |   81.26   84  SUN BELT
-  76  Portland                =  82.58    5   2   68.71( 250)    0   0  |    0   1  |   82.64   76 |   82.58   76 |   82.28   77 |   78.15  106  WCC
-  77  Seton Hall              =  82.50    5   5   82.61(  26)    0   2  |    0   3  |   82.47   77 |   82.44   77 |   82.76   74 |   82.54   73  BIG EAST
-  78  Santa Clara             =  82.34    7   2   75.12( 114)    0   0  |    0   1  |   82.35   79 |   82.33   78 |   82.30   76 |   85.69   53  WCC
-  79  Saint Joseph's          =  82.30    4   3   83.62(  19)    0   2  |    0   2  |   82.38   78 |   82.23   80 |   82.07   78 |   82.51   74  A10
-  80  Tulane                  =  81.98    7   1   64.39( 322)    0   0  |    0   1  |   82.01   80 |   82.24   79 |   81.36   82 |   79.84   93  AMERICAN
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+  71  Pennsylvania            =  82.93    7   2   74.42( 126)    0   2  |    0   2  |   82.96   72 |   83.01   70 |   82.65   74 |   84.93   60  IVY
+  72  Pittsburgh              =  82.91    6   2   58.79( 359)    0   0  |    0   0  |   84.26   64 |   80.75   90 |   81.08   86 |   68.33  207  ACC
+  73  Louisiana Tech          =  82.86    5   3   72.76( 164)    0   0  |    0   2  |   82.89   73 |   82.95   72 |   82.55   75 |   81.26   84  SUN BELT
+  74  Georgia Tech            =  82.84    5   5   81.92(  30)    0   1  |    1   4  |   82.79   74 |   82.82   73 |   83.13   69 |   82.06   75  ACC
+  75  Seton Hall              =  82.65    5   6   84.10(  17)    0   2  |    0   4  |   82.63   76 |   82.59   76 |   82.84   71 |   81.65   79  BIG EAST
+  76  Portland                =  82.61    5   2   68.79( 247)    0   0  |    0   1  |   82.69   75 |   82.61   75 |   82.27   77 |   78.15  106  WCC
+  77  Santa Clara             =  82.38    7   2   75.21( 109)    0   0  |    0   1  |   82.39   77 |   82.37   77 |   82.35   76 |   85.79   53  WCC
+  78  Saint Joseph's          =  82.25    4   3   83.55(  20)    0   2  |    0   2  |   82.34   78 |   82.19   79 |   82.00   78 |   82.62   73  A10
+  79  Gonzaga                 =  82.01    6   4   74.55( 125)    0   0  |    0   1  |   81.84   85 |   81.97   81 |   82.83   72 |   80.58   90  PAC-12
+  80  Tulane                  =  81.97    7   1   64.39( 322)    0   0  |    0   1  |   82.01   79 |   82.24   78 |   81.31   83 |   79.83   93  AMERICAN
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
-  81  Creighton               =  81.91    5   3   80.76(  39)    0   1  |    1   1  |   81.83   84 |   82.62   75 |   80.93   88 |   81.76   79  BIG EAST
-  82  Murray State            =  81.90    5   4   74.95( 116)    0   0  |    0   1  |   81.97   82 |   81.73   83 |   81.94   79 |   78.93  102  MVC
-  83  Missouri                =  81.84    7   3   68.55( 253)    0   0  |    0   0  |   82.00   81 |   81.73   84 |   81.39   81 |   79.60   96  SEC
-  84  UNLV                    =  81.84    3   5   84.66(  13)    0   2  |    0   4  |   81.92   83 |   81.85   81 |   81.45   80 |   79.38   99  MOUNTAIN WEST
-  85  Abilene Christian       =  81.64    6   1   69.53( 231)    0   1  |    0   1  |   81.75   85 |   81.75   82 |   80.97   87 |   80.84   86  UAC
-  86  Temple                  =  81.29    6   1   76.59(  81)    0   0  |    1   0  |   81.36   86 |   81.26   86 |   81.03   86 |   83.24   68  AMERICAN
-  87  Loyola Marymount        =  81.27    7   1   69.39( 238)    0   0  |    0   0  |   81.34   87 |   81.42   85 |   80.67   91 |   81.57   81  WCC
-  88  Davidson                =  81.10    4   5   73.78( 144)    0   1  |    0   3  |   81.08   89 |   81.25   87 |   80.91   89 |   75.62  122  A10
-  89  George Mason            =  81.10    7   4   76.37(  86)    0   1  |    0   1  |   81.11   88 |   81.07   88 |   81.08   84 |   82.77   71  A10
-  90  North Dakota State      =  80.61    2   5   79.08(  56)    0   0  |    0   1  |   80.53   93 |   80.56   90 |   81.08   85 |   76.45  115  SUMMIT
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+  81  Creighton               =  81.96    5   3   80.87(  40)    0   1  |    1   1  |   81.88   83 |   82.65   74 |   80.98   87 |   81.84   78  BIG EAST
+  82  Murray State            =  81.92    5   4   74.98( 114)    0   0  |    0   1  |   81.98   80 |   81.75   84 |   81.95   79 |   78.95  101  MVC
+  83  South Florida           =  81.85    8   3   72.62( 167)    0   0  |    0   0  |   81.85   84 |   82.08   80 |   81.41   81 |   82.97   70  AMERICAN
+  84  UNLV                    =  81.84    3   5   84.65(  12)    0   2  |    0   4  |   81.92   82 |   81.85   82 |   81.43   80 |   79.62   96  MOUNTAIN WEST
+  85  Missouri                =  81.79    7   3   68.49( 253)    0   0  |    0   0  |   81.95   81 |   81.68   85 |   81.35   82 |   79.52   98  SEC
+  86  Abilene Christian       =  81.66    6   1   69.57( 231)    0   1  |    0   1  |   81.77   86 |   81.78   83 |   80.97   89 |   80.91   85  UAC
+  87  Loyola Marymount        =  81.29    7   1   69.44( 235)    0   0  |    0   0  |   81.37   87 |   81.45   86 |   80.69   91 |   81.61   80  WCC
+  88  Temple                  =  81.28    6   1   76.59(  81)    0   0  |    1   0  |   81.36   88 |   81.26   87 |   80.98   88 |   83.18   68  AMERICAN
+  89  George Mason            =  81.13    7   4   76.40(  88)    0   1  |    0   1  |   81.14   89 |   81.11   89 |   81.11   85 |   82.75   71  A10
+  90  Davidson                =  81.09    4   5   73.75( 143)    0   1  |    0   3  |   81.07   90 |   81.24   88 |   80.91   90 |   75.63  124  A10
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
-  91  Army                    =  80.57    6   2   76.46(  84)    0   1  |    0   1  |   80.74   90 |   80.55   91 |   79.88   94 |   80.64   87  PATRIOT
-  92  Houston                 =  80.53    9   1   60.71( 352)    0   1  |    0   1  |   80.67   91 |   80.26   92 |   80.41   92 |   79.58   97  BIG 12
-  93  Gonzaga                 =  80.27    5   4   76.13(  92)    0   0  |    0   1  |   80.16   94 |   80.21   93 |   80.88   90 |   80.44   88  PAC-12
-  94  Arkansas                =  80.13    8   1   66.26( 299)    0   0  |    0   0  |   80.64   92 |   79.08   98 |   79.90   93 |   81.55   82  SEC
-  95  Marshall                =  79.57    6   2   73.48( 151)    0   2  |    0   2  |   79.59   96 |   79.61   95 |   79.41   98 |   84.08   63  SUN BELT
-  96  Georgetown              =  79.40    5   5   70.58( 209)    0   0  |    0   2  |   79.60   95 |   78.95   99 |   79.41   97 |   74.43  138  BIG EAST
-  97  Stanford                =  79.35    6   5   80.65(  41)    0   1  |    0   2  |   79.07   98 |   79.87   94 |   79.55   95 |   84.82   60  ACC
-  98  Missouri State          =  79.23    6   3   72.54( 171)    0   0  |    0   1  |   79.47   97 |   79.15   97 |   78.33  100 |   78.76  103  CUSA
-  99  Colorado State          =  79.14    5   3   65.55( 311)    0   0  |    0   0  |   78.89  100 |   79.51   96 |   79.49   96 |   76.10  118  PAC-12
- 100  Monmouth                =  78.67    6   2   69.87( 227)    0   1  |    0   1  |   78.94   99 |   78.69  100 |   77.49  110 |   76.41  116  CAA
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+  91  Houston                 =  80.77    9   1   60.91( 348)    0   1  |    0   1  |   80.92   91 |   80.53   92 |   80.57   92 |   79.65   94  BIG 12
+  92  North Dakota State      =  80.77    2   5   79.38(  56)    0   0  |    0   1  |   80.68   93 |   80.72   91 |   81.23   84 |   76.55  113  SUMMIT
+  93  Army                    =  80.54    6   2   76.43(  86)    0   1  |    0   1  |   80.72   92 |   80.53   93 |   79.81   94 |   80.62   89  PATRIOT
+  94  Arkansas                =  80.11    8   1   66.22( 301)    0   0  |    0   0  |   80.62   94 |   79.07   99 |   79.87   93 |   81.53   82  SEC
+  95  Georgetown              =  79.55    5   5   70.62( 207)    0   0  |    0   2  |   79.73   95 |   79.09   98 |   79.61   96 |   74.47  137  BIG EAST
+  96  Marshall                =  79.53    6   2   73.41( 153)    0   2  |    0   2  |   79.55   96 |   79.58   95 |   79.37   98 |   84.10   62  SUN BELT
+  97  Stanford                =  79.51    6   5   80.90(  38)    0   1  |    0   2  |   79.23   98 |   80.04   94 |   79.75   95 |   84.84   61  ACC
+  98  Missouri State          =  79.20    6   3   72.50( 169)    0   0  |    0   1  |   79.45   97 |   79.12   97 |   78.29  100 |   78.57  102  CUSA
+  99  Colorado State          =  79.04    5   3   65.39( 314)    0   0  |    0   0  |   78.78  100 |   79.43   96 |   79.40   97 |   75.99  121  PAC-12
+ 100  Monmouth                =  78.64    6   2   69.80( 227)    0   1  |    0   1  |   78.91   99 |   78.67  100 |   77.41  110 |   76.40  117  CAA
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 101  Oregon State            =  78.53    4   4   74.74( 124)    0   1  |    0   1  |   78.52  102 |   78.57  101 |   78.48   99 |   77.46  109  PAC-12
- 102  Marquette               =  78.21    5   4   75.33( 107)    0   1  |    0   3  |   78.25  103 |   78.31  102 |   77.89  104 |   79.82   94  BIG EAST
- 103  Liberty                 =  78.17    3   3   78.43(  60)    0   0  |    0   1  |   78.60  101 |   77.49  112 |   77.62  107 |   74.30  139  CUSA
- 104  Arizona                 =  78.12    6   2   76.35(  87)    0   2  |    0   2  |   78.22  104 |   78.21  103 |   77.53  108 |   83.88   65  BIG 12
- 105  DePaul                  =  78.02    9   2   65.37( 314)    0   1  |    0   2  |   78.07  106 |   78.09  104 |   77.68  106 |   78.53  104  BIG EAST
- 106  Texas State             =  78.01    9   0   60.19( 355)    0   0  |    0   0  |   78.14  105 |   77.99  106 |   77.50  109 |   75.81  121  PAC-12
- 107  California Baptist      =  77.79    5   3   73.39( 155)    0   0  |    0   0  |   77.92  107 |   78.07  105 |   76.71  118 |   76.45  114  BIG WEST
- 108  Wake Forest             =  77.64    7   3   64.14( 324)    0   0  |    0   1  |   77.72  112 |   77.11  116 |   78.31  101 |   75.27  129  ACC
- 109  Fresno State            =  77.64    6   1   71.57( 187)    0   0  |    0   1  |   77.72  110 |   77.59  109 |   77.37  111 |   79.27  100  PAC-12
- 110  UC Irvine               =  77.64    5   2   67.27( 271)    0   1  |    0   1  |   77.72  111 |   77.19  114 |   78.10  102 |   78.22  105  BIG WEST
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 101  Oregon State            =  78.58    4   4   74.80( 118)    0   1  |    0   1  |   78.57  101 |   78.63  101 |   78.52   99 |   77.45  109  PAC-12
+ 102  Liberty                 =  78.14    3   3   78.37(  61)    0   0  |    0   1  |   78.56  102 |   77.47  112 |   77.54  106 |   74.29  138  CUSA
+ 103  Arizona                 =  78.13    6   2   76.40(  87)    0   2  |    0   2  |   78.23  103 |   78.22  102 |   77.53  107 |   83.89   65  BIG 12
+ 104  DePaul                  =  78.02    9   2   65.37( 316)    0   1  |    0   2  |   78.08  105 |   78.09  104 |   77.65  105 |   78.55  103  BIG EAST
+ 105  Texas State             =  78.01    9   0   60.19( 355)    0   0  |    0   0  |   78.14  104 |   77.99  105 |   77.44  109 |   75.81  123  PAC-12
+ 106  Marquette               =  77.85    5   5   76.53(  82)    0   1  |    0   3  |   77.91  108 |   77.95  107 |   77.46  108 |   78.21  105  BIG EAST
+ 107  California Baptist      =  77.82    5   3   73.44( 151)    0   0  |    0   0  |   77.96  106 |   78.11  103 |   76.72  119 |   76.45  116  BIG WEST
+ 108  Xavier                  =  77.81    6   3   73.09( 159)    0   0  |    0   0  |   77.94  107 |   77.95  106 |   76.99  115 |   76.12  119  BIG EAST
+ 109  UC Irvine               =  77.67    5   2   67.33( 270)    0   1  |    0   1  |   77.75  110 |   77.23  114 |   78.14  102 |   78.23  104  BIG WEST
+ 110  Fresno State            =  77.66    6   1   71.59( 186)    0   0  |    0   1  |   77.75  109 |   77.61  110 |   77.35  111 |   79.28   99  PAC-12
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 111  Massachusetts           =  77.63    3   5   80.81(  38)    0   2  |    0   2  |   77.75  108 |   77.53  111 |   77.31  112 |   75.38  128  MAC
- 112  Memphis                 =  77.45    6   2   76.84(  79)    0   1  |    1   2  |   77.46  116 |   77.64  108 |   77.04  115 |   80.27   89  AMERICAN
- 113  Xavier                  =  77.42    5   3   72.92( 163)    0   0  |    0   0  |   77.56  113 |   77.57  110 |   76.55  119 |   74.72  137  BIG EAST
- 114  San Francisco           =  77.42    6   1   70.25( 218)    0   0  |    0   1  |   77.74  109 |   76.75  120 |   77.29  113 |   80.01   91  WCC
- 115  UC Santa Barbara        =  77.34    5   2   68.43( 256)    0   0  |    0   1  |   77.55  114 |   77.13  115 |   76.80  117 |   75.47  125  BIG WEST
- 116  UC San Diego            =  77.32    4   2   71.53( 189)    0   1  |    0   1  |   77.06  118 |   77.93  107 |   77.28  114 |   76.85  111  BIG WEST
- 117  Grand Canyon            =  77.28    6   3   74.29( 130)    0   0  |    1   0  |   77.47  115 |   77.24  113 |   76.52  120 |   79.51   98  MOUNTAIN WEST
- 118  Purdue                  =  77.22    6   2   66.72( 288)    0   0  |    0   0  |   77.15  117 |   76.99  117 |   77.95  103 |   81.53   83  BIG TEN
- 119  Coastal Carolina        =  76.93    4   3   74.89( 119)    0   0  |    0   2  |   76.99  119 |   76.88  118 |   76.80  116 |   76.30  117  SUN BELT
- 120  Texas A&M               =  76.90    8   1   61.74( 346)    0   0  |    0   1  |   76.72  121 |   76.81  119 |   77.88  105 |   85.47   57  SEC
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 111  Wake Forest             =  77.62    7   3   64.11( 324)    0   0  |    0   1  |   77.70  112 |   77.11  116 |   78.27  101 |   75.27  132  ACC
+ 112  Massachusetts           =  77.60    3   5   80.76(  41)    0   2  |    0   2  |   77.72  111 |   77.50  111 |   77.27  112 |   75.33  130  MAC
+ 113  Memphis                 =  77.57    6   2   76.93(  79)    0   1  |    1   2  |   77.59  114 |   77.77  109 |   77.12  114 |   80.33   91  AMERICAN
+ 114  Grand Canyon            =  77.39    6   3   74.55( 124)    0   0  |    1   0  |   77.61  113 |   77.30  113 |   76.64  120 |   79.58   97  MOUNTAIN WEST
+ 115  UC Santa Barbara        =  77.35    5   2   68.47( 254)    0   0  |    0   1  |   77.58  115 |   77.14  115 |   76.79  117 |   75.47  127  BIG WEST
+ 116  UC San Diego            =  77.31    4   2   71.48( 188)    0   1  |    0   1  |   77.04  118 |   77.95  108 |   77.24  113 |   76.94  111  BIG WEST
+ 117  Purdue                  =  77.20    6   2   66.70( 287)    0   0  |    0   0  |   77.12  117 |   76.96  117 |   77.96  103 |   81.52   83  BIG TEN
+ 118  San Francisco           =  77.10    7   1   69.93( 223)    0   0  |    0   1  |   77.41  116 |   76.46  122 |   76.94  116 |   80.68   87  WCC
+ 119  Coastal Carolina        =  76.92    4   3   74.86( 117)    0   0  |    0   2  |   76.98  119 |   76.88  118 |   76.78  118 |   76.30  118  SUN BELT
+ 120  Texas A&M               =  76.91    8   1   61.72( 346)    0   0  |    0   1  |   76.71  121 |   76.81  119 |   77.92  104 |   85.49   57  SEC
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 121  Florida Gulf Coast      =  76.70    3   5   80.53(  42)    0   2  |    0   3  |   76.88  120 |   76.70  121 |   75.92  129 |   71.94  168  ATLANTIC SUN
- 122  SMU                     =  76.39    8   3   68.62( 252)    0   0  |    1   1  |   76.42  122 |   76.46  122 |   76.11  124 |   76.04  119  ACC
- 123  Southern Indiana        =  76.16    1   7   86.73(   9)    0   2  |    0   3  |   76.33  123 |   75.60  129 |   76.45  121 |   70.71  182  OVC
- 124  San Diego State         =  76.12    4   6   74.02( 137)    0   0  |    0   2  |   76.10  125 |   76.19  123 |   76.04  126 |   75.58  123  PAC-12
- 125  UIC                     =  76.07    7   2   70.16( 219)    0   1  |    0   2  |   76.03  126 |   76.16  124 |   76.10  125 |   77.72  107  MVC
- 126  St. Thomas              =  76.00    4   3   75.14( 113)    0   0  |    0   1  |   76.01  127 |   75.96  125 |   76.02  127 |   73.78  144  SUMMIT
- 127  Middle Tennessee        =  75.94    6   3   76.07(  93)    0   1  |    0   1  |   75.85  128 |   75.91  126 |   76.38  122 |   78.98  101  CUSA
- 128  Northwestern            =  75.84    5   5   73.85( 142)    0   0  |    0   1  |   75.82  129 |   75.84  127 |   75.93  128 |   74.93  135  BIG TEN
- 129  Toledo                  =  75.69    5   3   73.78( 145)    0   2  |    0   2  |   75.74  130 |   75.75  128 |   75.34  131 |   76.55  113  MAC
- 130  High Point              =  75.55    4   5   72.01( 180)    0   0  |    0   0  |   76.25  124 |   74.22  140 |   75.01  134 |   71.24  175  BIG SOUTH
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 121  Florida Gulf Coast      =  76.71    3   5   80.56(  43)    0   2  |    0   3  |   76.90  120 |   76.71  120 |   75.90  129 |   71.96  167  ATLANTIC SUN
+ 122  SMU                     =  76.44    8   3   68.70( 249)    0   0  |    1   1  |   76.48  122 |   76.50  121 |   76.12  125 |   76.04  120  ACC
+ 123  San Diego State         =  76.18    4   6   74.10( 134)    0   0  |    0   2  |   76.16  125 |   76.24  123 |   76.13  124 |   75.59  125  PAC-12
+ 124  Southern Indiana        =  76.15    1   7   86.73(   8)    0   2  |    0   3  |   76.33  123 |   75.60  129 |   76.43  121 |   70.72  181  OVC
+ 125  UIC                     =  76.01    7   2   70.06( 220)    0   1  |    0   2  |   75.98  127 |   76.10  124 |   76.00  126 |   77.58  108  MVC
+ 126  St. Thomas              =  75.98    4   3   75.14( 112)    0   0  |    0   1  |   76.00  126 |   75.95  125 |   75.97  128 |   73.77  145  SUMMIT
+ 127  Middle Tennessee        =  75.95    6   3   76.10(  93)    0   1  |    0   1  |   75.86  129 |   75.92  126 |   76.36  122 |   78.97  100  CUSA
+ 128  Northwestern            =  75.90    5   5   73.91( 138)    0   0  |    0   1  |   75.89  128 |   75.90  127 |   75.97  127 |   75.07  133  BIG TEN
+ 129  Toledo                  =  75.68    5   3   73.77( 142)    0   2  |    0   2  |   75.74  130 |   75.74  128 |   75.31  131 |   76.54  114  MAC
+ 130  High Point              =  75.55    4   5   71.98( 178)    0   0  |    0   0  |   76.27  124 |   74.19  142 |   75.00  134 |   71.09  177  BIG SOUTH
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 131  North Texas             =  75.43    4   2   66.81( 282)    0   1  |    0   1  |   75.31  131 |   75.23  130 |   76.31  123 |   77.64  108  AMERICAN
- 132  Ball State              =  75.21    2   6   83.76(  18)    0   3  |    0   3  |   75.21  132 |   74.90  132 |   75.80  130 |   74.77  136  MAC
- 133  Northern Colorado       =  75.09    3   3   80.23(  48)    0   1  |    0   2  |   75.16  133 |   74.82  134 |   75.24  132 |   75.45  126  BIG SKY
- 134  Belmont                 =  74.98    3   7   82.52(  27)    0   2  |    0   4  |   75.00  135 |   75.02  131 |   74.79  135 |   75.13  132  MVC
- 135  Lehigh                  =  74.89    4   5   77.44(  73)    0   1  |    0   1  |   75.07  134 |   74.82  133 |   74.23  138 |   72.58  159  PATRIOT
- 136  Jacksonville            =  74.81    1   3   80.50(  43)    0   0  |    0   1  |   74.90  136 |   74.73  136 |   74.55  136 |   71.95  167  ATLANTIC SUN
- 137  Tulsa                   =  74.63    5   2   60.08( 356)    1   0  |    1   0  |   74.45  138 |   74.78  135 |   75.11  133 |   73.33  152  AMERICAN
- 138  Washington State        =  74.35    2   6   83.56(  20)    0   1  |    0   3  |   74.77  137 |   73.87  145 |   73.43  149 |   69.31  195  PAC-12
- 139  George Washington       =  74.28    4   4   73.60( 147)    0   0  |    0   1  |   74.36  140 |   74.37  137 |   73.75  145 |   73.38  151  A10
- 140  Pepperdine              =  74.25    3   4   73.42( 154)    0   0  |    0   0  |   74.28  141 |   74.21  141 |   74.17  139 |   71.99  164  WCC
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 131  North Texas             =  75.46    4   2   66.83( 284)    0   1  |    0   1  |   75.34  131 |   75.26  130 |   76.36  123 |   77.64  107  AMERICAN
+ 132  Northern Colorado       =  75.11    3   3   80.30(  49)    0   1  |    0   2  |   75.19  132 |   74.85  132 |   75.24  132 |   75.44  129  BIG SKY
+ 133  Ball State              =  74.96    2   7   82.64(  26)    0   3  |    0   3  |   74.97  134 |   74.64  136 |   75.51  130 |   73.60  148  MAC
+ 134  Lehigh                  =  74.85    4   5   77.35(  73)    0   1  |    0   1  |   75.02  133 |   74.81  134 |   74.14  142 |   72.54  159  PATRIOT
+ 135  Belmont                 =  74.81    3   7   82.18(  27)    0   2  |    0   4  |   74.82  136 |   74.87  131 |   74.64  135 |   74.94  135  MVC
+ 136  Jacksonville            =  74.77    1   3   80.43(  45)    0   0  |    0   1  |   74.86  135 |   74.69  135 |   74.51  136 |   71.94  168  ATLANTIC SUN
+ 137  Tulsa                   =  74.67    5   2   60.13( 356)    1   0  |    1   0  |   74.49  139 |   74.84  133 |   75.11  133 |   73.44  152  AMERICAN
+ 138  Eastern Washington      =  74.41    3   3   76.24(  91)    0   0  |    0   0  |   74.58  138 |   74.14  143 |   74.20  139 |   71.11  175  BIG SKY
+ 139  Washington State        =  74.37    2   6   83.61(  18)    0   1  |    0   3  |   74.80  137 |   73.89  145 |   73.42  149 |   69.30  194  PAC-12
+ 140  George Washington       =  74.34    4   4   73.62( 147)    0   0  |    0   1  |   74.42  140 |   74.44  137 |   73.78  146 |   73.45  151  A10
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 141  UC Davis                =  74.21    4   5   74.11( 133)    0   0  |    0   0  |   74.19  142 |   74.35  138 |   74.04  141 |   72.12  163  MOUNTAIN WEST
- 142  Eastern Washington      =  74.20    3   3   75.81(  97)    0   0  |    0   0  |   74.37  139 |   73.90  144 |   74.00  143 |   71.11  178  BIG SKY
- 143  Southern Miss           =  74.17    6   2   66.81( 283)    0   0  |    0   1  |   74.11  143 |   74.23  139 |   74.33  137 |   75.49  124  SUN BELT
- 144  Cincinnati              =  73.97    5   4   69.89( 226)    0   0  |    0   1  |   73.98  144 |   73.93  143 |   74.01  142 |   75.40  127  BIG 12
- 145  South Dakota            =  73.92    4   3   67.89( 263)    0   0  |    0   0  |   73.90  145 |   74.06  142 |   73.72  146 |   73.26  154  SUMMIT
- 146  UTSA                    =  73.79    4   3   72.31( 173)    0   0  |    0   0  |   73.74  146 |   73.73  146 |   74.13  140 |   75.24  130  AMERICAN
- 147  UCF                     =  73.67    9   3   65.82( 304)    0   0  |    0   0  |   73.61  148 |   73.73  147 |   73.85  144 |   77.30  110  BIG 12
- 148  Dayton                  =  73.66    4   4   76.32(  88)    0   0  |    0   1  |   73.73  147 |   73.62  148 |   73.45  148 |   73.53  149  A10
- 149  Binghamton              =  73.48    6   4   75.18( 111)    0   0  |    0   0  |   73.45  149 |   73.44  149 |   73.68  147 |   75.95  120  AM. EAST
- 150  Youngstown State        =  73.30    3   3   68.80( 249)    0   0  |    0   1  |   73.35  150 |   73.44  150 |   72.79  155 |   70.19  186  HORIZON
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 141  UC Davis                =  74.28    4   5   74.20( 129)    0   0  |    0   0  |   74.26  142 |   74.43  138 |   74.08  144 |   72.06  163  MOUNTAIN WEST
+ 142  Pepperdine              =  74.26    3   4   73.44( 150)    0   0  |    0   0  |   74.29  141 |   74.23  141 |   74.18  140 |   71.99  166  WCC
+ 143  South Dakota            =  74.22    5   3   67.79( 264)    0   0  |    0   0  |   74.16  143 |   74.37  139 |   74.16  141 |   73.83  143  SUMMIT
+ 144  Southern Miss           =  74.18    6   2   66.83( 283)    0   0  |    0   1  |   74.12  144 |   74.24  140 |   74.33  137 |   75.48  126  SUN BELT
+ 145  Cincinnati              =  74.10    6   4   70.08( 219)    0   0  |    0   1  |   74.10  145 |   74.03  144 |   74.21  138 |   76.46  115  BIG 12
+ 146  UTSA                    =  73.78    4   3   72.28( 174)    0   0  |    0   0  |   73.72  146 |   73.73  146 |   74.12  143 |   75.31  131  AMERICAN
+ 147  UCF                     =  73.65    9   3   65.75( 306)    0   0  |    0   0  |   73.59  148 |   73.71  147 |   73.83  145 |   77.22  110  BIG 12
+ 148  Dayton                  =  73.65    4   4   76.32(  89)    0   0  |    0   1  |   73.71  147 |   73.61  148 |   73.44  148 |   73.64  147  A10
+ 149  Youngstown State        =  73.33    3   3   68.83( 246)    0   0  |    0   1  |   73.39  149 |   73.48  149 |   72.81  154 |   70.25  184  HORIZON
+ 150  Binghamton              =  73.32    6   4   75.01( 113)    0   0  |    0   0  |   73.29  150 |   73.30  151 |   73.49  147 |   75.92  122  AM. EAST
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 151  Idaho State             =  73.23    5   4   72.39( 172)    0   0  |    0   1  |   73.22  151 |   73.27  151 |   73.16  151 |   73.76  145  BIG SKY
- 152  Elon                    =  73.10    4   3   73.35( 156)    0   0  |    0   1  |   73.20  152 |   73.04  153 |   72.79  154 |   71.62  170  CAA
- 153  Ohio                    =  73.09    3   2   75.95(  95)    0   0  |    0   1  |   73.09  153 |   73.11  152 |   73.04  152 |   75.23  131  MAC
- 154  New Mexico              =  72.80    2   5   75.58(  99)    0   0  |    0   2  |   72.71  157 |   72.78  155 |   73.24  150 |   70.79  181  MOUNTAIN WEST
- 155  Towson                  =  72.78    4   4   77.49(  72)    0   2  |    0   3  |   72.91  154 |   72.85  154 |   72.12  158 |   71.11  177  CAA
- 156  VCU                     =  72.73    5   4   67.18( 273)    0   1  |    0   2  |   72.91  155 |   72.54  158 |   72.34  156 |   69.33  194  A10
- 157  La Salle                =  72.72    3   4   80.00(  52)    0   0  |    1   1  |   72.72  156 |   72.64  156 |   72.86  153 |   75.07  133  A10
- 158  App State               =  72.54    5   3   71.29( 196)    0   0  |    0   0  |   72.65  158 |   72.62  157 |   71.88  162 |   73.80  143  SUN BELT
- 159  Stony Brook             =  72.14    5   1   66.36( 297)    0   0  |    0   0  |   72.18  161 |   72.25  159 |   71.78  163 |   73.16  155  CAA
- 160  Sacramento State        =  72.05    4   3   65.63( 309)    0   0  |    0   0  |   72.47  159 |   71.35  167 |   71.56  168 |   68.91  199  BIG WEST
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 151  Idaho State             =  73.28    5   4   72.47( 170)    0   0  |    0   1  |   73.27  151 |   73.32  150 |   73.22  151 |   73.83  142  BIG SKY
+ 152  Ohio                    =  73.11    3   2   75.99(  94)    0   0  |    0   1  |   73.11  153 |   73.14  152 |   73.06  152 |   75.45  128  MAC
+ 153  Elon                    =  73.07    4   3   73.31( 156)    0   0  |    0   1  |   73.17  152 |   73.03  153 |   72.73  155 |   71.67  169  CAA
+ 154  VCU                     =  72.89    5   4   67.32( 272)    0   1  |    0   2  |   73.07  154 |   72.69  156 |   72.50  156 |   69.34  192  A10
+ 155  New Mexico              =  72.84    2   5   75.63(  97)    0   0  |    0   2  |   72.74  156 |   72.82  155 |   73.27  150 |   70.79  180  MOUNTAIN WEST
+ 156  Towson                  =  72.80    4   4   77.50(  71)    0   2  |    0   3  |   72.93  155 |   72.87  154 |   72.11  160 |   71.10  176  CAA
+ 157  La Salle                =  72.70    3   4   80.00(  53)    0   0  |    1   1  |   72.71  157 |   72.62  158 |   72.83  153 |   75.06  134  A10
+ 158  App State               =  72.53    5   3   71.28( 195)    0   0  |    0   0  |   72.65  158 |   72.62  157 |   71.87  162 |   73.82  144  SUN BELT
+ 159  UMBC                    =  72.19    4   5   69.01( 240)    0   0  |    0   0  |   72.34  160 |   72.09  160 |   71.68  165 |   67.62  213  AM. EAST
+ 160  Stony Brook             =  72.11    5   1   66.30( 299)    0   0  |    0   0  |   72.15  161 |   72.22  159 |   71.71  164 |   73.16  155  CAA
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 161  UMBC                    =  72.05    4   5   69.00( 241)    0   0  |    0   0  |   72.20  160 |   71.97  161 |   71.53  169 |   67.62  212  AM. EAST
- 162  Troy                    =  71.85    2   5   77.25(  76)    0   1  |    0   2  |   71.75  162 |   71.97  162 |   72.08  160 |   74.14  141  SUN BELT
- 163  Austin Peay             =  71.72    3   2   63.70( 332)    0   0  |    0   0  |   71.71  163 |   71.80  163 |   71.63  167 |   69.83  191  UAC
- 164  Southern Utah           =  71.69    2   4   72.99( 161)    0   0  |    0   0  |   71.67  165 |   72.06  160 |   71.09  175 |   66.69  216  BIG SKY
- 165  Boise State             =  71.68    4   3   65.76( 306)    0   0  |    0   0  |   71.61  166 |   71.60  165 |   72.10  159 |   71.99  165  PAC-12
- 166  East Tennessee State    =  71.61    6   3   68.41( 257)    0   1  |    0   2  |   71.70  164 |   71.71  164 |   71.00  176 |   72.44  160  SOCON
- 167  Charleston              =  71.50    4   2   70.55( 211)    0   1  |    0   2  |   71.38  167 |   71.32  169 |   72.32  157 |   79.63   95  CAA
- 168  Providence              =  71.39    3   6   69.57( 230)    0   1  |    0   1  |   71.31  169 |   71.30  170 |   71.95  161 |   67.33  213  BIG EAST
- 169  Drexel                  =  71.34    4   4   72.26( 175)    0   0  |    0   1  |   71.32  168 |   71.48  166 |   71.18  173 |   71.06  179  CAA
- 170  Northern Iowa           =  71.30    1   7   82.94(  23)    0   1  |    0   3  |   71.24  170 |   71.33  168 |   71.51  171 |   69.76  192  MVC
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 161  Boise State             =  72.06    4   4   68.10( 260)    0   0  |    0   0  |   72.02  162 |   71.92  163 |   72.49  157 |   71.43  171  PAC-12
+ 162  Sacramento State        =  72.05    4   3   65.64( 310)    0   0  |    0   0  |   72.47  159 |   71.35  168 |   71.54  169 |   68.91  198  BIG WEST
+ 163  Troy                    =  71.84    2   5   77.22(  75)    0   1  |    0   2  |   71.73  163 |   71.94  162 |   72.14  159 |   74.12  140  SUN BELT
+ 164  Southern Utah           =  71.72    2   4   73.04( 160)    0   0  |    0   0  |   71.70  165 |   72.07  161 |   71.10  175 |   66.70  216  BIG SKY
+ 165  Austin Peay             =  71.70    3   2   63.68( 330)    0   0  |    0   0  |   71.69  166 |   71.78  164 |   71.62  167 |   69.82  190  UAC
+ 166  East Tennessee State    =  71.61    6   3   68.41( 256)    0   1  |    0   2  |   71.71  164 |   71.72  165 |   70.97  176 |   72.47  160  SOCON
+ 167  Providence              =  71.60    3   7   71.92( 180)    0   1  |    0   2  |   71.53  167 |   71.52  166 |   72.06  161 |   66.99  215  BIG EAST
+ 168  Charleston              =  71.52    4   2   70.55( 209)    0   1  |    0   2  |   71.40  168 |   71.33  170 |   72.38  158 |   79.63   95  CAA
+ 169  Hawai'i                 =  71.40    2   7   80.23(  50)    0   0  |    0   3  |   71.33  169 |   71.32  171 |   71.86  163 |   72.00  164  MOUNTAIN WEST
+ 170  Northern Iowa           =  71.31    1   7   82.94(  23)    0   1  |    0   3  |   71.24  171 |   71.34  169 |   71.53  170 |   69.76  191  MVC
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 171  Central Arkansas        =  71.30    2   4   74.07( 135)    0   1  |    0   1  |   71.23  171 |   71.29  171 |   71.63  166 |   69.54  193  UAC
- 172  Hawai'i                 =  71.24    2   7   79.96(  53)    0   0  |    0   3  |   71.18  172 |   71.15  172 |   71.65  165 |   71.94  169  MOUNTAIN WEST
- 173  Radford                 =  71.04    4   3   74.44( 129)    0   1  |    0   2  |   71.09  173 |   71.09  173 |   70.74  179 |   73.57  147  BIG SOUTH
- 174  Boston College          =  71.03    5   5   70.49( 214)    0   0  |    0   2  |   70.99  174 |   70.95  175 |   71.38  172 |   69.94  188  ACC
- 175  Eastern Kentucky        =  70.98    5   2   62.63( 341)    0   0  |    0   0  |   70.93  175 |   71.01  174 |   71.16  174 |   73.89  142  UAC
- 176  Sam Houston             =  70.96    3   2   72.23( 178)    0   0  |    0   0  |   70.90  176 |   70.81  178 |   71.52  170 |   72.81  156  CUSA
- 177  Utah Valley             =  70.88    3   3   75.20( 110)    0   0  |    0   1  |   70.88  177 |   70.86  176 |   70.87  178 |   71.97  166  BIG WEST
- 178  Howard                  =  70.81    2   7   76.00(  94)    0   0  |    0   1  |   70.88  178 |   70.84  177 |   70.48  182 |   67.23  214  MEAC
- 179  Arkansas State          =  70.60    2   6   70.35( 216)    0   0  |    0   0  |   70.44  181 |   70.40  180 |   71.66  164 |   68.60  205  SUN BELT
- 180  Furman                  =  70.52    4   4   67.20( 272)    0   0  |    0   0  |   70.59  179 |   70.13  184 |   70.95  177 |   65.79  230  SOCON
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 171  Drexel                  =  71.27    4   4   72.17( 177)    0   0  |    0   1  |   71.25  170 |   71.40  167 |   71.12  174 |   71.07  178  CAA
+ 172  Central Arkansas        =  71.15    2   4   73.74( 144)    0   1  |    0   1  |   71.07  172 |   71.13  172 |   71.52  171 |   69.22  196  UAC
+ 173  Radford                 =  71.02    4   3   74.40( 127)    0   1  |    0   2  |   71.07  173 |   71.06  173 |   70.71  181 |   73.57  149  BIG SOUTH
+ 174  Sam Houston             =  71.00    3   2   72.28( 173)    0   0  |    0   0  |   70.94  175 |   70.84  177 |   71.55  168 |   72.81  156  CUSA
+ 175  Boston College          =  71.00    5   5   70.49( 211)    0   0  |    0   2  |   70.95  174 |   70.92  175 |   71.34  172 |   69.90  187  ACC
+ 176  Eastern Kentucky        =  70.98    5   2   62.62( 342)    0   0  |    0   0  |   70.93  176 |   71.00  174 |   71.18  173 |   73.91  141  UAC
+ 177  Utah Valley             =  70.89    3   3   75.24( 107)    0   0  |    0   1  |   70.90  177 |   70.88  176 |   70.87  177 |   71.99  165  BIG WEST
+ 178  Howard                  =  70.61    3   7   74.09( 135)    0   0  |    0   1  |   70.63  178 |   70.79  178 |   70.22  184 |   67.66  212  MEAC
+ 179  Arkansas State          =  70.59    2   6   70.32( 216)    0   0  |    0   0  |   70.42  180 |   70.39  180 |   71.67  166 |   68.57  204  SUN BELT
+ 180  Maine                   =  70.50    4   5   77.38(  72)    0   2  |    0   3  |   70.52  179 |   70.51  179 |   70.43  182 |   73.38  153  AM. EAST
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 181  Maine                   =  70.51    4   5   77.38(  74)    0   2  |    0   3  |   70.52  180 |   70.51  179 |   70.43  183 |   73.38  150  AM. EAST
- 182  Vermont                 =  70.38    5   4   69.94( 224)    0   0  |    0   1  |   70.36  182 |   70.23  182 |   70.71  180 |   74.95  134  AM. EAST
- 183  Holy Cross              =  70.18    4   4   73.49( 150)    0   0  |    0   0  |   70.16  184 |   70.19  183 |   70.24  185 |   72.18  162  PATRIOT
- 184  San Diego               =  70.17    5   4   71.32( 194)    0   0  |    0   1  |   70.31  183 |   70.36  181 |   69.17  199 |   69.83  190  WCC
- 185  Southern Illinois       =  70.08    6   2   65.18( 316)    0   0  |    0   1  |   70.08  185 |   69.96  187 |   70.30  184 |   71.35  172  MVC
- 186  New Mexico State        =  69.94    5   4   68.95( 245)    0   0  |    0   0  |   70.04  186 |   70.07  185 |   69.29  196 |   66.43  219  CUSA
- 187  Chattanooga             =  69.87    4   3   67.13( 276)    0   0  |    0   0  |   69.80  188 |   70.00  186 |   69.97  187 |   68.86  200  SOCON
- 188  Bradley                 =  69.69    4   5   71.97( 181)    0   0  |    0   2  |   69.72  189 |   69.73  188 |   69.49  190 |   70.12  187  MVC
- 189  Fairleigh Dickinson     =  69.65    4   5   82.10(  28)    0   4  |    0   4  |   70.02  187 |   69.04  199 |   69.22  197 |   72.66  158  NEC
- 190  William & Mary          =  69.44    5   2   67.53( 268)    0   0  |    0   1  |   69.46  192 |   69.40  194 |   69.42  192 |   73.64  146  CAA
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 181  Vermont                 =  70.37    5   4   69.91( 225)    0   0  |    0   1  |   70.35  182 |   70.21  182 |   70.73  179 |   74.93  136  AM. EAST
+ 182  Furman                  =  70.34    4   4   67.09( 276)    0   0  |    0   0  |   70.41  181 |   69.93  187 |   70.78  178 |   65.78  230  SOCON
+ 183  San Diego               =  70.18    5   4   71.35( 193)    0   0  |    0   1  |   70.34  183 |   70.38  181 |   69.15  199 |   69.84  189  WCC
+ 184  Holy Cross              =  70.10    4   4   73.37( 155)    0   0  |    0   0  |   70.08  185 |   70.11  183 |   70.19  186 |   72.16  162  PATRIOT
+ 185  Southern Illinois       =  70.07    6   2   65.18( 317)    0   0  |    0   1  |   70.08  184 |   69.96  186 |   70.25  183 |   71.37  172  MVC
+ 186  New Mexico State        =  69.96    5   4   68.97( 242)    0   0  |    0   0  |   70.06  186 |   70.09  184 |   69.26  196 |   66.43  220  CUSA
+ 187  Chattanooga             =  69.85    4   3   67.11( 275)    0   0  |    0   0  |   69.78  188 |   69.98  185 |   69.95  187 |   68.86  200  SOCON
+ 188  Bradley                 =  69.69    4   5   71.97( 179)    0   0  |    0   2  |   69.72  189 |   69.73  188 |   69.49  190 |   70.12  186  MVC
+ 189  Fairleigh Dickinson     =  69.64    4   5   82.09(  29)    0   4  |    0   4  |   70.00  187 |   69.02  198 |   69.23  197 |   72.66  158  NEC
+ 190  Pacific                 =  69.43    3   5   75.58(  98)    0   1  |    0   1  |   69.52  190 |   69.34  194 |   69.21  198 |   69.85  188  WCC
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 191  Duquesne                =  69.44    7   1   65.76( 305)    0   1  |    0   1  |   69.35  193 |   69.48  192 |   69.70  189 |   76.76  112  A10
- 192  Georgia Southern        =  69.43    1   6   68.38( 258)    0   0  |    0   0  |   69.21  195 |   69.28  197 |   70.69  181 |   66.08  224  SUN BELT
- 193  Pacific                 =  69.42    3   5   75.57( 100)    0   1  |    0   1  |   69.51  190 |   69.33  195 |   69.21  198 |   69.85  189  WCC
- 194  Western Illinois        =  69.40    4   2   63.55( 336)    0   1  |    0   1  |   69.08  196 |   69.73  189 |   70.14  186 |   73.56  148  OVC
- 195  North Florida           =  69.40    5   2   71.09( 201)    0   0  |    0   0  |   69.48  191 |   69.57  191 |   68.72  204 |   71.33  173  ATLANTIC SUN
- 196  Longwood                =  69.29    3   3   74.90( 118)    0   0  |    0   0  |   69.27  194 |   69.29  196 |   69.41  193 |   72.73  157  BIG SOUTH
- 197  Robert Morris           =  69.15    4   5   71.37( 190)    0   0  |    0   1  |   69.08  197 |   69.23  198 |   69.32  195 |   68.63  204  HORIZON
- 198  Saint Louis             =  69.10    6   4   68.18( 261)    0   0  |    0   0  |   68.98  198 |   69.46  193 |   68.89  200 |   70.37  183  A10
- 199  Purdue Fort Wayne       =  69.00    4   4   69.69( 229)    0   0  |    0   0  |   68.88  199 |   68.87  201 |   69.79  188 |   71.21  176  HORIZON
- 200  Charlotte               =  68.95    3   5   73.44( 152)    0   0  |    0   0  |   68.86  200 |   68.96  200 |   69.35  194 |   71.52  171  AMERICAN
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 191  Georgia Southern        =  69.41    1   6   68.34( 258)    0   0  |    0   0  |   69.18  194 |   69.25  196 |   70.73  180 |   66.08  225  SUN BELT
+ 192  William & Mary          =  69.41    5   2   67.49( 268)    0   0  |    0   1  |   69.43  191 |   69.37  193 |   69.38  194 |   73.65  146  CAA
+ 193  Duquesne                =  69.41    7   1   65.72( 307)    0   1  |    0   1  |   69.33  192 |   69.46  191 |   69.65  189 |   76.76  112  A10
+ 194  Western Illinois        =  69.40    4   2   63.54( 335)    0   1  |    0   1  |   69.07  195 |   69.72  189 |   70.21  185 |   73.50  150  OVC
+ 195  Longwood                =  69.27    3   3   74.87( 116)    0   0  |    0   0  |   69.25  193 |   69.27  195 |   69.39  192 |   72.73  157  BIG SOUTH
+ 196  Robert Morris           =  69.13    4   5   71.35( 192)    0   0  |    0   1  |   69.06  196 |   69.21  197 |   69.29  195 |   68.56  205  HORIZON
+ 197  Saint Louis             =  69.07    6   4   68.16( 259)    0   0  |    0   0  |   68.96  197 |   69.43  192 |   68.88  200 |   70.30  183  A10
+ 198  Purdue Fort Wayne       =  69.03    4   4   69.73( 228)    0   0  |    0   0  |   68.90  198 |   68.90  200 |   69.84  188 |   71.34  173  HORIZON
+ 199  Charlotte               =  68.95    3   5   73.43( 152)    0   0  |    0   0  |   68.85  199 |   68.95  199 |   69.39  193 |   71.54  170  AMERICAN
+ 200  Old Dominion            =  68.86    3   6   73.55( 149)    0   0  |    0   2  |   68.76  201 |   68.74  202 |   69.48  191 |   70.81  179  SUN BELT
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 201  Old Dominion            =  68.84    3   6   73.53( 149)    0   0  |    0   2  |   68.75  202 |   68.73  203 |   69.44  191 |   70.79  180  SUN BELT
- 202  Navy                    =  68.77    5   4   72.26( 176)    0   1  |    0   1  |   68.76  201 |   68.86  202 |   68.64  205 |   74.16  140  PATRIOT
- 203  Bryant                  =  68.66    6   1   61.76( 345)    0   0  |    0   0  |   68.38  203 |   69.62  190 |   68.07  206 |   72.36  161  AM. EAST
- 204  Eastern Michigan        =  68.35    0   7   84.38(  16)    0   2  |    0   3  |   68.27  205 |   68.23  205 |   68.87  201 |   63.76  259  MAC
- 205  Air Force               =  68.24    2   6   69.52( 232)    0   0  |    0   0  |   68.33  204 |   68.28  204 |   67.78  210 |   63.28  262  MOUNTAIN WEST
- 206  UAB                     =  67.95    2   4   69.97( 223)    0   0  |    0   1  |   67.86  208 |   68.17  206 |   67.95  208 |   66.30  221  AMERICAN
- 207  Penn State              =  67.93    1   8   79.72(  55)    0   1  |    0   2  |   67.82  209 |   67.73  208 |   68.76  203 |   69.25  197  BIG TEN
- 208  Montana                 =  67.90    2   4   78.57(  59)    0   0  |    0   1  |   67.87  207 |   67.88  207 |   68.02  207 |   65.84  228  BIG SKY
- 209  UT Arlington            =  67.52    3   4   66.91( 278)    0   1  |    0   1  |   67.87  206 |   66.52  215 |   67.83  209 |   65.17  241  UAC
- 210  Florida Atlantic        =  67.46    3   5   73.44( 153)    0   1  |    0   2  |   67.68  210 |   67.39  210 |   66.64  216 |   65.88  227  AMERICAN
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 201  Navy                    =  68.77    5   4   72.27( 175)    0   1  |    0   1  |   68.76  200 |   68.86  201 |   68.67  203 |   74.15  139  PATRIOT
+ 202  Bryant                  =  68.65    6   1   61.72( 347)    0   0  |    0   0  |   68.37  202 |   69.60  190 |   68.08  207 |   72.32  161  AM. EAST
+ 203  Eastern Michigan        =  68.31    0   7   84.32(  15)    0   2  |    0   3  |   68.24  204 |   68.20  205 |   68.84  201 |   63.78  260  MAC
+ 204  Air Force               =  68.23    2   6   69.51( 232)    0   0  |    0   0  |   68.32  203 |   68.26  204 |   67.81  208 |   63.28  262  MOUNTAIN WEST
+ 205  UAB                     =  68.12    2   4   70.35( 214)    0   0  |    0   1  |   68.02  206 |   68.34  203 |   68.10  206 |   66.62  217  AMERICAN
+ 206  Montana                 =  68.11    2   4   79.04(  58)    0   0  |    0   1  |   68.09  205 |   68.11  206 |   68.18  205 |   65.86  228  BIG SKY
+ 207  North Florida           =  67.83    5   3   69.17( 238)    0   0  |    0   0  |   67.90  207 |   68.08  207 |   67.03  213 |   68.88  199  ATLANTIC SUN
+ 208  Penn State              =  67.80    1   8   79.45(  55)    0   1  |    0   2  |   67.68  210 |   67.61  208 |   68.64  204 |   69.34  193  BIG TEN
+ 209  Stephen F. Austin       =  67.67    2   3   70.10( 218)    0   0  |    0   0  |   67.66  211 |   67.09  212 |   68.81  202 |   68.77  202  SOUTHLAND
+ 210  Florida Atlantic        =  67.61    3   5   73.61( 148)    0   1  |    0   2  |   67.82  209 |   67.58  209 |   66.76  216 |   66.14  224  AMERICAN
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 211  East Texas A&M          =  67.41    3   5   73.89( 140)    0   1  |    0   1  |   67.46  211 |   67.43  209 |   67.11  213 |   64.72  247  SOUTHLAND
- 212  Stephen F. Austin       =  67.39    1   3   71.81( 183)    0   0  |    0   0  |   67.37  212 |   66.68  214 |   68.78  202 |   67.70  211  SOUTHLAND
- 213  Western Kentucky        =  67.03    3   3   68.63( 251)    0   1  |    0   1  |   67.12  213 |   67.09  211 |   66.55  217 |   65.37  237  CUSA
- 214  Cleveland State         =  66.96    4   4   66.73( 287)    0   0  |    0   0  |   66.80  215 |   67.01  212 |   67.51  211 |   68.85  201  HORIZON
- 215  Western Michigan        =  66.91    3   4   71.17( 199)    0   0  |    0   1  |   67.11  214 |   66.34  217 |   67.17  212 |   66.14  223  MAC
- 216  Delaware                =  66.78    3   6   73.68( 146)    0   0  |    0   3  |   66.69  216 |   66.87  213 |   66.96  214 |   62.91  268  CUSA
- 217  North Alabama           =  66.37    3   3   80.42(  46)    0   1  |    0   3  |   66.34  217 |   66.50  216 |   66.26  221 |   70.22  185  UAC
- 218  Siena                   =  66.24    6   4   66.17( 300)    0   0  |    0   1  |   66.28  218 |   66.32  218 |   65.94  224 |   67.93  209  METRO
- 219  Brown                   =  66.08    4   6   66.82( 281)    0   1  |    0   1  |   65.94  220 |   65.96  219 |   66.86  215 |   66.42  220  IVY
- 220  Bowling Green           =  65.82    3   5   67.74( 265)    0   0  |    0   0  |   65.95  219 |   65.73  222 |   65.44  231 |   65.25  240  MAC
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 211  UT Arlington            =  67.51    3   4   66.90( 280)    0   1  |    0   1  |   67.87  208 |   66.52  215 |   67.80  209 |   65.17  242  UAC
+ 212  East Texas A&M          =  67.40    3   5   73.89( 140)    0   1  |    0   1  |   67.47  212 |   67.44  210 |   67.07  212 |   64.78  246  SOUTHLAND
+ 213  Western Kentucky        =  67.04    3   3   68.65( 250)    0   1  |    0   1  |   67.13  213 |   67.11  211 |   66.53  217 |   65.41  235  CUSA
+ 214  Cleveland State         =  66.93    4   4   66.66( 289)    0   0  |    0   0  |   66.77  215 |   66.97  213 |   67.53  210 |   68.86  201  HORIZON
+ 215  Western Michigan        =  66.87    3   4   71.08( 199)    0   0  |    0   1  |   67.05  214 |   66.33  217 |   67.08  211 |   66.05  226  MAC
+ 216  Delaware                =  66.79    3   6   73.70( 145)    0   0  |    0   3  |   66.71  216 |   66.88  214 |   66.98  214 |   62.84  269  CUSA
+ 217  North Alabama           =  66.36    3   3   80.41(  46)    0   1  |    0   3  |   66.33  217 |   66.49  216 |   66.25  220 |   70.20  185  UAC
+ 218  Siena                   =  66.21    6   4   66.13( 302)    0   0  |    0   1  |   66.25  218 |   66.29  218 |   65.89  225 |   67.93  210  METRO
+ 219  Brown                   =  66.06    4   6   66.79( 285)    0   1  |    0   1  |   65.92  219 |   65.94  219 |   66.88  215 |   66.41  221  IVY
+ 220  Bowling Green           =  65.80    3   5   67.69( 265)    0   0  |    0   0  |   65.92  220 |   65.71  222 |   65.44  230 |   65.25  241  MAC
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 221  Florida International   =  65.72    2   4   66.74( 286)    0   0  |    0   1  |   65.63  225 |   65.58  228 |   66.41  220 |   65.16  242  CUSA
- 222  Drake                   =  65.71    3   6   71.26( 197)    0   1  |    0   2  |   65.71  222 |   65.77  220 |   65.62  230 |   65.14  243  MVC
- 223  Oakland                 =  65.68    3   4   78.28(  64)    0   1  |    0   2  |   65.68  223 |   65.65  226 |   65.71  228 |   68.03  208  HORIZON
- 224  UNC Wilmington          =  65.68    3   2   59.46( 358)    0   0  |    0   0  |   65.81  221 |   65.74  221 |   65.01  235 |   59.91  296  CAA
- 225  Lamar                   =  65.61    1   6   77.83(  67)    0   0  |    0   0  |   65.39  228 |   65.70  224 |   66.43  219 |   65.31  239  SOUTHLAND
- 226  East Carolina           =  65.55    3   5   73.30( 157)    0   0  |    0   1  |   65.36  229 |   65.51  230 |   66.47  218 |   69.28  196  AMERICAN
- 227  Milwaukee               =  65.55    3   7   72.69( 168)    0   0  |    0   1  |   65.63  224 |   65.62  227 |   65.06  234 |   63.07  264  HORIZON
- 228  Hofstra                 =  65.51    2   3   72.01( 179)    0   0  |    0   0  |   65.52  227 |   65.56  229 |   65.35  232 |   65.06  244  CAA
- 229  Iona                    =  65.49    4   5   66.49( 295)    0   1  |    0   1  |   65.53  226 |   65.68  225 |   64.98  236 |   62.99  266  METRO
- 230  Lindenwood              =  65.32    1   8   72.87( 164)    0   1  |    0   1  |   64.96  237 |   65.73  223 |   66.06  222 |   63.93  256  OVC
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 221  Drake                   =  65.70    3   6   71.23( 197)    0   1  |    0   2  |   65.69  222 |   65.75  220 |   65.63  229 |   65.01  244  MVC
+ 222  Oakland                 =  65.67    3   4   78.28(  63)    0   1  |    0   2  |   65.67  223 |   65.63  224 |   65.70  227 |   68.03  209  HORIZON
+ 223  UNC Wilmington          =  65.66    3   2   59.45( 358)    0   0  |    0   0  |   65.80  221 |   65.73  221 |   64.94  236 |   59.91  296  CAA
+ 224  Lamar                   =  65.60    1   6   77.80(  66)    0   0  |    0   0  |   65.37  228 |   65.69  223 |   66.42  219 |   65.31  240  SOUTHLAND
+ 225  East Carolina           =  65.57    3   5   73.30( 157)    0   0  |    0   1  |   65.36  229 |   65.52  228 |   66.53  218 |   69.26  195  AMERICAN
+ 226  Florida International   =  65.53    2   4   66.57( 292)    0   0  |    0   1  |   65.42  226 |   65.40  229 |   66.24  221 |   65.15  243  CUSA
+ 227  Milwaukee               =  65.51    3   7   72.64( 166)    0   0  |    0   1  |   65.60  224 |   65.59  225 |   64.99  233 |   62.98  266  HORIZON
+ 228  Akron                   =  65.42    2   7   81.74(  32)    0   2  |    0   3  |   65.48  225 |   65.55  226 |   64.95  235 |   62.67  271  MAC
+ 229  Iona                    =  65.35    4   5   66.25( 300)    0   1  |    0   1  |   65.39  227 |   65.53  227 |   64.84  239 |   63.02  263  METRO
+ 230  McNeese                 =  65.32    1   7   76.52(  84)    0   1  |    0   1  |   65.22  231 |   65.13  235 |   66.11  222 |   67.89  211  SOUTHLAND
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 231  McNeese                 =  65.30    1   7   76.50(  83)    0   1  |    0   1  |   65.21  232 |   65.12  236 |   66.03  223 |   67.88  210  SOUTHLAND
- 232  Tarleton State          =  65.25    2   4   72.25( 177)    0   2  |    0   2  |   65.28  230 |   65.33  232 |   64.98  237 |   64.48  250  UAC
- 233  Akron                   =  65.22    2   7   81.56(  33)    0   2  |    0   3  |   65.27  231 |   65.35  231 |   64.80  241 |   62.31  271  MAC
- 234  St. Bonaventure         =  65.18    4   3   64.34( 323)    0   0  |    0   0  |   65.15  233 |   65.19  234 |   65.25  233 |   67.15  215  A10
- 235  Loyola Chicago          =  65.15    3   6   71.15( 200)    0   0  |    0   0  |   65.00  235 |   65.07  237 |   65.92  226 |   65.45  235  A10
- 236  Nicholls                =  65.09    2   5   70.53( 212)    0   0  |    0   2  |   65.12  234 |   65.14  235 |   64.88  239 |   61.11  285  SOUTHLAND
- 237  Kent State              =  64.90    1   6   70.75( 207)    0   0  |    0   1  |   64.56  242 |   65.27  233 |   65.66  229 |   65.33  238  MAC
- 238  Yale                    =  64.87    4   2   60.91( 348)    0   0  |    0   0  |   64.87  238 |   64.91  238 |   64.83  240 |   64.44  251  IVY
- 239  UTEP                    =  64.85    5   3   62.83( 340)    0   0  |    0   0  |   64.83  239 |   64.84  239 |   64.95  238 |   65.83  229  MOUNTAIN WEST
- 240  Kansas City             =  64.84    2   6   74.08( 134)    0   1  |    0   1  |   64.99  236 |   64.70  240 |   64.44  245 |   62.58  270  SUMMIT
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 231  Tarleton State          =  65.23    2   4   72.23( 176)    0   2  |    0   2  |   65.26  230 |   65.31  230 |   64.96  234 |   64.49  250  UAC
+ 232  St. Bonaventure         =  65.16    4   3   64.30( 323)    0   0  |    0   0  |   65.13  232 |   65.17  232 |   65.25  232 |   67.15  214  A10
+ 233  Loyola Chicago          =  65.14    3   6   71.14( 198)    0   0  |    0   0  |   64.99  235 |   65.06  236 |   65.93  224 |   65.43  234  A10
+ 234  Nicholls                =  65.10    2   5   70.54( 210)    0   0  |    0   2  |   65.13  233 |   65.14  234 |   64.88  238 |   61.12  284  SOUTHLAND
+ 235  Kent State              =  64.89    1   6   70.74( 205)    0   0  |    0   1  |   64.54  238 |   65.27  231 |   65.70  228 |   65.36  236  MAC
+ 236  UTEP                    =  64.85    5   3   62.84( 341)    0   0  |    0   0  |   64.84  236 |   64.85  237 |   64.93  237 |   65.83  229  MOUNTAIN WEST
+ 237  Kansas City             =  64.84    2   6   74.08( 136)    0   1  |    0   1  |   65.00  234 |   64.71  238 |   64.43  243 |   62.60  272  SUMMIT
+ 238  Lindenwood              =  64.78    1   9   72.42( 171)    0   1  |    0   1  |   64.46  241 |   65.15  233 |   65.42  231 |   62.87  268  OVC
+ 239  UL Monroe               =  64.73    1   7   68.98( 241)    0   0  |    0   1  |   64.55  237 |   64.53  239 |   65.87  226 |   61.05  286  SUN BELT
+ 240  Cal State Fullerton     =  64.67    3   3   70.61( 208)    0   0  |    0   0  |   64.49  240 |   64.40  241 |   65.97  223 |   69.10  197  BIG WEST
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 241  UL Monroe               =  64.74    1   7   69.00( 242)    0   0  |    0   1  |   64.57  241 |   64.55  241 |   65.84  227 |   61.06  286  SUN BELT
- 242  Cal State Fullerton     =  64.65    3   3   70.58( 210)    0   0  |    0   0  |   64.47  243 |   64.38  244 |   65.93  225 |   69.11  198  BIG WEST
- 243  North Carolina A&T      =  64.57    1   6   77.56(  70)    0   1  |    0   1  |   64.70  240 |   64.54  242 |   64.12  248 |   63.21  263  CAA
- 244  Loyola Maryland         =  64.45    3   4   64.60( 321)    0   0  |    0   0  |   64.40  244 |   64.44  243 |   64.70  242 |   62.29  272  PATRIOT
- 245  Indiana State           =  64.06    6   3   59.93( 357)    0   0  |    0   0  |   64.09  245 |   64.05  247 |   63.95  252 |   65.38  236  MVC
- 246  Oral Roberts            =  64.05    1   7   90.15(   6)    0   3  |    0   4  |   63.85  247 |   64.23  245 |   64.59  243 |   63.89  257  SUMMIT
- 247  IU Indianapolis         =  63.97    3   4   66.91( 279)    0   0  |    0   0  |   63.93  246 |   63.99  249 |   64.10  249 |   64.62  249  HORIZON
- 248  NJIT                    =  63.86    6   3   60.97( 347)    0   0  |    0   0  |   63.81  248 |   63.88  250 |   64.03  251 |   68.65  203  AM. EAST
- 249  Wichita State           =  63.76    3   5   69.40( 237)    0   1  |    0   1  |   63.70  249 |   63.84  252 |   63.90  253 |   64.18  254  AMERICAN
- 250  Tennessee Tech          =  63.75    3   5   71.05( 202)    0   0  |    0   1  |   63.50  251 |   64.00  248 |   64.37  246 |   66.54  217  SOCON
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 241  Loyola Maryland         =  64.44    3   4   64.45( 321)    0   0  |    0   0  |   64.39  242 |   64.40  240 |   64.71  240 |   62.26  273  PATRIOT
+ 242  North Carolina A&T      =  64.41    1   6   77.27(  74)    0   1  |    0   1  |   64.53  239 |   64.39  242 |   63.95  250 |   63.00  265  CAA
+ 243  Oral Roberts            =  64.08    1   7   90.14(   5)    0   3  |    0   4  |   63.87  246 |   64.27  243 |   64.64  241 |   63.99  256  SUMMIT
+ 244  Indiana State           =  64.07    6   3   59.93( 357)    0   0  |    0   0  |   64.11  243 |   64.06  245 |   63.94  251 |   65.35  237  MVC
+ 245  IU Indianapolis         =  63.96    3   4   66.90( 279)    0   0  |    0   0  |   63.93  245 |   63.98  248 |   64.11  246 |   64.62  249  HORIZON
+ 246  Wichita State           =  63.94    3   5   69.71( 229)    0   1  |    0   1  |   63.86  247 |   64.01  246 |   64.10  247 |   64.44  251  AMERICAN
+ 247  Hofstra                 =  63.92    3   3   67.09( 277)    0   0  |    0   0  |   63.95  244 |   63.97  249 |   63.71  253 |   65.35  238  CAA
+ 248  NJIT                    =  63.79    6   3   60.87( 349)    0   0  |    0   0  |   63.73  248 |   63.80  252 |   63.99  249 |   68.56  206  AM. EAST
+ 249  Tennessee Tech          =  63.71    3   5   71.00( 200)    0   0  |    0   1  |   63.46  250 |   63.96  250 |   64.35  244 |   66.53  219  SOCON
+ 250  Weber State             =  63.65    3   3   62.30( 343)    0   0  |    0   0  |   63.54  249 |   63.64  253 |   64.17  245 |   64.22  255  BIG SKY
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 251  Weber State             =  63.65    3   3   62.29( 342)    0   0  |    0   0  |   63.54  250 |   63.64  254 |   64.16  247 |   64.24  253  BIG SKY
- 252  UAlbany                 =  63.62    6   2   60.85( 350)    0   0  |    0   1  |   63.45  252 |   63.56  255 |   64.49  244 |   73.31  153  AM. EAST
- 253  Southern                =  63.61    0   8   96.81(   2)    0   3  |    0   6  |   63.28  255 |   64.11  246 |   64.06  250 |   65.72  231  SWAC
- 254  Seattle U               =  63.33    4   4   65.31( 315)    0   1  |    0   1  |   63.28  254 |   63.85  251 |   62.58  262 |   61.17  284  WCC
- 255  Quinnipiac              =  63.26    2   6   66.78( 284)    0   0  |    0   1  |   63.00  257 |   63.53  256 |   63.85  254 |   64.98  245  METRO
- 256  Detroit Mercy           =  63.22    4   5   66.76( 285)    0   2  |    0   2  |   63.38  253 |   63.28  257 |   62.43  267 |   61.20  283  HORIZON
- 257  New Hampshire           =  63.16    4   4   59.00( 359)    0   0  |    0   0  |   63.26  256 |   62.94  259 |   63.11  256 |   60.59  291  AM. EAST
- 258  Nevada                  =  62.90    1   7   72.55( 170)    0   0  |    0   0  |   62.88  259 |   62.80  260 |   63.14  255 |   61.37  280  MOUNTAIN WEST
- 259  Louisiana               =  62.82    4   5   65.96( 302)    0   0  |    0   0  |   62.89  258 |   62.96  258 |   62.24  272 |   61.24  282  SUN BELT
- 260  Samford                 =  62.77    2   5   80.92(  36)    0   0  |    0   2  |   62.74  260 |   62.76  261 |   62.97  257 |   65.50  234  SOCON
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 251  UAlbany                 =  63.63    6   2   60.85( 350)    0   0  |    0   1  |   63.45  251 |   63.56  254 |   64.53  242 |   73.31  154  AM. EAST
+ 252  Southern                =  63.61    0   8   96.81(   2)    0   3  |    0   6  |   63.29  254 |   64.12  244 |   64.08  248 |   65.71  231  SWAC
+ 253  Seattle U               =  63.37    4   4   65.40( 313)    0   1  |    0   1  |   63.33  253 |   63.91  251 |   62.56  263 |   61.17  283  WCC
+ 254  Detroit Mercy           =  63.20    4   5   66.73( 286)    0   2  |    0   2  |   63.36  252 |   63.26  256 |   62.41  268 |   61.08  285  HORIZON
+ 255  Quinnipiac              =  63.05    2   6   66.44( 296)    0   0  |    0   1  |   62.79  258 |   63.29  255 |   63.75  252 |   64.97  245  METRO
+ 256  New Hampshire           =  62.95    4   4   58.70( 360)    0   0  |    0   0  |   63.06  255 |   62.73  261 |   62.91  256 |   60.55  291  AM. EAST
+ 257  Nevada                  =  62.93    1   7   72.59( 168)    0   0  |    0   0  |   62.91  256 |   62.84  258 |   63.18  254 |   61.37  280  MOUNTAIN WEST
+ 258  Louisiana               =  62.81    4   5   65.96( 304)    0   0  |    0   0  |   62.89  257 |   62.96  257 |   62.22  272 |   61.26  282  SUN BELT
+ 259  Samford                 =  62.77    2   5   80.90(  39)    0   0  |    0   2  |   62.73  259 |   62.75  260 |   62.97  255 |   65.50  233  SOCON
+ 260  Yale                    =  62.70    4   3   63.45( 337)    0   0  |    0   0  |   62.72  260 |   62.76  259 |   62.51  266 |   64.28  254  IVY
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 261  Incarnate Word          =  62.37    2   5   75.52( 102)    0   0  |    0   0  |   62.41  261 |   62.18  265 |   62.56  264 |   65.97  226  SOUTHLAND
- 262  Utah State              =  62.31    2   7   82.84(  24)    0   2  |    0   3  |   62.11  263 |   62.61  262 |   62.59  260 |   64.40  252  PAC-12
- 263  UT Rio Grande Valley    =  62.18    0   8   78.38(  63)    0   0  |    0   0  |   62.14  262 |   62.16  266 |   62.36  268 |   60.77  289  SOUTHLAND
- 264  Little Rock             =  62.14    2   6   75.47( 103)    0   1  |    0   1  |   61.90  270 |   62.60  263 |   62.35  270 |   65.61  232  UAC
- 265  Cal State Northridge    =  62.13    2   4   73.53( 148)    0   0  |    0   0  |   62.04  266 |   62.13  267 |   62.52  266 |   64.80  246  BIG WEST
- 266  Bucknell                =  62.09    3   6   63.29( 338)    0   0  |    0   0  |   62.00  269 |   62.21  264 |   62.29  271 |   59.35  303  PATRIOT
- 267  Wyoming                 =  62.06    3   5   74.81( 122)    0   0  |    0   1  |   62.05  265 |   61.69  276 |   62.76  258 |   68.79  202  MOUNTAIN WEST
- 268  Sacred Heart            =  62.05    1   7   68.45( 255)    0   1  |    0   2  |   62.04  267 |   61.99  270 |   62.18  273 |   54.05  335  METRO
- 269  SIU Edwardsville        =  61.97    2   4   65.92( 303)    0   0  |    0   0  |   62.02  268 |   62.00  269 |   61.71  276 |   61.97  276  OVC
- 270  San José State          =  61.95    3   5   75.39( 105)    0   2  |    0   3  |   62.06  264 |   62.02  268 |   61.37  279 |   62.09  274  MOUNTAIN WEST
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 261  Incarnate Word          =  62.38    2   5   75.52(  99)    0   0  |    0   0  |   62.41  261 |   62.18  266 |   62.56  265 |   65.99  227  SOUTHLAND
+ 262  Utah State              =  62.30    2   7   82.86(  24)    0   2  |    0   3  |   62.10  264 |   62.61  262 |   62.57  262 |   64.40  252  PAC-12
+ 263  Hampton                 =  62.27    1   6   73.41( 154)    0   0  |    0   0  |   61.66  277 |   63.98  247 |   61.67  277 |   58.40  309  CAA
+ 264  UT Rio Grande Valley    =  62.22    0   8   78.44(  60)    0   0  |    0   0  |   62.18  262 |   62.20  264 |   62.42  267 |   60.81  288  SOUTHLAND
+ 265  Cal State Northridge    =  62.20    2   4   73.65( 146)    0   0  |    0   0  |   62.11  263 |   62.20  265 |   62.56  264 |   64.76  247  BIG WEST
+ 266  Bucknell                =  62.06    3   6   63.24( 339)    0   0  |    0   0  |   61.96  269 |   62.17  267 |   62.26  270 |   59.36  302  PATRIOT
+ 267  Sacred Heart            =  62.02    1   7   68.41( 257)    0   1  |    0   2  |   62.01  266 |   61.96  271 |   62.14  273 |   54.04  335  METRO
+ 268  Little Rock             =  62.01    2   6   75.29( 105)    0   1  |    0   1  |   61.76  272 |   62.47  263 |   62.25  271 |   65.32  239  UAC
+ 269  Wyoming                 =  62.00    3   5   74.72( 121)    0   0  |    0   1  |   61.99  268 |   61.63  277 |   62.73  257 |   68.76  203  MOUNTAIN WEST
+ 270  San José State          =  61.98    3   5   75.42( 103)    0   2  |    0   3  |   62.09  265 |   62.05  268 |   61.37  279 |   62.09  275  MOUNTAIN WEST
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 271  Hampton                 =  61.95    1   5   73.12( 159)    0   0  |    0   0  |   61.30  282 |   63.80  253 |   61.31  280 |   59.00  306  CAA
- 272  Mercer                  =  61.94    5   2   61.99( 343)    0   0  |    0   1  |   61.85  271 |   61.95  272 |   62.35  269 |   68.13  207  SOCON
- 273  Saint Mary's            =  61.86    1   7   71.33( 193)    0   0  |    0   0  |   61.72  274 |   61.79  273 |   62.60  259 |   62.74  269  WCC
- 274  Alabama A&M             =  61.80    2   5   81.00(  35)    0   1  |    0   3  |   61.66  276 |   61.71  275 |   62.58  261 |   65.50  233  SWAC
- 275  Stetson                 =  61.80    2   7   75.42( 104)    0   1  |    0   3  |   61.71  275 |   61.61  279 |   62.53  265 |   63.72  260  ATLANTIC SUN
- 276  Norfolk State           =  61.78    3   4   75.89(  96)    0   1  |    0   2  |   61.63  278 |   61.99  271 |   62.03  274 |   71.27  174  MEAC
- 277  Marist                  =  61.62    2   7   68.81( 248)    0   0  |    0   0  |   61.65  277 |   61.65  278 |   61.43  278 |   59.36  302  METRO
- 278  Dartmouth               =  61.62    4   2   60.90( 349)    0   0  |    0   0  |   61.73  273 |   61.74  274 |   60.93  283 |   63.03  265  IVY
- 279  Northern Arizona        =  61.60    0   6   82.06(  29)    0   1  |    0   2  |   61.75  272 |   61.68  277 |   60.79  284 |   60.61  290  BIG SKY
- 280  Jackson State           =  61.56    1   5   76.97(  78)    0   0  |    0   1  |   61.54  279 |   61.53  280 |   61.73  275 |   59.55  300  SWAC
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 271  SIU Edwardsville        =  61.96    2   4   65.91( 305)    0   0  |    0   0  |   62.01  267 |   61.99  270 |   61.72  275 |   61.95  276  OVC
+ 272  Mercer                  =  61.94    5   2   61.99( 344)    0   0  |    0   1  |   61.84  270 |   61.94  272 |   62.38  269 |   68.14  208  SOCON
+ 273  Saint Mary's            =  61.91    1   7   71.38( 190)    0   0  |    0   0  |   61.76  273 |   61.83  273 |   62.69  258 |   62.75  270  WCC
+ 274  Alabama A&M             =  61.83    2   5   81.04(  36)    0   1  |    0   3  |   61.69  275 |   61.74  274 |   62.64  259 |   65.55  232  SWAC
+ 275  Stetson                 =  61.81    2   7   75.45( 102)    0   1  |    0   3  |   61.71  274 |   61.61  278 |   62.58  261 |   63.66  261  ATLANTIC SUN
+ 276  Norfolk State           =  61.80    3   4   75.90(  96)    0   1  |    0   2  |   61.65  278 |   61.99  269 |   62.09  274 |   71.22  174  MEAC
+ 277  Northern Arizona        =  61.63    0   6   82.11(  28)    0   1  |    0   2  |   61.78  271 |   61.71  275 |   60.82  286 |   60.62  290  BIG SKY
+ 278  Dartmouth               =  61.57    4   2   60.82( 351)    0   0  |    0   0  |   61.68  276 |   61.69  276 |   60.87  285 |   63.01  264  IVY
+ 279  Jackson State           =  61.56    1   5   76.97(  78)    0   0  |    0   1  |   61.54  279 |   61.53  279 |   61.70  276 |   59.55  300  SWAC
+ 280  Marist                  =  61.40    2   7   68.53( 251)    0   0  |    0   0  |   61.43  280 |   61.44  281 |   61.17  281 |   59.33  303  METRO
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 281  Northeastern            =  61.31    3   5   63.66( 333)    0   0  |    0   0  |   61.33  281 |   61.46  281 |   60.95  282 |   59.40  301  CAA
- 282  Buffalo                 =  61.29    4   5   67.13( 275)    0   0  |    0   1  |   61.37  280 |   61.26  282 |   61.03  281 |   62.09  273  MAC
- 283  Omaha                   =  61.02    3   5   73.14( 158)    0   1  |    0   1  |   61.17  283 |   61.26  283 |   59.92  298 |   59.32  304  SUMMIT
- 284  Central Michigan        =  61.00    1   7   86.45(  10)    0   2  |    0   4  |   60.74  288 |   60.78  286 |   62.56  263 |   70.22  184  MAC
- 285  Western Carolina        =  60.95    5   2   58.10( 361)    0   0  |    0   0  |   61.04  284 |   61.04  284 |   60.43  288 |   60.15  292  SOCON
- 286  Wofford                 =  60.90    3   5   70.82( 206)    0   0  |    0   1  |   60.77  286 |   60.82  285 |   61.60  277 |   64.64  248  SOCON
- 287  Morehead State          =  60.72    0   9   70.83( 205)    0   2  |    0   2  |   60.78  285 |   60.77  287 |   60.40  289 |   55.45  329  OVC
- 288  Canisius                =  60.61    4   5   66.50( 294)    0   0  |    0   1  |   60.77  287 |   60.53  289 |   60.04  296 |   60.08  293  METRO
- 289  Winthrop                =  60.33    2   5   70.85( 204)    0   0  |    0   1  |   60.26  289 |   60.52  290 |   60.24  293 |   57.10  316  BIG SOUTH
- 290  Long Island University  =  60.21    2   6   74.16( 131)    0   0  |    0   0  |   60.09  292 |   60.41  291 |   60.36  290 |   59.56  299  NEC
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 281  Northeastern            =  61.31    3   5   63.65( 332)    0   0  |    0   0  |   61.33  282 |   61.46  280 |   60.95  283 |   59.37  301  CAA
+ 282  Buffalo                 =  61.29    4   5   67.12( 274)    0   0  |    0   1  |   61.37  281 |   61.27  283 |   61.02  282 |   62.12  274  MAC
+ 283  Central Michigan        =  60.99    1   7   86.40(   9)    0   2  |    0   4  |   60.72  288 |   60.75  288 |   62.62  260 |   70.32  182  MAC
+ 284  Western Carolina        =  60.96    5   2   58.11( 361)    0   0  |    0   0  |   61.05  284 |   61.05  285 |   60.40  290 |   60.19  292  SOCON
+ 285  Omaha                   =  60.92    3   6   71.65( 182)    0   1  |    0   1  |   61.06  283 |   61.10  284 |   59.96  299 |   58.44  308  SUMMIT
+ 286  Wofford                 =  60.90    3   5   70.81( 204)    0   0  |    0   1  |   60.76  286 |   60.81  286 |   61.63  278 |   64.66  248  SOCON
+ 287  South Alabama           =  60.75    3   6   67.46( 269)    0   0  |    0   0  |   60.33  290 |   61.37  282 |   61.37  280 |   64.35  253  SUN BELT
+ 288  Morehead State          =  60.73    0   9   70.83( 203)    0   2  |    0   2  |   60.78  285 |   60.78  287 |   60.43  289 |   55.46  329  OVC
+ 289  Canisius                =  60.57    4   5   66.45( 295)    0   0  |    0   1  |   60.74  287 |   60.49  291 |   59.98  298 |   60.08  293  METRO
+ 290  Winthrop                =  60.38    2   5   70.97( 201)    0   0  |    0   1  |   60.34  289 |   60.53  290 |   60.31  292 |   57.04  316  BIG SOUTH
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 291  Fordham                 =  60.20    3   5   64.04( 326)    0   1  |    0   1  |   60.12  290 |   60.31  292 |   60.33  291 |   61.45  279  A10
- 292  Jacksonville State      =  60.19    1   5   67.34( 269)    0   0  |    0   0  |   59.95  294 |   60.60  288 |   60.46  287 |   62.94  267  CUSA
- 293  Portland State          =  60.03    0   9   74.03( 136)    0   0  |    0   0  |   60.10  291 |   60.08  293 |   59.64  302 |   53.85  338  BIG SKY
- 294  Cal State Bakersfield   =  59.95    1   5   80.47(  44)    0   1  |    0   2  |   60.03  293 |   59.82  297 |   59.86  300 |   59.99  294  BIG WEST
- 295  Grambling               =  59.93    1   7   77.28(  75)    0   0  |    0   2  |   59.87  295 |   59.86  295 |   60.30  292 |   58.73  307  SWAC
- 296  UNC Greensboro          =  59.85    3   4   60.24( 354)    0   0  |    0   2  |   59.79  296 |   59.78  298 |   60.21  294 |   59.69  298  SOCON
- 297  Denver                  =  59.85    1   6   74.81( 121)    0   1  |    0   2  |   59.75  297 |   59.64  300 |   60.64  286 |   59.94  295  WCC
- 298  Northwestern State      =  59.79    2   5   80.83(  37)    0   2  |    0   2  |   59.62  299 |   60.07  294 |   60.02  297 |   66.03  225  SOUTHLAND
- 299  Northern Illinois       =  59.63    3   5   64.89( 318)    0   0  |    0   0  |   59.67  298 |   59.76  299 |   59.27  305 |   60.81  288  HORIZON
- 300  UC Riverside            =  59.51    0   6   73.90( 139)    0   0  |    0   0  |   59.30  301 |   59.34  302 |   60.70  285 |   59.91  297  BIG WEST
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 291  Jacksonville State      =  60.19    1   5   67.33( 271)    0   0  |    0   0  |   59.94  295 |   60.59  289 |   60.51  288 |   62.94  267  CUSA
+ 292  Long Island University  =  60.19    2   6   74.14( 132)    0   0  |    0   0  |   60.07  292 |   60.39  292 |   60.33  291 |   59.56  299  NEC
+ 293  Portland State          =  60.08    0   9   74.11( 133)    0   0  |    0   0  |   60.16  291 |   60.13  294 |   59.67  302 |   53.83  338  BIG SKY
+ 294  Fordham                 =  60.05    3   5   63.73( 328)    0   1  |    0   1  |   59.97  294 |   60.15  293 |   60.19  296 |   61.49  279  A10
+ 295  Cal State Bakersfield   =  59.90    1   5   80.34(  48)    0   1  |    0   2  |   59.98  293 |   59.76  298 |   59.82  301 |   60.00  294  BIG WEST
+ 296  Grambling               =  59.90    1   7   77.21(  76)    0   0  |    0   2  |   59.83  296 |   59.84  296 |   60.27  293 |   58.67  305  SWAC
+ 297  UNC Greensboro          =  59.85    3   4   60.24( 354)    0   0  |    0   2  |   59.79  297 |   59.78  297 |   60.22  295 |   59.70  298  SOCON
+ 298  Northwestern State      =  59.84    2   5   80.90(  37)    0   2  |    0   2  |   59.68  299 |   60.08  295 |   60.08  297 |   66.17  223  SOUTHLAND
+ 299  Denver                  =  59.80    1   6   74.77( 119)    0   1  |    0   2  |   59.71  298 |   59.57  300 |   60.62  287 |   59.79  297  WCC
+ 300  UC Riverside            =  59.73    0   6   74.18( 131)    0   0  |    0   0  |   59.52  301 |   59.56  301 |   60.93  284 |   59.94  295  BIG WEST
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 301  Campbell                =  59.50    2   8   69.38( 239)    0   0  |    0   1  |   59.39  300 |   59.40  301 |   60.21  295 |   61.66  278  CAA
- 302  South Alabama           =  59.24    2   6   66.61( 291)    0   0  |    0   0  |   58.87  306 |   59.84  296 |   59.71  301 |   62.04  275  SUN BELT
- 303  Cornell                 =  59.21    4   5   63.75( 331)    0   1  |    0   2  |   59.09  304 |   59.28  304 |   59.58  303 |   61.90  277  IVY
- 304  Bethune-Cookman         =  59.10    3   4   63.75( 330)    0   0  |    0   1  |   59.17  302 |   59.30  303 |   58.46  310 |   56.46  318  SWAC
- 305  South Carolina Upstate  =  58.94    4   3   63.49( 337)    0   0  |    0   1  |   59.07  305 |   58.88  306 |   58.51  307 |   60.91  287  BIG SOUTH
- 306  Southeast Missouri Stat =  58.94    2   8   76.24(  90)    0   2  |    0   2  |   59.16  303 |   57.92  311 |   59.88  299 |   63.86  258  OVC
- 307  West Georgia            =  58.92    5   2   54.75( 362)    0   0  |    0   1  |   58.76  307 |   58.98  305 |   59.49  304 |   66.30  222  UAC
- 308  UT Martin               =  58.34    2   6   80.75(  40)    0   0  |    0   3  |   58.26  308 |   58.19  308 |   58.99  306 |   66.52  218  OVC
- 309  Northern Kentucky       =  58.11    1   7   77.57(  69)    0   2  |    0   2  |   57.80  312 |   58.78  307 |   58.23  312 |   63.94  255  HORIZON
- 310  Arkansas-Pine Bluff     =  57.96    1   7   79.78(  54)    0   0  |    0   1  |   58.08  309 |   57.83  313 |   57.67  315 |   56.70  317  SWAC
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 301  Northern Illinois       =  59.63    3   5   64.89( 318)    0   0  |    0   0  |   59.67  300 |   59.76  299 |   59.27  305 |   60.81  289  HORIZON
+ 302  Campbell                =  59.48    2   8   69.34( 237)    0   0  |    0   1  |   59.36  302 |   59.37  302 |   60.23  294 |   61.67  278  CAA
+ 303  Cornell                 =  59.19    4   5   63.73( 329)    0   1  |    0   2  |   59.07  305 |   59.26  303 |   59.59  303 |   61.90  277  IVY
+ 304  Bethune-Cookman         =  58.96    3   4   63.32( 338)    0   0  |    0   1  |   59.03  306 |   59.16  304 |   58.27  312 |   56.29  318  SWAC
+ 305  South Carolina Upstate  =  58.94    4   3   63.49( 336)    0   0  |    0   1  |   59.08  304 |   58.87  306 |   58.49  308 |   60.94  287  BIG SOUTH
+ 306  Southeast Missouri Stat =  58.93    2   8   76.22(  92)    0   2  |    0   2  |   59.14  303 |   57.91  312 |   59.89  300 |   63.83  259  OVC
+ 307  West Georgia            =  58.93    5   2   54.75( 362)    0   0  |    0   1  |   58.76  307 |   58.98  305 |   59.55  304 |   66.30  222  UAC
+ 308  UT Martin               =  58.32    2   6   80.71(  42)    0   0  |    0   3  |   58.24  308 |   58.17  308 |   59.00  306 |   66.59  218  OVC
+ 309  Northern Kentucky       =  58.13    1   7   77.56(  69)    0   2  |    0   2  |   57.81  312 |   58.79  307 |   58.31  311 |   63.95  258  HORIZON
+ 310  Utah Tech               =  57.90    1   5   71.37( 191)    0   0  |    0   0  |   57.88  311 |   57.83  313 |   58.08  313 |   61.31  281  BIG SKY
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 311  Lipscomb                =  57.91    1   6   75.34( 106)    0   1  |    0   2  |   57.74  313 |   57.98  310 |   58.47  309 |   59.04  305  ATLANTIC SUN
- 312  Eastern Illinois        =  57.90    1   9   78.11(  65)    0   1  |    0   2  |   58.00  310 |   58.05  309 |   57.15  317 |   56.09  322  OVC
- 313  Utah Tech               =  57.85    1   5   71.30( 195)    0   0  |    0   0  |   57.84  311 |   57.80  314 |   58.01  313 |   61.34  281  BIG SKY
- 314  Georgia State           =  57.74    0   8   69.50( 234)    0   1  |    0   1  |   57.63  315 |   57.68  315 |   58.32  311 |   55.77  326  SUN BELT
- 315  Wright State            =  57.46    0   7   69.44( 235)    0   1  |    0   1  |   57.49  316 |   57.48  316 |   57.31  316 |   53.90  336  HORIZON
- 316  Kennesaw State          =  57.43    2   4   69.41( 236)    0   0  |    0   1  |   57.01  318 |   57.84  312 |   58.48  308 |   63.67  261  CUSA
- 317  Lafayette               =  57.42    1   7   63.84( 329)    0   0  |    0   2  |   57.74  314 |   56.43  323 |   57.89  314 |   53.79  339  PATRIOT
- 318  Mercyhurst              =  57.20    1   7   66.64( 290)    0   1  |    0   1  |   57.29  317 |   57.34  317 |   56.60  321 |   52.56  342  NEC
- 319  Valparaiso              =  56.89    1   7   71.19( 198)    0   1  |    0   1  |   56.90  319 |   56.96  320 |   56.70  320 |   51.88  347  MVC
- 320  Boston University       =  56.62    1   7   61.87( 344)    0   0  |    0   0  |   56.51  321 |   56.66  322 |   57.05  318 |   54.33  334  PATRIOT
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 311  Eastern Illinois        =  57.88    1   9   78.09(  65)    0   1  |    0   2  |   57.98  309 |   58.03  309 |   57.13  317 |   56.05  322  OVC
+ 312  Lipscomb                =  57.87    1   6   75.27( 106)    0   1  |    0   2  |   57.70  313 |   57.94  311 |   58.47  309 |   59.03  304  ATLANTIC SUN
+ 313  Arkansas-Pine Bluff     =  57.77    1   7   79.49(  54)    0   0  |    0   1  |   57.90  310 |   57.66  315 |   57.42  315 |   56.71  317  SWAC
+ 314  Georgia State           =  57.75    0   8   69.51( 233)    0   1  |    0   1  |   57.63  315 |   57.67  314 |   58.38  310 |   55.78  326  SUN BELT
+ 315  Kennesaw State          =  57.61    2   4   69.66( 230)    0   0  |    0   1  |   57.18  318 |   58.03  310 |   58.69  307 |   63.98  257  CUSA
+ 316  Wright State            =  57.44    0   7   69.40( 236)    0   1  |    0   1  |   57.47  316 |   57.46  316 |   57.31  316 |   53.86  337  HORIZON
+ 317  Lafayette               =  57.37    1   7   63.77( 327)    0   0  |    0   2  |   57.68  314 |   56.39  324 |   57.88  314 |   53.79  339  PATRIOT
+ 318  Mercyhurst              =  57.22    1   7   66.65( 290)    0   1  |    0   1  |   57.31  317 |   57.36  317 |   56.60  321 |   52.60  342  NEC
+ 319  Valparaiso              =  56.90    1   7   71.23( 196)    0   1  |    0   1  |   56.91  319 |   56.98  320 |   56.69  320 |   51.88  347  MVC
+ 320  Boston University       =  56.58    1   7   61.80( 345)    0   0  |    0   0  |   56.46  320 |   56.61  321 |   57.05  318 |   54.32  334  PATRIOT
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 321  American University     =  56.58    0   7   69.52( 233)    0   0  |    0   0  |   56.53  320 |   56.68  321 |   56.59  322 |   52.12  346  PATRIOT
- 322  Texas A&M-Corpus Christ =  56.48    2   3   75.20( 109)    0   1  |    0   1  |   56.22  324 |   57.17  319 |   56.32  323 |   57.26  315  SOUTHLAND
- 323  Maryland Eastern Shore  =  56.39    0  10   84.43(  15)    0   0  |    0   4  |   56.25  323 |   56.40  324 |   56.96  319 |   58.53  308  MEAC
- 324  Manhattan               =  56.33    2   6   63.17( 339)    0   0  |    0   0  |   56.16  325 |   57.19  318 |   55.48  329 |   57.58  312  METRO
- 325  Coppin State            =  56.17    1   8   78.40(  62)    0   2  |    0   3  |   56.27  322 |   56.19  325 |   55.67  326 |   58.49  309  MEAC
- 326  Rider                   =  55.84    2   5   64.12( 325)    0   0  |    0   0  |   55.89  326 |   55.92  326 |   55.50  328 |   55.56  328  METRO
- 327  Alabama State           =  55.44    0   5   74.58( 128)    0   0  |    0   1  |   55.34  328 |   55.42  328 |   55.96  324 |   55.86  324  SWAC
- 328  Queens University       =  55.29    2   5   66.34( 298)    0   1  |    0   2  |   55.34  327 |   55.33  330 |   55.03  330 |   55.93  323  ATLANTIC SUN
- 329  SE Louisiana            =  55.25    2   5   89.89(   7)    0   3  |    0   3  |   55.07  330 |   55.41  329 |   55.73  325 |   57.33  314  SOUTHLAND
- 330  Evansville              =  55.09    1   8   68.92( 246)    0   1  |    0   1  |   54.79  331 |   55.56  327 |   55.52  327 |   57.33  313  MVC
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 321  Texas A&M-Corpus Christ =  56.51    2   3   75.30( 104)    0   1  |    0   1  |   56.26  323 |   57.20  318 |   56.32  323 |   57.26  314  SOUTHLAND
+ 322  Maryland Eastern Shore  =  56.41    0  10   84.44(  14)    0   0  |    0   4  |   56.27  322 |   56.42  323 |   57.02  319 |   58.62  306  MEAC
+ 323  American University     =  56.37    0   7   69.14( 239)    0   0  |    0   0  |   56.32  321 |   56.47  322 |   56.38  322 |   52.11  346  PATRIOT
+ 324  Manhattan               =  56.30    2   6   63.11( 340)    0   0  |    0   0  |   56.12  325 |   57.15  319 |   55.48  327 |   57.58  312  METRO
+ 325  Coppin State            =  56.11    1   8   78.20(  64)    0   2  |    0   3  |   56.21  324 |   56.12  325 |   55.66  326 |   58.52  307  MEAC
+ 326  Rider                   =  55.62    2   5   63.63( 333)    0   0  |    0   0  |   55.67  326 |   55.70  326 |   55.31  329 |   55.54  328  METRO
+ 327  Alabama State           =  55.45    0   5   74.59( 123)    0   0  |    0   1  |   55.34  328 |   55.42  328 |   55.98  324 |   55.87  324  SWAC
+ 328  Queens University       =  55.30    2   5   66.35( 298)    0   1  |    0   2  |   55.34  327 |   55.34  330 |   55.04  331 |   55.94  323  ATLANTIC SUN
+ 329  SE Louisiana            =  55.23    2   5   89.78(   6)    0   3  |    0   3  |   55.05  330 |   55.39  329 |   55.70  325 |   57.32  313  SOUTHLAND
+ 330  Evansville              =  55.00    1   8   68.75( 248)    0   1  |    0   1  |   54.70  331 |   55.44  327 |   55.47  328 |   57.12  315  MVC
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 331  Tennessee State         =  54.96    2   6   68.53( 254)    0   2  |    0   2  |   55.25  329 |   54.38  332 |   54.77  332 |   54.69  332  OVC
- 332  New Haven               =  54.69    2   6   65.42( 312)    0   1  |    0   1  |   54.70  332 |   54.79  331 |   54.48  333 |   53.02  340  NEC
- 333  Merrimack               =  53.73    0   8   71.34( 192)    0   0  |    0   1  |   53.51  333 |   53.57  333 |   54.98  331 |   56.22  319  METRO
- 334  Houston Christian       =  53.41    0   7   78.93(  58)    0   0  |    0   0  |   53.34  335 |   53.34  335 |   53.85  334 |   54.51  333  SOUTHLAND
- 335  Cal Poly                =  53.40    1   4   79.07(  57)    0   2  |    0   2  |   53.50  334 |   53.45  334 |   52.89  337 |   56.22  320  BIG WEST
- 336  Saint Peter's           =  53.05    1   7   76.54(  82)    0   0  |    0   1  |   52.99  336 |   53.29  336 |   52.82  338 |   52.95  341  METRO
- 337  Colgate                 =  52.76    2   4   60.76( 351)    0   0  |    0   0  |   52.51  339 |   52.93  337 |   53.51  335 |   56.20  321  PATRIOT
- 338  North Dakota            =  52.74    2   4   66.14( 301)    0   0  |    0   0  |   52.66  338 |   52.71  338 |   53.11  336 |   58.05  310  SUMMIT
- 339  Long Beach State        =  52.60    0   6   80.18(  50)    0   0  |    0   1  |   52.67  337 |   52.50  339 |   52.46  340 |   54.81  330  BIG WEST
- 340  Stonehill               =  52.03    1   7   72.77( 166)    0   1  |    0   1  |   52.09  340 |   51.53  341 |   52.65  339 |   55.68  327  NEC
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 331  Tennessee State         =  54.95    2   6   68.53( 252)    0   2  |    0   2  |   55.25  329 |   54.37  332 |   54.77  332 |   54.70  332  OVC
+ 332  New Haven               =  54.66    2   6   65.38( 315)    0   1  |    0   1  |   54.67  332 |   54.76  331 |   54.43  333 |   53.02  340  NEC
+ 333  Merrimack               =  53.72    0   8   71.30( 194)    0   0  |    0   1  |   53.48  334 |   53.54  333 |   55.04  330 |   56.21  320  METRO
+ 334  Houston Christian       =  53.44    0   7   78.98(  59)    0   0  |    0   0  |   53.37  335 |   53.37  335 |   53.90  334 |   54.51  333  SOUTHLAND
+ 335  Cal Poly                =  53.42    1   4   79.12(  57)    0   2  |    0   2  |   53.52  333 |   53.47  334 |   52.91  338 |   56.22  319  BIG WEST
+ 336  Saint Peter's           =  53.03    1   7   76.53(  83)    0   0  |    0   1  |   52.98  337 |   53.27  336 |   52.81  339 |   52.94  341  METRO
+ 337  Morgan State            =  53.02    0   9   88.40(   7)    0   3  |    0   4  |   53.02  336 |   52.70  338 |   53.64  335 |   51.27  349  MEAC
+ 338  North Dakota            =  52.71    2   4   66.09( 303)    0   0  |    0   0  |   52.64  339 |   52.68  339 |   53.09  337 |   58.03  310  SUMMIT
+ 339  Colgate                 =  52.71    2   4   60.66( 353)    0   0  |    0   0  |   52.45  340 |   52.88  337 |   53.49  336 |   56.20  321  PATRIOT
+ 340  Long Beach State        =  52.59    0   6   80.14(  52)    0   0  |    0   1  |   52.66  338 |   52.50  340 |   52.47  341 |   54.82  330  BIG WEST
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 341  UMass Lowell            =  52.00    4   4   54.40( 363)    0   0  |    0   0  |   51.74  341 |   52.37  340 |   52.41  341 |   54.75  331  AM. EAST
- 342  West Florida            =  51.45    1   7   66.84( 280)    0   0  |    0   0  |   51.44  343 |   51.44  342 |   51.53  344 |   52.20  345  ATLANTIC SUN
- 343  Le Moyne                =  51.32    2   6   69.93( 225)    0   1  |    0   2  |   51.48  342 |   50.39  348 |   52.36  342 |   52.51  344  NEC
- 344  Florida A&M             =  51.25    0   6   73.10( 160)    0   0  |    0   1  |   50.99  344 |   51.34  343 |   52.17  343 |   50.24  353  SWAC
- 345  Morgan State            =  50.92    0   8   88.89(   8)    0   3  |    0   4  |   50.90  346 |   50.83  345 |   51.15  345 |   51.32  349  MEAC
- 346  UNC Asheville           =  50.87    1   6   65.64( 308)    0   0  |    0   1  |   50.92  345 |   50.91  344 |   50.61  349 |   52.53  343  BIG SOUTH
- 347  Gardner-Webb            =  50.66    0   8   63.98( 327)    0   1  |    0   1  |   50.61  347 |   50.67  346 |   50.87  347 |   48.29  357  BIG SOUTH
- 348  Alcorn State            =  50.58    0   5   83.27(  21)    0   1  |    0   2  |   50.50  348 |   50.51  347 |   51.07  346 |   55.83  325  SWAC
- 349  North Carolina Central  =  49.23    0   9   73.87( 141)    0   1  |    0   2  |   49.04  350 |   49.24  350 |   50.06  350 |   50.72  351  MEAC
- 350  Mount St. Mary's        =  49.11    1   7   72.27( 174)    0   1  |    0   2  |   48.84  351 |   48.82  351 |   50.82  348 |   57.97  311  METRO
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 341  Stonehill               =  52.04    1   7   72.79( 163)    0   1  |    0   1  |   52.11  341 |   51.54  342 |   52.67  340 |   55.65  327  NEC
+ 342  UMass Lowell            =  51.98    4   4   54.38( 363)    0   0  |    0   0  |   51.72  342 |   52.35  341 |   52.41  342 |   54.75  331  AM. EAST
+ 343  West Florida            =  51.45    1   7   66.84( 282)    0   0  |    0   0  |   51.43  344 |   51.43  343 |   51.54  345 |   52.21  345  ATLANTIC SUN
+ 344  Le Moyne                =  51.30    2   6   69.91( 224)    0   1  |    0   2  |   51.46  343 |   50.38  348 |   52.34  343 |   52.51  344  NEC
+ 345  Florida A&M             =  51.26    0   6   73.11( 158)    0   0  |    0   1  |   50.99  345 |   51.36  344 |   52.20  344 |   50.26  353  SWAC
+ 346  UNC Asheville           =  50.88    1   6   65.64( 309)    0   0  |    0   1  |   50.92  346 |   50.91  345 |   50.64  349 |   52.54  343  BIG SOUTH
+ 347  Gardner-Webb            =  50.67    0   8   63.99( 325)    0   1  |    0   1  |   50.61  347 |   50.67  346 |   50.90  348 |   48.29  357  BIG SOUTH
+ 348  Alcorn State            =  50.58    0   5   83.26(  21)    0   1  |    0   2  |   50.49  348 |   50.50  347 |   51.13  346 |   55.84  325  SWAC
+ 349  North Carolina Central  =  49.25    0   9   73.89( 139)    0   1  |    0   2  |   49.05  350 |   49.24  350 |   50.10  350 |   50.73  352  MEAC
+ 350  Mount St. Mary's        =  49.18    1   7   72.30( 172)    0   1  |    0   2  |   48.90  351 |   48.87  351 |   50.96  347 |   57.98  311  METRO
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 351  Central Connecticut     =  49.00    3   7   64.73( 320)    0   0  |    0   0  |   49.14  349 |   48.62  352 |   49.09  351 |   51.23  350  NEC
- 352  Delaware State          =  48.79    1   6   74.67( 126)    0   0  |    0   0  |   48.19  352 |   50.13  349 |   48.82  352 |   53.89  337  MEAC
- 353  Presbyterian            =  47.86    0   7   70.52( 213)    0   0  |    0   0  |   47.92  353 |   47.82  353 |   47.66  354 |   40.87  362  BIG SOUTH
- 354  Charleston Southern     =  47.15    1   9   67.59( 266)    0   0  |    0   0  |   46.94  354 |   47.58  354 |   47.24  355 |   50.71  352  BIG SOUTH
- 355  Texas Southern          =  47.00    0  10   84.45(  14)    0   2  |    0   2  |   46.62  355 |   47.39  355 |   47.86  353 |   51.54  348  SWAC
- 356  South Carolina State    =  45.96    2   6   60.46( 353)    0   0  |    0   0  |   46.19  356 |   45.29  356 |   46.22  356 |   48.39  356  MEAC
- 357  Chicago State           =  42.42    1   8   68.86( 247)    0   0  |    0   0  |   42.22  357 |   42.81  357 |   42.57  358 |   49.70  354  NEC
- 358  LSU New Orleans         =  41.56    0   8   76.46(  85)    0   0  |    0   1  |   40.85  359 |   42.58  358 |   42.66  357 |   46.33  358  SOUTHLAND
- 359  Bellarmine              =  41.16    0   6   76.99(  77)    0   1  |    0   1  |   41.19  358 |   41.08  360 |   41.19  361 |   39.95  363  ATLANTIC SUN
- 360  Niagara                 =  40.58    1   8   63.86( 328)    0   1  |    0   1  |   40.23  360 |   40.98  361 |   41.39  360 |   45.00  359  METRO
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 351  Central Connecticut     =  48.96    3   7   64.68( 320)    0   0  |    0   0  |   49.11  349 |   48.58  352 |   49.04  351 |   51.22  350  NEC
+ 352  Delaware State          =  48.76    1   6   74.65( 122)    0   0  |    0   0  |   48.17  352 |   50.11  349 |   48.83  352 |   53.89  336  MEAC
+ 353  Presbyterian            =  47.79    0   7   70.44( 212)    0   0  |    0   0  |   47.86  353 |   47.76  353 |   47.57  354 |   40.87  362  BIG SOUTH
+ 354  Charleston Southern     =  47.17    1   9   67.59( 266)    0   0  |    0   0  |   46.95  354 |   47.59  354 |   47.31  355 |   50.81  351  BIG SOUTH
+ 355  Texas Southern          =  47.01    0  10   84.46(  13)    0   2  |    0   2  |   46.62  355 |   47.42  355 |   47.87  353 |   51.58  348  SWAC
+ 356  South Carolina State    =  46.06    2   6   60.74( 352)    0   0  |    0   0  |   46.32  356 |   45.28  356 |   46.37  356 |   48.73  355  MEAC
+ 357  Chicago State           =  42.45    1   8   68.91( 243)    0   0  |    0   0  |   42.24  357 |   42.83  357 |   42.65  358 |   49.71  354  NEC
+ 358  LSU New Orleans         =  41.56    0   8   76.46(  85)    0   0  |    0   1  |   40.85  359 |   42.58  358 |   42.69  357 |   46.31  358  SOUTHLAND
+ 359  Bellarmine              =  41.17    0   6   77.01(  77)    0   1  |    0   1  |   41.19  358 |   41.08  359 |   41.20  362 |   39.95  363  ATLANTIC SUN
+ 360  Niagara                 =  40.55    1   8   63.80( 326)    0   1  |    0   1  |   40.19  361 |   40.93  361 |   41.36  360 |   45.00  359  METRO
 
 
-2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 03
+2026-27 Women's College Basketball (Sagarin method)    Div I games only    through games of 2026 December 04
                                 RATING    W   L  SCHEDL(RANK) VS top 25 | VS top 50 |  PREDICTOR   | GOLDEN_MEAN  |   RECENT     |  ELO_CHESS  
-                HOME ADVANTAGE=[  3.86]                                               [  3.85]       [  3.84]       [  3.94]       [  3.55]
- 361  Wagner                  =  40.34    0   6   67.15( 274)    0   0  |    0   1  |   39.61  361 |   41.11  359 |   42.01  359 |   48.53  355  NEC
- 362  Prairie View A&M        =  38.24    0   2   93.19(   3)    0   1  |    0   1  |   38.15  362 |   37.98  363 |   39.13  362 |   43.84  360  SWAC
- 363  Mississippi Valley Stat =  37.08    0   9   67.81( 264)    0   0  |    0   0  |   36.45  363 |   38.42  362 |   37.28  363 |   43.79  361  SWAC
+                HOME ADVANTAGE=[  3.85]                                               [  3.84]       [  3.83]       [  3.94]       [  3.56]
+ 361  Prairie View A&M        =  40.46    0   3   83.59(  19)    0   1  |    0   1  |   40.36  360 |   40.22  362 |   41.31  361 |   43.43  361  SWAC
+ 362  Wagner                  =  40.27    0   6   67.05( 278)    0   0  |    0   1  |   39.52  362 |   41.02  360 |   42.05  359 |   48.53  356  NEC
+ 363  Mississippi Valley Stat =  37.07    0   9   67.79( 263)    0   0  |    0   0  |   36.43  363 |   38.40  363 |   37.34  363 |   43.80  360  SWAC
 
 ________________________________________________________________________________________________________________________________________
 
@@ -588,35 +588,35 @@ CONFERENCE AVERAGES 2026-27 (simple average of the members' RATING)
 
       conference                average  teams   best team
    1  SEC                         97.32     16   LSU
-   2  BIG TEN                     95.77     18   Michigan
+   2  BIG TEN                     95.76     18   Michigan
    3  ACC                         89.76     18   Duke
-   4  BIG 12                      87.84     16   TCU
-   5  BIG EAST                    84.89     11   UConn
-   6  PAC-12                      75.34      9   Gonzaga
-   7  IVY                         74.71      8   Columbia
-   8  AMERICAN                    74.31     13   Rice
-   9  A10                         74.21     14   Rhode Island
-  10  WCC                         72.25     10   Portland
-  11  SUN BELT                    71.20     14   James Madison
-  12  BIG SKY                     70.17     11   Montana State
-  13  SUMMIT                      70.15      8   South Dakota State
-  14  MAC                         69.90     12   Miami (OH)
-  15  MVC                         69.89     11   Illinois State
-  16  MOUNTAIN WEST               69.74     10   UNLV
+   4  BIG 12                      87.93     16   TCU
+   5  BIG EAST                    84.90     11   UConn
+   6  PAC-12                      75.58      9   Gonzaga
+   7  IVY                         74.34      8   Columbia
+   8  AMERICAN                    74.23     13   Rice
+   9  A10                         74.20     14   Rhode Island
+  10  WCC                         72.23     10   Portland
+  11  SUN BELT                    71.30     14   James Madison
+  12  BIG SKY                     70.25     11   Montana State
+  13  SUMMIT                      70.20      8   South Dakota State
+  14  MAC                         69.89     12   Miami (OH)
+  15  MVC                         69.86     11   Illinois State
+  16  MOUNTAIN WEST               69.77     10   UNLV
   17  CUSA                        69.14     10   Missouri State
-  18  UAC                         68.43      9   Abilene Christian
-  19  CAA                         68.27     13   Monmouth
-  20  BIG WEST                    67.10     12   California Baptist
-  21  AM. EAST                    66.41      9   Binghamton
-  22  HORIZON                     66.41     12   Green Bay
-  23  SOCON                       64.69      9   East Tennessee State
-  24  PATRIOT                     64.43     10   Army
-  25  OVC                         62.63      9   Southern Indiana
-  26  ATLANTIC SUN                61.06      8   Florida Gulf Coast
-  27  SOUTHLAND                   60.15     12   East Texas A&M
-  28  METRO                       59.59     13   Fairfield
-  29  BIG SOUTH                   59.08      9   High Point
-  30  MEAC                        55.01      8   Howard
-  31  SWAC                        53.63     12   Southern
-  32  NEC                         52.98      9   Fairleigh Dickinson
+  18  UAC                         68.39      9   Abilene Christian
+  19  CAA                         68.14     13   Monmouth
+  20  BIG WEST                    67.13     12   California Baptist
+  21  HORIZON                     66.40     12   Green Bay
+  22  AM. EAST                    66.37      9   Binghamton
+  23  SOCON                       64.66      9   East Tennessee State
+  24  PATRIOT                     64.38     10   Army
+  25  OVC                         62.57      9   Southern Indiana
+  26  ATLANTIC SUN                60.86      8   Florida Gulf Coast
+  27  SOUTHLAND                   60.19     12   Stephen F. Austin
+  28  METRO                       59.52     13   Fairfield
+  29  BIG SOUTH                   59.07      9   High Point
+  30  MEAC                        55.25      8   Howard
+  31  SWAC                        53.79     12   Southern
+  32  NEC                         52.97      9   Fairleigh Dickinson
 ```
