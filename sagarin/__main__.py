@@ -8,6 +8,8 @@
   python -m sagarin markets  [--seasons 2026:2027] [--fetch]                    vs Kalshi, Polymarket and the line
   python -m sagarin lines    [--season ...]                                     download ESPN lines (about 5 min a season)
   python -m sagarin olre     [--season 2026] [--backtest]                       Brady West's NCAA tournament rating
+  python -m sagarin predict  HOME AWAY --out "PLAYER" [--out ...]               the same, without injured players
+  python -m sagarin injury   --backtest [--seasons 2025:2026]                   fit and test the injury adjustment
 
 Add --league womens to any command for women's basketball (Sagarin only rated the men; the method carries over).
 Seasons are named by the year they end (2027 = 2026-27); "2026-27" works too. Run from the repository root.
@@ -21,7 +23,7 @@ import math
 import sys
 import time
 
-from . import data, league, lines, markets, model, olre, page, published, vsmarket
+from . import data, injury, league, lines, markets, model, olre, page, published, vsmarket
 from .model import CENTER, Params, Phi
 
 LABEL = {"rating": "RATING", "predictor": "PREDICTOR", "golden_mean": "GOLDEN_MEAN", "recent": "RECENT",
@@ -134,6 +136,93 @@ def cmd_predict(a):
         m = rt.margin(h, w, a.neutral, k)
         print(f"  {LABEL[k]:<12} expected margin {m:+6.1f} for {sea.names[h]:<20} "
               f"win prob {model.win_prob(m, p.sigma):6.1%}")
+    if a.out:
+        lg = league.current.key
+        loss, rows = injury.live(lg, season, [h, w], a.out)
+        print(f"\nWithout {', '.join(r[1] for r in rows)} (WINVAL player ratings, scale {injury.K[lg]:g}, "
+              f"replacement {injury.REPL[lg]:+g} per 40):")
+        for t, name, net, share, played, d in rows:
+            print(f"  {name:<24} {sea.names[t]:<20} WINVAL {net:+5.1f}/40, on the floor {share:4.0%} when playing, "
+                  f"played {played:4.0%} of games: {-d:+5.1f} points")
+        for t in (h, w):
+            if loss.get(t):
+                print(f"  {sea.names[t]:<20} RATING {rt.rating[t] + CENTER:6.2f} -> {rt.rating[t] - loss[t] + CENTER:6.2f}")
+        m = rt.margin(h, w, a.neutral) - loss.get(h, 0.0) + loss.get(w, 0.0)
+        print(f"  {'RATING':<12} expected margin {m:+6.1f} for {sea.names[h]:<20} "
+              f"win prob {model.win_prob(m, p.sigma):6.1%}")
+
+
+def _walk_preds(season: int, p: Params, progress=None) -> dict:
+    """game id -> (Game, walk-forward RATING margin), cached in .cache/sagarin per played-game count."""
+    import json
+    import os
+    sea = data.load(season)
+    n = len(sea.played())
+    path = os.path.join(data.CACHE, league.cache_name(f"walk_{season}_{n}.json"))
+    byid = {g.id: g for g in sea.games}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return {k: (byid[k], v) for k, v in json.load(f).items() if k in byid}
+    rows = walk(season, p, (), progress)
+    out = {g.id: pr["rating"] for g, pr, _ in rows}
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f)
+    return {k: (byid[k], v) for k, v in out.items()}
+
+
+def cmd_injury(a):
+    lg = league.current.key
+    seasons = _range(a.seasons)
+    say = lambda m: print(m, file=sys.stderr, flush=True)
+    by = {}
+    for s in seasons:
+        say(f"{data.label(s)}: walk-forward team ratings")
+        preds = _walk_preds(s, params_for(s, "modern"), say if a.verbose else None)
+        by[s] = injury.cases(lg, s, preds, say)
+        say(f"  {len(by[s])} games with a regular missing")
+    allc = [c for s in seasons for c in by[s]]
+    print(f"Injury adjustment, {league.current.label} {data.label(seasons[0])}..{data.label(seasons[-1])}: games from "
+          f"Dec 1 in which a regular (played {injury.REGULAR_PLAYED:.0%}+ of games, {injury.REGULAR_SHARE:.0%}+ of the floor)"
+          f" did not appear in the play-by-play; RATING walk-forward")
+    print(f"\n{'season':<9}{'games':>6} {'no adj':>7} {'K=1':>7} {'minutes':>8} {'fit K':>7} {'REPL':>6} "
+          f"{'RMSE fit':>9} {'other season':>13}")
+    for s in seasons + ["all"]:
+        cs = allc if s == "all" else by[s]
+        if not cs:
+            continue
+        k, repl = injury.fit_scale(cs)
+        mo = injury.fit_minutes_only(cs)
+        oos = ""
+        others = [c for c in allc if s != "all" and c.season != s]
+        if others:
+            k2, r2 = injury.fit_scale(others)
+            oos = f"{injury.rmse(cs, k2, r2):13.2f}"
+        lab = data.label(s) if s != "all" else "all"
+        print(f"{lab:<9}{len(cs):6d} {injury.rmse(cs, 0, 0):7.2f} {injury.rmse(cs, 1, 0):7.2f} "
+              f"{injury.rmse(cs, 0, 0, mo):8.2f} {k:7.2f} {repl:+6.1f} {injury.rmse(cs, k, repl):9.2f} {oos}")
+    print("\nno adj: RATING alone. K=1: WINVAL as is. minutes: a flat cost per missing minute, ignoring who it is "
+          "(fitted). fit K/REPL: scale and replacement level fitted on those games. other season: K/REPL fitted on the "
+          "other season(s) only.")
+    # by size of the adjustment
+    k, repl = injury.fit_scale(allc)
+    print(f"\nBy size of the adjustment (K {k:.2f}, REPL {repl:+.1f}): mean residual of RATING vs mean adjustment")
+    bins = [(-99, -6), (-6, -3), (-3, -1), (-1, 1), (1, 3), (3, 6), (6, 99)]
+    for lo, hi in bins:
+        cs = [c for c in allc if lo <= k * (c.x - repl * c.s) < hi]
+        if cs:
+            res = sum(c.game.margin - c.pred for c in cs) / len(cs)
+            adj = sum(k * (c.x - repl * c.s) for c in cs) / len(cs)
+            print(f"  adjustment {lo:+4d}..{hi:+3d}: {len(cs):5d} games, adjustment {adj:+5.1f}, actual residual {res:+5.1f}")
+    if a.show:
+        big = sorted(allc, key=lambda c: -abs(c.x))[: a.show]
+        sea = {s: data.load(s) for s in seasons}
+        print(f"\nLargest adjustments:")
+        for c in big:
+            nm = sea[c.season].names
+            g = c.game
+            print(f"  {g.date} {nm[g.home]} {g.home_score}-{g.away_score} {nm[g.away]}: RATING {c.pred:+.1f}, "
+                  f"adjusted {c.pred + k * (c.x - repl * c.s):+.1f}, actual {g.margin:+d}; out: "
+                  + ", ".join(f"{pl} ({nm[t]}, {n:+.1f})" for t, pl, n, sh, pd in c.out))
 
 
 def walk(season: int, p: Params, comps, progress=None):
@@ -399,7 +488,16 @@ def main(argv=None):
     p.add_argument("--neutral", action="store_true")
     p.add_argument("--season")
     p.add_argument("--blend", default="modern", help=blend_help)
+    p.add_argument("--out", action="append", metavar="PLAYER",
+                   help="a player who won't play (repeat for more); adjusts RATING with WINVAL (docs/INJURY.md)")
     p.set_defaults(fn=cmd_predict)
+
+    ij = sub.add_parser("injury", parents=[common], help="fit and test the WINVAL injury adjustment")
+    ij.add_argument("--backtest", action="store_true", help="(the only mode)")
+    ij.add_argument("--seasons", default="2025:2026")
+    ij.add_argument("--show", type=int, default=0, help="list the N largest adjustments")
+    ij.add_argument("-v", "--verbose", action="store_true")
+    ij.set_defaults(fn=cmd_injury)
 
     b = sub.add_parser("backtest", parents=[common], help="walk-forward")
     b.add_argument("--seasons", default="2022:2026",

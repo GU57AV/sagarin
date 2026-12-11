@@ -121,6 +121,12 @@ independently from the same play-by-play. At a ridge of 1,000 ours matches their
 
 The 2025-26 leaders were Yaxel Lendeborg (Michigan) for the men and Sarah Strong (UConn) for the women.
 
+## Injury adjustment
+
+The college player ratings can adjust a team's Sagarin-style RATING when players are out:
+`python -m sagarin predict LSU Texas --league womens --out "Mikaylah Williams"`. Tested on games where regulars sat out:
+a missing player costs about a quarter of what their WINVAL rating says. See [INJURY.md](INJURY.md).
+
 ## Known gaps
 
 - **Not WINVAL's formula:** the weighting and noise handling are modern RAPM choices, tuned out of sample.
