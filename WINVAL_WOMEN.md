@@ -2,7 +2,7 @@
 
 Adjusted plus-minus in the spirit of WINVAL, the system Wayne Winston and Jeff Sagarin built for the Dallas Mavericks. **Not their system and not affiliated with them**; its formula was never published, and it only ever rated NBA players. [How it works and how well it predicts](docs/WINVAL.md) · Other tables: [NBA](WINVAL.md) · [Men's D-I](WINVAL_MEN.md) · [College team ratings](README.md)
 
-Through 2026-12-11. Regenerate with `python -m winval page --league womens --markdown > WINVAL_WOMEN.md`.
+Through 2026-12-12. Regenerate with `python -m winval page --league womens --markdown > WINVAL_WOMEN.md`.
 
 ```
 WINVAL-STYLE WOMEN'S COLLEGE BASKETBALL PLAYER RATINGS 2026-27 - an independent replica
@@ -12,4410 +12,4437 @@ WINVAL was the player-rating system Wayne Winston and Jeff Sagarin built for the
 is NOT their system or affiliated with them. Method and tests: docs/WINVAL.md
 WINVAL itself was NBA-only; this applies the same method to college lineups (NCAA play-by-play).
 
-Through games of 2026 December 11 Friday, 1727 games between Division I teams.
+Through games of 2026 December 12 Saturday, 1773 games between Division I teams.
 
 Every possession is explained by the ten players on the floor. A player's WINVAL is how many points per
 40 minutes his team is better with him on the floor than with an average player, after allowing for every
 teammate and opponent he shared the floor with and for home court. OFFENSE and DEFENSE split it into points
 added at each end (they sum to WINVAL). RAW is plain on-court plus-minus per 40, for comparison.
 
-Players with 81+ minutes (estimated from possessions). Ratings are pulled toward average by 1000 possessions' worth of
+Players with 82+ minutes (estimated from possessions). Ratings are pulled toward average by 1000 possessions' worth of
 evidence (ridge regression), so short-minute players sit near zero. Home court = +3.8 points
-per 40 minutes; pace = 71.6 possessions per team per game.
+per 40 minutes; pace = 71.5 possessions per team per game.
 
 ________________________________________________________________________________________________________________________
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-   1  Mikaylah Williams         =  +9.85      374  |   +5.82    2 |   +4.04    2 |  +53.17    3 |  LSU
-   2  JuJu Watkins              =  +9.39      317  |   +4.86   15 |   +4.53    1 |  +37.87   43 |  Southern California
-   3  Syla Swords               =  +8.98      350  |   +5.48    3 |   +3.51   14 |  +44.58   14 |  Michigan
-   4  Olivia Olson              =  +8.65      341  |   +5.10   10 |   +3.54   11 |  +44.68   13 |  Michigan
-   5  Jada Williams             =  +8.44      372  |   +4.90   14 |   +3.54   10 |  +50.50    4 |  LSU
-   6  Ajsa Sivka                =  +8.19      293  |   +4.69   16 |   +3.49   15 |  +43.09   21 |  Kentucky
-   7  Te'Yala Delfosse          =  +8.11      331  |   +5.36    5 |   +2.75   62 |  +43.58   19 |  Michigan
-   8  Zamareya Jones            =  +7.98      359  |   +4.91   13 |   +3.07   29 |  +35.76   58 |  Louisville
-   9  Grace Knox                =  +7.83      286  |   +4.03   37 |   +3.80    6 |  +56.10    1 |  LSU
-  10  Aubrey Galvan             =  +7.82      384  |   +5.31    7 |   +2.50   81 |  +34.17   72 |  Vanderbilt
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  11  Jayda Clark               =  +7.68      307  |   +4.43   28 |   +3.25   24 |  +38.99   39 |  Texas
-  12  Tessa Johnson             =  +7.48      338  |   +4.58   18 |   +2.91   43 |  +28.77  155 |  South Carolina
-  13  Madison Booker            =  +7.45      325  |   +4.56   19 |   +2.90   44 |  +37.70   45 |  Texas
-  14  Breya Cunningham          =  +7.39      247  |   +5.45    4 |   +1.94  213 |  +44.70   12 |  Texas
-  15  Kendall Dudley            =  +7.26      295  |   +4.61   17 |   +2.65   68 |  +43.71   18 |  Michigan
-  16  Dallas Loughridge         =  +7.19      304  |   +5.03   12 |   +2.16  138 |  +44.17   16 |  Michigan
-  17  ZaKiyah Johnson           =  +7.14      296  |   +3.95   41 |   +3.20   27 |  +54.17    2 |  LSU
-  18  Bryanna Preston           =  +7.11      266  |   +5.06   11 |   +2.05  180 |  +39.07   38 |  Texas
-  19  Jadyn Wooten              =  +7.06      380  |   +4.52   22 |   +2.54   78 |  +34.55   69 |  TCU
-  20  Berry Wallace             =  +7.01      270  |   +5.95    1 |   +1.06  600 |  +40.29   31 |  Illinois
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  21  Donovyn Hunter            =  +6.93      310  |   +3.59   60 |   +3.34   20 |  +30.80  115 |  UCLA
-  22  Jenica Lewis              =  +6.93      301  |   +5.32    6 |   +1.61  327 |  +31.06  114 |  Notre Dame
-  23  Saniyah Hall              =  +6.92      286  |   +4.05   35 |   +2.87   48 |  +35.70   60 |  Southern California
-  24  Hannah Hidalgo            =  +6.92      378  |   +4.56   20 |   +2.36  105 |  +28.86  152 |  Notre Dame
-  25  Tianna Thompson           =  +6.81      306  |   +4.47   25 |   +2.34  111 |  +39.44   36 |  Baylor
-  26  Jaloni Cambridge          =  +6.78      326  |   +4.42   29 |   +2.36  107 |  +26.45  207 |  Ohio St.
-  27  Jazzy Davidson            =  +6.74      310  |   +5.24    9 |   +1.49  375 |  +34.04   75 |  Southern California
-  28  Tajianna Roberts          =  +6.68      359  |   +4.50   23 |   +2.18  134 |  +31.54  109 |  Louisville
-  29  Laila Reynolds            =  +6.66      262  |   +3.08   99 |   +3.58    8 |  +49.79    6 |  LSU
-  30  Joyce Edwards             =  +6.63      284  |   +3.93   42 |   +2.69   65 |  +30.04  133 |  South Carolina
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  31  Monique Bobongie          =  +6.61      282  |   +3.30   80 |   +3.32   21 |  +36.24   57 |  Michigan St.
-  32  Clara Strack              =  +6.55      256  |   +3.32   74 |   +3.24   25 |  +43.15   20 |  Kentucky
-  33  Gal Raviv                 =  +6.55      358  |   +3.75   51 |   +2.80   54 |  +29.52  142 |  Miami (FL)
-  34  Sarah Strong              =  +6.54      358  |   +3.53   66 |   +3.01   33 |  +15.45  504 |  UConn
-  35  Yuting Deng               =  +6.54      292  |   +5.31    8 |   +1.23  501 |  +30.06  132 |  Oklahoma St.
-  36  Avery Howell              =  +6.50      295  |   +4.27   31 |   +2.23  128 |  +31.92  103 |  Washington
-  37  Imari Berry               =  +6.45      315  |   +4.53   21 |   +1.92  220 |  +35.01   65 |  Louisville
-  38  Sienna Betts              =  +6.28      266  |   +2.77  133 |   +3.51   13 |  +31.70  108 |  UCLA
-  39  Gabby Minus               =  +6.24      249  |   +3.35   72 |   +2.88   46 |  +38.16   41 |  Tennessee
-  40  Amiah Hargrove            =  +6.21      215  |   +2.35  203 |   +3.86    4 |  +41.12   29 |  Nebraska
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  41  Kaylene Smikle            =  +6.18      309  |   +3.75   52 |   +2.43   93 |  +32.56   96 |  Tennessee
-  42  Sahara Williams           =  +6.17      349  |   +3.30   78 |   +2.86   49 |  +28.79  154 |  Oklahoma
-  43  Agot Makeer               =  +6.12      280  |   +4.45   26 |   +1.67  310 |  +25.69  220 |  South Carolina
-  44  Kate Koval                =  +6.07      309  |   +4.03   36 |   +2.04  184 |  +36.60   55 |  Baylor
-  45  Trinity Turner            =  +6.06      354  |   +3.93   44 |   +2.13  150 |  +34.56   68 |  Baylor
-  46  Chloe Kitts               =  +6.04      239  |   +3.24   84 |   +2.80   52 |  +28.56  160 |  South Carolina
-  47  Mikayla Blakes            =  +6.04      402  |   +3.65   57 |   +2.38  100 |  +30.30  129 |  Vanderbilt
-  48  KK Arnold                 =  +6.03      307  |   +3.30   79 |   +2.73   64 |  +17.19  446 |  UConn
-  49  Kennedy Smith             =  +5.97      298  |   +3.95   40 |   +2.02  189 |  +31.94  102 |  Southern California
-  50  Ashlynn Shade             =  +5.85      322  |   +4.21   32 |   +1.64  321 |  +16.03  482 |  UConn
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  51  LeeLee Bell               =  +5.80      304  |   +2.45  182 |   +3.35   19 |  +29.69  138 |  Oklahoma
-  52  MiLaysia Fulwiley         =  +5.80      248  |   +2.36  200 |   +3.44   17 |  +49.90    5 |  LSU
-  53  Samyha Suffren            =  +5.78      285  |   +3.81   48 |   +1.96  205 |  +29.21  149 |  Virginia Tech
-  54  Addy Nyemchek             =  +5.77      327  |   +4.09   34 |   +1.68  306 |  +26.66  199 |  Indiana
-  55  Jovana Popovic            =  +5.70      355  |   +2.95  108 |   +2.75   61 |  +13.65  571 |  UConn
-  56  Mackenly Randolph         =  +5.66      229  |   +4.48   24 |   +1.18  530 |  +33.84   81 |  Louisville
-  57  Grace Grocholski          =  +5.66      333  |   +3.26   83 |   +2.41   96 |  +24.75  239 |  Minnesota
-  58  Emely Rodriguez           =  +5.65      269  |   +1.85  351 |   +3.80    5 |  +21.24  329 |  Syracuse
-  59  Diana Collins             =  +5.65      255  |   +2.58  155 |   +3.06   30 |  +39.56   35 |  Kentucky
-  60  Kylee Kitts               =  +5.61      263  |   +2.72  138 |   +2.89   45 |  +27.81  173 |  Ohio St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  61  Jade Tillman              =  +5.57      194  |   +3.52   67 |   +2.05  182 |  +33.56   83 |  Ole Miss
-  62  Asia Boone                =  +5.56      278  |   +3.32   73 |   +2.24  125 |  +38.12   42 |  Kentucky
-  63  Britt Prince              =  +5.54      280  |   +3.31   77 |   +2.24  126 |  +34.49   70 |  Nebraska
-  64  Jerzy Robinson            =  +5.53      221  |   +3.54   65 |   +1.99  196 |  +30.73  117 |  South Carolina
-  65  Chazadi Wright            =  +5.53      368  |   +3.29   81 |   +2.24  122 |  +22.18  303 |  Iowa
-  66  Kennedy Blair             =  +5.53      310  |   +3.23   86 |   +2.30  115 |  +32.11  101 |  Michigan St.
-  67  Destiny Jackson           =  +5.50      151  |   +3.62   58 |   +1.88  232 |  +49.70    7 |  Illinois
-  68  Gretchen Dolan            =  +5.48      219  |   +3.85   47 |   +1.62  324 |  +39.87   33 |  Illinois
-  69  Tara Daye                 =  +5.47      374  |   +3.77   50 |   +1.70  298 |  +24.20  254 |  Rutgers
-  70  Sayvia Sellers            =  +5.45      281  |   +4.01   38 |   +1.44  394 |  +30.31  127 |  Washington
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  71  Taylor Stremlow           =  +5.45      235  |   +3.58   61 |   +1.87  239 |  +27.42  184 |  Iowa
-  72  Milou van Vliet           =  +5.43      156  |   +2.85  120 |   +2.58   74 |  +29.25  148 |  Fairfield
-  73  Clara Bielefeld           =  +5.43      244  |   +2.12  269 |   +3.30   22 |  +37.30   48 |  TCU
-  74  Favour Nwaedozi           =  +5.41      262  |   +3.38   70 |   +2.03  187 |  +28.56  159 |  Mississippi St.
-  75  Jessica Dimaro            =  +5.37      260  |   +2.42  187 |   +2.96   36 |  +30.49  120 |  Virginia Tech
-  76  Talaysia Cooper           =  +5.35      251  |   +1.66  428 |   +3.69    7 |  +27.59  179 |  Ole Miss
-  77  Courtney Ogden            =  +5.29      220  |   +1.99  301 |   +3.30   23 |  +42.38   24 |  Michigan
-  78  Riley Nelson              =  +5.28      211  |   +1.90  331 |   +3.38   18 |  +24.20  255 |  Duke
-  79  Taliyah Henderson         =  +5.27      263  |   +2.21  240 |   +3.06   31 |  +27.05  191 |  Clemson
-  80  Liv McGill                =  +5.27      265  |   +3.19   90 |   +2.08  171 |  +30.32  126 |  Oklahoma St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  81  Kathy-Emma Otto           =  +5.26      200  |   +2.34  209 |   +2.92   40 |  +36.91   53 |  Michigan St.
-  82  Naomi White               =  +5.26      279  |   +3.41   69 |   +1.85  241 |  +29.36  147 |  Tennessee
-  83  Savannah Swords           =  +5.25      257  |   +3.32   76 |   +1.93  215 |  +36.27   56 |  Kentucky
-  84  Aaliyah Crump             =  +5.25      227  |   +2.40  192 |   +2.85   51 |  +23.23  276 |  Duke
-  85  Tilda Trygger             =  +5.25      237  |   +3.19   91 |   +2.06  177 |  +32.30   99 |  Washington
-  86  Madison St. Rose          =  +5.21      326  |   +4.42   30 |   +0.79  800 |  +27.86  172 |  Notre Dame
-  87  Tamar Singer              =  +5.17      399  |   +1.16  652 |   +4.01    3 |  +26.94  193 |  Butler
-  88  KK Bransford              =  +5.14      272  |   +2.34  210 |   +2.80   53 |  +27.96  170 |  UCLA
-  89  Leila Wells               =  +5.13      316  |   +2.39  196 |   +2.74   63 |  +26.69  198 |  Virginia Tech
-  90  Amarachi Kimpson          =  +5.12      328  |   +2.57  161 |   +2.56   76 |  +28.31  163 |  Miami (FL)
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  91  Gisella Maul              =  +5.10      283  |   +2.83  126 |   +2.26  119 |  +26.40  209 |  California
-  92  Alayna West               =  +5.09      300  |   +3.03  102 |   +2.05  179 |  +32.59   95 |  Alabama
-  93  Elif Istanbulluoglu       =  +5.08      238  |   +2.17  249 |   +2.91   42 |  +34.60   67 |  Louisville
-  94  Theryn Hallock            =  +5.08      276  |   +2.58  158 |   +2.50   80 |  +31.83  105 |  Michigan St.
-  95  Kate Sears                =  +5.07      271  |   +2.83  127 |   +2.24  123 |  +28.05  168 |  Virginia Tech
-  96  Jacy Abii                 =  +5.07      309  |   +2.85  121 |   +2.22  130 |  +28.00  169 |  Notre Dame
-  97  Sara Sambolic             =  +5.06      138  |   +2.59  152 |   +2.47   88 |  +44.56   15 |  Michigan St.
-  98  Jessie-May Hall           =  +5.06      279  |   +4.44   27 |   +0.62  939 |  +31.85  104 |  TCU
-  99  Libby Fandel              =  +5.05      357  |   +3.17   94 |   +1.88  233 |  +14.42  544 |  Kansas
- 100  McKenna Woliczko          =  +5.04      286  |   +4.14   33 |   +0.90  697 |  +25.06  233 |  Iowa
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 101  Uche Izoje                =  +5.03      321  |   +2.41  189 |   +2.62   71 |  +19.24  385 |  Syracuse
- 102  Kate Harpring             =  +5.02      348  |   +2.54  168 |   +2.48   85 |  +14.46  540 |  North Carolina
- 103  Addi Mack                 =  +5.01      315  |   +2.52  173 |   +2.49   83 |  +20.43  353 |  Maryland
- 104  Shaila Nde                =  +4.99      382  |   +2.61  149 |   +2.38  101 |  +19.87  366 |  Kansas St.
- 105  Rashunda Jones            =  +4.97      308  |   +2.87  117 |   +2.10  162 |  +28.40  161 |  Arizona St.
- 106  Zya Vann                  =  +4.95      227  |   +3.18   92 |   +1.76  270 |  +37.16   50 |  Texas
- 107  Clara Silva               =  +4.94      316  |   +2.68  140 |   +2.26  120 |  +31.79  106 |  TCU
- 108  Amari Whiting             =  +4.93      280  |   +1.73  399 |   +3.20   26 |  +24.21  252 |  Iowa
- 109  Timea Gardiner            =  +4.91      253  |   +2.94  112 |   +1.97  202 |  +29.47  144 |  UCLA
- 110  Jordyn Jackson            =  +4.88      199  |   +3.29   82 |   +1.59  332 |  +27.50  182 |  Maryland
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 111  Fadima Tall               =  +4.82      377  |   +3.51   68 |   +1.31  455 |  +11.87  643 |  Princeton
- 112  Ahnay Adams               =  +4.81      319  |   +2.51  175 |   +2.30  114 |  +27.54  181 |  Miami (FL)
- 113  Ava Heiden                =  +4.76      276  |   +1.72  403 |   +3.04   32 |  +24.37  251 |  Iowa
- 114  Laci Steele               =  +4.76      241  |   +1.32  577 |   +3.44   16 |  +24.62  243 |  Wisconsin
- 115  Zahirah Walton            =  +4.70      283  |   +2.34  208 |   +2.36  106 |  +19.47  376 |  West Virginia
- 116  Anovia Sheals             =  +4.70      420  |   +2.96  107 |   +1.73  290 |  +10.62  701 |  George Mason
- 117  Devin Coppinger           =  +4.68      279  |   +3.66   55 |   +1.02  628 |  +28.25  164 |  Washington
- 118  Brihanna Crittendon       =  +4.67      170  |   +1.16  650 |   +3.52   12 |  +39.61   34 |  Texas
- 119  Desiree Wooten            =  +4.66      396  |   +2.71  139 |   +1.95  209 |  +14.86  522 |  NC State
- 120  Solè Williams             =  +4.63      305  |   +3.13   97 |   +1.50  370 |  +20.09  361 |  Florida St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 121  Lety Vasconcelos          =  +4.62      136  |   +1.98  305 |   +2.64   69 |  +46.15   11 |  Illinois
- 122  Aaliyah Chavez            =  +4.58      283  |   +1.79  379 |   +2.79   55 |  +21.72  314 |  Oklahoma
- 123  Jada Eads                 =  +4.56      250  |   +2.08  277 |   +2.48   86 |  +27.58  180 |  Tennessee
- 124  Toby Fournier             =  +4.54      198  |   +2.39  199 |   +2.16  142 |  +22.39  296 |  Duke
- 125  Gia Cooke                 =  +4.52      319  |   +3.13   96 |   +1.39  418 |  +18.47  402 |  West Virginia
- 126  Jess-Mine Zodia           =  +4.51      184  |   +2.42  184 |   +2.09  165 |  +34.13   73 |  Miami (FL)
- 127  Lanie Grant               =  +4.51      324  |   +3.75   53 |   +0.76  812 |  +29.83  137 |  TCU
- 128  Jordan Lee                =  +4.48      313  |   +2.39  193 |   +2.08  167 |  +23.78  262 |  South Carolina
- 129  Aniya Trent               =  +4.48      269  |   +2.32  214 |   +2.16  139 |  +26.82  195 |  Virginia Tech
- 130  Brooklyn Stewart          =  +4.47      247  |   +2.49  178 |   +1.98  201 |  +30.30  128 |  Oklahoma
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 131  Brooklyn Meyer            =  +4.44      250  |   +3.99   39 |   +0.45 1109 |   +8.91  799 |  South Dakota St.
- 132  Daniela Abies             =  +4.44      301  |   +2.59  154 |   +1.85  242 |  +18.48  401 |  St. John's (NY)
- 133  Karlee White              =  +4.38      386  |   +3.32   75 |   +1.06  595 |   +8.31  827 |  Harvard
- 134  Sienna Harvey             =  +4.37      343  |   +2.13  261 |   +2.24  127 |  +19.61  372 |  Iowa St.
- 135  Lena Girardi              =  +4.37      292  |   +3.03  101 |   +1.33  446 |  +21.53  321 |  Utah
- 136  McKinna Brackens          =  +4.35      288  |   +3.20   87 |   +1.14  557 |  +27.77  174 |  Arizona St.
- 137  Aaliyah Moore             =  +4.33      209  |   +2.16  250 |   +2.16  137 |  +30.03  134 |  Tennessee
- 138  Lara Somfai               =  +4.32      293  |   +2.35  205 |   +1.97  203 |  +32.56   97 |  TCU
- 139  Blanca Quinonez           =  +4.29      259  |   +1.19  637 |   +3.11   28 |  +13.32  581 |  UConn
- 140  Mykelle Richards          =  +4.29      183  |   +1.34  558 |   +2.95   37 |  +37.04   51 |  Alabama
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 141  Maddi Stewart             =  +4.26      150  |   +1.32  573 |   +2.94   38 |  +41.52   28 |  Nebraska
- 142  Taissa Queiroz            =  +4.23      228  |   +1.67  424 |   +2.56   77 |  +20.18  358 |  North Carolina
- 143  Zakiya Stephenson         =  +4.23      316  |   +1.47  503 |   +2.76   57 |  +14.23  550 |  James Madison
- 144  Reese Beaty               =  +4.21      303  |   +2.52  174 |   +1.69  300 |  +23.28  273 |  Mississippi St.
- 145  Reese Ross                =  +4.20      305  |   +2.26  228 |   +1.94  214 |  +34.04   76 |  Baylor
- 146  Allison Weidner           =  +4.19      200  |   +2.07  282 |   +2.13  152 |  +35.36   61 |  Nebraska
- 147  Mia Woolfolk              =  +4.15      315  |   +2.09  275 |   +2.06  175 |  +29.38  145 |  Vanderbilt
- 148  Alicia Tournebize         =  +4.15      108  |   +1.65  435 |   +2.50   82 |  +42.21   25 |  South Carolina
- 149  Jada Richard              =  +4.14      278  |   +1.79  380 |   +2.35  109 |  +23.29  272 |  Ole Miss
- 150  Ashlyn Watkins            =  +4.14      213  |   +2.30  218 |   +1.84  248 |  +26.91  194 |  South Carolina
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 151  Brinley Cannon            =  +4.13      298  |   +2.42  185 |   +1.71  296 |  +20.52  351 |  BYU
- 152  Sara Okeke                =  +4.12      223  |   +3.90   45 |   +0.23 1311 |  +33.86   79 |  Southern California
- 153  Chloe Briggs              =  +4.11      319  |   +2.12  268 |   +1.99  199 |  +14.46  541 |  California Baptist
- 154  Lucia Yenes               =  +4.10      210  |   +2.86  118 |   +1.24  497 |  +19.29  382 |  San Francisco
- 155  Adriana Díaz              =  +4.10      172  |   +3.93   43 |   +0.17 1386 |  +28.82  153 |  Ohio St.
- 156  Skye Belker               =  +4.08      372  |   +1.50  492 |   +2.58   72 |  +11.33  664 |  Princeton
- 157  Ashley Sofilkanich        =  +4.08      184  |   +1.88  336 |   +2.20  132 |  +42.83   23 |  Michigan
- 158  Maddie Webber             =  +4.07      189  |   +2.92  113 |   +1.15  552 |  +37.04   52 |  Illinois
- 159  Camille Williams          =  +4.07      110  |   +3.09   98 |   +0.98  645 |  +48.49    8 |  TCU
- 160  Aaliyah Guyton            =  +4.06      210  |   +3.37   71 |   +0.69  869 |  +35.70   59 |  Illinois
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 161  Taylor Feldman            =  +4.06      158  |   +2.14  259 |   +1.91  222 |  +25.58  224 |  High Point
- 162  Kailey Woolston           =  +4.06      324  |   +2.00  300 |   +2.06  176 |  +19.56  374 |  BYU
- 163  Saniya Jackson            =  +4.04      338  |   +1.91  328 |   +2.14  147 |  +26.07  215 |  Butler
- 164  Rylie Theuerkauf          =  +4.04      268  |   +2.26  229 |   +1.78  264 |  +29.54  140 |  Tennessee
- 165  Meredith Venner           =  +4.04      171  |   +2.94  111 |   +1.10  578 |  +37.83   44 |  Pittsburgh
- 166  Naomi Jones               =  +4.03      243  |   +2.58  156 |   +1.44  392 |  +28.97  150 |  Alabama
- 167  Edina Strausz             =  +4.02      252  |   +1.93  315 |   +2.09  163 |  +24.54  244 |  Tulane
- 168  Laila Hull                =  +4.01      211  |   +2.05  286 |   +1.96  206 |  +20.18  359 |  North Carolina
- 169  Madison Greene            =  +4.01      248  |   +1.93  318 |   +2.08  170 |  +31.11  113 |  Vanderbilt
- 170  Judit Valero              =  +4.01      331  |   +1.05  714 |   +2.96   35 |  +27.25  185 |  Butler
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 171  Kennedy Simpson           =  +4.01      169  |   +2.16  251 |   +1.85  245 |  +34.05   74 |  Tulane
- 172  Meredith Mayes            =  +3.98      154  |   +2.39  197 |   +1.59  333 |  +24.73  241 |  Abilene Christian
- 173  Alana Obianozie           =  +3.98      256  |   +1.90  330 |   +2.07  172 |  +21.15  333 |  Louisiana Tech
- 174  Maya Makalusky            =  +3.98      254  |   +2.54  169 |   +1.44  395 |  +28.34  162 |  Indiana
- 175  Malia Samuels             =  +3.96      332  |   +2.13  264 |   +1.83  250 |  +23.40  268 |  Indiana
- 176  Taliah Scott              =  +3.96      357  |   +3.19   88 |   +0.77  811 |  +30.29  130 |  Baylor
- 177  Tori Oehrlein             =  +3.96      197  |   +3.54   64 |   +0.42 1142 |  +27.68  177 |  Minnesota
- 178  Ace Austin                =  +3.95      394  |   +2.66  141 |   +1.30  459 |  +25.62  222 |  Alabama
- 179  Alexia Weaver             =  +3.95      308  |   +1.96  311 |   +1.99  197 |  +17.66  431 |  Louisiana Tech
- 180  Taryn Barbot              =  +3.94      339  |   +2.72  137 |   +1.22  510 |  +27.16  187 |  Pittsburgh
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 181  Kiyomi McMiller           =  +3.93      283  |   +2.39  198 |   +1.54  350 |  +12.64  611 |  Florida
- 182  Tjasa Turnsek             =  +3.92      306  |   +1.88  338 |   +2.04  183 |  +19.99  364 |  Iowa St.
- 183  Chyra Evans               =  +3.92      257  |   +2.31  216 |   +1.62  326 |  +21.78  309 |  Utah
- 184  Julia Scott               =  +3.91      150  |   +2.05  285 |   +1.86  240 |  +33.19   88 |  Clemson
- 185  Lola Lampley              =  +3.91      187  |   +1.79  382 |   +2.12  155 |  +43.80   17 |  LSU
- 186  Qadence Samuels           =  +3.88      359  |   +3.02  103 |   +0.86  737 |  +13.48  575 |  NC State
- 187  Janeya Grant              =  +3.88      285  |   +1.35  553 |   +2.53   79 |  +18.44  404 |  St. John's (NY)
- 188  Tianna Chambers           =  +3.88      285  |   +2.13  267 |   +1.75  278 |  +29.53  141 |  Alabama
- 189  Delaney Thomas            =  +3.88      195  |   +1.78  383 |   +2.10  161 |  +21.54  320 |  Duke
- 190  Cearah Parchment          =  +3.86      166  |   +2.51  176 |   +1.35  434 |  +38.30   40 |  Illinois
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 191  Me'Arah O'Neal            =  +3.83      242  |   +1.43  519 |   +2.40   98 |  +37.25   49 |  Kentucky
- 192  Nene Ndiaye               =  +3.82      333  |   +2.85  124 |   +0.97  652 |  +23.19  279 |  Oklahoma St.
- 193  Isimenme Ozzy-Momodu      =  +3.81      196  |   +2.55  167 |   +1.26  477 |  +29.38  146 |  Oklahoma
- 194  Jordan Marshall           =  +3.81      284  |   +1.23  618 |   +2.58   73 |  +19.16  387 |  Louisiana Tech
- 195  Khamil Pierre             =  +3.80      367  |   +2.80  129 |   +1.00  633 |  +13.85  561 |  NC State
- 196  Natalie Potts             =  +3.79      205  |   +2.35  206 |   +1.45  391 |  +34.02   77 |  Nebraska
- 197  Jana Sallman              =  +3.79      217  |   +1.86  343 |   +1.93  218 |  +14.87  521 |  Grand Canyon
- 198  Ashlyn Koupal             =  +3.79      205  |   +2.56  165 |   +1.23  499 |  +33.32   87 |  Nebraska
- 199  Mackenzie Nelson          =  +3.79      334  |   +0.23 1311 |   +3.56    9 |  +20.71  342 |  Clemson
- 200  Audi Crooks               =  +3.78      296  |   +2.62  146 |   +1.16  542 |  +24.47  247 |  Oklahoma St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 201  Taryn Sides               =  +3.77      425  |   +1.01  742 |   +2.77   56 |  +17.13  449 |  Kansas St.
- 202  Giselle Janowski          =  +3.77      196  |   +1.53  470 |   +2.24  124 |  +22.87  287 |  Wisconsin
- 203  Vernell Atamah            =  +3.77      193  |   +2.00  299 |   +1.77  269 |  +37.67   46 |  Vanderbilt
- 204  Madison Francis           =  +3.75      281  |   +2.78  132 |   +0.97  657 |  +22.87  286 |  Mississippi St.
- 205  Avary Cain                =  +3.72      308  |   +3.08  100 |   +0.64  914 |  +18.02  419 |  Oregon
- 206  Alex-Anne Bessette        =  +3.72      218  |   +2.86  119 |   +0.86  735 |  +22.37  299 |  Iowa St.
- 207  Ryann Bennett             =  +3.72      186  |   +2.99  106 |   +0.73  842 |  +31.22  111 |  Southern California
- 208  Autumn Fleary             =  +3.70      210  |   +1.89  334 |   +1.81  256 |  +19.46  377 |  Duke
- 209  Melissa Guillet           =  +3.69      221  |   +2.95  110 |   +0.75  830 |  +24.47  248 |  Mississippi St.
- 210  Kymora Johnson            =  +3.69      386  |   +3.56   62 |   +0.13 1427 |  +11.62  652 |  Virginia
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 211  Lizzy Spaight             =  +3.69      133  |   +1.93  314 |   +1.76  273 |  +39.96   32 |  Texas
- 212  Natalie Kussow            =  +3.69      319  |   +2.89  116 |   +0.80  793 |  +21.82  308 |  Minnesota
- 213  Sophia Vital              =  +3.68      337  |   +2.14  260 |   +1.54  352 |  +11.81  644 |  Rhode Island
- 214  Ava Watson                =  +3.67      290  |   +1.51  490 |   +2.16  140 |  +19.69  371 |  Ohio St.
- 215  Olivia Hutcherson         =  +3.66      336  |   +1.34  560 |   +2.32  112 |   +9.83  743 |  Princeton
- 216  Bella Hines               =  +3.66      236  |   +2.18  246 |   +1.48  381 |  +33.07   89 |  TCU
- 217  Kennedy Fauntleroy        =  +3.65      290  |   +2.79  130 |   +0.86  736 |  +25.28  229 |  Tennessee
- 218  Ari Long                  =  +3.64      368  |   +2.57  159 |   +1.08  586 |  +15.75  492 |  Oregon
- 219  Mara Braun                =  +3.64      326  |   +2.56  163 |   +1.08  583 |  +21.33  325 |  Minnesota
- 220  Kennedy Sanders           =  +3.63      236  |   +1.79  381 |   +1.85  246 |  +18.79  394 |  Colorado
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 221  Mary Moses Amaniyo        =  +3.62      225  |   +1.17  646 |   +2.45   89 |  +13.83  562 |  UTEP
- 222  Achol Akot                =  +3.62      269  |   +2.02  292 |   +1.59  331 |  +14.72  529 |  North Carolina
- 223  Jordan Speiser            =  +3.61      316  |   +2.21  241 |   +1.39  415 |  +23.44  267 |  Oklahoma
- 224  Marta Llompart            =  +3.60      370  |   +2.29  222 |   +1.31  454 |  +18.05  417 |  Houston
- 225  Nikki Kerstein            =  +3.59      173  |   +1.52  475 |   +2.07  173 |  +27.90  171 |  Wisconsin
- 226  Diawna Carter-Hartley     =  +3.58      233  |   +2.60  151 |   +0.99  643 |  +14.39  547 |  Xavier
- 227  Bri McDaniel              =  +3.58      236  |   +1.90  333 |   +1.68  304 |  +14.89  519 |  Maryland
- 228  Ruby Whitehorn            =  +3.58      281  |   +1.80  374 |   +1.78  265 |  +26.63  201 |  Arizona St.
- 229  Divine Tumba              =  +3.57      174  |   +2.08  279 |   +1.50  371 |  +23.15  280 |  West Virginia
- 230  Rainey Welson             =  +3.57      229  |   +1.31  579 |   +2.26  118 |  +20.12  360 |  Maryland
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 231  Filipa Barros             =  +3.56      309  |   +2.31  215 |   +1.24  493 |  +18.29  410 |  Utah
- 232  Nevaeh Jackson            =  +3.56      373  |   +1.52  479 |   +2.04  185 |  +25.18  230 |  Butler
- 233  Leah Macy                 =  +3.56      350  |   +2.00  298 |   +1.56  344 |  +23.34  270 |  Notre Dame
- 234  Kenzie Hare               =  +3.55      357  |   +2.29  220 |   +1.26  473 |  +22.04  305 |  Indiana
- 235  Shawnee Nordstrom         =  +3.55      281  |   +2.36  201 |   +1.19  517 |  +12.74  607 |  LMU (CA)
- 236  Olivia Vukosa             =  +3.55      168  |   +0.79  880 |   +2.76   58 |  +16.77  459 |  UConn
- 237  Trista Fayta              =  +3.54      316  |   +2.33  213 |   +1.21  513 |  +18.36  408 |  Illinois St.
- 238  Anna Minaeva              =  +3.53      199  |   +2.01  295 |   +1.52  362 |  +42.03   26 |  LSU
- 239  Kylie Torrence            =  +3.53      243  |   +1.32  575 |   +2.21  131 |  +30.41  124 |  Alabama
- 240  Claire O'Connor           =  +3.53      176  |   +1.96  310 |   +1.57  340 |  +22.72  293 |  Colorado
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 241  Emilee Fox                =  +3.52      245  |   +3.70   54 |   -0.17 1764 |   +7.70  864 |  South Dakota St.
- 242  Kennedy Cambridge         =  +3.51      314  |   +0.51 1096 |   +3.00   34 |  +19.29  381 |  Ohio St.
- 243  Laia Conesa               =  +3.49      262  |   +2.64  145 |   +0.85  741 |  +20.04  363 |  Utah
- 244  Mia Pauldo                =  +3.48      445  |   +2.90  115 |   +0.58  982 |  +18.40  406 |  Rutgers
- 245  Ja'Mia Harris             =  +3.48      276  |   +1.19  635 |   +2.29  116 |  +14.63  536 |  Auburn
- 246  Nunu Agara                =  +3.47      284  |   +1.30  585 |   +2.17  135 |  +16.59  462 |  Maryland
- 247  Claire Johnson            =  +3.47      250  |   +1.91  327 |   +1.56  346 |  +14.71  530 |  Murray St.
- 248  Hilke Feldrappe           =  +3.45      325  |   +0.69  953 |   +2.75   60 |   +9.24  780 |  Columbia
- 249  Jade Weathersby           =  +3.44      205  |   +2.05  284 |   +1.38  422 |  +13.35  580 |  Florida
- 250  Carys Baker               =  +3.44      265  |   +1.87  341 |   +1.56  342 |  +30.44  122 |  Louisville
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 251  Erin Woodson              =  +3.43      214  |   +2.58  157 |   +0.85  744 |  +17.54  433 |  Abilene Christian
- 252  Addison Baxter            =  +3.42      246  |   +0.98  754 |   +2.44   91 |  +19.17  386 |  Miami (OH)
- 253  Kennedy Klick             =  +3.41      160  |   +2.53  171 |   +0.89  710 |  +28.05  167 |  Minnesota
- 254  Anaya Hardy               =  +3.41      281  |   +1.39  528 |   +2.02  191 |  +24.76  238 |  Notre Dame
- 255  Amori Jarrett             =  +3.41      215  |   +1.65  433 |   +1.76  274 |  +15.49  503 |  Rhode Island
- 256  Sofia Ceppellotti         =  +3.38      318  |   +2.07  280 |   +1.31  456 |  +23.37  269 |  Texas St.
- 257  Rusne Augustinaite        =  +3.38      236  |   +1.36  546 |   +2.02  190 |  +23.68  264 |  Clemson
- 258  Meeyah Green              =  +3.37      151  |   +1.86  345 |   +1.51  364 |  +30.02  135 |  Clemson
- 259  Macie Phifer              =  +3.36      222  |   +1.24  613 |   +2.12  154 |  +21.57  319 |  Mississippi St.
- 260  Ehis Etute                =  +3.34      349  |   +3.66   56 |   -0.32 1926 |  +15.99  485 |  Oregon
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 261  Kalysta Martin            =  +3.34      169  |   +1.65  434 |   +1.69  302 |  +14.26  549 |  North Texas
- 262  Jessica Peterson          =  +3.33      281  |   +0.92  778 |   +2.41   95 |  +14.22  551 |  Auburn
- 263  Kennadi Williams          =  +3.33      198  |   +0.84  838 |   +2.49   84 |  +32.21  100 |  Nebraska
- 264  Lulu Twidale              =  +3.32      330  |   +2.10  273 |   +1.22  507 |  +20.62  347 |  California
- 265  Kennedie Shuler           =  +3.32      295  |   +2.42  186 |   +0.90  698 |   +7.91  851 |  Oregon St.
- 266  Danyella Mporokoso        =  +3.32      281  |   +3.55   63 |   -0.23 1827 |  +18.92  393 |  Illinois St.
- 267  Elodie Lutbert            =  +3.32      307  |   +2.34  207 |   +0.98  650 |  +19.14  389 |  Houston
- 268  Tzoana Tampakou           =  +3.32      218  |   +1.32  576 |   +2.00  195 |  +21.71  315 |  Kansas St.
- 269  Oluchi Okananwa           =  +3.32      286  |   +2.84  125 |   +0.47 1083 |  +15.70  493 |  Maryland
- 270  Gina Garcia               =  +3.31      375  |   +2.34  211 |   +0.97  653 |  +17.11  450 |  Kansas St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 271  Tatum Greene              =  +3.31      256  |   +1.44  514 |   +1.87  237 |  +20.61  348 |  Florida St.
- 272  Savannah Catalon          =  +3.31      409  |   +1.17  643 |   +2.14  146 |   +3.69 1166 |  Seton Hall
- 273  Ambrosia Cole             =  +3.31      328  |   +0.94  771 |   +2.37  103 |  +15.98  486 |  Texas Tech
- 274  Keanna Salave'a           =  +3.30      194  |   +1.17  644 |   +2.13  149 |  +20.57  350 |  Idaho
- 275  Trinity Jones             =  +3.29      253  |   +1.38  535 |   +1.92  219 |  +16.48  465 |  Maryland
- 276  Madison Morson            =  +3.29      210  |   +1.30  584 |   +1.99  198 |  +26.59  203 |  Arizona St.
- 277  Lainie Douglas            =  +3.28      245  |   +1.69  415 |   +1.58  335 |  +12.13  631 |  Missouri St.
- 278  Nuria Jurjo               =  +3.28      214  |   +1.36  547 |   +1.91  221 |  +21.95  306 |  Miami (OH)
- 279  Ellie Muller              =  +3.28      215  |   +3.17   95 |   +0.11 1456 |  +17.10  451 |  Missouri
- 280  Ruby Perkins              =  +3.27      317  |   +1.10  677 |   +2.17  136 |  +21.03  336 |  California
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 281  Elsa Lemmilä              =  +3.27      253  |   +0.41 1163 |   +2.86   50 |  +20.44  352 |  Ohio St.
- 282  Nya Smith                 =  +3.26      335  |   +1.78  384 |   +1.48  384 |  +16.16  477 |  Georgia
- 283  Brooke Quarles-Daniels    =  +3.25       86  |   +1.37  539 |   +1.88  236 |  +40.42   30 |  South Carolina
- 284  Ella Uriarte              =  +3.25      249  |   +1.70  411 |   +1.55  349 |  +17.52  435 |  Idaho
- 285  Fatou Diakite             =  +3.24      273  |   +2.59  153 |   +0.65  908 |  +15.00  514 |  South Fla.
- 286  Gianna Corbitt            =  +3.24      234  |   +1.51  489 |   +1.73  291 |  +26.57  205 |  Miami (FL)
- 287  Jacy Weisbrod             =  +3.22      118  |   +1.29  588 |   +1.93  217 |  +32.62   94 |  Butler
- 288  Jordin Blackmon           =  +3.22      261  |   +1.58  449 |   +1.65  318 |  +20.68  344 |  Rice
- 289  Meghan Andersen           =  +3.21      289  |   +1.68  423 |   +1.53  355 |  +10.52  707 |  Fairfield
- 290  Katie Collins             =  +3.21      311  |   +2.64  144 |   +0.57  996 |  +10.28  715 |  Penn
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 291  Ny'Ceara Pryor            =  +3.20      348  |   +1.81  368 |   +1.39  419 |  +14.98  516 |  St. John's (NY)
- 292  Ayanna-Sarai Darrington   =  +3.19      165  |   +1.93  316 |   +1.26  475 |  +30.20  131 |  Arizona St.
- 293  Mecailin Marshall         =  +3.18      219  |   +1.40  526 |   +1.79  263 |  +18.10  415 |  Colorado
- 294  Lola Donez                =  +3.17      246  |   +0.72  927 |   +2.45   90 |  +15.94  487 |  Fresno St.
- 295  Hope Hassmann             =  +3.17      246  |   +2.22  239 |   +0.95  665 |  +17.41  438 |  Idaho
- 296  Keziah Lofton             =  +3.16       99  |   +1.04  722 |   +2.11  158 |  +46.54   10 |  Oklahoma
- 297  Rachel Thatcher           =  +3.16      315  |   +2.19  243 |   +0.96  659 |  +10.52  706 |  Penn
- 298  Fliss Henderson           =  +3.15      295  |   +1.55  456 |   +1.60  329 |   +7.61  871 |  Columbia
- 299  Macie Arzner              =  +3.15      174  |   +1.68  421 |   +1.47  386 |  +30.67  119 |  Pittsburgh
- 300  Olivia Jones              =  +3.14      378  |   +2.39  194 |   +0.75  833 |   +6.99  918 |  Harvard
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 301  Shania James              =  +3.13      326  |   +1.00  745 |   +2.13  148 |  +10.91  686 |  SMU
- 302  Adaline Sheplee           =  +3.13      286  |   +2.45  181 |   +0.68  887 |  +16.97  456 |  Wisconsin
- 303  Kelsey Joens              =  +3.11      310  |   +1.55  461 |   +1.57  341 |   +4.64 1092 |  Villanova
- 304  Logan Nissley             =  +3.11      144  |   +2.23  236 |   +0.88  716 |  +31.73  107 |  Nebraska
- 305  Cali Smallwood            =  +3.11      165  |   +2.65  142 |   +0.46 1100 |  +27.22  186 |  Mississippi St.
- 306  Jasmine Brown-Hagger      =  +3.11      193  |   +2.29  219 |   +0.82  772 |  +34.46   71 |  Illinois
- 307  Hannah Chicken            =  +3.10      273  |   +1.21  625 |   +1.89  226 |  +18.46  403 |  Illinois St.
- 308  Saniyah Craig             =  +3.09      293  |   +1.85  347 |   +1.24  495 |  +11.12  676 |  Temple
- 309  Pania Davis               =  +3.08      117  |   +2.27  227 |   +0.81  776 |  +36.64   54 |  Southern California
- 310  Fatmata Janneh            =  +3.07      244  |   +2.17  248 |   +0.91  695 |  +26.28  213 |  Tennessee
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 311  Marya Boiko               =  +3.07      111  |   +1.20  629 |   +1.88  235 |  +33.94   78 |  Maryland
- 312  Erica Gribble             =  +3.07       92  |   +2.22  238 |   +0.85  743 |  +33.39   85 |  Virginia
- 313  Shannon Dowell            =  +3.07      281  |   +1.88  339 |   +1.19  521 |  +20.37  355 |  California
- 314  Jana El Alfy              =  +3.06      129  |   +1.30  581 |   +1.75  277 |  +21.18  332 |  UConn
- 315  Milan Brown               =  +3.04      320  |   +0.11 1420 |   +2.93   39 |  +15.11  512 |  Georgia
- 316  Ciara Byars               =  +3.04       89  |   +1.80  371 |   +1.24  496 |  +47.10    9 |  Michigan
- 317  Taylor Barbot             =  +3.02      297  |   +2.30  217 |   +0.73  845 |  +26.66  200 |  Pittsburgh
- 318  Albina Syla               =  +3.02      212  |   +1.75  395 |   +1.28  470 |  +25.61  223 |  California
- 319  Mya Babbitt               =  +3.02      259  |   +2.27  226 |   +0.75  824 |  +19.84  368 |  Iowa St.
- 320  Ariyana Cradle            =  +3.02      198  |   +1.29  586 |   +1.72  293 |  +28.57  157 |  Louisville
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 321  Anya McKenzie             =  +3.01      159  |   +1.82  364 |   +1.19  525 |  +19.39  379 |  New Hampshire
- 322  Cassie Gallagher          =  +3.01      288  |   +2.25  231 |   +0.76  818 |   +5.45 1022 |  Marshall
- 323  Arisa Ihara               =  +3.00      298  |   +2.34  212 |   +0.66  903 |  +16.52  464 |  Richmond
- 324  Isi Etute                 =  +2.98      200  |   +1.79  376 |   +1.19  523 |  +30.72  118 |  Texas
- 325  Nevaeh Thomas             =  +2.98      319  |   +2.08  278 |   +0.90  700 |  +16.67  461 |  Illinois St.
- 326  Clare Coyle               =  +2.97      328  |   +1.23  619 |   +1.74  283 |  +13.14  588 |  Furman
- 327  Anete Adler               =  +2.95      106  |   +1.92  324 |   +1.03  619 |  +27.08  190 |  Colorado
- 328  Lili Krasovec             =  +2.95      284  |   +0.80  869 |   +2.15  143 |  +25.68  221 |  Butler
- 329  Lay Fantroy               =  +2.95      270  |   +1.16  655 |   +1.79  261 |  +23.23  277 |  Texas St.
- 330  Josephine Fontana         =  +2.94      264  |   +1.82  359 |   +1.12  566 |  +18.08  416 |  Richmond
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 331  Stailee Heard             =  +2.94      340  |   +2.39  195 |   +0.55 1008 |  +21.19  331 |  Oklahoma St.
- 332  Samantha Voll             =  +2.94      195  |   +1.45  509 |   +1.49  378 |  +10.40  711 |  St. Thomas (MN)
- 333  Addison Deal              =  +2.93      295  |   +3.19   89 |   -0.27 1869 |  +17.37  440 |  Wisconsin
- 334  Zennia Thomas             =  +2.92      243  |   +2.24  233 |   +0.68  880 |  +23.24  275 |  Rutgers
- 335  Ky'She Lunan              =  +2.91      298  |   +0.97  756 |   +1.93  216 |  +15.24  508 |  NC State
- 336  Aiyana Mitchell           =  +2.90      223  |   +1.51  487 |   +1.39  416 |  +28.16  166 |  Vanderbilt
- 337  Shay Bollin               =  +2.90      200  |   +1.64  438 |   +1.26  479 |  +21.11  334 |  Wisconsin
- 338  Zoe Borter                =  +2.89      246  |   +1.20  627 |   +1.69  299 |  +14.03  555 |  UC Santa Barbara
- 339  Milena Lund               =  +2.89      151  |   +1.84  354 |   +1.05  607 |  +19.15  388 |  UMass Lowell
- 340  Amber Tretter             =  +2.89      196  |   +0.91  796 |   +1.99  200 |  +22.29  300 |  Miami (OH)
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 341  Katie Fiso                =  +2.89      407  |   +3.88   46 |   -0.99 2535 |  +13.61  572 |  Oregon
- 342  Kaylah Turner             =  +2.88      303  |   +2.76  134 |   +0.13 1437 |  +10.02  729 |  Temple
- 343  Phoenix Stotijn           =  +2.87      259  |   +1.07  707 |   +1.80  257 |  +14.68  533 |  Auburn
- 344  Jill Jekot                =  +2.86      263  |   +2.15  256 |   +0.72  853 |   +1.81 1329 |  Saint Joseph's
- 345  Rhyan Mogel               =  +2.86      217  |   +1.02  735 |   +1.85  244 |  +15.99  484 |  Portland
- 346  Mailien Rolf              =  +2.86      306  |   +1.63  440 |   +1.24  498 |  +10.60  703 |  SMU
- 347  Zoe Best                  =  +2.86      277  |   +0.97  757 |   +1.89  228 |   +4.10 1137 |  Charlotte
- 348  Grace McCallop            =  +2.85      199  |   +0.90  802 |   +1.96  207 |  +21.64  318 |  Arkansas
- 349  Taylor Barnes             =  +2.85      320  |   +1.59  446 |   +1.26  476 |  +20.65  346 |  California
- 350  Gigi Bower                =  +2.85      123  |   +1.55  459 |   +1.30  458 |  +13.93  558 |  Ohio
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 351  Jacey Boesel              =  +2.84      174  |   +1.29  589 |   +1.55  348 |  +19.24  384 |  Idaho
- 352  EJ Bender                 =  +2.84      168  |   +2.79  131 |   +0.05 1519 |   +9.12  787 |  Villanova
- 353  Nevaeh Foster             =  +2.83      276  |   +1.51  491 |   +1.33  448 |  +11.17  674 |  UIC
- 354  Khady Leye                =  +2.83      287  |   +3.80   49 |   -0.96 2517 |  +12.83  604 |  NC State
- 355  Savannah Henderson        =  +2.83      254  |   +2.65  143 |   +0.18 1371 |  +19.51  375 |  Florida St.
- 356  Aga Makurat               =  +2.81      321  |   +1.83  356 |   +0.98  647 |  +16.47  466 |  Florida St.
- 357  Kyndal Walker             =  +2.81      143  |   +1.49  495 |   +1.32  449 |   +6.41  957 |  Georgia Tech
- 358  Lauren Olsen              =  +2.79      294  |   +2.91  114 |   -0.12 1704 |  +11.55  653 |  California Baptist
- 359  Aneisha Scott             =  +2.78      350  |   +2.56  164 |   +0.23 1313 |  +14.64  535 |  Richmond
- 360  Emma Broliron             =  +2.78      145  |   +0.71  940 |   +2.07  174 |  +29.47  143 |  Michigan St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 361  Adeang Ring               =  +2.77      174  |   +1.69  416 |   +1.08  589 |  +15.86  489 |  Virginia
- 362  Delaney Gibb              =  +2.77      298  |   +2.13  266 |   +0.64  921 |  +18.57  398 |  BYU
- 363  Natassja Kolff            =  +2.76       83  |   +1.07  699 |   +1.69  301 |  +39.13   37 |  Rutgers
- 364  Saniya Burks              =  +2.76      314  |   +1.68  420 |   +1.08  588 |  +22.20  302 |  Texas St.
- 365  Candy Edokpaigbe          =  +2.75      317  |   +1.05  715 |   +1.70  297 |  +11.91  642 |  San Francisco
- 366  Journey Houston           =  +2.75      209  |   +2.15  253 |   +0.60  961 |  +20.32  356 |  Iowa
- 367  Halle Vice                =  +2.74       98  |   +1.26  604 |   +1.49  379 |  +25.92  216 |  Marquette
- 368  Mafalda Monteiro          =  +2.74      174  |   +0.77  889 |   +1.97  204 |  +13.01  594 |  Bowling Green
- 369  Emily Fisher              =  +2.74      150  |   +0.71  939 |   +2.02  188 |  +31.29  110 |  Nebraska
- 370  Maya Foz                  =  +2.74      267  |   +1.52  478 |   +1.22  511 |   +9.41  770 |  Grand Canyon
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 371  Evalyse Cole              =  +2.72      259  |   +0.63 1003 |   +2.08  168 |   +5.20 1045 |  Toledo
- 372  Bonnie Deas               =  +2.70      219  |   +0.82  855 |   +1.88  229 |  +23.95  260 |  UCLA
- 373  Mary Ashley Stevenson     =  +2.69      298  |   +0.93  775 |   +1.76  271 |   +8.22  832 |  Columbia
- 374  Aurora Sørbye             =  +2.69      287  |   +2.41  188 |   +0.27 1261 |  +13.66  569 |  Wake Forest
- 375  Laura Williams            =  +2.69      154  |   +0.86  823 |   +1.82  252 |  +27.72  176 |  Southern California
- 376  Bree Robinson             =  +2.69      365  |   +0.56 1054 |   +2.13  151 |   +9.79  748 |  James Madison
- 377  Lilly Williams            =  +2.68      116  |   +1.64  439 |   +1.05  613 |  +33.84   80 |  Michigan St.
- 378  Kassie Ingram             =  +2.67      235  |   +0.72  930 |   +1.95  208 |   +7.47  883 |  Marshall
- 379  Camdyn Nelson             =  +2.67      338  |   +2.40  191 |   +0.27 1260 |   +6.31  965 |  Northwestern
- 380  Addison Bjorn             =  +2.67      160  |   +2.55  166 |   +0.12 1447 |  +32.69   92 |  Texas
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 381  Zoey Ward                 =  +2.67      420  |   +2.15  255 |   +0.52 1030 |   +8.57  816 |  DePaul
- 382  Jasmine Bascoe            =  +2.67      401  |   +2.14  258 |   +0.52 1032 |   +2.91 1229 |  Villanova
- 383  Maysen Hill               =  +2.66      240  |   +2.09  276 |   +0.58  986 |  +28.57  158 |  Pittsburgh
- 384  Natasa Tausova            =  +2.66      172  |   +1.86  344 |   +0.80  789 |  +17.15  448 |  San Francisco
- 385  Ellie Brueggemann         =  +2.66      174  |   +3.18   93 |   -0.52 2125 |  +24.20  256 |  Oklahoma St.
- 386  Sydney Benally            =  +2.66      288  |   +1.30  583 |   +1.36  430 |  +18.42  405 |  BYU
- 387  Jhai Johnson              =  +2.65      192  |   +1.27  597 |   +1.38  423 |  +30.41  123 |  Vanderbilt
- 388  Lourdes Da Silva Costa    =  +2.65      339  |   +0.80  873 |   +1.85  243 |   +9.21  782 |  George Mason
- 389  Jocelyn Faison            =  +2.65      181  |   +0.83  845 |   +1.82  254 |  +21.01  338 |  Iowa
- 390  Aaliyah Roberson          =  +2.64      277  |   +2.54  170 |   +0.10 1463 |  +26.29  212 |  Alabama
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 391  Sitaya Fagan              =  +2.64      149  |   +2.15  252 |   +0.49 1069 |  +32.46   98 |  Southern California
- 392  LA Sneed                  =  +2.64      207  |   +2.73  136 |   -0.09 1674 |  +26.95  192 |  Oklahoma St.
- 393  Mariam Traore             =  +2.63      121  |   +2.19  244 |   +0.45 1110 |  +26.45  208 |  BYU
- 394  Lainey Spear              =  +2.63      180  |   +1.65  431 |   +0.98  648 |  +17.39  439 |  Portland
- 395  Tori Schlagel             =  +2.63      263  |   +1.21  624 |   +1.42  403 |   +9.90  735 |  South Dakota
- 396  Kaniya Boyd               =  +2.63      277  |   +0.95  766 |   +1.68  305 |  +14.80  526 |  Texas A&M
- 397  Cyanne Coe                =  +2.63      222  |   +0.83  849 |   +1.80  258 |  +11.92  641 |  Fairfield
- 398  Sophie Burrows            =  +2.62      208  |   +2.99  105 |   -0.37 1986 |  +16.55  463 |  North Carolina
- 399  Maddyn Greenway           =  +2.62      172  |   +1.33  565 |   +1.29  462 |  +35.28   62 |  Kentucky
- 400  Charnelle Hoof            =  +2.61      232  |   +0.52 1085 |   +2.09  164 |   +4.80 1078 |  Nicholls
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 401  Addison Harris            =  +2.61      158  |   -0.08 1596 |   +2.69   66 |   +7.25  901 |  Montana St.
- 402  Dakota Howard             =  +2.61      220  |   +0.45 1130 |   +2.16  141 |  +17.69  427 |  Georgia
- 403  Jayda Brown               =  +2.61      211  |   -0.04 1565 |   +2.65   67 |  +24.87  236 |  Tulane
- 404  Reychel Douglas           =  +2.61      152  |   +0.85  831 |   +1.76  275 |  +22.79  291 |  Rice
- 405  Mataya Gayle              =  +2.61      308  |   +2.61  147 |   -0.00 1581 |   +9.01  795 |  Penn
- 406  Grace Ezebilo             =  +2.61      365  |   +0.74  916 |   +1.87  238 |   +8.25  829 |  SMU
- 407  Brooke Coffey             =  +2.61      103  |   +0.50 1104 |   +2.11  159 |  +41.67   27 |  Alabama
- 408  Olivia Jones              =  +2.60      315  |   +1.68  419 |   +0.92  679 |  +25.05  234 |  Vanderbilt
- 409  Saniyah King              =  +2.60      287  |   +0.13 1404 |   +2.48   87 |   +5.01 1057 |  Seton Hall
- 410  Brynn McGaughy            =  +2.60      242  |   +1.80  375 |   +0.80  792 |  +25.82  217 |  Washington
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 411  Aniah Alexis              =  +2.59      352  |   +0.71  936 |   +1.88  230 |  +16.16  476 |  Rice
- 412  Destiny Agubata           =  +2.59      344  |   +2.61  148 |   -0.02 1594 |   +7.44  886 |  Georgetown
- 413  Blessing Adebanjo         =  +2.59      173  |   +0.19 1338 |   +2.40   99 |  +19.84  367 |  Georgia
- 414  Kambree Taylor            =  +2.59      217  |   +1.19  638 |   +1.40  412 |  +18.98  390 |  BYU
- 415  Clarence Djuela           =  +2.59      100  |   +0.75  905 |   +1.84  247 |  +25.16  232 |  Georgetown
- 416  Ahrray Young              =  +2.59      201  |   +0.84  835 |   +1.75  280 |   +9.62  760 |  UC Irvine
- 417  Chrysta Narcisse          =  +2.59      288  |   +0.22 1317 |   +2.36  104 |  +12.47  619 |  Southern Miss.
- 418  Ally Sweeney              =  +2.58      376  |   +2.57  160 |   +0.02 1553 |  +13.72  567 |  Richmond
- 419  Riley Makalusky           =  +2.57      168  |   +1.44  512 |   +1.13  563 |  +26.14  214 |  Tennessee
- 420  Aliyahna Morris           =  +2.57      285  |   +1.59  445 |   +0.98  651 |   +6.45  953 |  Arizona
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 421  Alisa Williams            =  +2.56      182  |   +1.71  408 |   +0.85  742 |  +24.40  250 |  Indiana
- 422  Ines Goryanova            =  +2.56      169  |   +1.96  309 |   +0.60  967 |  +34.75   66 |  Baylor
- 423  Sophie Glancey            =  +2.56      276  |   +2.74  135 |   -0.19 1777 |   +9.84  742 |  Santa Clara
- 424  Niamya Holloway           =  +2.55      210  |   +0.18 1356 |   +2.38  102 |   +8.89  801 |  Creighton
- 425  Maggie Mendelson          =  +2.55      240  |   -0.03 1551 |   +2.58   75 |   +7.25  902 |  Pepperdine
- 426  Shailyn Pinkney           =  +2.55      117  |   +0.90  803 |   +1.65  317 |  +13.78  565 |  Seton Hall
- 427  Callin Hake               =  +2.55      264  |   +0.99  748 |   +1.56  343 |  +20.92  339 |  Oklahoma St.
- 428  Ines Noguero              =  +2.54      241  |   +1.73  400 |   +0.82  774 |   +7.75  862 |  Georgia Tech
- 429  Ja'Kyah Smith             =  +2.54      248  |   +0.76  898 |   +1.78  266 |  +22.82  288 |  Tulane
- 430  Maya Hernandez            =  +2.54      267  |   +1.48  498 |   +1.06  603 |  +10.41  710 |  LMU (CA)
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 431  Mia Moore                 =  +2.54      318  |   +1.01  738 |   +1.52  360 |  +17.18  447 |  Clemson
- 432  Gracie Grzesk             =  +2.53      175  |   +2.81  128 |   -0.28 1881 |  +10.27  716 |  Green Bay
- 433  Bralyah Miller            =  +2.53       92  |   +1.91  326 |   +0.61  945 |  +21.28  327 |  North Texas
- 434  Tayla Thomas              =  +2.51      182  |   +1.87  342 |   +0.64  916 |  +23.20  278 |  Minnesota
- 435  Ana Pinheiro              =  +2.51      205  |   +1.51  481 |   +1.00  634 |  +18.19  413 |  Idaho
- 436  Reniya Kelly              =  +2.50      292  |   +1.83  357 |   +0.67  890 |  +10.25  717 |  North Carolina
- 437  Alyssa Ervin              =  +2.50      332  |   +1.82  363 |   +0.68  879 |  +12.39  622 |  Furman
- 438  Olivia Anderson           =  +2.49      139  |   +0.59 1031 |   +1.90  224 |  +18.68  396 |  UC Santa Barbara
- 439  Amayah Garcia             =  +2.48      194  |   +1.84  353 |   +0.64  917 |  +25.17  231 |  Washington
- 440  Vittoria Blasigh          =  +2.48      450  |   +2.13  265 |   +0.35 1188 |  +11.18  673 |  UCF
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 441  Amiya Joyner              =  +2.48      191  |   +1.97  308 |   +0.51 1047 |  +28.66  156 |  Louisville
- 442  Rhema Collins             =  +2.48      193  |   +1.71  407 |   +0.77  810 |  +16.05  480 |  Texas Tech
- 443  Alancia Ramsey            =  +2.48      251  |   +1.69  413 |   +0.78  801 |  +25.48  227 |  Pittsburgh
- 444  Bella Flemings            =  +2.47      193  |   +1.47  499 |   +0.99  638 |  +15.80  491 |  Duke
- 445  Emily McDonald            =  +2.47      168  |   +2.29  221 |   +0.18 1375 |  +33.84   82 |  Kentucky
- 446  Emilee Skinner            =  +2.46      163  |   +1.18  641 |   +1.29  463 |  +17.26  441 |  Duke
- 447  Chloe Sotell              =  +2.46       95  |   +1.54  464 |   +0.92  684 |  +35.17   63 |  Maryland
- 448  Jadyn Donovan             =  +2.46       95  |   +0.58 1035 |   +1.88  231 |  +25.53  225 |  Duke
- 449  Kayla Nelms               =  +2.46      176  |   +2.48  180 |   -0.02 1599 |  +31.18  112 |  Baylor
- 450  Stefanie Ingram           =  +2.46      337  |   +1.82  361 |   +0.64  924 |  +12.00  637 |  South Fla.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 451  Shayla Smith              =  +2.46      306  |   +1.09  690 |   +1.37  424 |   +9.80  746 |  Temple
- 452  Logyn Greer               =  +2.46      230  |   +1.10  680 |   +1.36  431 |  +16.03  481 |  Colorado
- 453  Martina Anyango           =  +2.45      194  |   +1.71  406 |   +0.74  838 |  +17.08  453 |  Texas Tech
- 454  Hailey Adams              =  +2.45      361  |   +0.01 1517 |   +2.44   92 |  +15.53  502 |  Rice
- 455  Kimora Fields             =  +2.45      166  |   +1.33  566 |   +1.12  565 |  +24.21  253 |  Clemson
- 456  Jamison Philip            =  +2.44      153  |   +0.65  984 |   +1.79  259 |   +8.68  811 |  Montana St.
- 457  Gabby Grantham-Medley     =  +2.44      257  |   +2.50  177 |   -0.06 1637 |  +11.05  680 |  Duquesne
- 458  Louann Battiston          =  +2.44      376  |   +0.19 1341 |   +2.25  121 |  +15.29  505 |  Rice
- 459  Tiara Thompson            =  +2.44      154  |   +0.22 1322 |   +2.22  129 |  +17.81  425 |  UNCW
- 460  Gracie Merkle             =  +2.43      195  |   +1.53  469 |   +0.90  702 |  +22.81  289 |  Minnesota
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 461  Alicia Newell             =  +2.42      302  |   +1.53  471 |   +0.89  705 |   +5.95  986 |  George Washington
- 462  Zania Socka-Nguemen       =  +2.42      259  |   +0.98  753 |   +1.44  393 |  +22.20  301 |  Indiana
- 463  Maggie Warpus             =  +2.42      169  |   +0.68  967 |   +1.75  282 |  +10.66  698 |  Oregon St.
- 464  Addy Brown                =  +2.42      229  |   +1.26  602 |   +1.15  547 |  +21.21  330 |  UCLA
- 465  Lauren Whittaker          =  +2.42      319  |   +1.26  603 |   +1.16  541 |   +6.77  930 |  Gonzaga
- 466  LaNae' Corbett            =  +2.42      200  |   +0.01 1516 |   +2.40   97 |   +8.98  797 |  Elon
- 467  Mary Carter               =  +2.40      329  |   +1.52  480 |   +0.89  712 |  +10.19  720 |  Wake Forest
- 468  Talexa Weeter             =  +2.40      152  |   +0.45 1132 |   +1.95  211 |  +27.45  183 |  Oklahoma St.
- 469  Meadow Roland             =  +2.39      248  |   +1.34  556 |   +1.05  608 |   +2.54 1253 |  UNLV
- 470  Kendall Bennett           =  +2.39      400  |   +1.69  414 |   +0.70  864 |   +1.83 1327 |  Binghamton
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 471  Kylee Fox                 =  +2.38      249  |   +2.85  123 |   -0.47 2076 |  +10.61  702 |  Santa Clara
- 472  Maya Anderson             =  +2.37      102  |   +0.29 1262 |   +2.09  166 |  +30.01  136 |  Ole Miss
- 473  Dionna Gray               =  +2.37      157  |   -0.55 2071 |   +2.92   41 |  +12.96  599 |  Arizona
- 474  Jailyn Banks              =  +2.36      231  |   +0.26 1285 |   +2.10  160 |  +14.41  545 |  Georgia
- 475  Kierra Morrow             =  +2.36      200  |   +0.31 1241 |   +2.05  181 |   +6.74  932 |  Elon
- 476  Grace Kingery             =  +2.35      364  |   +1.07  703 |   +1.28  465 |   -1.93 1637 |  Ball St.
- 477  Tiffany Barbosa           =  +2.35      113  |   +2.03  291 |   +0.32 1222 |  +22.38  298 |  Portland
- 478  Emily McElmurry           =  +2.35      238  |   +1.75  391 |   +0.60  965 |   +6.55  944 |  Eastern Wash.
- 479  Maia Jones                =  +2.35      250  |   +3.24   85 |   -0.89 2444 |  +10.21  718 |  Santa Clara
- 480  Johanna Potter            =  +2.34      191  |   +0.03 1507 |   +2.32  113 |  +10.84  693 |  Stony Brook
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 481  Skylar Forbes             =  +2.34      286  |   +1.74  396 |   +0.59  971 |  +15.01  513 |  West Virginia
- 482  Alicia Courthiau          =  +2.33      288  |   +2.03  290 |   +0.30 1242 |  +14.85  523 |  Wisconsin
- 483  Jillian Huerter           =  +2.33      235  |   +1.51  488 |   +0.82  767 |   +9.37  771 |  Fairfield
- 484  Leah Harmon               =  +2.32      226  |   +1.51  484 |   +0.81  785 |  +21.74  312 |  Minnesota
- 485  Jaeden Pratt              =  +2.32      217  |   +1.21  623 |   +1.11  573 |  +18.54  399 |  Illinois St.
- 486  Morgan Stewart            =  +2.31      279  |   +1.85  352 |   +0.47 1093 |  +17.20  445 |  Florida St.
- 487  Danielle Osho             =  +2.31      263  |   +1.13  665 |   +1.19  524 |  +12.35  623 |  Auburn
- 488  Dora Toman                =  +2.31      254  |   +1.35  550 |   +0.96  661 |  +17.45  437 |  Tulsa
- 489  Zawadi Ogot               =  +2.30      205  |   +0.63 1006 |   +1.67  309 |  +15.20  509 |  Fresno St.
- 490  Mekhia Chase              =  +2.29      269  |   +1.91  329 |   +0.39 1170 |  +13.07  590 |  Fresno St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 491  Aina Cargol               =  +2.29      329  |   +0.61 1017 |   +1.68  303 |  +11.36  662 |  San Francisco
- 492  Alexa Kinas               =  +2.29      329  |   +0.67  972 |   +1.62  325 |  +16.84  458 |  Tulsa
- 493  Deb Okechukwu             =  +2.29       95  |   +1.57  453 |   +0.72  849 |  +19.96  365 |  Stony Brook
- 494  Evelina Otto              =  +2.28      158  |   +1.80  373 |   +0.48 1072 |  +19.28  383 |  Utah
- 495  Dyani Ananiev             =  +2.28      196  |   +1.18  639 |   +1.10  577 |  +13.35  579 |  Portland
- 496  Dally Moreno              =  +2.28      125  |   +1.25  607 |   +1.03  623 |  +12.20  627 |  Howard
- 497  Delanie Hill              =  +2.28      307  |   +2.23  234 |   +0.05 1522 |   +9.86  739 |  Rhode Island
- 498  Madalena Amaro            =  +2.28      323  |   +0.36 1202 |   +1.91  223 |  +10.16  722 |  Monmouth
- 499  Sintija Aukštikalnytė     =  +2.27      165  |   +1.67  426 |   +0.60  954 |  +17.68  429 |  Virginia
- 500  Payton Hull               =  +2.26      210  |   +1.24  615 |   +1.02  624 |  +14.84  524 |  Abilene Christian
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 501  Aryss Macktoon            =  +2.25      158  |   +0.85  834 |   +1.41  408 |  +22.49  295 |  Mississippi St.
- 502  Raina Tomasicka           =  +2.25      240  |   +0.36 1206 |   +1.89  225 |  +12.77  606 |  New Mexico St.
- 503  Gabby Spink               =  +2.25      184  |   +0.51 1093 |   +1.73  289 |  +13.04  591 |  Saint Louis
- 504  Ksenija Scepanovic        =  +2.24      303  |   +0.47 1120 |   +1.78  267 |   +5.27 1038 |  Seton Hall
- 505  Aniah Smith               =  +2.24      179  |   +2.56  162 |   -0.32 1928 |   +2.21 1286 |  Jacksonville
- 506  Madison O'Connor          =  +2.23      124  |   +0.28 1270 |   +1.95  210 |   +8.51  818 |  Montana St.
- 507  Peyton Gerdes             =  +2.23      308  |   +0.91  788 |   +1.32  451 |  +11.66  650 |  High Point
- 508  Leah Brooks               =  +2.23      144  |   +0.48 1113 |   +1.75  281 |  +32.63   93 |  Alabama
- 509  Grace Oliver              =  +2.22      272  |   +1.55  458 |   +0.67  895 |   +7.36  893 |  Boston College
- 510  Aubrey Beckham            =  +2.22      244  |   +0.13 1401 |   +2.08  169 |  +17.24  444 |  Georgia
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 511  Ja'Quoia Jones-Brown      =  +2.22      203  |   +1.34  557 |   +0.87  725 |  +13.78  564 |  James Madison
- 512  Sophie Swanson            =  +2.21      305  |   +2.36  202 |   -0.15 1738 |   +4.31 1114 |  Dayton
- 513  Khyala Ngodu              =  +2.21      237  |   +0.56 1052 |   +1.65  319 |  +15.67  495 |  West Virginia
- 514  Olivia Tucker             =  +2.21       93  |   +1.30  582 |   +0.90  699 |  +27.65  178 |  St. John's (NY)
- 515  Tanja Valancic            =  +2.20      272  |   +1.54  466 |   +0.66  897 |   -0.47 1516 |  Washington St.
- 516  Caliyah DeVillasee        =  +2.20      327  |   +1.51  483 |   +0.69  872 |   +6.34  963 |  Cincinnati
- 517  Crystal Henderson         =  +2.20      329  |   +1.57  452 |   +0.63  932 |  +20.70  343 |  Texas St.
- 518  Kennedy Austin            =  +2.20      255  |   +1.44  511 |   +0.75  826 |  +11.68  649 |  UMBC
- 519  Olivia Hamlin             =  +2.19      329  |   +2.23  235 |   -0.04 1620 |  +16.40  471 |  BYU
- 520  Doneelah Washington       =  +2.19      212  |   +0.93  774 |   +1.26  481 |  +21.74  311 |  Ole Miss
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 521  Mariah Clayton            =  +2.19      258  |   +1.77  388 |   +0.42 1138 |  +13.15  587 |  Southern Miss.
- 522  Breona Hurd               =  +2.18      312  |   +1.98  303 |   +0.20 1345 |   +9.63  757 |  Virginia
- 523  S'Mya Nichols             =  +2.18      317  |   +1.31  578 |   +0.88  721 |   +9.64  756 |  Kansas
- 524  Jaylah Lampley            =  +2.18      344  |   +1.08  692 |   +1.10  579 |  +18.50  400 |  Rutgers
- 525  Izzie Harms               =  +2.17      103  |   +0.43 1153 |   +1.74  285 |  +16.16  478 |  Boise St.
- 526  Hila Karsh                =  +2.17      158  |   +1.49  494 |   +0.68  884 |  +12.61  612 |  Xavier
- 527  Nylah Wilson              =  +2.17      151  |   +0.92  783 |   +1.25  488 |  +18.98  391 |  West Virginia
- 528  Jess Ross                 =  +2.16      228  |   +1.25  610 |   +0.91  691 |   +2.76 1236 |  Massachusetts
- 529  Jalynn Bristow            =  +2.15      310  |   +0.15 1386 |   +2.00  194 |  +12.88  603 |  Texas Tech
- 530  Kailyn Fields             =  +2.15      233  |   +1.04  721 |   +1.11  569 |   +4.29 1117 |  Radford
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 531  Natalia Chavez            =  +2.14      117  |   +1.56  455 |   +0.58  984 |  +18.14  414 |  Abilene Christian
- 532  Ayanna Patterson          =  +2.14       84  |   +1.55  460 |   +0.59  972 |  +43.07   22 |  Kentucky
- 533  Thalia Shepard            =  +2.14      230  |   +0.02 1513 |   +2.12  157 |   +1.96 1313 |  Towson
- 534  Rylee Little              =  +2.13      189  |   +1.41  522 |   +0.72  851 |  +20.91  340 |  Utah
- 535  Marley Washenitz          =  +2.13      194  |   +1.99  302 |   +0.14 1418 |   +4.69 1085 |  UNLV
- 536  Johnea Donahue            =  +2.12      340  |   +2.48  179 |   -0.36 1966 |   +6.71  935 |  Georgetown
- 537  Divine Dibula             =  +2.12      252  |   +1.43  518 |   +0.69  874 |   +9.74  751 |  Monmouth
- 538  Rachael Okokoh            =  +2.12      142  |   -0.23 1753 |   +2.35  110 |  +25.75  218 |  Ole Miss
- 539  Carter McCray             =  +2.11      103  |   +1.03  727 |   +1.08  585 |  +33.35   86 |  Michigan St.
- 540  Brooke Moore              =  +2.11      160  |   +0.86  821 |   +1.25  489 |  +20.08  362 |  St. John's (NY)
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 541  Allie Turner              =  +2.11      387  |   +0.76  899 |   +1.35  435 |   +5.29 1035 |  Gonzaga
- 542  Nyadieng Yiech            =  +2.10      340  |   +1.39  531 |   +0.72  854 |   +6.73  933 |  Grand Canyon
- 543  Jasia Ross                =  +2.10      130  |   -0.18 1696 |   +2.28  117 |  +18.30  409 |  Austin Peay
- 544  Emma Troxell              =  +2.10      140  |   +1.18  640 |   +0.92  680 |  +17.09  452 |  Abilene Christian
- 545  Alexia Bujold             =  +2.10      304  |   +1.20  628 |   +0.90  701 |   +7.40  888 |  UAlbany
- 546  Leia Edwards              =  +2.10      207  |   +1.54  462 |   +0.55 1005 |   +1.07 1389 |  Lehigh
- 547  Eve Alexander             =  +2.09      143  |   +0.92  782 |   +1.17  538 |   +7.51  879 |  FGCU
- 548  Laniah Wills              =  +2.09      170  |   +2.61  150 |   -0.52 2123 |  +23.94  261 |  Butler
- 549  Natalie Wetzel            =  +2.09      170  |   +1.55  457 |   +0.53 1019 |  +26.47  206 |  Miami (FL)
- 550  Alisha Peavy              =  +2.09      252  |   +0.86  827 |   +1.23  505 |  +17.46  436 |  Tulsa
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 551  Maddie Cox                =  +2.08       90  |   +0.57 1047 |   +1.51  363 |  +24.13  257 |  NC State
- 552  Sharni Reisinger          =  +2.08      224  |   +0.41 1169 |   +1.68  307 |   +8.07  838 |  Davidson
- 553  Leah Philpotts            =  +2.08      198  |   -0.80 2299 |   +2.88   47 |  +10.67  697 |  Stony Brook
- 554  Elisabeth Aegisdottir     =  +2.08      182  |   +0.95  765 |   +1.13  564 |   +2.71 1242 |  Liberty
- 555  Safi Kolliegbo            =  +2.07      253  |   +1.36  545 |   +0.70  862 |   +3.61 1178 |  Delaware
- 556  Journee Hampton           =  +2.06      212  |   +1.17  649 |   +0.89  707 |   +6.32  964 |  UT Arlington
- 557  Kendall Puryear           =  +2.06      277  |   +0.80  867 |   +1.26  482 |  +10.12  723 |  South Fla.
- 558  Heidi Williams            =  +2.06      286  |   +0.91  793 |   +1.15  550 |  +10.39  712 |  UMBC
- 559  Ashley Knox               =  +2.06       89  |   +1.60  443 |   +0.45 1105 |  +21.25  328 |  Auburn
- 560  Kaety L'Amoreaux          =  +2.05      336  |   +1.60  444 |   +0.45 1108 |   +7.55  877 |  Fairfield
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 561  Tutu Clayton              =  +2.05      295  |   +1.12  668 |   +0.93  677 |   +9.33  773 |  UIC
- 562  Mary-Anna Asare           =  +2.05      383  |   +2.11  271 |   -0.06 1642 |   +8.70  810 |  Virginia
- 563  Mayenabasi Akpan          =  +2.05       85  |   +1.92  320 |   +0.13 1436 |  +16.41  469 |  San Diego St.
- 564  Koko Akridge              =  +2.05      357  |   -0.01 1539 |   +2.06  178 |   +7.61  872 |  Sacramento St.
- 565  Ashanti Fox               =  +2.04      295  |   +1.52  474 |   +0.52 1036 |   +3.86 1154 |  Elon
- 566  Channah Gannon            =  +2.04      148  |   +0.28 1267 |   +1.76  276 |   -3.28 1730 |  Southern Ind.
- 567  Gina Davorija             =  +2.04      312  |   +3.60   59 |   -1.57 2869 |   +9.87  736 |  DePaul
- 568  Kamora Pruitt             =  +2.03      201  |   +0.28 1271 |   +1.75  279 |  +12.20  626 |  NC State
- 569  Adja Kane                 =  +2.03      327  |   +1.52  476 |   +0.51 1052 |   +9.26  779 |  SMU
- 570  Raegan McCowan            =  +2.03      381  |   +2.52  172 |   -0.49 2101 |  +14.39  546 |  Houston
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 571  Dani Carnegie             =  +2.02      286  |   +1.37  543 |   +0.65  906 |  +17.80  426 |  Iowa
- 572  Brittani Wells            =  +2.02      311  |   +1.27  600 |   +0.76  816 |  +14.70  532 |  Louisiana Tech
- 573  Adora Nwude               =  +2.01      179  |   +0.48 1112 |   +1.53  356 |  +13.00  596 |  Wake Forest
- 574  Kristina Ouimette         =  +2.01      221  |   +2.14  257 |   -0.13 1722 |   +5.79  998 |  Green Bay
- 575  Laura Vilcinskas          =  +2.00      129  |   +1.82  365 |   +0.18 1372 |  +33.50   84 |  TCU
- 576  Blair Baugus              =  +1.99      348  |   +0.33 1225 |   +1.67  313 |   +6.10  980 |  Middle Tenn.
- 577  Yu Han Lin                =  +1.98      296  |   +1.51  486 |   +0.47 1087 |   +1.93 1318 |  Marquette
- 578  Júlia Garcia Roig         =  +1.98      283  |   +0.48 1115 |   +1.50  367 |   +6.50  948 |  Drexel
- 579  Brooklynn Haywood         =  +1.98      249  |   +1.85  349 |   +0.13 1431 |  +13.97  557 |  Oregon
- 580  Alice Veilleux            =  +1.98      319  |   +1.47  501 |   +0.51 1049 |   +2.17 1290 |  Bradley
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 581  Tootie Lockett            =  +1.97      229  |   +1.09  689 |   +0.89  711 |  +18.04  418 |  Mississippi St.
- 582  Alyssa Jackson            =  +1.97      208  |   +1.14  660 |   +0.83  755 |   +9.08  792 |  San Diego St.
- 583  Breanna Williams          =  +1.97      164  |   +2.27  224 |   -0.31 1911 |  +10.96  684 |  Arizona
- 584  Averie Lower              =  +1.96      165  |   +1.09  685 |   +0.87  727 |  +24.81  237 |  Arizona St.
- 585  Martina Borrellas         =  +1.96      252  |   +1.57  451 |   +0.39 1163 |   +9.94  733 |  Rhode Island
- 586  Knisha Godfrey            =  +1.95      153  |   +0.77  888 |   +1.18  531 |  +26.63  202 |  Ole Miss
- 587  Jianna Morris             =  +1.95      346  |   +2.40  190 |   -0.45 2056 |  +12.59  614 |  Arkansas
- 588  Jamisyn Stinson           =  +1.95      205  |   +1.77  386 |   +0.17 1379 |   +4.13 1132 |  North Florida
- 589  Daniela López             =  +1.94      246  |   +0.20 1328 |   +1.74  286 |   +6.18  976 |  ETSU
- 590  Katie Vasecka             =  +1.94      253  |   +2.18  247 |   -0.24 1841 |   +2.54 1252 |  South Dakota St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 591  Clare Valentine           =  +1.94      245  |   +0.38 1187 |   +1.56  345 |   +7.29  898 |  Idaho St.
- 592  Kejia Ran                 =  +1.93      181  |   +0.26 1289 |   +1.68  308 |  +12.68  610 |  Xavier
- 593  Amaya Stewart             =  +1.93      242  |   +1.64  437 |   +0.29 1251 |   +9.70  754 |  Rhode Island
- 594  Addison Carr              =  +1.93      118  |   +1.05  718 |   +0.88  714 |  +26.81  197 |  Texas St.
- 595  Abigail Wright            =  +1.93      350  |   +1.04  724 |   +0.89  708 |   +5.08 1052 |  Harvard
- 596  Tateyoina Harris          =  +1.93      204  |   +1.34  554 |   +0.58  981 |   +4.82 1073 |  Coastal Carolina
- 597  Lani Smallwood            =  +1.93      115  |   +0.70  948 |   +1.23  504 |  +25.30  228 |  Mississippi St.
- 598  Ella Weaver               =  +1.93      282  |   +0.54 1075 |   +1.39  417 |   +3.63 1176 |  Toledo
- 599  McKenzie Mathurin         =  +1.92      352  |   +3.02  104 |   -1.10 2611 |   +9.09  790 |  Missouri
- 600  Jordan Hunter             =  +1.92      267  |   +1.15  658 |   +0.77  806 |   +3.85 1155 |  Memphis
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 601  Florence Dallow           =  +1.92      144  |   +0.58 1038 |   +1.34  442 |  +17.82  423 |  Portland
- 602  Sa'Myah Smith             =  +1.91      231  |   +1.43  515 |   +0.48 1073 |  +22.95  284 |  Oklahoma
- 603  Madison Naro              =  +1.91      236  |   +0.77  892 |   +1.14  558 |  +11.53  654 |  UC Santa Barbara
- 604  Khia Miller               =  +1.90      356  |   +1.82  362 |   +0.08 1488 |   +7.19  907 |  Georgetown
- 605  Gianna Smith              =  +1.90       98  |   +1.39  532 |   +0.52 1043 |  +21.68  316 |  Colorado St.
- 606  Allison Heathcock         =  +1.89      257  |   +0.10 1431 |   +1.79  260 |   +5.38 1030 |  Creighton
- 607  GiGi Battle               =  +1.89      160  |   +1.70  412 |   +0.19 1357 |  +25.04  235 |  Indiana
- 608  Brooke Zartman            =  +1.89      137  |   -0.11 1631 |   +2.01  193 |  +23.14  281 |  Miami (OH)
- 609  Emma Briggs               =  +1.89      303  |   +0.70  944 |   +1.19  527 |  +12.81  605 |  Furman
- 610  Eva Ruse                  =  +1.89      280  |   +2.21  242 |   -0.32 1924 |   +6.56  943 |  San Diego
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 611  Taylee Chirrick           =  +1.89      207  |   +0.55 1060 |   +1.34  443 |   +3.21 1208 |  Montana St.
- 612  Molly Lavin               =  +1.89      216  |   +0.94  772 |   +0.95  671 |   +8.06  839 |  Drexel
- 613  London Weaver             =  +1.89      153  |   +0.34 1216 |   +1.54  351 |  +15.66  497 |  Chattanooga
- 614  Ayanna Franks             =  +1.88      279  |   +1.33  563 |   +0.55 1009 |   +2.04 1305 |  Massachusetts
- 615  MacKenzie Givens          =  +1.88      271  |   +1.93  313 |   -0.06 1633 |   +3.69 1168 |  Marquette
- 616  Lauryn Madsen             =  +1.87      204  |   +0.83  847 |   +1.05  617 |   +6.36  959 |  UC Irvine
- 617  Halli Poock               =  +1.87      326  |   +2.95  109 |   -1.08 2604 |   +9.03  794 |  Murray St.
- 618  Taylor Young              =  +1.87      287  |   +1.87  340 |   -0.00 1583 |   +4.64 1093 |  Oregon St.
- 619  Latazia Williamson        =  +1.86      239  |   +0.98  751 |   +0.88  715 |   +9.00  796 |  South Dakota
- 620  Alli Zajac                =  +1.86      136  |   +1.93  317 |   -0.06 1644 |   -3.83 1776 |  Eastern Mich.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 621  Emilija Dakic             =  +1.86      115  |   +0.89  810 |   +0.97  656 |  +22.39  297 |  Iowa St.
- 622  Lilly Taulelei            =  +1.86      182  |   +0.71  941 |   +1.15  551 |  +17.63  432 |  Rice
- 623  Rachel Wirts              =  +1.85       92  |   +0.44 1140 |   +1.42  405 |  +11.52  655 |  Villanova
- 624  Tyreona Sibley            =  +1.85      187  |   +1.27  601 |   +0.59  979 |  +17.02  455 |  Georgia
- 625  Divine Bourrage           =  +1.85       86  |   +0.82  852 |   +1.03  621 |  +37.56   47 |  Illinois
- 626  Julianna LaMendola        =  +1.85      232  |   +1.49  493 |   +0.36 1184 |  +16.02  483 |  Miami (OH)
- 627  Emma Risch                =  +1.85      228  |   +1.68  422 |   +0.17 1381 |  +14.56  538 |  Florida St.
- 628  Anna Shreeve              =  +1.85      204  |   -0.58 2095 |   +2.43   94 |   +7.86  856 |  Utah Valley
- 629  Marie Outlay              =  +1.85      288  |   +0.69  954 |   +1.16  546 |   +4.19 1126 |  Detroit Mercy
- 630  Tabitha Betson            =  +1.85      194  |   +0.97  758 |   +0.88  720 |  +27.74  175 |  Michigan St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 631  Alexis Bordas             =  +1.84      103  |   +0.43 1150 |   +1.41  406 |  +27.09  189 |  West Virginia
- 632  Alyssa Sand               =  +1.84      217  |   +0.63 1005 |   +1.22  508 |   +6.52  945 |  St. Thomas (MN)
- 633  Libby Hutton              =  +1.84      269  |   +2.44  183 |   -0.60 2200 |   +4.76 1081 |  Boise St.
- 634  Dymonique Maxie           =  +1.84      179  |   +1.09  684 |   +0.75  829 |   +7.90  852 |  UC San Diego
- 635  Kayla King                =  +1.84      178  |   +0.90  804 |   +0.94  673 |  +15.91  488 |  Houston
- 636  Ja'Kahla Craft            =  +1.84      351  |   +0.81  859 |   +1.02  627 |   +2.81 1233 |  Seton Hall
- 637  Kate Hollifield           =  +1.83      219  |   +0.91  791 |   +0.92  685 |  +12.93  600 |  Western Caro.
- 638  Ivana Krajina             =  +1.82      105  |   +0.33 1223 |   +1.49  377 |  +21.08  335 |  LMU (CA)
- 639  Asani Ceaser              =  +1.82      205  |   +1.36  548 |   +0.46 1097 |   +6.08  981 |  Harvard
- 640  Sarah Rambus              =  +1.82      270  |   +1.03  729 |   +0.79  797 |  +13.65  570 |  Syracuse
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 641  Mallory Heyer             =  +1.82      319  |   +1.92  325 |   -0.10 1675 |  +14.16  554 |  Oregon
- 642  Jaliya Davis              =  +1.82      328  |   +1.58  448 |   +0.24 1303 |  +10.18  721 |  Kansas
- 643  Karina Bystry             =  +1.81      210  |   +0.74  913 |   +1.07  591 |  +21.83  307 |  Butler
- 644  Whitley Rogers            =  +1.81      232  |   +1.92  322 |   -0.11 1688 |  +13.44  578 |  Arkansas
- 645  Kaylinn Bethea            =  +1.81      198  |   +2.06  283 |   -0.25 1852 |   +0.43 1447 |  Saint Joseph's
- 646  Eva Hamlil                =  +1.81      184  |   +0.90  800 |   +0.91  692 |  +11.93  640 |  New Mexico St.
- 647  Marley Bell               =  +1.81      129  |   +1.84  355 |   -0.03 1609 |   +9.41  769 |  Bethune-Cookman
- 648  Taylor Wilson             =  +1.81      291  |   +0.54 1064 |   +1.27  472 |   +4.90 1064 |  Army West Point
- 649  Rebecca Donnelly          =  +1.80      249  |   +1.97  307 |   -0.17 1760 |   +4.67 1087 |  UC Davis
- 650  Brilee Price              =  +1.80      125  |   +0.74  907 |   +1.05  606 |  +17.03  454 |  Austin Peay
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 651  Chelby Jordan             =  +1.80      299  |   +1.89  335 |   -0.09 1671 |   -5.22 1879 |  Belmont
- 652  Juliann Woodard           =  +1.79      368  |   +0.37 1195 |   +1.42  402 |   +9.44  768 |  High Point
- 653  Lauren Johnson            =  +1.79      227  |   -0.03 1559 |   +1.82  253 |   +5.02 1056 |  Utah Valley
- 654  Ella Riggs                =  +1.79      132  |   +0.87  820 |   +0.92  683 |   -2.02 1646 |  Oakland
- 655  Lala Woods                =  +1.79      171  |   +1.29  587 |   +0.49 1064 |   +6.99  917 |  Maine
- 656  Abbey Schreacke           =  +1.79      160  |   +1.72  402 |   +0.06 1504 |  +13.48  574 |  Missouri
- 657  Leyre Urdiain             =  +1.77       87  |   +0.86  829 |   +0.92  687 |  +25.74  219 |  Georgia Tech
- 658  Mady Cartwright           =  +1.77      267  |   +0.78  883 |   +0.99  641 |  +16.32  474 |  Tulsa
- 659  Caitlin Kramer            =  +1.77      300  |   +1.12  670 |   +0.65  907 |  +14.97  518 |  Colorado St.
- 660  Allison Kaminski          =  +1.77       96  |   +1.57  450 |   +0.20 1350 |   -2.01 1642 |  FDU
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 661  Sina Höllerl              =  +1.77      152  |   +1.07  701 |   +0.70  866 |  +28.19  165 |  Oklahoma
- 662  Paloma Garcia Rosado      =  +1.77      199  |   +0.19 1340 |   +1.58  338 |   +2.81 1232 |  Hofstra
- 663  Daejah Richmond           =  +1.77      261  |   +0.69  955 |   +1.08  590 |   +5.12 1048 |  Memphis
- 664  Harissoum Coulibaly       =  +1.77      197  |   +1.25  608 |   +0.52 1035 |  +22.10  304 |  Tennessee
- 665  Riley Weiss               =  +1.76      369  |   +1.98  304 |   -0.22 1814 |   +5.36 1034 |  Columbia
- 666  Kinley Asp                =  +1.76      344  |   +1.71  410 |   +0.05 1514 |   +1.65 1343 |  Marquette
- 667  Kyla Abraham              =  +1.76      127  |   +0.54 1071 |   +1.22  506 |  +29.55  139 |  Baylor
- 668  Kaelyn Hamilton           =  +1.75      290  |   +2.04  289 |   -0.28 1887 |  +14.51  539 |  Houston
- 669  Makena Christian          =  +1.75      120  |   +0.70  950 |   +1.05  612 |  +25.53  226 |  Minnesota
- 670  Olivia Klanac             =  +1.75      232  |   +2.85  122 |   -1.10 2616 |   +3.44 1187 |  Coastal Carolina
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 671  Nyla Brooks               =  +1.75      362  |   +2.15  254 |   -0.40 2016 |   +8.95  798 |  North Carolina
- 672  Riley Grohman             =  +1.75      156  |   +1.08  693 |   +0.66  900 |  +13.08  589 |  Abilene Christian
- 673  Heather Baymon            =  +1.75      218  |   +1.67  425 |   +0.07 1495 |   +0.32 1460 |  Northern Colo.
- 674  Ashlyn Rean               =  +1.74      239  |   +0.58 1033 |   +1.16  543 |  +12.74  608 |  Fresno St.
- 675  Chloe Spreen              =  +1.74      135  |   +0.54 1074 |   +1.21  514 |  +16.40  470 |  Illinois St.
- 676  Esmeralda Enriquez        =  +1.74      361  |   +1.37  538 |   +0.36 1180 |  +14.73  527 |  Houston
- 677  Caitlyn Kramer            =  +1.74      285  |   +0.93  776 |   +0.81  782 |   +1.80 1331 |  Brown
- 678  Julia Dalan               =  +1.74      172  |   +0.48 1114 |   +1.26  484 |  +15.27  507 |  Portland
- 679  Lauryn Swann              =  +1.74      143  |   +0.23 1312 |   +1.51  366 |  +26.82  196 |  Rutgers
- 680  Edessa Noyan              =  +1.73      121  |   +1.79  377 |   -0.06 1634 |  +30.79  116 |  Nebraska
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 681  Maddy Skorupski           =  +1.72      320  |   +2.01  296 |   -0.28 1886 |   +3.75 1161 |  Green Bay
- 682  Brianna McDermott         =  +1.72      193  |   +0.97  760 |   +0.75  827 |   +0.73 1420 |  Holy Cross
- 683  Zoe Brooks                =  +1.72      222  |   +1.28  592 |   +0.44 1112 |  +11.21  670 |  NC State
- 684  Kathy Kersaint            =  +1.72      300  |   +0.47 1118 |   +1.25  490 |   +7.87  855 |  Monmouth
- 685  Alana Reddy               =  +1.72      218  |   +0.08 1451 |   +1.64  320 |   -0.37 1511 |  Lehigh
- 686  Lily Zeinstra             =  +1.72      321  |   +1.38  534 |   +0.34 1206 |   -0.22 1498 |  FGCU
- 687  Amy Terrian               =  +1.72      224  |   +0.19 1342 |   +1.53  358 |  +22.81  290 |  Michigan St.
- 688  Hayleigh Breland          =  +1.72      331  |   +1.65  432 |   +0.06 1505 |  +10.10  725 |  Southern Miss.
- 689  Mya Pauldo                =  +1.71      238  |   +0.04 1489 |   +1.67  312 |  +17.68  428 |  Rutgers
- 690  Caya Smith                =  +1.71      257  |   +1.40  523 |   +0.30 1238 |  +23.77  263 |  Oklahoma
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 691  Ava Uhrich                =  +1.71      294  |   +1.19  632 |   +0.51 1048 |   +1.56 1351 |  Southern Utah
- 692  Emma Schoen               =  +1.70      145  |   +1.73  397 |   -0.03 1607 |  +18.24  412 |  Richmond
- 693  Savi Mi                   =  +1.69      166  |   +1.46  505 |   +0.24 1302 |  +13.22  584 |  San Francisco
- 694  Skylar Jones              =  +1.69      209  |   +1.85  346 |   -0.16 1751 |  +24.49  246 |  Baylor
- 695  Lydia Chatira             =  +1.69      375  |   +1.40  524 |   +0.29 1250 |   +4.80 1077 |  Harvard
- 696  Aniya Hooker              =  +1.69      260  |   +2.13  262 |   -0.44 2044 |   +8.61  814 |  Santa Clara
- 697  Isaline Alexander         =  +1.69       91  |   +0.82  850 |   +0.87  731 |  +35.05   64 |  Michigan St.
- 698  Blanca Thomas             =  +1.69      146  |   +0.82  853 |   +0.87  729 |  +13.86  559 |  North Carolina
- 699  Kierra Merchant           =  +1.68      195  |   +0.54 1072 |   +1.15  553 |   +0.75 1413 |  UTSA
- 700  Jaleesa Molina            =  +1.68      200  |   +0.40 1173 |   +1.28  468 |  +12.60  613 |  Syracuse
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 701  Ella Bobe                 =  +1.68      144  |   +1.11  675 |   +0.57  994 |   -3.88 1779 |  Southern Ind.
- 702  Laine McGurk              =  +1.67      288  |   +0.42 1161 |   +1.25  485 |   +5.39 1029 |  Drexel
- 703  Desrae Kyles              =  +1.67      143  |   +0.53 1079 |   +1.14  559 |  +18.96  392 |  Ole Miss
- 704  Alaina Williams           =  +1.67      197  |   +1.05  712 |   +0.62  943 |  +13.00  595 |  UMBC
- 705  TaTianna Stovall          =  +1.67      174  |   +1.36  549 |   +0.31 1231 |  +11.97  639 |  Chattanooga
- 706  Mikaia Litza              =  +1.66      431  |   +2.27  225 |   -0.61 2208 |   +7.49  881 |  DePaul
- 707  Yohana Fami               =  +1.66      146  |   -0.07 1591 |   +1.74  287 |  +17.82  424 |  St. John's (NY)
- 708  Tyi Skinner               =  +1.66      242  |   +1.21  626 |   +0.45 1103 |  +13.03  593 |  Syracuse
- 709  Taliyah Logwood           =  +1.66      171  |   +1.77  385 |   -0.11 1693 |  +11.69  648 |  Temple
- 710  Kaleo Anderson            =  +1.66      192  |   +0.15 1380 |   +1.50  368 |  +19.56  373 |  Virginia Tech
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 711  Moriah Murray             =  +1.66      286  |   +1.66  429 |   +0.00 1574 |   +6.72  934 |  Florida
- 712  NYA.ROBERTSON             =  +1.66      145  |   +1.14  659 |   +0.52 1040 |  +26.32  211 |  Tennessee
- 713  Landon Forbes             =  +1.65      166  |   +1.35  551 |   +0.30 1240 |  +11.22  669 |  Missouri St.
- 714  Sylvie Jackson            =  +1.65      101  |   +0.16 1374 |   +1.49  376 |  +12.43  621 |  Davidson
- 715  Sa'Mya Wyatt              =  +1.64      259  |   +1.54  467 |   +0.10 1461 |  +14.70  531 |  St. John's (NY)
- 716  Cristina Parrella         =  +1.63      128  |   +0.19 1337 |   +1.44  397 |  +11.21  671 |  Princeton
- 717  Kyiah Prestridge          =  +1.63      231  |   +1.83  358 |   -0.20 1793 |  +14.83  525 |  Arkansas
- 718  Syvannah Dawson           =  +1.63      205  |   +1.54  463 |   +0.09 1480 |  +14.44  542 |  St. John's (NY)
- 719  Jayda McNabb              =  +1.63      340  |   +0.71  934 |   +0.91  689 |   +5.24 1043 |  Air Force
- 720  Mya Moore                 =  +1.63      266  |   +0.79  877 |   +0.83  757 |   +5.08 1051 |  Creighton
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 721  Jasmyn Cooper-Derba       =  +1.62      336  |   +2.35  204 |   -0.73 2316 |   +4.52 1097 |  Northwestern
- 722  Bryn Martin               =  +1.62      131  |   +1.15  657 |   +0.47 1082 |  +22.73  292 |  Ohio St.
- 723  Alonya Waldon             =  +1.62      136  |   +2.07  281 |   -0.46 2061 |   +5.87  990 |  North Florida
- 724  Rhian Stokes              =  +1.61      127  |   -0.10 1620 |   +1.72  294 |   +2.27 1280 |  Saint Joseph's
- 725  Lucile Jerome             =  +1.61      338  |   +2.25  230 |   -0.64 2240 |   +6.26  968 |  Xavier
- 726  Alyssa Latham             =  +1.61      206  |   +1.10  678 |   +0.51 1051 |  +17.88  422 |  Virginia Tech
- 727  Maya Braxton-Young        =  +1.61      264  |   +0.61 1018 |   +1.00  632 |   +9.18  783 |  New Hampshire
- 728  Maya Aguilar              =  +1.60      152  |   +0.79  876 |   +0.81  779 |   +3.71 1164 |  Mercyhurst
- 729  Molly Rullo               =  +1.60      290  |   +1.05  719 |   +0.56 1002 |   +4.95 1061 |  Drexel
- 730  Baylee Lowder             =  +1.60      179  |   +0.86  825 |   +0.74  837 |   +4.22 1124 |  Coastal Carolina
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 731  Samirah Mamoudou          =  +1.60      198  |   +1.69  417 |   -0.09 1669 |   -1.42 1600 |  Jacksonville
- 732  Kylie Buckley             =  +1.60      196  |   +0.97  759 |   +0.63  929 |   +7.85  858 |  St. Bonaventure
- 733  Queen Ikhiuwu             =  +1.60      175  |   +0.13 1399 |   +1.47  387 |  +11.79  645 |  Rhode Island
- 734  Vanessa McManus           =  +1.60      189  |   +1.27  599 |   +0.33 1207 |  +10.68  696 |  Monmouth
- 735  Natalie Picton            =  +1.60      358  |   +0.03 1504 |   +1.57  339 |   +6.96  921 |  Sacramento St.
- 736  Daniah Trammell           =  +1.60      193  |   +0.20 1333 |   +1.40  414 |  +15.14  511 |  Arkansas
- 737  Michaela Fairwell         =  +1.60      118  |   +1.95  312 |   -0.35 1961 |  +14.17  553 |  UC San Diego
- 738  Camryn Runner             =  +1.59      295  |   +1.33  564 |   +0.26 1276 |  +13.78  566 |  Colorado St.
- 739  Ann Zachariah             =  +1.59      256  |   +1.19  634 |   +0.40 1158 |  +11.20  672 |  VCU
- 740  Taylor Henderson          =  +1.59      326  |   +2.05  288 |   -0.46 2060 |   +6.99  916 |  Purdue
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 741  Lily Carmody              =  +1.59      323  |   +1.37  537 |   +0.22 1325 |   +5.09 1049 |  Northwestern
- 742  Hannah Wickstrom          =  +1.59      368  |   +1.85  348 |   -0.26 1862 |   +7.17  909 |  Purdue
- 743  Mary Hollensteiner        =  +1.59      165  |   +0.52 1087 |   +1.06  594 |   +8.66  813 |  Harvard
- 744  Kyla Bryant               =  +1.58      213  |   +0.65  987 |   +0.94  674 |   +7.37  892 |  Ga. Southern
- 745  Taya Ellis                =  +1.58      210  |   -0.01 1536 |   +1.59  334 |  +21.50  322 |  Butler
- 746  Myanna Hatchette          =  +1.57      317  |   +0.48 1109 |   +1.09  580 |   +5.63 1008 |  Siena
- 747  Jenessa Cotton            =  +1.57      142  |   -0.09 1601 |   +1.66  314 |  +11.52  656 |  Sacramento St.
- 748  Aaliyah Blanchard         =  +1.57      289  |   +0.26 1290 |   +1.32  450 |   +5.60 1011 |  Middle Tenn.
- 749  Deborah Davenport         =  +1.57      134  |   -0.55 2067 |   +2.12  153 |  +23.67  265 |  Arizona St.
- 750  Inia Jones                =  +1.57      262  |   +2.02  293 |   -0.45 2054 |   +5.08 1053 |  Bradley
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 751  Teigh Yeast               =  +1.56      333  |   +0.36 1203 |   +1.20  516 |   +4.19 1125 |  Robert Morris
- 752  Macie Mays                =  +1.56      249  |   +0.74  909 |   +0.81  775 |   +7.63  869 |  Missouri St.
- 753  Erin Condron              =  +1.55      218  |   +0.29 1258 |   +1.26  483 |   +3.74 1162 |  UC San Diego
- 754  Joy Egbuna                =  +1.55       91  |   +0.91  790 |   +0.64  925 |  +24.51  245 |  Florida St.
- 755  Prasayus Notoa            =  +1.55      258  |   +1.28  591 |   +0.26 1274 |  +15.62  500 |  BYU
- 756  Elisa Mevius              =  +1.55      303  |   +1.34  555 |   +0.20 1341 |   +3.55 1180 |  Green Bay
- 757  Ariel Little              =  +1.54      228  |   +0.20 1331 |   +1.34  441 |   +7.88  854 |  Stony Brook
- 758  Dani Ceseretti            =  +1.54      341  |   +2.00  297 |   -0.46 2063 |   +2.11 1299 |  Villanova
- 759  Jada Kendrick             =  +1.54      193  |   -0.65 2154 |   +2.18  133 |   +5.51 1019 |  Howard
- 760  Katie Donovan             =  +1.54      276  |   +0.35 1209 |   +1.18  532 |   +1.37 1365 |  Davidson
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 761  Taliyah Parker            =  +1.53      141  |   +0.28 1268 |   +1.24  491 |   +8.25  830 |  Florida
- 762  Manuella Alves            =  +1.52      107  |   +0.64  991 |   +0.88  719 |  +32.91   90 |  Illinois
- 763  Lilyana Fontcha           =  +1.52      162  |   +0.04 1494 |   +1.48  380 |  +12.44  620 |  New Mexico St.
- 764  Jami Hill                 =  +1.52      156  |   +1.54  465 |   -0.02 1598 |  +26.33  210 |  Pittsburgh
- 765  Miyah Verse               =  +1.52      265  |   +0.50 1101 |   +1.02  626 |  +12.91  602 |  Texas A&M
- 766  GiGi Gamble               =  +1.52      347  |   +1.43  517 |   +0.09 1479 |   +7.46  885 |  Monmouth
- 767  Ella Trinkaus             =  +1.52      175  |   +0.28 1276 |   +1.24  494 |   +7.13  910 |  St. Bonaventure
- 768  Zachara Perkins           =  +1.52      385  |   +1.51  485 |   +0.00 1570 |  +14.97  517 |  Rutgers
- 769  Kortney Doman             =  +1.51      306  |   +0.28 1274 |   +1.23  500 |   +1.06 1390 |  Southern Utah
- 770  Kate Clarke               =  +1.51      411  |   +1.03  730 |   +0.48 1074 |   +7.88  853 |  DePaul
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 771  Harmonie Ware             =  +1.51      141  |   +0.44 1137 |   +1.06  593 |  +16.20  475 |  Georgia
- 772  Awa Fane                  =  +1.51      133  |   +0.36 1204 |   +1.15  554 |  +10.89  691 |  Stony Brook
- 773  Stella Lockhart           =  +1.50      146  |   +0.58 1034 |   +0.92  681 |   +8.04  841 |  Georgetown
- 774  Ja'naya Meyers            =  +1.50      176  |   +1.43  516 |   +0.07 1497 |  -12.68 2402 |  Morgan St.
- 775  Destiny Thomas            =  +1.50      124  |   +2.09  274 |   -0.59 2185 |  +15.17  510 |  Murray St.
- 776  Malia Ruud                =  +1.50      185  |   -0.03 1556 |   +1.53  357 |   -0.49 1519 |  Washington St.
- 777  Idara Udo                 =  +1.50      227  |   +0.18 1347 |   +1.31  453 |   -0.81 1547 |  UTSA
- 778  Ainaya Williams           =  +1.50      198  |   +0.44 1145 |   +1.06  596 |   +4.82 1075 |  Memphis
- 779  Jocelyn Land              =  +1.49      151  |   +1.37  544 |   +0.13 1434 |   +2.15 1294 |  Montana
- 780  Jaecy Eggers              =  +1.49      272  |   +1.88  337 |   -0.39 2006 |   +3.38 1192 |  Eastern Wash.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 781  Natalia Martinez          =  +1.49      381  |   +0.68  961 |   +0.81  783 |   +4.26 1119 |  San Diego St.
- 782  Karisma Flores            =  +1.49      163  |   +0.21 1325 |   +1.28  467 |  +11.98  638 |  UC Santa Barbara
- 783  Brooklynn Renn            =  +1.49      217  |   +1.19  636 |   +0.30 1239 |   +9.79  749 |  Kansas
- 784  Jordan Ode                =  +1.49      312  |   +1.72  404 |   -0.23 1831 |   +4.99 1059 |  Georgia Tech
- 785  Nadia Moore               =  +1.49      312  |   +1.37  540 |   +0.12 1444 |   +9.10  789 |  Duquesne
- 786  Natalya Hodge             =  +1.49      233  |   -0.17 1682 |   +1.66  315 |  +11.77  646 |  Missouri
- 787  Carleigh Wenzel           =  +1.48      197  |   +0.53 1082 |   +0.95  663 |  +23.59  266 |  Virginia Tech
- 788  Cassidy Geddes            =  +1.48      225  |   -0.47 1982 |   +1.95  212 |   +6.46  952 |  William & Mary
- 789  Magdalena Winter          =  +1.48      193  |   -0.10 1612 |   +1.58  337 |   +9.65  755 |  UIC
- 790  Darrionna Howard          =  +1.48      159  |   +1.08  698 |   +0.40 1155 |   -4.65 1840 |  N.C. A&T
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 791  Angelica Velez            =  +1.48      165  |   +0.88  815 |   +0.60  966 |  +14.64  534 |  Syracuse
- 792  Ashlinn James             =  +1.47      153  |   +0.85  833 |   +0.62  933 |  +22.69  294 |  Indiana
- 793  McKenna Johnson           =  +1.47      222  |   +1.44  513 |   +0.03 1542 |   +4.32 1110 |  Green Bay
- 794  Avery Wagner              =  +1.47      252  |   +0.52 1086 |   +0.95  672 |   +3.39 1189 |  Purdue Fort Wayne
- 795  Daniele Paunksnyte        =  +1.47      367  |   +0.91  786 |   +0.56 1004 |   +5.47 1021 |  Boston College
- 796  Evie Bruce                =  +1.47      104  |   +0.71  937 |   +0.76  817 |  +17.67  430 |  Chattanooga
- 797  Orlagh Gormley            =  +1.46      362  |   +1.71  409 |   -0.25 1851 |   -3.64 1764 |  Providence
- 798  Layla Davis               =  +1.46       91  |   +1.04  720 |   +0.41 1144 |   -5.40 1896 |  Northern Ariz.
- 799  Brooke Carlson            =  +1.45      153  |   +0.84  837 |   +0.61  946 |  +24.06  258 |  Washington
- 800  Marissa Gingrich          =  +1.45      114  |   +0.05 1482 |   +1.40  411 |  +15.53  501 |  NJIT
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 801  Key Roseby                =  +1.44      350  |   +1.81  369 |   -0.36 1974 |  +11.09  679 |  UCF
- 802  Anne Bair                 =  +1.44      264  |   +1.03  726 |   +0.41 1153 |   +4.38 1107 |  George Washington
- 803  Keslyn Secrist            =  +1.43      280  |   +1.66  427 |   -0.23 1826 |   +9.29  776 |  Murray St.
- 804  La'Nya Foster             =  +1.43      259  |   +2.27  223 |   -0.84 2408 |   +9.27  778 |  Georgia Tech
- 805  Brooke Walker             =  +1.43      117  |   +0.68  966 |   +0.76  821 |  +18.72  395 |  Colorado
- 806  Raevin Washington         =  +1.43      248  |   +1.42  520 |   +0.00 1572 |   +9.97  731 |  Duquesne
- 807  Dominique Nesland         =  +1.43      177  |   +1.56  454 |   -0.13 1723 |   +0.45 1444 |  Montana
- 808  Caitlyn Martin            =  +1.42      145  |   -0.41 1927 |   +1.84  249 |  +11.43  661 |  Fordham
- 809  Saroiya Ajomale           =  +1.42      292  |   +1.34  562 |   +0.09 1481 |   +4.65 1090 |  Indiana St.
- 810  Hadley Thul               =  +1.42      231  |   +2.18  245 |   -0.76 2355 |   +0.74 1417 |  South Dakota St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 811  Gift Ezekiel              =  +1.42      117  |   +1.04  723 |   +0.38 1174 |  +21.65  317 |  Iowa St.
- 812  Trystan James             =  +1.42      218  |   +1.73  398 |   -0.32 1923 |   +0.31 1464 |  UNLV
- 813  Brooke Bender             =  +1.40       97  |   +0.54 1069 |   +0.86  734 |  +10.80  695 |  Villanova
- 814  Jailynn Brill             =  +1.39      207  |   +0.44 1139 |   +0.95  662 |   +0.69 1424 |  East Texas A&M
- 815  Amanda Muse               =  +1.39      108  |   +0.80  874 |   +0.60  968 |  +24.72  242 |  UCLA
- 816  Sammie Wagner             =  +1.39      260  |   +2.01  294 |   -0.62 2222 |   +5.39 1028 |  San Diego
- 817  Ava Miles                 =  +1.39      129  |   +1.05  717 |   +0.34 1200 |  +28.93  151 |  Nebraska
- 818  Paris Gilmore             =  +1.39      105  |   +0.68  968 |   +0.71  858 |   +8.04  840 |  Marshall
- 819  Sinai Douglas             =  +1.39      229  |   +1.53  473 |   -0.14 1730 |   -1.63 1613 |  FGCU
- 820  Maddy Potts               =  +1.38      174  |   +0.21 1326 |   +1.18  535 |   -1.80 1626 |  Saint Joseph's
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 821  Meri Kanerva              =  +1.38      359  |   +0.54 1066 |   +0.84  753 |   +6.12  979 |  Xavier
- 822  Kennedy Henry             =  +1.38      390  |   +2.13  263 |   -0.75 2349 |   +0.62 1429 |  Villanova
- 823  Candace Kpetikou          =  +1.37      313  |   +0.90  805 |   +0.48 1081 |  +11.45  660 |  UCF
- 824  Kamie Ellis               =  +1.37      138  |   +1.45  506 |   -0.08 1663 |   +5.83  993 |  Ohio
- 825  Dee Alexander             =  +1.36      208  |   +1.46  504 |   -0.10 1678 |   +7.29  899 |  Cincinnati
- 826  Tish Blackwood            =  +1.36      159  |   -0.31 1822 |   +1.67  311 |  +12.98  598 |  Austin Peay
- 827  Xamiya Walton             =  +1.36      180  |   +1.32  568 |   +0.04 1526 |   +5.28 1037 |  Northwestern
- 828  Bri Robinson              =  +1.36      194  |   +0.77  893 |   +0.59  977 |  +10.85  692 |  South Dakota
- 829  Alannah Nerocker          =  +1.36      170  |   -1.00 2443 |   +2.35  108 |   +5.74 1000 |  Bethune-Cookman
- 830  Camryn Tade               =  +1.35      337  |   +1.12  667 |   +0.23 1306 |   +3.94 1147 |  Army West Point
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 831  Rayna Williams            =  +1.35      152  |   -0.79 2290 |   +2.14  144 |   -3.00 1712 |  A&M-Corpus Christi
- 832  Mackenzie Pettinelli      =  +1.35      247  |   +0.73  922 |   +0.62  941 |   +6.18  975 |  St. Bonaventure
- 833  Arianna Roberson          =  +1.35      156  |   +0.70  942 |   +0.64  920 |  +12.92  601 |  Duke
- 834  Ni'Kiah Chesterfield      =  +1.35      192  |   +1.19  631 |   +0.15 1401 |   +7.09  912 |  Marshall
- 835  Reganne Reardon           =  +1.34      234  |   +1.23  616 |   +0.11 1459 |   +4.17 1128 |  Army West Point
- 836  Paulina Hernandez         =  +1.34      191  |   +1.07  706 |   +0.27 1262 |   +4.64 1091 |  Youngstown St.
- 837  Destiny Bynum-Johnson     =  +1.33      265  |   +1.13  664 |   +0.20 1338 |   +0.15 1473 |  Howard
- 838  Loghan Johnson            =  +1.33      171  |   +0.64  997 |   +0.69  871 |  +12.74  609 |  UNCW
- 839  Carmen Morales Romero     =  +1.33      175  |   +1.52  477 |   -0.19 1786 |  +11.73  647 |  Southern Ill.
- 840  Ramiah Augurson           =  +1.33      195  |   -0.49 2016 |   +1.82  251 |  +12.17  628 |  Southern Miss.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 841  Taija Sta. Maria          =  +1.33      262  |   -0.25 1776 |   +1.58  336 |   +3.04 1220 |  Pepperdine
- 842  Sara Mangan               =  +1.32      220  |   +1.62  441 |   -0.29 1899 |   +9.82  744 |  Portland
- 843  Michelle Ugwah            =  +1.32      161  |   -0.05 1570 |   +1.37  428 |   +5.82  995 |  Eastern Ky.
- 844  De'Naya Rippey            =  +1.32      204  |   +1.66  430 |   -0.34 1948 |  +10.39  713 |  Duquesne
- 845  Louis Volker              =  +1.32      361  |   +1.76  389 |   -0.45 2045 |   +8.41  823 |  DePaul
- 846  Olivia Downs              =  +1.31      232  |   +0.54 1068 |   +0.77  805 |   +7.55  876 |  South Dakota
- 847  Jasmyn Lott               =  +1.31      283  |   +0.91  789 |   +0.40 1160 |   -1.03 1568 |  UNLV
- 848  McKenna Murphy            =  +1.31      283  |   +1.27  596 |   +0.04 1533 |  +13.03  592 |  Colorado St.
- 849  Shelley Duchemin          =  +1.30      167  |   -0.06 1578 |   +1.36  429 |   +2.15 1293 |  Seattle U
- 850  Aubrey Shaw               =  +1.30      173  |   +0.03 1501 |   +1.27  471 |   +6.48  949 |  Harvard
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 851  Trinity Moore             =  +1.30      257  |   +0.58 1043 |   +0.72  848 |   +7.68  866 |  James Madison
- 852  Kennedy Umeh              =  +1.30       94  |   +0.10 1423 |   +1.19  519 |   +3.47 1184 |  Stanford
- 853  Kinley Lewis              =  +1.29      156  |   -0.08 1595 |   +1.37  425 |   +9.60  762 |  James Madison
- 854  Lauren Bailey             =  +1.29      129  |   +0.04 1488 |   +1.25  487 |  +17.53  434 |  Furman
- 855  Emily Robinson            =  +1.29      378  |   +1.32  570 |   -0.03 1608 |  +11.27  667 |  Arkansas
- 856  Lucía Martínez López      =  +1.28      160  |   +0.69  957 |   +0.60  969 |  +15.63  498 |  Miami (OH)
- 857  Addie Biel                =  +1.28      153  |   +1.05  713 |   +0.23 1305 |   +4.77 1080 |  App State
- 858  Anna Liepina              =  +1.28      135  |   +0.92  779 |   +0.36 1185 |  +23.26  274 |  Miami (FL)
- 859  Asha Sra                  =  +1.28      167  |   -0.61 2128 |   +1.89  227 |  +19.41  378 |  Tulane
- 860  Carmen Richardson         =  +1.28      211  |   -1.35 2681 |   +2.63   70 |   +5.01 1058 |  ETSU
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 861  Eva Agba                  =  +1.28      245  |   +0.83  842 |   +0.45 1111 |   +9.36  772 |  New Mexico St.
- 862  McKinley Willardson       =  +1.27      188  |   -0.86 2338 |   +2.14  145 |   +9.63  758 |  California Baptist
- 863  Ashleigh Battle           =  +1.26      200  |   -0.23 1751 |   +1.50  373 |   -7.43 2051 |  Charleston So.
- 864  Kylie Ray                 =  +1.26      340  |   +1.45  507 |   -0.19 1784 |   +4.24 1121 |  San Diego
- 865  Kendall Hendrix           =  +1.26      210  |   +0.16 1378 |   +1.10  575 |   -1.84 1631 |  Loyola Chicago
- 866  Torin Rogers              =  +1.26      218  |   -0.15 1660 |   +1.41  410 |   +0.33 1459 |  App State
- 867  Courtenay Lee             =  +1.25      103  |   +0.07 1464 |   +1.18  529 |   -7.52 2059 |  Southeast Mo. St.
- 868  Gerda Raulusaityte        =  +1.25      215  |   +0.57 1049 |   +0.68  882 |   +3.49 1183 |  Arizona
- 869  Lynn Peters               =  +1.25      103  |   +1.04  725 |   +0.21 1328 |   +5.87  991 |  Liberty
- 870  Emilie Bessell            =  +1.24      232  |   +0.82  856 |   +0.43 1127 |   +5.43 1024 |  Davidson
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 871  Maggie Hutka              =  +1.24      204  |   +0.37 1190 |   +0.87  732 |   +5.25 1042 |  Idaho St.
- 872  Elena Alvarez Castellanos =  +1.24      240  |   +0.19 1344 |   +1.05  615 |   +3.29 1199 |  Davidson
- 873  Talayah Walker            =  +1.23      323  |   +1.34  561 |   -0.10 1683 |   +4.81 1076 |  Georgia Tech
- 874  Viki Matulevicius         =  +1.23      133  |   +0.67  974 |   +0.56  997 |   +3.01 1224 |  Towson
- 875  Jessica Petrie            =  +1.23      188  |   +0.46 1123 |   +0.77  808 |  +15.67  496 |  Indiana
- 876  Karina Gordon             =  +1.23      194  |   +0.89  808 |   +0.34 1205 |   +1.62 1347 |  FGCU
- 877  Hodaya Kabada             =  +1.23      119  |   +0.64  993 |   +0.58  983 |   +4.12 1134 |  CSUN
- 878  Lyriq Mastin              =  +1.23      174  |   +0.08 1444 |   +1.15  555 |   +2.29 1279 |  Tennessee Tech
- 879  Amandine Amorich          =  +1.22      201  |   -0.43 1953 |   +1.65  316 |   +3.66 1174 |  Loyola Maryland
- 880  Claudia Acin              =  +1.22      113  |   +1.92  319 |   -0.71 2301 |   +2.47 1260 |  Liberty
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 881  Toby Nweke                =  +1.22       95  |   -0.14 1642 |   +1.35  433 |  +12.08  634 |  Princeton
- 882  Zara Russell              =  +1.22      164  |   +1.01  739 |   +0.21 1332 |  +16.87  457 |  California
- 883  Amber Bullard             =  +1.22      222  |   +0.37 1197 |   +0.85  745 |   +5.51 1020 |  Cincinnati
- 884  London Caldwell           =  +1.21      142  |   +1.10  681 |   +0.12 1445 |   +4.32 1111 |  Delaware
- 885  Jasleen Green             =  +1.21      254  |   +1.97  306 |   -0.76 2354 |   +4.06 1139 |  Arizona
- 886  Nasi Simmons              =  +1.21      162  |   +0.45 1129 |   +0.76  820 |   +7.12  911 |  Columbia
- 887  Keiara Curtis             =  +1.20      158  |   +0.48 1108 |   +0.71  855 |   +1.11 1386 |  New Mexico
- 888  Sienna Wolfe              =  +1.20      143  |   +1.65  436 |   -0.45 2055 |   +2.79 1235 |  Wofford
- 889  Kayla Cooper              =  +1.20      354  |   +1.09  688 |   +0.11 1458 |   +7.38  890 |  Southern Ill.
- 890  Ella Johnson              =  +1.19      140  |   -0.29 1806 |   +1.48  382 |   +1.53 1353 |  Montana St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 891  Grace McDonough           =  +1.19      254  |   +0.90  806 |   +0.29 1246 |   +8.70  809 |  James Madison
- 892  Marta Guilera             =  +1.19      179  |   -0.00 1533 |   +1.19  518 |   +0.36 1457 |  Winthrop
- 893  Keira Lindemans           =  +1.19      107  |   +1.21  621 |   -0.03 1605 |   +5.23 1044 |  Oregon St.
- 894  Kynnedi Davis             =  +1.19      267  |   +1.37  541 |   -0.18 1775 |   +7.58  874 |  Southern Ill.
- 895  Jordana Codio             =  +1.18      189  |   +0.29 1265 |   +0.90  703 |  +14.44  543 |  Georgia
- 896  Brooke Wilson             =  +1.18      266  |   -0.13 1635 |   +1.30  457 |   +4.41 1103 |  Army West Point
- 897  Atlee Vanesko             =  +1.18       98  |   +0.91  787 |   +0.26 1270 |  +26.58  204 |  Ohio St.
- 898  Imani Lester              =  +1.17      183  |   -0.28 1802 |   +1.46  388 |  +15.84  490 |  Rutgers
- 899  Amiya Moses               =  +1.17      183  |   +0.39 1182 |   +0.78  803 |   -2.61 1689 |  La Salle
- 900  Grace Ndubueze            =  +1.16      105  |   -0.34 1853 |   +1.50  369 |  +21.31  326 |  Mississippi St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 901  Kendall Carruthers        =  +1.16      222  |   +0.05 1476 |   +1.11  571 |   +0.99 1397 |  Toledo
- 902  Trynce Taylor             =  +1.16      188  |   -0.96 2423 |   +2.12  156 |  +11.00  682 |  James Madison
- 903  Maliyah Meeks             =  +1.16      126  |   +0.67  973 |   +0.49 1070 |   -0.49 1518 |  Troy
- 904  Emmie Streams-Stevens     =  +1.16      204  |   +1.06  708 |   +0.10 1468 |   -3.08 1721 |  Maine
- 905  Tessa Grady               =  +1.16      231  |   +1.53  472 |   -0.37 1984 |   +1.92 1319 |  Coastal Carolina
- 906  Oshauna Holland           =  +1.15      241  |   +1.90  332 |   -0.75 2345 |   +8.78  807 |  Wake Forest
- 907  Ivona Djikanovic          =  +1.15      281  |   +0.84  839 |   +0.31 1234 |   +4.84 1070 |  St. Bonaventure
- 908  Kailyn Gilbert            =  +1.15      353  |   +0.09 1438 |   +1.06  602 |  +12.17  629 |  Texas A&M
- 909  Maren Westin              =  +1.14      126  |   +0.46 1126 |   +0.69  875 |   +7.77  859 |  Green Bay
- 910  Stephanie Okechukwu       =  +1.14      160  |   -0.20 1711 |   +1.34  438 |  +15.69  494 |  Texas Tech
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 911  Gabriella Kelley          =  +1.14      127  |   +0.64 1001 |   +0.51 1050 |   +9.54  763 |  Penn
- 912  McKynnlie Dalan           =  +1.14      184  |   +0.61 1019 |   +0.53 1022 |   +6.34  962 |  Gonzaga
- 913  Rylie Hite                =  +1.14      186  |   +1.27  594 |   -0.14 1726 |   -2.01 1644 |  East Carolina
- 914  Aniss Tagayi              =  +1.14      253  |   +0.89  811 |   +0.25 1287 |   -2.34 1669 |  Ball St.
- 915  Jahda Denis               =  +1.13      346  |   +1.69  418 |   -0.55 2156 |   +7.02  914 |  Saint Louis
- 916  Kaliyah Sain              =  +1.13      303  |   +1.09  683 |   +0.04 1528 |   -3.97 1787 |  Maine
- 917  Ava Leroux                =  +1.13      203  |   +1.08  691 |   +0.05 1520 |   +4.33 1109 |  Robert Morris
- 918  Grace Mbugua              =  +1.13      123  |   +0.73  919 |   +0.39 1161 |  +27.12  188 |  Louisville
- 919  Katie Reed                =  +1.12      146  |   +0.90  798 |   +0.22 1319 |  +13.45  577 |  Murray St.
- 920  Kristen McMillan          =  +1.12      238  |   +0.36 1208 |   +0.76  813 |   +5.56 1015 |  Indiana St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 921  Elli Guiney               =  +1.12      310  |   -0.29 1807 |   +1.41  407 |   +1.36 1366 |  Pepperdine
- 922  Kate Novik                =  +1.12      256  |   +0.16 1368 |   +0.96  660 |  +10.43  709 |  South Fla.
- 923  Gabbie Grooms             =  +1.12      198  |   +0.73  921 |   +0.39 1168 |  +10.97  683 |  Chattanooga
- 924  Emma Leon                 =  +1.12      108  |   +0.99  747 |   +0.13 1430 |   +3.42 1188 |  Liberty
- 925  Lilah Moore               =  +1.12      120  |   +0.03 1496 |   +1.08  581 |   +0.37 1456 |  Northern Colo.
- 926  Amiyah Reynolds           =  +1.12      129  |   +0.81  861 |   +0.31 1236 |   +2.41 1265 |  UT Arlington
- 927  Nohealani Stores          =  +1.12       92  |   -0.10 1614 |   +1.22  512 |  +11.64  651 |  UC Irvine
- 928  Tierney Madigan           =  +1.11      295  |   +1.80  372 |   -0.68 2279 |   -3.02 1714 |  Milwaukee
- 929  Theresa Hagans            =  +1.11      402  |   -0.11 1627 |   +1.22  509 |   +5.80  997 |  SMU
- 930  Jade Jones                =  +1.10      255  |   -0.50 2023 |   +1.61  328 |   +6.25  969 |  Cincinnati
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 931  Quanirah Montague         =  +1.10      191  |   +0.26 1284 |   +0.84  752 |   +8.00  846 |  Auburn
- 932  Camryn Collins            =  +1.10      217  |   +0.57 1050 |   +0.53 1021 |   +4.45 1101 |  Northeastern
- 933  Ava Schmidt               =  +1.10      109  |   +0.58 1041 |   +0.52 1028 |  +16.42  468 |  Santa Clara
- 934  Summer Yancy              =  +1.10      335  |   +0.28 1275 |   +0.82  768 |   +4.87 1066 |  George Mason
- 935  Alexis Cortez             =  +1.10      302  |   +0.87  818 |   +0.23 1310 |   +4.59 1095 |  Air Force
- 936  Tessa Liggio              =  +1.10      267  |   +1.38  533 |   -0.29 1892 |   +2.51 1255 |  Bucknell
- 937  Ellie McDermid            =  +1.10      352  |   +0.05 1486 |   +1.05  611 |   +1.04 1394 |  Bradley
- 938  Sophia Gregory            =  +1.09      200  |   -0.69 2205 |   +1.79  262 |   -0.60 1528 |  Liberty
- 939  Laylah Reese              =  +1.09      232  |   -0.25 1772 |   +1.34  437 |   -2.59 1685 |  Central Ark.
- 940  Zyanna Walker             =  +1.09      249  |   +0.11 1417 |   +0.98  646 |  +12.47  618 |  Colorado
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 941  Brooke McLeod             =  +1.09      249  |   -0.09 1602 |   +1.18  536 |   +2.30 1277 |  Dayton
- 942  Haven Ford                =  +1.08      288  |   +2.25  232 |   -1.16 2653 |   +7.63  870 |  Murray St.
- 943  Shannon Blacher           =  +1.08      210  |   +0.13 1403 |   +0.95  664 |   -9.48 2205 |  Southern Ind.
- 944  Alyssa Koerkenmeier       =  +1.08      270  |   -0.02 1548 |   +1.10  574 |   +7.76  861 |  Saint Louis
- 945  Amelia Pfeiffer           =  +1.08      125  |   +0.36 1207 |   +0.72  846 |   +6.29  967 |  Tennessee Tech
- 946  Teryn Gardner             =  +1.08      316  |   +2.11  270 |   -1.03 2568 |   +3.95 1146 |  Gonzaga
- 947  Reyleigh Hess             =  +1.08      228  |   +0.86  830 |   +0.23 1314 |  +10.08  727 |  California Baptist
- 948  Bergan Kinnebrew          =  +1.08      221  |   +0.50 1098 |   +0.57  992 |   -1.45 1602 |  UNLV
- 949  Heloisa Carrera           =  +1.07      213  |   +0.29 1260 |   +0.78  802 |  +21.74  310 |  Arizona St.
- 950  Pinja Paananen            =  +1.07      101  |   +0.38 1186 |   +0.69  868 |  +10.66  700 |  Sacramento St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 951  Noa Morro                 =  +1.07      149  |   -0.31 1827 |   +1.38  421 |  +32.69   91 |  LSU
- 952  Trinity Holsinger         =  +1.07       94  |   +1.23  617 |   -0.16 1753 |   +5.93  988 |  Liberty
- 953  Hannah Kohn               =  +1.07      313  |   +1.05  710 |   +0.01 1557 |  +10.07  728 |  South Fla.
- 954  Danae Powell              =  +1.07      234  |   -1.69 2861 |   +2.75   59 |   +6.61  942 |  LMU (CA)
- 955  Olivia Johnston           =  +1.07      217  |   -0.14 1641 |   +1.20  515 |   -0.92 1552 |  Lehigh
- 956  Ayala Oren                =  +1.07      327  |   +0.68  962 |   +0.38 1172 |   +8.35  825 |  Duquesne
- 957  Ashlynn Brooke            =  +1.06      191  |   +0.92  780 |   +0.14 1412 |   +1.93 1317 |  NIU
- 958  Raiane Dos Santos         =  +1.06      158  |   +0.83  846 |   +0.24 1304 |   +4.87 1065 |  Stony Brook
- 959  Kobe Johnson              =  +1.06      112  |   +0.69  958 |   +0.37 1176 |   +5.45 1023 |  UTEP
- 960  Elyn Bowers               =  +1.06      270  |   +1.75  394 |   -0.69 2285 |   +2.66 1244 |  Eastern Wash.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 961  Jaida Civil               =  +1.05      236  |   +0.17 1361 |   +0.88  717 |  +16.71  460 |  Ole Miss
- 962  Kennedy Langham           =  +1.05      136  |   -0.58 2092 |   +1.63  323 |   +1.77 1333 |  Southern Miss.
- 963  Eleonora Villa            =  +1.05      301  |   -0.02 1545 |   +1.06  592 |   -4.43 1820 |  Washington St.
- 964  Tiara Bellamy             =  +1.04      212  |   +0.44 1146 |   +0.60  955 |  +10.10  724 |  UMBC
- 965  Nile Muguira Orbe         =  +1.03      108  |   +0.26 1283 |   +0.77  809 |   +2.64 1245 |  Western Mich.
- 966  Ines Garcia Monje         =  +1.03      145  |   +0.29 1264 |   +0.75  831 |   +5.43 1025 |  Davidson
- 967  Mimi Thiero               =  +1.03       83  |   +0.30 1253 |   +0.74  840 |  +23.98  259 |  Maryland
- 968  Dany Diaz                 =  +1.03      184  |   -0.15 1657 |   +1.18  533 |   +8.68  812 |  Siena
- 969  Nicole Torresani          =  +1.03      328  |   +0.14 1396 |   +0.89  709 |   +7.85  857 |  VCU
- 970  Marisa Frost              =  +1.03      247  |   +1.92  323 |   -0.89 2448 |   -1.21 1585 |  North Dakota St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 971  Angela Williams           =  +1.03      220  |   +0.69  952 |   +0.33 1209 |   +8.48  820 |  UMBC
- 972  Monet Dance               =  +1.03      175  |   +0.36 1198 |   +0.66  899 |   +6.24  973 |  William & Mary
- 973  Yasmeen Schmidt           =  +1.03      178  |   +0.72  929 |   +0.30 1237 |   +8.55  817 |  Grand Canyon
- 974  Chloe Dix                 =  +1.02      142  |   +0.96  763 |   +0.07 1501 |   +5.68 1005 |  Columbia
- 975  Aima Ofunrein             =  +1.02      246  |   +1.32  571 |   -0.30 1905 |   +1.34 1368 |  Brown
- 976  Sophie Hawkinson          =  +1.02      201  |   +0.81  857 |   +0.21 1334 |   -0.98 1560 |  North Dakota St.
- 977  Fiona Hastick             =  +1.02      307  |   +0.40 1175 |   +0.62  934 |   +3.30 1198 |  Army West Point
- 978  Terrayah McCoy            =  +1.02      197  |   +1.77  387 |   -0.75 2347 |   -2.08 1655 |  East Texas A&M
- 979  Kaitlin Cassidy           =  +1.01      175  |   +0.95  769 |   +0.07 1498 |   -2.06 1653 |  SIUE
- 980  Caitlin Staley            =  +1.01      116  |   +1.16  654 |   -0.15 1735 |  +30.33  125 |  Alabama
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 981  Nastja Claessens          =  +1.01      417  |   -0.39 1919 |   +1.41  409 |  +12.99  597 |  Kansas St.
- 982  Ava Andrews               =  +1.01      224  |   +0.81  860 |   +0.20 1346 |   +0.17 1470 |  Delaware
- 983  Elina Aarnisalo           =  +1.01      183  |   +1.32  574 |   -0.31 1913 |  +13.19  586 |  UCLA
- 984  Anaiah Jenkins            =  +1.01      118  |   +0.06 1469 |   +0.95  668 |   +2.03 1306 |  Radford
- 985  Lauren Jacobs             =  +1.01      146  |   +0.35 1214 |   +0.66  901 |  +19.82  369 |  Ole Miss
- 986  Alayna Rocco              =  +1.01      151  |   +0.30 1256 |   +0.71  859 |   +5.36 1032 |  Harvard
- 987  Vanessa Harris            =  +1.01      289  |   +0.32 1229 |   +0.68  877 |   +4.83 1071 |  Florida
- 988  Izzy Sullivan             =  +1.01      133  |   +0.54 1067 |   +0.47 1095 |   -3.05 1717 |  Nevada
- 989  Aimee Michel              =  +1.00      304  |   +0.73  925 |   +0.28 1258 |   +7.65  867 |  New Mexico St.
- 990  Kayla Mount               =  +1.00      158  |   +0.84  836 |   +0.16 1393 |  +11.34  663 |  Western Caro.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 991  Rieyan DeSouze            =  +1.00      155  |   +0.10 1424 |   +0.89  706 |  +14.72  528 |  Texas A&M
- 992  Jayden McBride            =  +1.00      144  |   +1.12  666 |   -0.13 1714 |   +3.06 1218 |  App State
- 993  Ashleigh Connor           =  +0.99      287  |   +0.64  995 |   +0.35 1191 |  +12.48  617 |  Iowa St.
- 994  Olivia Schmitt            =  +0.99       97  |   +0.28 1272 |   +0.71  860 |  +17.94  421 |  Syracuse
- 995  Anala Nelson              =  +0.99      251  |   +0.16 1369 |   +0.83  763 |   +4.65 1089 |  ETSU
- 996  Tahira Muhammad           =  +0.99      141  |   +0.75  906 |   +0.24 1294 |   +6.97  919 |  Dartmouth
- 997  Aspen Caldwell            =  +0.99      314  |   +0.31 1245 |   +0.68  881 |   +4.30 1115 |  Idaho St.
- 998  Naomy Zonzon-Huyghe       =  +0.99      174  |   -0.42 1935 |   +1.40  413 |   +8.32  826 |  UC Santa Barbara
- 999  Edie Clarke               =  +0.98      224  |   -0.56 2077 |   +1.54  353 |  +13.47  576 |  Clemson
-1000  Lana McCarthy             =  +0.98      146  |   +0.09 1441 |   +0.90  704 |   +7.52  878 |  Fairfield
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1001  Xiao Zhang                =  +0.98      157  |   +0.45 1136 |   +0.54 1016 |  +14.99  515 |  Iowa St.
-1002  Jalayah Ingram            =  +0.98      154  |   +1.24  612 |   -0.27 1871 |  +14.38  548 |  Texas Tech
-1003  Nataliyah Gray            =  +0.98      170  |   -0.10 1615 |   +1.08  587 |  +17.24  443 |  Tulane
-1004  J'Niya Weaver             =  +0.98      167  |   +1.19  630 |   -0.22 1816 |   -1.41 1599 |  Jacksonville
-1005  Gabby White               =  +0.97      224  |   +1.03  733 |   -0.05 1629 |  +10.66  699 |  North Carolina
-1006  Francie Morris            =  +0.97      212  |   +0.25 1293 |   +0.72  850 |   -5.83 1934 |  Samford
-1007  Amaia Jackson             =  +0.97       91  |   +1.19  633 |   -0.22 1821 |  +20.60  349 |  Clemson
-1008  Julia Coleman             =  +0.97      257  |   +1.61  442 |   -0.64 2238 |   +7.99  847 |  UIC
-1009  Believe Tshibangu         =  +0.97      169  |   +0.53 1083 |   +0.44 1114 |   -7.52 2057 |  Eastern Mich.
-1010  Lydia Ledford             =  +0.97      181  |   -0.75 2252 |   +1.71  295 |  +10.91  688 |  Chattanooga
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1011  Asha Nightingale          =  +0.96      130  |   +0.42 1156 |   +0.54 1014 |   +6.63  940 |  Davidson
-1012  Abby Tuttle               =  +0.96      243  |   +0.92  784 |   +0.04 1525 |  -11.86 2353 |  UNI
-1013  Gina Nikola Pirjak        =  +0.95      224  |   -0.60 2114 |   +1.55  347 |  +15.63  499 |  Tulsa
-1014  Princess Okafor Nweze     =  +0.95      142  |   +0.62 1011 |   +0.33 1213 |   +0.80 1408 |  CSUN
-1015  Evyn Carrier              =  +0.94      143  |   +1.17  645 |   -0.23 1836 |   +9.86  738 |  UIC
-1016  Sara Caetano              =  +0.94      214  |   +1.11  673 |   -0.17 1762 |   +3.69 1169 |  Bowling Green
-1017  Brittany Harshaw          =  +0.94      304  |   +0.53 1080 |   +0.41 1148 |   +9.87  737 |  Kansas
-1018  Athena Tomlinson          =  +0.94      406  |   +0.31 1248 |   +0.63  930 |   +4.73 1082 |  Boston College
-1019  Vivian Iwuchukwu          =  +0.94      269  |   +1.39  530 |   -0.45 2052 |   +3.93 1149 |  Florida
-1020  Jazzy Wilkerson           =  +0.93      193  |   -0.41 1924 |   +1.34  440 |   +5.09 1050 |  Idaho St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1021  Brianna Mead              =  +0.93      189  |   +0.92  777 |   +0.01 1567 |   +1.12 1385 |  North Florida
-1022  Mikayla Werner            =  +0.93      221  |   -0.67 2183 |   +1.60  330 |   +3.83 1158 |  St. Thomas (MN)
-1023  Sofia Munoz               =  +0.93      141  |   +1.13  663 |   -0.20 1801 |  +11.10  678 |  Georgia Tech
-1024  Kayl Petersen             =  +0.92      280  |   +1.08  697 |   -0.15 1744 |   +1.86 1326 |  Marquette
-1025  Nila Giraud               =  +0.92      134  |   +0.34 1215 |   +0.58  985 |   +8.30  828 |  Siena
-1026  Tanyuel Welch             =  +0.92      257  |   +1.72  401 |   -0.80 2381 |   +6.67  939 |  Missouri
-1027  Spela Brecelj             =  +0.92      267  |   +0.72  932 |   +0.21 1336 |   +9.18  784 |  California Baptist
-1028  Khloe Ford                =  +0.92      270  |   +1.44  510 |   -0.52 2127 |   +6.36  960 |  Missouri
-1029  Martina Boba              =  +0.92      229  |   +0.46 1124 |   +0.46 1102 |   +6.82  927 |  Bryant
-1030  Gabriela Escorial Ferrero =  +0.92      145  |   +0.17 1357 |   +0.74  836 |   +4.66 1088 |  Seattle U
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1031  Sela Klein                =  +0.92       83  |   +0.19 1345 |   +0.73  841 |   +3.66 1173 |  Brown
-1032  Hayven Smith              =  +0.91      191  |   +1.25  611 |   -0.33 1943 |   +3.14 1212 |  Western Ky.
-1033  Deniya Prawl              =  +0.91      127  |   -0.35 1867 |   +1.26  480 |  +22.90  285 |  Louisville
-1034  Sydney Bass               =  +0.91      200  |   +0.07 1455 |   +0.83  759 |   +3.09 1215 |  Loyola Maryland
-1035  Piper Engelby             =  +0.90      292  |   -0.26 1782 |   +1.15  548 |   +5.73 1002 |  NJIT
-1036  Ella Ryan                 =  +0.90      128  |   -0.16 1673 |   +1.06  597 |  +23.00  283 |  Arizona St.
-1037  Nicole Ogun               =  +0.89      255  |   +0.25 1294 |   +0.64  918 |   -9.08 2178 |  Utah St.
-1038  Anna Foley                =  +0.89      191  |   +0.58 1044 |   +0.32 1227 |   +2.32 1274 |  Villanova
-1039  Regan Williams            =  +0.89      144  |   +0.67  970 |   +0.22 1321 |   +8.13  835 |  Kansas
-1040  Ajong Lual                =  +0.89      100  |   +0.06 1470 |   +0.83  762 |   +9.33  774 |  Sacramento St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1041  Madison Howard            =  +0.88      185  |   +1.17  642 |   -0.29 1897 |   +9.08  791 |  Syracuse
-1042  Joanie Quinn              =  +0.88      237  |   +0.32 1236 |   +0.57  995 |   -5.20 1875 |  La Salle
-1043  Kiera Pemberton           =  +0.88      244  |   +0.74  912 |   +0.14 1415 |   +5.72 1003 |  San Diego
-1044  Heidur Karlsdottir        =  +0.88      156  |   +0.83  843 |   +0.05 1518 |  +14.57  537 |  Colorado St.
-1045  Caterina Piatti           =  +0.88      298  |   +1.34  559 |   -0.46 2066 |   +8.10  836 |  Virginia
-1046  Kloe Froebe               =  +0.87      292  |   +1.12  669 |   -0.25 1847 |  +13.25  583 |  Colorado St.
-1047  Hilary Behrens            =  +0.87       95  |   +1.40  527 |   -0.53 2130 |   +3.37 1193 |  South Dakota St.
-1048  Haeli Tart                =  +0.87      108  |   -0.17 1681 |   +1.04  618 |   +8.81  805 |  Southern Ill.
-1049  Jadyn Atchison            =  +0.87      200  |   +1.42  521 |   -0.55 2149 |   -1.23 1587 |  App State
-1050  Ashley Redd               =  +0.87      208  |   -0.55 2072 |   +1.42  401 |   +1.61 1349 |  Binghamton
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1051  Kam Herring               =  +0.87      106  |   +1.00  744 |   -0.13 1720 |   +6.07  982 |  Marquette
-1052  Mauriana Hashemian-Orr    =  +0.86       90  |   +0.23 1306 |   +0.63  928 |  +14.02  556 |  UC Santa Barbara
-1053  Cerina Rolle              =  +0.86      294  |   +0.95  767 |   -0.08 1665 |   -1.11 1576 |  FGCU
-1054  Delilah Soltys            =  +0.86      253  |   -0.33 1843 |   +1.19  520 |   +6.50  947 |  James Madison
-1055  Casey Harter              =  +0.86      355  |   +2.05  287 |   -1.19 2673 |   +2.45 1261 |  Northwestern
-1056  Jenna Lawrence            =  +0.86       89  |   +0.87  817 |   -0.01 1590 |  +18.38  407 |  Clemson
-1057  Vivien Nejašmić           =  +0.86      211  |   -0.58 2098 |   +1.44  396 |   -2.38 1671 |  La Salle
-1058  Courtney Smith            =  +0.86      156  |   +1.01  740 |   -0.15 1743 |   -5.17 1872 |  Morehead St.
-1059  Stella Sakalas            =  +0.85      101  |   +1.59  447 |   -0.73 2326 |  +18.28  411 |  BYU
-1060  J'Adore Young             =  +0.85      309  |   +1.07  705 |   -0.22 1815 |   -4.31 1814 |  Providence
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1061  Grace Slaughter           =  +0.85      395  |   +2.11  272 |   -1.26 2718 |   +6.76  931 |  Missouri
-1062  Tamya Smith               =  +0.85      197  |   +1.75  393 |   -0.90 2455 |   +1.22 1377 |  Memphis
-1063  Jada Gay                  =  +0.84      182  |   -0.39 1906 |   +1.23  503 |   +9.62  759 |  Southern Miss.
-1064  Kate Wernli               =  +0.84      191  |   +0.85  832 |   -0.01 1587 |   -0.99 1561 |  New Mexico
-1065  Ashley Singhateh          =  +0.84      314  |   +0.80  870 |   +0.04 1532 |   +1.80 1330 |  Indiana St.
-1066  Alicia Mitchell           =  +0.84      100  |   +0.66  978 |   +0.18 1376 |   +8.85  803 |  Columbia
-1067  Krista Lukasevica         =  +0.84      160  |   +0.24 1301 |   +0.60  964 |   +4.86 1068 |  UTEP
-1068  Sofia Alonso              =  +0.84      318  |   +1.92  321 |   -1.09 2607 |   +8.02  843 |  California Baptist
-1069  Maggie Taylor             =  +0.84      104  |   +0.40 1171 |   +0.43 1121 |   -3.08 1719 |  Drake
-1070  Natalie Fox               =  +0.84      189  |   -0.66 2171 |   +1.50  372 |   +4.84 1069 |  William & Mary
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1071  Praise Egharevba          =  +0.83      126  |   +0.37 1194 |   +0.47 1096 |   +2.92 1227 |  UTSA
-1072  Shakira Gresham           =  +0.83      156  |   -0.22 1725 |   +1.05  614 |   -2.19 1657 |  Longwood
-1073  Ines Bettencourt          =  +0.83      332  |   -0.14 1647 |   +0.97  654 |   +3.04 1223 |  Gonzaga
-1074  E'Marriha Johnson         =  +0.83      149  |   +1.53  468 |   -0.71 2302 |  +12.11  633 |  Louisiana Tech
-1075  Pien Steenbergen          =  +0.82      156  |   -0.02 1549 |   +0.84  750 |  +11.27  668 |  Texas A&M
-1076  Simone Pelish             =  +0.82      197  |   +1.27  598 |   -0.45 2046 |   +3.23 1206 |  Villanova
-1077  Justice Tramble           =  +0.82      184  |   +1.35  552 |   -0.53 2138 |   +4.86 1067 |  Northeastern
-1078  Tristen Taylor            =  +0.81      265  |   +0.50 1102 |   +0.32 1228 |   +6.84  926 |  Temple
-1079  Amirah Anderson           =  +0.81      278  |   +1.82  367 |   -1.00 2547 |  +21.02  337 |  Alabama
-1080  Janessa Kelley            =  +0.81      136  |   -0.02 1547 |   +0.83  760 |   -9.18 2187 |  Alabama A&M
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1081  Tatum West                =  +0.81      201  |   +0.37 1188 |   +0.44 1119 |   -2.19 1658 |  Northern Colo.
-1082  Molly Ladwig              =  +0.81      159  |   +0.07 1465 |   +0.75  834 |   +8.51  819 |  Arizona
-1083  Naya Ojukwu               =  +0.81      133  |   +0.70  946 |   +0.11 1457 |  +16.12  479 |  California
-1084  Kate Amelotte             =  +0.81      134  |   -0.64 2150 |   +1.45  390 |   +3.69 1167 |  Creighton
-1085  Jelena Bulajic            =  +0.81      339  |   +1.28  593 |   -0.47 2070 |   +6.25  972 |  Purdue
-1086  Jocelyn Schiller          =  +0.81      229  |   +0.58 1040 |   +0.23 1309 |   -0.96 1559 |  North Dakota St.
-1087  Shakara McCline           =  +0.80      211  |   -0.15 1656 |   +0.95  666 |   +8.25  831 |  Southern Ill.
-1088  Amourie Porter            =  +0.80      268  |   +0.65  985 |   +0.15 1399 |   +8.02  842 |  South Fla.
-1089  Jovi Lefotu               =  +0.80      208  |   -0.62 2134 |   +1.42  400 |   -3.46 1750 |  Hawaii
-1090  Tyonna Bailey             =  +0.80      333  |   +0.62 1013 |   +0.18 1370 |   +6.47  950 |  Saint Louis
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1091  Reagan Wilson             =  +0.79      151  |   +0.70  949 |   +0.09 1477 |   +2.59 1250 |  Toledo
-1092  Bella Hasan               =  +0.79      142  |   +0.74  917 |   +0.05 1517 |   +1.25 1375 |  Southern Utah
-1093  Francesca Baldassarre     =  +0.79       84  |   +0.13 1398 |   +0.66  905 |  +24.45  249 |  Virginia Tech
-1094  Sarah Owona               =  +0.79      224  |   +0.64  992 |   +0.15 1409 |   +8.89  800 |  Chattanooga
-1095  Kya Hurt                  =  +0.79      119  |   +1.10  682 |   -0.31 1920 |  +13.81  563 |  UCF
-1096  Brooke Winchester         =  +0.78      145  |   +0.43 1148 |   +0.35 1189 |   +1.36 1367 |  North Florida
-1097  Jim'Miyah Branton         =  +0.78      187  |   -0.48 2000 |   +1.26  474 |   +9.91  734 |  Austin Peay
-1098  Adriana Robles            =  +0.78      248  |   +0.12 1414 |   +0.66  896 |   -2.59 1687 |  UTSA
-1099  Jessica Ajayi             =  +0.77      135  |   +0.73  923 |   +0.05 1521 |   +7.99  848 |  San Diego
-1100  Josie Agnew               =  +0.77      272  |   -0.41 1926 |   +1.18  528 |   +6.97  920 |  California Baptist
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1101  Brianne Bailey            =  +0.77      100  |   +0.42 1159 |   +0.35 1194 |   -0.67 1535 |  Montana St.
-1102  Macy Spencer              =  +0.77      360  |   -0.39 1905 |   +1.16  545 |   +6.69  938 |  VCU
-1103  Tatum Woodson             =  +0.77      174  |   +0.00 1528 |   +0.77  807 |   -6.16 1961 |  Belmont
-1104  Kendall Perry             =  +0.77      119  |   -0.22 1743 |   +0.99  637 |  +12.11  632 |  Georgetown
-1105  Allie Daniels             =  +0.77      196  |   +1.40  525 |   -0.63 2227 |   -8.78 2149 |  Wright St.
-1106  Kyra Anderson             =  +0.77      193  |   +0.79  882 |   -0.02 1601 |  +19.29  380 |  Texas St.
-1107  Shadasia Brackens         =  +0.76      234  |   +0.74  910 |   +0.02 1552 |   -1.49 1606 |  Old Dominion
-1108  Salma Khedr               =  +0.76      222  |   -0.42 1944 |   +1.19  526 |   +7.24  903 |  UIC
-1109  Juliana Rodger            =  +0.76      166  |   +1.82  360 |   -1.06 2590 |   -1.93 1638 |  Morehead St.
-1110  Devin Cosgriff            =  +0.76       88  |   +0.77  896 |   -0.00 1584 |  +30.46  121 |  Michigan
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1111  Yakiya Milton             =  +0.76       89  |   +0.44 1144 |   +0.32 1224 |  +18.01  420 |  Clemson
-1112  Whitney Hart              =  +0.76      195  |   +0.93  773 |   -0.18 1767 |   +7.48  882 |  Southern Miss.
-1113  Savanna Creal             =  +0.76      212  |   +0.65  983 |   +0.10 1465 |   +1.91 1320 |  Vermont
-1114  McKayla Hosley            =  +0.75      165  |   +0.69  956 |   +0.06 1509 |   -2.61 1688 |  Longwood
-1115  Miriley Simon             =  +0.75      183  |   +0.78  885 |   -0.03 1611 |   -0.66 1532 |  North Dakota St.
-1116  Lilli Onnela              =  +0.75      228  |   +0.22 1320 |   +0.53 1026 |   -1.84 1630 |  Davidson
-1117  Ashna Tambe               =  +0.74       82  |   +0.35 1210 |   +0.39 1166 |   +8.20  833 |  Penn
-1118  Melicia Nelson            =  +0.74      156  |   +0.24 1300 |   +0.50 1057 |   +0.76 1412 |  Southern Utah
-1119  Amani Jenkins             =  +0.74       89  |   +0.17 1366 |   +0.57  993 |  +23.32  271 |  Virginia Tech
-1120  TeSani Green              =  +0.74       85  |   +0.15 1391 |   +0.59  970 |   -0.67 1534 |  Lamar University
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1121  Belle Ratliff             =  +0.74      172  |   +0.39 1179 |   +0.35 1195 |   -0.23 1499 |  North Florida
-1122  JaNyla Bush               =  +0.74      193  |   -1.00 2442 |   +1.73  288 |   +5.67 1006 |  Missouri St.
-1123  Peris Smith               =  +0.74      140  |   +0.09 1440 |   +0.65  909 |   -3.46 1749 |  Campbell
-1124  Jayci Rath                =  +0.74      147  |   -0.20 1705 |   +0.93  676 |   +5.57 1014 |  St. Thomas (MN)
-1125  Rebecca Osei-Owusu        =  +0.73      273  |   +0.52 1091 |   +0.21 1331 |   -7.94 2087 |  FDU
-1126  Mia Kalich                =  +0.72      209  |   +0.33 1220 |   +0.39 1164 |   +3.71 1163 |  Youngstown St.
-1127  Taylah Murtagh            =  +0.72      200  |   +0.08 1449 |   +0.65  913 |   -2.05 1650 |  Manhattan
-1128  Payton Muma               =  +0.72      165  |   +1.33  567 |   -0.61 2206 |   -6.31 1968 |  Wyoming
-1129  Angeliki Ziaka            =  +0.72      269  |   -0.41 1933 |   +1.13  561 |   +1.51 1356 |  UC Davis
-1130  CJ Latta                  =  +0.72      185  |   +0.95  768 |   -0.23 1834 |   +2.59 1249 |  Boise St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1131  Maria Burliga             =  +0.72      234  |   -0.53 2044 |   +1.24  492 |   +9.48  766 |  San Francisco
-1132  Lia Anderson              =  +0.72      131  |   +0.31 1247 |   +0.41 1147 |   +6.40  958 |  Ga. Southern
-1133  Kaemyn Bekemeier          =  +0.71      294  |   -0.72 2231 |   +1.44  398 |   +4.83 1072 |  Missouri St.
-1134  Saniya Jackson            =  +0.71      182  |   +1.37  536 |   -0.66 2258 |   -7.60 2064 |  Troy
-1135  Delaney White             =  +0.71      160  |   -0.40 1922 |   +1.12  568 |   +4.24 1122 |  UC Irvine
-1136  Morgan Trigueiro          =  +0.71      145  |   +0.43 1152 |   +0.29 1256 |   +3.13 1214 |  Southern Utah
-1137  Kyndal Graham             =  +0.71      141  |   +0.35 1213 |   +0.36 1181 |   +6.41  956 |  North Texas
-1138  Neleigh Gessert           =  +0.71      207  |   +0.59 1028 |   +0.12 1440 |   +1.53 1352 |  Creighton
-1139  Claire Fraser             =  +0.71      278  |   +0.83  848 |   -0.11 1695 |   +0.75 1415 |  Seattle U
-1140  Shay Ijiwoye              =  +0.71      379  |   +0.88  814 |   -0.17 1761 |   -3.27 1728 |  Stanford
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1141  Janae Kent                =  +0.71      286  |   +0.04 1492 |   +0.67  891 |  +10.58  705 |  Texas A&M
-1142  Jorey Buwalda             =  +0.70      151  |   +0.68  964 |   +0.03 1547 |   +2.39 1269 |  Green Bay
-1143  Anyla Herbert             =  +0.70      262  |   +0.83  841 |   -0.13 1717 |   -0.07 1487 |  Iona
-1144  Reese Zemitis             =  +0.70      290  |   +0.89  807 |   -0.20 1790 |   +1.00 1396 |  Bucknell
-1145  Mia Broom                 =  +0.70      350  |   +0.49 1107 |   +0.21 1333 |   +4.08 1138 |  Columbia
-1146  Emmah McAmis              =  +0.69      255  |   +1.11  674 |   -0.42 2026 |   +3.28 1200 |  ETSU
-1147  Jordan Barnes             =  +0.69       96  |   +0.82  851 |   -0.13 1721 |   +5.52 1018 |  Rider
-1148  Mya Kone                  =  +0.68      300  |   -0.79 2293 |   +1.48  383 |   +2.44 1262 |  Middle Tenn.
-1149  Meghan Schultz            =  +0.68      158  |   -0.20 1707 |   +0.88  722 |   +3.90 1151 |  Green Bay
-1150  Olivia Olson              =  +0.67      267  |   +0.32 1232 |   +0.36 1187 |   +1.68 1341 |  Marshall
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1151  Nevaeh Parrish            =  +0.67      109  |   +1.07  700 |   -0.40 2013 |   +4.40 1105 |  Eastern Wash.
-1152  Kimora Hughes             =  +0.67      157  |   -1.21 2584 |   +1.88  234 |   -2.40 1676 |  Troy
-1153  Kennedy Harris            =  +0.67      213  |   +0.33 1227 |   +0.34 1199 |  +12.17  630 |  West Virginia
-1154  Tahys Da Silva            =  +0.67      238  |   -0.38 1894 |   +1.05  616 |  +10.43  708 |  Texas Tech
-1155  Julia Corsentino          =  +0.67      186  |   +1.01  737 |   -0.34 1956 |   -1.05 1571 |  Marist
-1156  Xai Whitfield             =  +0.67      207  |   +0.01 1524 |   +0.66  898 |   +2.44 1263 |  Middle Tenn.
-1157  Millie Pearson            =  +0.67      121  |   +0.63 1004 |   +0.04 1527 |   -6.96 2009 |  Morehead St.
-1158  Macey Fegan               =  +0.67      272  |   +1.06  709 |   -0.39 2005 |   -8.55 2135 |  Akron
-1159  Olivia O'Meally           =  +0.67      115  |   -0.39 1907 |   +1.05  609 |   +6.91  924 |  NJIT
-1160  Isla Juffermans           =  +0.66      168  |   +0.24 1298 |   +0.42 1136 |   -1.82 1629 |  Col. of Charleston
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1161  Layla Hays                =  +0.66       84  |   -0.24 1762 |   +0.91  696 |  +20.38  354 |  Iowa
-1162  Marta Moscarella          =  +0.66      142  |   +0.81  863 |   -0.15 1740 |   +8.40  824 |  Xavier
-1163  Chloe Mann                =  +0.66      281  |   +0.26 1291 |   +0.40 1154 |   +3.24 1205 |  Grand Canyon
-1164  Kirston Verhulst          =  +0.66      273  |   +0.24 1302 |   +0.42 1132 |   +1.67 1342 |  Middle Tenn.
-1165  Morgan Hawkins            =  +0.66      148  |   +0.80  872 |   -0.14 1732 |  -17.11 2623 |  Northern Ariz.
-1166  Shelby Bowman             =  +0.65      170  |   +0.68  963 |   -0.03 1603 |   -2.52 1682 |  Western Ill.
-1167  Destinee Hooks            =  +0.65      287  |   +0.07 1456 |   +0.58  987 |  +10.89  690 |  Texas Tech
-1168  Megan Hollingsworth       =  +0.65      314  |   -0.35 1866 |   +1.00  631 |   +4.03 1141 |  Boston College
-1169  Anastasija Veljovic       =  +0.65      260  |   -1.39 2705 |   +2.03  186 |   +1.91 1321 |  Fordham
-1170  Eris Lester               =  +0.65       99  |   +0.81  864 |   -0.16 1754 |  +14.88  520 |  Virginia
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1171  Ally Hollifield           =  +0.64      239  |   -0.28 1797 |   +0.92  682 |   +9.23  781 |  Western Caro.
-1172  Raven Preston             =  +0.64      196  |   +0.83  844 |   -0.19 1778 |   -0.17 1496 |  App State
-1173  Karolina Padilla          =  +0.64      134  |   -0.74 2246 |   +1.38  420 |   -9.37 2197 |  Denver
-1174  Jordin Richardson         =  +0.64      130  |   -0.41 1929 |   +1.05  610 |   -2.27 1664 |  Radford
-1175  Dakota Nap                =  +0.64      151  |   -0.28 1799 |   +0.92  686 |   +6.21  974 |  Weber St.
-1176  Milana Nenadic            =  +0.64      108  |   +1.29  590 |   -0.65 2251 |   +0.72 1421 |  Seattle U
-1177  Antonicia Moultrie        =  +0.63      143  |   -0.21 1722 |   +0.85  746 |   -0.46 1515 |  Ohio
-1178  Kamryn Doty               =  +0.63      220  |   -0.54 2057 |   +1.18  534 |   +0.31 1461 |  Elon
-1179  Aubree Hupp               =  +0.63      217  |   -0.18 1686 |   +0.81  781 |   -1.41 1598 |  Canisius
-1180  Gia Vukona                =  +0.63      107  |   -0.18 1688 |   +0.81  777 |   +3.44 1185 |  Idaho St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1181  Amit Arieli               =  +0.63      169  |   +0.76  902 |   -0.12 1708 |   -4.93 1860 |  Campbell
-1182  Sharnecce Currie-Jelks    =  +0.63      281  |   +1.15  656 |   -0.51 2117 |   +6.69  937 |  Murray St.
-1183  Allie Ziebell             =  +0.63      146  |   +0.81  865 |   -0.18 1768 |   +7.38  891 |  UConn
-1184  Luisa Vydrova             =  +0.63      252  |   -0.43 1955 |   +1.06  599 |   +2.63 1247 |  Yale
-1185  Greta Ramon               =  +0.62      143  |   -0.39 1914 |   +1.01  629 |   -2.38 1670 |  North Ala.
-1186  Jyah LoVett               =  +0.62      253  |   +0.14 1392 |   +0.48 1077 |   +0.05 1479 |  Toledo
-1187  Katie Diao                =  +0.62      132  |   +0.61 1016 |   +0.01 1565 |   +4.48 1100 |  Yale
-1188  Trinity Rowe              =  +0.62      236  |   +1.21  622 |   -0.60 2196 |   +2.53 1254 |  Western Ky.
-1189  Kameryn Dorsey            =  +0.61      253  |   -0.22 1728 |   +0.83  761 |   +0.60 1433 |  Binghamton
-1190  Maria Konstantinidou      =  +0.61      107  |   +0.16 1377 |   +0.46 1101 |   +4.31 1112 |  San Diego St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1191  Taliah Cornish            =  +0.61       87  |   +0.36 1200 |   +0.25 1283 |   +3.15 1211 |  Charlotte
-1192  Mahli Abdouch             =  +0.61      242  |   +1.10  676 |   -0.49 2098 |   -1.00 1562 |  South Dakota St.
-1193  Mackenzie Wright-Rawls    =  +0.61      233  |   -0.25 1765 |   +0.86  738 |   +5.91  989 |  NJIT
-1194  Gabby Casey               =  +0.61      302  |   +0.89  812 |   -0.28 1880 |   -3.86 1777 |  Saint Joseph's
-1195  Ava Sawi                  =  +0.60      182  |   -0.27 1792 |   +0.88  723 |  +10.20  719 |  Furman
-1196  Mariyah Noel              =  +0.60      182  |   -0.82 2309 |   +1.42  404 |   +5.42 1026 |  Kansas
-1197  Laia Crespin Pastor       =  +0.60      295  |   +0.81  858 |   -0.22 1813 |   +5.70 1004 |  VCU
-1198  Cambree Blackham          =  +0.60      262  |   -0.69 2202 |   +1.29  461 |   +0.10 1476 |  Utah Valley
-1199  Alex Couch                =  +0.60       81  |   +0.87  816 |   -0.28 1875 |   -0.96 1558 |  Drake
-1200  Justice Zimmerman         =  +0.60      100  |   -0.57 2086 |   +1.16  540 |  +12.54  615 |  Western Caro.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1201  Aolani Woldai             =  +0.60      201  |   -0.68 2197 |   +1.28  469 |   +5.54 1017 |  UTEP
-1202  Madisyn Jordan            =  +0.60      113  |   -0.07 1592 |   +0.67  892 |   +9.14  786 |  Wake Forest
-1203  Jaidyn Gunter             =  +0.60      125  |   -0.16 1671 |   +0.76  819 |   +6.25  971 |  Cincinnati
-1204  Angelina Hodgens          =  +0.60       95  |   -0.23 1748 |   +0.82  770 |   -8.36 2119 |  Sacred Heart
-1205  Mearah Whitehead          =  +0.59      271  |   +0.79  881 |   -0.20 1789 |   -3.55 1754 |  Wofford
-1206  Erica Moon                =  +0.59      262  |   +0.18 1354 |   +0.42 1140 |   +3.91 1150 |  Georgia Tech
-1207  Shorna Preston            =  +0.59      112  |   -1.14 2536 |   +1.73  292 |   +5.78  999 |  FIU
-1208  Addisen Mastriano         =  +0.59       94  |   +0.20 1329 |   +0.39 1165 |   -2.02 1645 |  Detroit Mercy
-1209  Kimmie Hicks              =  +0.59      131  |   +0.56 1056 |   +0.03 1539 |  +11.33  665 |  UNCW
-1210  Stella Szabo              =  +0.59      203  |   +1.03  732 |   -0.44 2039 |   -5.83 1935 |  Pacific
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1211  Sadie Sin                 =  +0.59      212  |   +1.07  704 |   -0.48 2083 |   +4.16 1131 |  UC San Diego
-1212  Kaitlyn Duhon             =  +0.58      245  |   +0.65  982 |   -0.07 1648 |   +7.39  889 |  Auburn
-1213  Sienna Dauer              =  +0.58      181  |   -0.39 1910 |   +0.97  655 |   +9.06  793 |  UNCW
-1214  Kayleigh Heckel           =  +0.58       84  |   -0.24 1763 |   +0.83  764 |   +2.50 1256 |  UConn
-1215  Macie Taylor              =  +0.58      306  |   +0.66  979 |   -0.08 1657 |   +1.74 1336 |  Cleveland St.
-1216  Reagan Hurst              =  +0.58      187  |   +1.21  620 |   -0.63 2230 |   +1.32 1369 |  Massachusetts
-1217  Jocelyne Grier            =  +0.58      417  |   +0.35 1212 |   +0.23 1307 |   +3.95 1145 |  Boston College
-1218  Vienna Murray             =  +0.58      102  |   +0.78  886 |   -0.20 1794 |  +24.73  240 |  Oklahoma
-1219  Kyra Bruyndoncx           =  +0.58      256  |   +0.10 1429 |   +0.48 1080 |   -0.11 1492 |  Davidson
-1220  Aryelle Stevens           =  +0.58      165  |   +0.90  799 |   -0.33 1933 |  -11.08 2301 |  Georgia St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1221  Arianna Jackson           =  +0.57      304  |   -0.00 1531 |   +0.58  989 |  +12.34  624 |  Iowa St.
-1222  Aiyanna Perkins           =  +0.57      254  |   -0.37 1887 |   +0.95  669 |   -0.71 1539 |  Massachusetts
-1223  Caroline Dotsey           =  +0.57      245  |   +0.91  794 |   -0.33 1942 |   -0.94 1555 |  Massachusetts
-1224  PATIENCE JOHN             =  +0.57      113  |   +0.37 1192 |   +0.20 1344 |  -11.17 2309 |  UMES
-1225  Hailee Swain              =  +0.57      396  |   +0.42 1157 |   +0.15 1406 |   -3.60 1760 |  Stanford
-1226  Mahogany Chandler-Roberts =  +0.57      433  |   +1.37  542 |   -0.80 2380 |   +8.02  844 |  UCF
-1227  Neenah George             =  +0.57      208  |   +1.09  687 |   -0.52 2120 |   -4.76 1850 |  Northern Colo.
-1228  Avery Sussex              =  +0.57      290  |   +0.66  980 |   -0.09 1672 |   +1.10 1387 |  UC Davis
-1229  Rubi Gray                 =  +0.57      224  |   -0.26 1783 |   +0.83  766 |   +9.82  745 |  Fresno St.
-1230  Brecken Snotherly         =  +0.56      359  |   +0.14 1397 |   +0.43 1126 |   +7.72  863 |  High Point
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1231  Paige Kohler              =  +0.56      209  |   -0.77 2272 |   +1.33  445 |   +4.36 1108 |  Fairfield
-1232  Bella Pucci               =  +0.56      424  |   +0.08 1452 |   +0.48 1075 |   -0.94 1554 |  Binghamton
-1233  Kamille Brown             =  +0.55      200  |   +1.48  496 |   -0.93 2481 |   +1.79 1332 |  Western Ky.
-1234  Alyse Aby                 =  +0.55      174  |   +0.01 1519 |   +0.54 1012 |   +1.97 1310 |  Eastern Wash.
-1235  Ada Toribio               =  +0.55      349  |   +0.50 1103 |   +0.05 1516 |   +7.42  887 |  VCU
-1236  Chaney Spencer            =  +0.55      167  |   +0.07 1459 |   +0.47 1084 |  +16.39  472 |  Texas A&M
-1237  Ariana Meriedy            =  +0.54      143  |   +0.77  887 |   -0.23 1838 |   +5.05 1055 |  Temple
-1238  Soma Okolo                =  +0.54      100  |   +0.18 1352 |   +0.37 1179 |  +23.02  282 |  Miami (FL)
-1239  Addy Horsley              =  +0.54      119  |   -0.08 1597 |   +0.62  937 |   -2.69 1692 |  Utah St.
-1240  Ande'a Cherisier          =  +0.54       92  |   +0.28 1266 |   +0.26 1278 |  +21.49  323 |  Pittsburgh
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1241  Shamira Morton            =  +0.54      157  |   +1.30  580 |   -0.77 2360 |   -0.33 1508 |  Seton Hall
-1242  Rose Simpson              =  +0.54      185  |   +0.73  920 |   -0.20 1791 |   +0.19 1469 |  UNC Greensboro
-1243  Theresa Biladi            =  +0.53      269  |   +0.64  994 |   -0.11 1694 |   -7.28 2038 |  FDU
-1244  Zoe Shaw                  =  +0.53       85  |   +0.25 1296 |   +0.28 1257 |  +16.38  473 |  UC Santa Barbara
-1245  Miyah Brown               =  +0.53      261  |   +0.35 1211 |   +0.17 1377 |   +6.88  925 |  UIC
-1246  Aurora Almón              =  +0.52       96  |   -0.32 1837 |   +0.85  749 |   +9.86  741 |  Florida
-1247  E'Zaria Adams             =  +0.52      166  |   +1.81  370 |   -1.28 2730 |   +0.42 1449 |  IU Indy
-1248  Naylee Cortes             =  +0.52      141  |   -0.10 1613 |   +0.62  936 |   +9.72  752 |  UNCW
-1249  Nia Scott                 =  +0.52      279  |   -0.08 1599 |   +0.60  956 |   +5.59 1012 |  Bryant
-1250  Kira Reynolds             =  +0.52      145  |   -0.39 1911 |   +0.91  693 |  +12.03  635 |  Colorado
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1251  Chelsea Bishop            =  +0.52      148  |   +0.65  989 |   -0.13 1715 |   +1.18 1378 |  UT Arlington
-1252  Evelyn Shane              =  +0.51      187  |   +0.67  971 |   -0.16 1750 |   +6.78  929 |  Saint Louis
-1253  Komari Booker             =  +0.51       91  |   +0.72  926 |   -0.21 1808 |   +4.29 1118 |  NIU
-1254  Indiah Hutchinson         =  +0.51       99  |   +0.53 1078 |   -0.02 1595 |   +0.08 1477 |  Howard
-1255  Hillary Dawson            =  +0.51      159  |   -0.01 1538 |   +0.52 1034 |  +12.49  616 |  Louisiana Tech
-1256  Cyriah Griffin            =  +0.50      217  |   -0.55 2069 |   +1.06  601 |   +6.94  922 |  VCU
-1257  Lea Bartelme              =  +0.50      212  |   +0.18 1353 |   +0.33 1218 |   +6.71  936 |  Maryland
-1258  Talia Maxwell             =  +0.50      180  |   +1.71  405 |   -1.21 2685 |   -0.69 1537 |  Cal St. Fullerton
-1259  Krystal Arnason           =  +0.50      217  |   -0.10 1611 |   +0.60  963 |   +2.91 1228 |  Idaho St.
-1260  Taia McMechan             =  +0.50      153  |   +0.86  826 |   -0.36 1976 |   -1.81 1627 |  Sacred Heart
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1261  Kayla Greyvensteyn        =  +0.50       97  |   +0.98  752 |   -0.48 2084 |   -4.15 1804 |  American
-1262  Imani Daniel              =  +0.50      273  |   +0.09 1439 |   +0.41 1150 |   +1.03 1395 |  Louisiana
-1263  Samara Morrow             =  +0.49      145  |   +1.48  497 |   -0.99 2531 |  +10.81  694 |  Abilene Christian
-1264  Raina McGowens            =  +0.49      289  |   +0.01 1522 |   +0.49 1071 |   +8.83  804 |  Furman
-1265  Cora Horvath              =  +0.49      208  |   +0.76  897 |   -0.27 1870 |   -2.31 1665 |  East Texas A&M
-1266  Keiara Gregory            =  +0.49      112  |   -0.61 2129 |   +1.11  572 |   +3.78 1160 |  Bethune-Cookman
-1267  Abbey Vallance            =  +0.49      153  |   -1.53 2788 |   +2.02  192 |   +2.32 1275 |  St. Thomas (MN)
-1268  Destiny Thomas            =  +0.49      217  |   +0.59 1030 |   -0.10 1679 |   +1.46 1361 |  Memphis
-1269  Karrington Asp            =  +0.49      231  |   +0.34 1217 |   +0.15 1403 |   -2.68 1691 |  North Dakota St.
-1270  Marta Fernandez           =  +0.49      191  |   +0.31 1238 |   +0.18 1374 |   +2.94 1226 |  Cincinnati
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1271  Danni Scully              =  +0.49      103  |   +0.98  750 |   -0.49 2100 |   +3.05 1219 |  Ohio
-1272  Taelar Felton             =  +0.49      134  |   -0.04 1566 |   +0.53 1025 |  -22.89 2852 |  Southern U.
-1273  Alexis Leyva              =  +0.48      303  |   -0.27 1790 |   +0.75  823 |   -2.92 1707 |  Wichita St.
-1274  Erica Carr                =  +0.48      203  |   +0.43 1151 |   +0.06 1511 |  -11.83 2352 |  Northwestern St.
-1275  Cate Carlson              =  +0.48      216  |   +0.06 1467 |   +0.42 1133 |   -1.29 1592 |  Radford
-1276  Aili Tanke                =  +0.48      295  |   -0.20 1704 |   +0.68  885 |   -8.08 2098 |  Nevada
-1277  Abby Krzewinski           =  +0.48       89  |   -0.60 2120 |   +1.08  582 |   -0.55 1524 |  North Dakota St.
-1278  Amya Moody                =  +0.48       99  |   +0.30 1250 |   +0.17 1378 |   -1.64 1615 |  CSUN
-1279  Dorja Zaja                =  +0.48      125  |   -0.20 1710 |   +0.68  886 |  +11.47  659 |  Wisconsin
-1280  Jala Wilson               =  +0.47      179  |   -0.63 2143 |   +1.11  570 |   +5.13 1047 |  Mercer
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1281  Kyra Perkins              =  +0.47      162  |   +0.53 1076 |   -0.06 1639 |   +4.93 1063 |  Ga. Southern
-1282  Jeriyah Baines            =  +0.47       88  |   +0.50 1097 |   -0.03 1610 |   -4.53 1829 |  East Texas A&M
-1283  Mable Doumbia             =  +0.47      150  |   -0.06 1580 |   +0.53 1024 |   +1.51 1355 |  FIU
-1284  Ericka Huggins            =  +0.47      107  |   +1.03  728 |   -0.57 2169 |   -0.75 1543 |  Northern Colo.
-1285  Hannah Linthacum          =  +0.46      195  |   +0.48 1111 |   -0.02 1592 |   +5.36 1031 |  Missouri St.
-1286  Claire Sheppard           =  +0.46      158  |   -0.07 1590 |   +0.53 1023 |   -0.72 1541 |  South Dakota St.
-1287  Meredith Tippner          =  +0.46      337  |   -0.14 1651 |   +0.60  957 |   +7.01  915 |  High Point
-1288  Jayla Hearp               =  +0.46      228  |   +0.79  878 |   -0.34 1946 |   -3.21 1725 |  East Carolina
-1289  Ariadna Termis            =  +0.45      265  |   +0.20 1336 |   +0.26 1277 |   +2.41 1266 |  Georgia Tech
-1290  Quinn Vice                =  +0.45      230  |   +0.76  901 |   -0.30 1909 |   -5.47 1903 |  Drake
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1291  Kanija Daniel             =  +0.45      217  |   +0.13 1400 |   +0.32 1226 |  +16.45  467 |  Tulane
-1292  Vera Söderblom            =  +0.45      147  |   -0.10 1609 |   +0.55 1011 |   +1.46 1362 |  USC Upstate
-1293  Elisha Dykstra            =  +0.44      105  |   -0.37 1885 |   +0.81  778 |   -3.81 1775 |  Lindenwood
-1294  Isabella Wesley           =  +0.44      265  |   +0.55 1057 |   -0.11 1687 |   -0.90 1551 |  Brown
-1295  Grace Galbavy             =  +0.44      222  |   -1.33 2666 |   +1.77  268 |   +6.46  951 |  Wake Forest
-1296  Saniya Jones              =  +0.44       85  |   +0.31 1246 |   +0.14 1419 |   +1.44 1363 |  Howard
-1297  Stella Mavuanga           =  +0.44      148  |   +0.23 1308 |   +0.21 1329 |   +5.97  985 |  Xavier
-1298  Diamond Watters           =  +0.44      134  |   +0.79  879 |   -0.36 1965 |   -0.66 1530 |  Towson
-1299  Kamari Sims               =  +0.44      225  |   +0.72  928 |   -0.29 1891 |   +3.17 1210 |  George Washington
-1300  Haven Joseph              =  +0.43      134  |   -0.55 2061 |   +0.98  644 |  -14.98 2525 |  Oral Roberts
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1301  Caroline Mullins          =  +0.43      170  |   +1.00  743 |   -0.57 2173 |   +0.94 1400 |  Coastal Carolina
-1302  Jordyn DeVaughn           =  +0.43      302  |   +0.57 1048 |   -0.14 1725 |   +2.81 1234 |  Air Force
-1303  Lizzy Gruber              =  +0.43      270  |   +1.16  653 |   -0.73 2312 |   -2.82 1702 |  Maine
-1304  Tristan Rickenbacker      =  +0.43      143  |   +0.44 1143 |   -0.00 1585 |   -3.38 1739 |  East Carolina
-1305  Sydney White              =  +0.43      204  |   -0.11 1630 |   +0.54 1013 |   +3.99 1143 |  Weber St.
-1306  Solenne Olenga            =  +0.42      187  |   +0.55 1062 |   -0.12 1707 |   -6.01 1948 |  Lamar University
-1307  Grace Sundback            =  +0.42      165  |   -0.18 1690 |   +0.60  959 |   +4.41 1104 |  Siena
-1308  Jaelynn Housey            =  +0.42      254  |   -0.45 1962 |   +0.87  728 |   -3.35 1734 |  Fla. Atlantic
-1309  Mary-Kate Tshibuabua      =  +0.42      262  |   +0.73  924 |   -0.31 1915 |   +4.13 1133 |  George Mason
-1310  Brianna Byars             =  +0.42      399  |   +1.17  648 |   -0.75 2346 |   +2.40 1268 |  Georgetown
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1311  Gracyn Lovette            =  +0.42      343  |   +0.33 1224 |   +0.09 1478 |   -4.62 1838 |  Lehigh
-1312  Opal Bird                 =  +0.42      282  |   -0.22 1742 |   +0.64  922 |   +6.13  978 |  Wake Forest
-1313  Anna Kunzwiler            =  +0.41      203  |   -0.08 1598 |   +0.50 1060 |   +0.67 1427 |  Bucknell
-1314  Akeelah Lafleur           =  +0.41       92  |   -0.31 1826 |   +0.72  847 |   +0.74 1418 |  Towson
-1315  Ari Woodard               =  +0.41      251  |   +1.05  716 |   -0.64 2234 |   -0.09 1488 |  Seton Hall
-1316  Kaylah Thornton           =  +0.41      205  |   -0.09 1604 |   +0.50 1056 |   -9.67 2217 |  Akron
-1317  Breauna Ware              =  +0.41      273  |   -0.11 1623 |   +0.52 1039 |   +6.02  983 |  Wake Forest
-1318  Markayla Holland          =  +0.41      274  |   -0.45 1961 |   +0.85  740 |   +2.25 1283 |  Ga. Southern
-1319  Cherie Spencer            =  +0.41      224  |   +0.12 1411 |   +0.29 1252 |   +5.81  996 |  North Texas
-1320  Anna Stromberg            =  +0.40      110  |   +0.53 1077 |   -0.13 1718 |   -1.81 1628 |  NIU
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1321  Autumn McCall             =  +0.40      163  |   -0.07 1587 |   +0.47 1091 |   +1.97 1311 |  St. Thomas (MN)
-1322  Diann Jackson             =  +0.40      198  |   +0.52 1088 |   -0.12 1710 |   -5.70 1925 |  Buffalo
-1323  Celeste Harper            =  +0.40      185  |   +0.07 1461 |   +0.33 1216 |   -1.48 1604 |  Manhattan
-1324  Natalie Ramsey            =  +0.40       85  |   -0.22 1741 |   +0.62  942 |   +7.29  897 |  South Dakota
-1325  Jestiny Dixon             =  +0.39      176  |   -1.12 2522 |   +1.51  365 |  -23.71 2871 |  Southern U.
-1326  Layla-J Cameron           =  +0.39       94  |   +0.15 1387 |   +0.24 1295 |   -4.08 1797 |  Central Ark.
-1327  Sophia Askew-Goncalves    =  +0.39      115  |   +0.59 1026 |   -0.20 1795 |  -11.01 2296 |  Grambling
-1328  Alexandra Cummins         =  +0.39      190  |   +0.54 1073 |   -0.15 1737 |   +2.14 1295 |  UC San Diego
-1329  Elizabeth Gentry          =  +0.39      236  |   -1.43 2727 |   +1.81  255 |   +1.18 1380 |  Utah Valley
-1330  Emma Blair                =  +0.39      160  |   -0.23 1747 |   +0.61  948 |   +0.86 1405 |  USC Upstate
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1331  Emily Eadie               =  +0.38      198  |   +0.23 1313 |   +0.15 1400 |   +3.14 1213 |  Princeton
-1332  Teagan Mallegni           =  +0.38      279  |   +0.37 1189 |   +0.01 1569 |  +11.28  666 |  Wisconsin
-1333  Taryn Campbell            =  +0.38      227  |   +0.58 1037 |   -0.20 1792 |   -6.71 1993 |  Central Conn. St.
-1334  Makayla Presser-Palmer    =  +0.38      234  |   -0.04 1564 |   +0.42 1135 |   +0.89 1403 |  Arizona
-1335  Jaeda Murphy              =  +0.38      292  |   -0.34 1849 |   +0.71  856 |   -4.02 1792 |  Milwaukee
-1336  Sumayah Sugapong          =  +0.37      287  |   +0.41 1168 |   -0.03 1615 |   +3.37 1194 |  Arizona
-1337  Dayana Mendes             =  +0.37      149  |   +0.63 1002 |   -0.26 1863 |  +20.67  345 |  Miami (FL)
-1338  Jada Williams             =  +0.37      168  |   +0.74  908 |   -0.38 1989 |   -6.46 1980 |  Milwaukee
-1339  Brooke Suttle             =  +0.36      311  |   +0.55 1059 |   -0.18 1772 |   +4.49 1098 |  Penn
-1340  Ilse de Vries             =  +0.36      155  |   +0.20 1332 |   +0.16 1391 |   -1.94 1639 |  Stanford
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1341  Sanaa Tripp               =  +0.36      135  |   -0.46 1973 |   +0.82  769 |  +12.25  625 |  St. John's (NY)
-1342  Reagan Bender             =  +0.36      113  |   +0.17 1362 |   +0.19 1362 |  +19.77  370 |  Louisville
-1343  Micah O'Dell              =  +0.35      264  |   -1.08 2503 |   +1.43  399 |   +3.26 1202 |  Mercer
-1344  Zoe Stewart               =  +0.35      383  |   +0.17 1360 |   +0.17 1380 |   -0.42 1514 |  Howard
-1345  Anna Wypych               =  +0.34      103  |   -0.18 1693 |   +0.52 1033 |  +20.23  357 |  Michigan St.
-1346  Lucia France              =  +0.34      153  |   +0.21 1324 |   +0.13 1433 |   +3.04 1221 |  ETSU
-1347  Caitie Gingras            =  +0.34       93  |   +1.07  702 |   -0.73 2324 |   -1.76 1623 |  Eastern Wash.
-1348  Hilary Fuller             =  +0.34      118  |   -0.67 2178 |   +1.00  630 |  +11.01  681 |  Oregon
-1349  Chauncey Andersen         =  +0.33      160  |   -0.49 2015 |   +0.83  765 |   +8.86  802 |  UC Santa Barbara
-1350  Bailey Timmons            =  +0.33      227  |   -0.54 2056 |   +0.88  724 |   +1.15 1382 |  Louisiana
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1351  Olivia Leung              =  +0.33      329  |   +0.45 1133 |   -0.12 1703 |   +0.84 1407 |  Dayton
-1352  Jaidyn Harper             =  +0.33       87  |   -0.73 2233 |   +1.05  604 |   +4.24 1123 |  ETSU
-1353  Anna Gooden               =  +0.33      234  |   +0.27 1280 |   +0.06 1508 |   +7.56  875 |  Kansas
-1354  Emmy Stout                =  +0.33      199  |   -0.67 2182 |   +1.00  635 |   -3.61 1761 |  Liberty
-1355  Dionne Madjo              =  +0.33      211  |   +0.29 1261 |   +0.04 1536 |   +4.72 1083 |  San Diego St.
-1356  Seleh Harmon              =  +0.32      245  |   +1.08  695 |   -0.76 2350 |   +1.04 1393 |  Pepperdine
-1357  Keira Scott               =  +0.32      190  |   -0.33 1840 |   +0.65  911 |  +12.01  636 |  Syracuse
-1358  Tamia Watkins             =  +0.32      251  |   +0.41 1167 |   -0.09 1666 |   -0.31 1507 |  Elon
-1359  Madison Lepley            =  +0.32      131  |   -0.20 1706 |   +0.52 1042 |   -2.02 1647 |  Purdue Fort Wayne
-1360  Georgia Simonsen          =  +0.32      200  |   -0.17 1680 |   +0.49 1066 |   -1.87 1633 |  Radford
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1361  Avery Mier                =  +0.32       99  |   -0.71 2227 |   +1.03  622 |   -1.86 1632 |  Central Ark.
-1362  Chinenye Odenigbo         =  +0.31      200  |   +0.23 1305 |   +0.08 1492 |   -0.09 1489 |  Massachusetts
-1363  Jada Hunter               =  +0.31      218  |   -0.84 2327 |   +1.15  549 |   +7.23  904 |  Fresno St.
-1364  Claudia Clement Marsan    =  +0.31       86  |   +0.69  960 |   -0.37 1987 |   -0.06 1486 |  Marist
-1365  Mackenzie Shivers         =  +0.31      106  |   +0.12 1408 |   +0.19 1355 |   +7.69  865 |  Oregon St.
-1366  Shirel Nahum              =  +0.31      200  |   +0.44 1141 |   -0.13 1712 |   +3.09 1216 |  UC Irvine
-1367  Grace Booth               =  +0.31      247  |   +0.37 1196 |   -0.06 1636 |   +0.86 1406 |  USC Upstate
-1368  Marina Radocaj            =  +0.31      117  |   -0.69 2199 |   +1.00  636 |   -5.52 1911 |  Pacific
-1369  Anisa Akinola             =  +0.31      181  |   -1.45 2744 |   +1.76  272 |   -2.97 1710 |  Queens (NC)
-1370  Yana Karamfilova          =  +0.31      159  |   +0.06 1472 |   +0.25 1284 |   -5.97 1946 |  Pacific
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1371  Anjanae Richardson        =  +0.31      272  |   +0.91  792 |   -0.60 2203 |   +0.31 1462 |  Memphis
-1372  Jasmynne Gibson           =  +0.31      221  |   +0.51 1092 |   -0.21 1806 |   +9.96  732 |  UCF
-1373  Jasmine Timmerson         =  +0.30      134  |   +0.08 1450 |   +0.23 1308 |   +2.59 1251 |  Davidson
-1374  Jayla Constant            =  +0.30      260  |   +0.05 1478 |   +0.25 1281 |   -3.73 1771 |  UNLV
-1375  Amor Harris               =  +0.30      155  |   +0.31 1249 |   -0.00 1580 |   +2.87 1231 |  George Washington
-1376  Angelina Pelayo           =  +0.30      126  |   -0.26 1781 |   +0.56 1001 |   -4.02 1793 |  Wofford
-1377  AVERY.HURST               =  +0.30      255  |   +0.67  975 |   -0.36 1978 |   -9.71 2222 |  Kansas City
-1378  Ines Zounia               =  +0.30      123  |   +0.69  959 |   -0.38 1999 |   +3.24 1204 |  Grand Canyon
-1379  Esther Rodellar           =  +0.30      166  |   +0.17 1358 |   +0.13 1432 |   -3.72 1770 |  Sam Houston
-1380  Cate MacDonald            =  +0.30      243  |   +0.58 1039 |   -0.28 1878 |   +1.96 1315 |  Dartmouth
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1381  Karissa Antoine           =  +0.30      208  |   +0.40 1172 |   -0.10 1684 |   +3.68 1171 |  Siena
-1382  Delainey Miller           =  +0.30      217  |   +0.58 1036 |   -0.28 1884 |   +3.87 1153 |  Santa Clara
-1383  Camryn O'Neil             =  +0.30      178  |   +0.10 1422 |   +0.19 1354 |   -8.67 2140 |  Jackson St.
-1384  Ella Wigal                =  +0.30      162  |   -1.18 2562 |   +1.48  385 |   -5.20 1876 |  Winthrop
-1385  Nayli Padilla             =  +0.30      260  |   +0.04 1491 |   +0.25 1279 |   +2.26 1281 |  San Diego St.
-1386  Adrianna Gonzalez         =  +0.29      292  |   +1.16  651 |   -0.86 2425 |   -0.38 1512 |  Iona
-1387  Mason Quinn               =  +0.29      255  |   +1.25  609 |   -0.95 2502 |   +2.05 1304 |  Boise St.
-1388  Fanta Kone                =  +0.29      198  |   -0.49 2013 |   +0.79  798 |   -2.75 1696 |  Sam Houston
-1389  Carmaya Bowman            =  +0.29      117  |   -0.31 1830 |   +0.60  953 |   -1.03 1566 |  Mercyhurst
-1390  Carrington Jones          =  +0.29      291  |   +0.41 1170 |   -0.12 1696 |  -14.98 2526 |  Southeast Mo. St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1391  Stanislava Kabernick      =  +0.29       90  |   +0.26 1288 |   +0.03 1541 |   +3.80 1159 |  Middle Tenn.
-1392  Mia James                 =  +0.28      170  |   +0.23 1309 |   +0.05 1515 |   -3.59 1759 |  Col. of Charleston
-1393  Maja Rohkohl              =  +0.28      127  |   -0.01 1542 |   +0.30 1244 |   +7.92  850 |  Duquesne
-1394  Nilah Rivera              =  +0.28       90  |   +0.02 1510 |   +0.26 1275 |   -3.92 1785 |  Hampton
-1395  Timberlynn Yeast          =  +0.28      103  |   +0.68  965 |   -0.40 2014 |   +2.31 1276 |  Robert Morris
-1396  Rayne Wright              =  +0.28      184  |   +1.85  350 |   -1.57 2871 |   +9.11  788 |  Richmond
-1397  Liv Collins               =  +0.27       96  |   +0.24 1299 |   +0.03 1544 |   -8.69 2141 |  Portland St.
-1398  Jovana Jevtovic           =  +0.27      115  |   +0.46 1125 |   -0.19 1776 |  +14.20  552 |  California
-1399  Sydney Huber              =  +0.27      238  |   +1.82  366 |   -1.55 2861 |   +7.34  894 |  Murray St.
-1400  Evelyn McKnight           =  +0.27      204  |   +0.62 1009 |   -0.35 1958 |   +1.98 1309 |  Youngstown St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1401  Whitney Stafford          =  +0.27      255  |   -0.17 1675 |   +0.44 1117 |  -11.03 2298 |  Kent St.
-1402  Zaniyah Williams          =  +0.27       97  |   -0.15 1661 |   +0.42 1131 |   +4.39 1106 |  Auburn
-1403  Adama Badjie Coly         =  +0.27      133  |   +0.28 1269 |   -0.01 1591 |   -0.26 1504 |  FIU
-1404  Amaya Williams            =  +0.27      129  |   -0.30 1815 |   +0.56  998 |  +18.59  397 |  Arizona St.
-1405  Jorah Eppley              =  +0.27      224  |   +0.02 1512 |   +0.25 1292 |  -10.94 2292 |  Stetson
-1406  Abigail Casper            =  +0.26      163  |   +0.00 1526 |   +0.26 1271 |   -3.22 1726 |  Holy Cross
-1407  Morgan Maldonado          =  +0.26      236  |   +0.70  947 |   -0.44 2038 |   +2.73 1238 |  Boise St.
-1408  Avory DeCoite             =  +0.26       82  |   +0.15 1390 |   +0.12 1450 |   +0.37 1453 |  Montana
-1409  Sara Schmerbach           =  +0.26      137  |   +0.74  911 |   -0.48 2081 |   +2.64 1246 |  Santa Clara
-1410  Veronaye Charlton         =  +0.26      160  |   -0.48 2001 |   +0.74  835 |   +6.34  961 |  Austin Peay
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1411  Aubrey Hishaw             =  +0.26      168  |   +0.03 1500 |   +0.22 1315 |  -12.98 2419 |  Oral Roberts
-1412  Jazmyne Jackson           =  +0.25      269  |   +1.32  569 |   -1.07 2599 |   +0.20 1466 |  Louisiana
-1413  Khadee Hession            =  +0.25      210  |   +0.20 1327 |   +0.04 1524 |  +15.27  506 |  Tulane
-1414  Ally Timm                 =  +0.24      371  |   +1.09  686 |   -0.85 2413 |   +5.26 1039 |  DePaul
-1415  Paris Santacaterina       =  +0.24      149  |   -0.82 2310 |   +1.06  598 |   -4.10 1799 |  Central Ark.
-1416  Lev Feiman                =  +0.24      221  |   -0.37 1886 |   +0.61  947 |   +3.67 1172 |  UC San Diego
-1417  Izzy McPherson            =  +0.24      245  |   -0.25 1770 |   +0.49 1067 |   +7.30  896 |  Chattanooga
-1418  Bailey Flavell            =  +0.24      305  |   +0.15 1385 |   +0.09 1483 |   -5.36 1892 |  Hawaii
-1419  Grace Hintz               =  +0.24      203  |   +0.82  854 |   -0.58 2180 |   +1.99 1308 |  Weber St.
-1420  Grace O'Sullivan          =  +0.24      297  |   +0.89  809 |   -0.66 2255 |   +4.17 1129 |  Princeton
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1421  Nevaeh Lucious            =  +0.23      153  |   -0.65 2157 |   +0.88  713 |   +4.01 1142 |  Missouri St.
-1422  Rylee Bess                =  +0.23      269  |   -1.40 2715 |   +1.63  322 |   +7.17  908 |  High Point
-1423  Ava Persichetti           =  +0.23      315  |   +1.11  671 |   -0.88 2443 |   +9.79  747 |  Richmond
-1424  Skye Owen                 =  +0.23      133  |   +0.11 1418 |   +0.12 1443 |   +2.76 1237 |  Florida
-1425  Kylie Diaz                =  +0.23      157  |   +0.06 1471 |   +0.17 1385 |   +3.31 1197 |  UMass Lowell
-1426  Jordan Jones              =  +0.23      145  |   -0.34 1850 |   +0.56  999 |   +5.94  987 |  Florida
-1427  Madison Austin            =  +0.22      117  |   +0.97  761 |   -0.74 2338 |  +10.59  704 |  Illinois St.
-1428  Lanaijha Johnson          =  +0.22      165  |   -0.18 1684 |   +0.40 1159 |   -4.73 1847 |  Sam Houston
-1429  Larissa Hubbard           =  +0.22      102  |   -1.15 2544 |   +1.37  426 |   +0.56 1437 |  Lamar University
-1430  Alden Yergey              =  +0.22      179  |   +0.59 1029 |   -0.37 1983 |   +6.92  923 |  UMBC
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1431  Makenzie Luehring         =  +0.22      225  |   +0.74  914 |   -0.52 2128 |   -6.74 1998 |  Oakland
-1432  Maya Linton               =  +0.22      117  |   +0.05 1479 |   +0.17 1387 |   -2.69 1693 |  UTSA
-1433  Ava Card                  =  +0.22      130  |   +0.80  868 |   -0.58 2182 |   +9.86  740 |  Chattanooga
-1434  Averi Aaron               =  +0.22      264  |   +0.47 1122 |   -0.25 1848 |   +5.61 1009 |  Purdue
-1435  Savannah Curry            =  +0.22      177  |   -0.36 1872 |   +0.57  991 |   +9.28  777 |  South Fla.
-1436  Cori Allen                =  +0.21      192  |   +0.30 1251 |   -0.09 1670 |   -0.11 1490 |  Dayton
-1437  Geren Hawthorne           =  +0.21       86  |   -0.37 1891 |   +0.59  978 |   -6.57 1982 |  Jacksonville
-1438  Isabella Casey            =  +0.21      207  |   +1.14  661 |   -0.92 2471 |   +1.96 1314 |  Bucknell
-1439  Maggie Cavanaugh          =  +0.21      332  |   -0.22 1733 |   +0.43 1123 |   +5.16 1046 |  New Hampshire
-1440  Ayse Melek Demirer        =  +0.21       84  |   -0.38 1893 |   +0.59  980 |  +20.84  341 |  Louisville
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1441  D'Myjah Bolds             =  +0.21      295  |   +1.47  500 |   -1.26 2717 |   +5.58 1013 |  Saint Louis
-1442  Eva Levingston            =  +0.21      160  |   +0.39 1178 |   -0.18 1773 |   -0.23 1501 |  Robert Morris
-1443  Kennedy Holman            =  +0.21      114  |   -1.12 2529 |   +1.33  447 |  +10.91  687 |  Oregon
-1444  Jade Rucker               =  +0.20      142  |   -1.09 2509 |   +1.29  460 |   +9.47  767 |  Austin Peay
-1445  Marta Forsline            =  +0.20      250  |   +0.31 1237 |   -0.11 1692 |   +0.20 1468 |  UC Davis
-1446  Johanna Flores            =  +0.20      182  |   -0.14 1653 |   +0.35 1198 |   -3.43 1747 |  Iona
-1447  Shay Shippen              =  +0.20      129  |   +0.56 1055 |   -0.36 1967 |   -4.30 1813 |  Montana
-1448  Aubrie Kierscht           =  +0.20      148  |   -0.70 2217 |   +0.91  694 |   +3.44 1186 |  USC Upstate
-1449  Marisa Chapman            =  +0.20      241  |   -1.33 2669 |   +1.53  354 |   +1.69 1340 |  Yale
-1450  Madison Roman             =  +0.20      273  |   +0.20 1335 |   +0.00 1573 |   +4.25 1120 |  UAlbany
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1451  Maria Sánchez Pitarch     =  +0.20      248  |   -0.14 1646 |   +0.34 1204 |   -4.18 1807 |  Canisius
-1452  Avery Waddington          =  +0.20      194  |   +0.91  785 |   -0.72 2308 |   -5.78 1929 |  Montana
-1453  Savannah Stricker         =  +0.19      133  |   +0.08 1446 |   +0.11 1452 |   -3.03 1716 |  New Mexico
-1454  Alexandra Eschmeyer       =  +0.19      291  |   -0.03 1561 |   +0.23 1312 |   -3.86 1778 |  Stanford
-1455  Joniyah Bland-Fitzpatrick =  +0.19      211  |   -0.27 1785 |   +0.45 1104 |   +2.06 1303 |  Bowling Green
-1456  Filippa Tilliander        =  +0.19       88  |   -1.34 2673 |   +1.53  359 |   +8.09  837 |  Oregon
-1457  Julia Leach               =  +0.19      216  |   -0.93 2392 |   +1.12  567 |   +2.25 1282 |  Air Force
-1458  Emma Haan                 =  +0.18      281  |   +1.45  508 |   -1.26 2721 |   -0.15 1494 |  Vermont
-1459  SaBreya Monsanto          =  +0.18      141  |   -1.27 2622 |   +1.45  389 |   -0.29 1506 |  ETSU
-1460  Audrey Shindelar          =  +0.18      197  |   +0.40 1176 |   -0.21 1811 |   -2.24 1660 |  South Dakota St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1461  Julia Karpell             =  +0.18      118  |   +0.41 1166 |   -0.23 1825 |   +2.07 1302 |  Rider
-1462  Daria Shishkina           =  +0.18      268  |   -0.19 1699 |   +0.37 1177 |   +2.24 1284 |  UAlbany
-1463  Yanniah Boyd              =  +0.17      378  |   +0.98  749 |   -0.81 2386 |   -1.95 1641 |  Binghamton
-1464  Amaya Redd                =  +0.17      183  |   -0.43 1956 |   +0.61  952 |   -0.47 1517 |  Tennessee Tech
-1465  Ellie Richardson          =  +0.17      205  |   +0.23 1310 |   -0.06 1635 |   +9.32  775 |  Western Caro.
-1466  Julia Wilson              =  +0.17      114  |   +1.25  606 |   -1.08 2606 |   +4.58 1096 |  Gonzaga
-1467  Zhen Craft                =  +0.17      141  |   -0.05 1569 |   +0.22 1323 |  +21.41  324 |  Tennessee
-1468  Kassidy Thompson          =  +0.17      193  |   -0.11 1626 |   +0.28 1259 |   +6.00  984 |  New Hampshire
-1469  Torri James               =  +0.16      188  |   +0.90  801 |   -0.74 2328 |   +1.70 1338 |  Western Ky.
-1470  Pahlyss Hokianga          =  +0.16      144  |   +0.03 1495 |   +0.13 1424 |   +7.77  860 |  Portland
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1471  Kayla Jones               =  +0.16      266  |   +0.03 1502 |   +0.13 1425 |   +4.69 1086 |  LMU (CA)
-1472  Ava Raymond               =  +0.16      187  |   +0.08 1445 |   +0.08 1490 |   +1.23 1376 |  UT Arlington
-1473  Sania Richardson          =  +0.16      247  |   -0.97 2431 |   +1.13  562 |   +5.54 1016 |  Auburn
-1474  Lara Alonso               =  +0.16      196  |   +0.01 1521 |   +0.15 1407 |   +0.88 1404 |  Oregon St.
-1475  Norah Gessert             =  +0.15      172  |   -0.36 1881 |   +0.52 1041 |   +2.16 1292 |  Creighton
-1476  Brynn Lusby               =  +0.15      119  |   -0.25 1774 |   +0.40 1157 |   -3.99 1790 |  North Ala.
-1477  Ruke Ogbevire             =  +0.15      100  |   +0.05 1484 |   +0.10 1469 |   -3.65 1766 |  Sam Houston
-1478  Madison Huhn              =  +0.14      106  |   +0.77  895 |   -0.62 2223 |  -11.22 2314 |  UTRGV
-1479  Emilia Coleman            =  +0.14      201  |   -0.47 1990 |   +0.62  940 |   -6.43 1978 |  La Salle
-1480  Claudia Lazaro            =  +0.14      234  |   -0.33 1847 |   +0.47 1085 |   -5.24 1883 |  New Haven
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1481  Mariah Cross              =  +0.14      178  |   +0.56 1051 |   -0.42 2033 |   +3.59 1179 |  Temple
-1482  Zoli Khalil               =  +0.14      217  |   -0.11 1625 |   +0.25 1282 |   -3.76 1773 |  Towson
-1483  Mia Bergstrom             =  +0.14      288  |   +0.01 1523 |   +0.13 1422 |   +4.72 1084 |  Saint Louis
-1484  Zeryhia Aokuso            =  +0.14      232  |   +0.52 1090 |   -0.38 1993 |   +2.40 1267 |  Gonzaga
-1485  Kate Schat                =  +0.13      161  |   +0.61 1021 |   -0.47 2075 |   +3.97 1144 |  Santa Clara
-1486  Olivia Medford            =  +0.13      178  |   -0.78 2279 |   +0.91  690 |   -7.92 2086 |  Tarleton St.
-1487  Tierney Kelsey            =  +0.13      247  |   +1.05  711 |   -0.93 2473 |   +0.15 1472 |  Memphis
-1488  Lizzie Holder             =  +0.13      177  |   +0.03 1503 |   +0.10 1467 |   -5.09 1868 |  Navy
-1489  Eleecia Carter            =  +0.12      170  |   +0.20 1334 |   -0.07 1649 |   +0.45 1445 |  UAB
-1490  Lamiracle Lebon           =  +0.12      152  |   -0.22 1730 |   +0.34 1203 |   -6.35 1972 |  Pacific
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1491  Olivia Ostoni             =  +0.12      164  |   -0.10 1608 |   +0.22 1324 |   -4.70 1843 |  La Salle
-1492  Ema Rychtecka             =  +0.12      175  |   +0.91  797 |   -0.79 2373 |   -2.06 1652 |  Delaware
-1493  Cail Jahnke               =  +0.12       84  |   -0.29 1812 |   +0.41 1146 |  +13.86  560 |  Colorado
-1494  Alyssa Berry              =  +0.12      158  |   +0.65  988 |   -0.53 2134 |   -0.25 1502 |  Purdue Fort Wayne
-1495  Kenley McCarn             =  +0.12      307  |   +0.42 1160 |   -0.31 1912 |   -8.95 2165 |  Belmont
-1496  Emma Lizotte              =  +0.11       90  |   -0.55 2068 |   +0.67  894 |   -1.94 1640 |  Holy Cross
-1497  Lilli Barnes              =  +0.11      293  |   +0.81  866 |   -0.69 2289 |   -5.16 1871 |  Ball St.
-1498  Jamila Ray                =  +0.11       98  |   +0.17 1359 |   -0.06 1641 |   -1.71 1619 |  Western Ky.
-1499  Nicole Steiner            =  +0.11      155  |   +0.43 1149 |   -0.32 1927 |   +7.65  868 |  UC Santa Barbara
-1500  Denza Allen               =  +0.11      209  |   +0.12 1413 |   -0.01 1589 |   -7.21 2034 |  Valparaiso
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1501  Sophie Nascimento         =  +0.11      243  |   -0.14 1643 |   +0.24 1296 |   -7.52 2058 |  Sacred Heart
-1502  Olivia Brown              =  +0.10      228  |   +0.70  945 |   -0.60 2198 |  -11.41 2321 |  Wright St.
-1503  Ava Zediker               =  +0.10      300  |   +0.45 1134 |   -0.34 1954 |   +1.50 1357 |  Creighton
-1504  Ritorya Tamilo            =  +0.10      265  |   -0.15 1658 |   +0.25 1286 |   -6.03 1951 |  Hawaii
-1505  Ariella Henigan           =  +0.10      310  |   -0.66 2172 |   +0.76  815 |   -1.68 1617 |  Howard
-1506  Makayla Jackson           =  +0.09      348  |   -0.69 2208 |   +0.79  799 |   -1.34 1594 |  Detroit Mercy
-1507  Jahzara Green             =  +0.09       93  |   -0.66 2170 |   +0.75  828 |   -5.28 1886 |  Saint Joseph's
-1508  Kennedy Lee               =  +0.09      192  |   -0.60 2117 |   +0.69  873 |   +2.08 1301 |  San Diego St.
-1509  Ashley Chea               =  +0.09      344  |   +1.51  482 |   -1.43 2808 |   +3.61 1177 |  Princeton
-1510  Gabby Reynolds            =  +0.08      278  |   +0.55 1058 |   -0.46 2067 |   +1.87 1324 |  George Washington
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1511  Sophia Mindermann         =  +0.08      225  |   -0.25 1766 |   +0.33 1215 |   -6.99 2017 |  Pacific
-1512  Crystal Hardy             =  +0.08      103  |   -0.73 2236 |   +0.81  786 |   -8.37 2120 |  N.C. A&T
-1513  Mary Amoateng             =  +0.07      413  |   -0.11 1628 |   +0.18 1363 |   +3.38 1191 |  George Mason
-1514  Kya Smith                 =  +0.07      296  |   -0.22 1732 |   +0.29 1248 |   +1.65 1345 |  Army West Point
-1515  Kylee Hunt                =  +0.07      253  |   -1.06 2484 |   +1.13  560 |   -4.28 1812 |  ULM
-1516  Monajah Ford              =  +0.07      318  |   -1.01 2451 |   +1.08  584 |   -2.04 1648 |  South Carolina St.
-1517  Chelsy Singleton          =  +0.07      139  |   -0.34 1851 |   +0.41 1151 |   -6.06 1954 |  A&M-Corpus Christi
-1518  Mya Nicholson             =  +0.07      173  |   -0.68 2190 |   +0.75  832 |  -13.81 2460 |  UNI
-1519  Abby Jegede               =  +0.07      152  |   -0.88 2354 |   +0.95  667 |   -2.32 1667 |  Col. of Charleston
-1520  Erica King                =  +0.07      213  |   +0.11 1415 |   -0.05 1624 |   +0.80 1409 |  Youngstown St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1521  Jordan Thomas             =  +0.07      133  |   +0.05 1481 |   +0.02 1556 |  +10.29  714 |  Georgia
-1522  NaTallia Urlacher         =  +0.07      227  |   -0.77 2271 |   +0.84  754 |   -9.09 2179 |  Saint Mary's (CA)
-1523  Sara Lewis                =  +0.07      292  |   +0.44 1142 |   -0.37 1985 |   +1.69 1339 |  George Washington
-1524  Kayla Cleaveland          =  +0.06      288  |   -0.25 1764 |   +0.31 1232 |   +1.53 1354 |  Ga. Southern
-1525  Grace Nelson              =  +0.06      174  |   -0.13 1638 |   +0.19 1356 |   +9.51  764 |  Illinois St.
-1526  Morgan Sieper             =  +0.06      255  |   +0.32 1230 |   -0.26 1857 |   -5.46 1902 |  Tennessee Tech
-1527  Julianna Almeida          =  +0.06      281  |   +1.75  392 |   -1.69 2921 |   -4.13 1803 |  Navy
-1528  Mackenzie Chatfield       =  +0.06      327  |   +0.74  915 |   -0.68 2269 |   -5.13 1869 |  Washington St.
-1529  Aleah Snead               =  +0.06      233  |   +0.18 1351 |   -0.12 1705 |   -5.20 1877 |  Saint Joseph's
-1530  Kayte-Madison Bjornstad   =  +0.06      212  |   +0.71  935 |   -0.65 2253 |   -9.33 2196 |  Samford
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1531  Brynn Smith               =  +0.06      114  |   -0.27 1794 |   +0.33 1208 |   +9.49  765 |  Portland
-1532  Da'Brya Clark             =  +0.06      196  |   -0.19 1697 |   +0.25 1289 |   -1.34 1593 |  Charlotte
-1533  Carletta Bennett          =  +0.06      316  |   +0.40 1174 |   -0.34 1953 |   -1.18 1583 |  Binghamton
-1534  Jaety Mandaquit           =  +0.05      153  |   -0.22 1726 |   +0.27 1266 |   +3.70 1165 |  Sacramento St.
-1535  Alanna Benoit             =  +0.05      159  |   -0.38 1898 |   +0.43 1124 |   -5.88 1941 |  Quinnipiac
-1536  Emma Hart                 =  +0.05      162  |   -0.63 2147 |   +0.68  878 |  -14.46 2495 |  Denver
-1537  Holland Harris            =  +0.05      135  |   -0.44 1958 |   +0.49 1068 |  +10.90  689 |  Clemson
-1538  Jenna Villa               =  +0.05      287  |   +0.54 1065 |   -0.49 2103 |   +0.75 1414 |  Oregon St.
-1539  Taliah Lee                =  +0.04      177  |   +0.60 1023 |   -0.56 2162 |   -9.76 2227 |  Lipscomb
-1540  Savannah Scott            =  +0.04      104  |   +0.27 1279 |   -0.22 1824 |   +5.41 1027 |  Auburn
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1541  Emma Zuccon               =  +0.04      151  |   +0.52 1084 |   -0.48 2091 |   -1.76 1624 |  UAlbany
-1542  Mallory Heise             =  +0.04       82  |   -1.45 2747 |   +1.49  374 |   +0.62 1430 |  St. Bonaventure
-1543  Taja Bennett              =  +0.04      108  |   +0.06 1474 |   -0.02 1593 |   -2.33 1668 |  SFA
-1544  Madison Eddings           =  +0.04      130  |   -0.20 1708 |   +0.24 1300 |   -8.50 2132 |  Jackson St.
-1545  Maria Messling            =  +0.04      172  |   +0.34 1218 |   -0.30 1908 |   -3.10 1722 |  Western Ill.
-1546  Maeva GAUFFRENET          =  +0.04      157  |   -0.23 1754 |   +0.27 1263 |   +1.49 1358 |  Idaho St.
-1547  Norah Clark               =  +0.04      252  |   -0.59 2109 |   +0.63  931 |  -10.16 2251 |  Wyoming
-1548  Oralye Kiefer             =  +0.03      212  |   +0.24 1304 |   -0.20 1799 |   -6.08 1955 |  Sacred Heart
-1549  Jorynn Ross               =  +0.03      123  |   +0.27 1278 |   -0.24 1842 |  +11.50  657 |  Houston
-1550  Brynna Pukis              =  +0.03      166  |   -1.23 2605 |   +1.26  478 |   +8.74  808 |  Idaho
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1551  Summah Hanson             =  +0.02      157  |   -0.70 2214 |   +0.72  852 |   +2.37 1272 |  UC Irvine
-1552  Anna Habra                =  +0.02      247  |   -0.78 2283 |   +0.80  790 |  -12.05 2364 |  Eastern Mich.
-1553  Cortney Howell            =  +0.02      132  |   -0.72 2228 |   +0.74  839 |   -3.36 1736 |  Manhattan
-1554  Amani Williams            =  +0.01       92  |   -0.03 1552 |   +0.04 1529 |   -6.74 1997 |  ULM
-1555  Janyah Bohanon            =  +0.01      310  |   +0.57 1046 |   -0.56 2167 |  -12.72 2404 |  Eastern Ill.
-1556  Mya Moore                 =  +0.01      123  |   -0.67 2184 |   +0.68  889 |   +3.38 1190 |  Xavier
-1557  Emani Bennett             =  -0.00      340  |   +1.11  672 |   -1.11 2626 |   -8.09 2101 |  Kansas City
-1558  Aniyah Riddell            =  -0.01      100  |   +0.49 1105 |   -0.50 2107 |   +7.20  906 |  Idaho
-1559  Neso Anisiobi             =  -0.01      205  |   +0.31 1239 |   -0.33 1932 |   -8.97 2166 |  Little Rock
-1560  Frances Ulysse            =  -0.02      205  |   +1.24  614 |   -1.26 2716 |   -1.75 1622 |  Delaware
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1561  Olivia McGhee             =  -0.02      160  |   -0.38 1903 |   +0.36 1183 |   +6.30  966 |  Virginia
-1562  Idaysia Mercer            =  -0.02      139  |   -0.16 1672 |   +0.14 1417 |   -3.67 1767 |  Longwood
-1563  Zuri Ransom               =  -0.02      179  |   -0.84 2329 |   +0.82  771 |   -2.13 1656 |  Western Mich.
-1564  Caia Rose                 =  -0.03      184  |   -0.30 1813 |   +0.27 1268 |  +10.95  685 |  Wisconsin
-1565  Teagan Erickson           =  -0.03       96  |   +0.39 1181 |   -0.42 2029 |   -5.84 1937 |  Montana St.
-1566  Luna Ueda                 =  -0.03      276  |   -0.53 2042 |   +0.49 1063 |   +0.27 1465 |  Eastern Ky.
-1567  Janna Vogelaar            =  -0.03      205  |   +0.12 1407 |   -0.16 1745 |   -3.75 1772 |  Col. of Charleston
-1568  KaMyra Barber             =  -0.03      191  |   +0.03 1505 |   -0.06 1640 |   +2.69 1243 |  North Texas
-1569  Halle Dolliver            =  -0.04      280  |   +0.77  891 |   -0.81 2387 |   -4.74 1848 |  Omaha
-1570  Gianna Angiolet           =  -0.04      198  |   +0.07 1458 |   -0.11 1691 |   -9.71 2223 |  UTRGV
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1571  Lucia Sotelo Miguez       =  -0.04       87  |   -0.63 2139 |   +0.59  976 |   +0.61 1431 |  VCU
-1572  Ivy Brown                 =  -0.04      213  |   -0.63 2148 |   +0.59  973 |   +7.21  905 |  Fresno St.
-1573  Aicha Bah                 =  -0.04      192  |   -0.18 1695 |   +0.14 1416 |   -5.21 1878 |  Washington St.
-1574  Aliyah Green              =  -0.05      137  |   -0.51 2034 |   +0.47 1092 |  -10.04 2245 |  North Dakota
-1575  Layla Gold                =  -0.05      194  |   -0.42 1943 |   +0.38 1175 |   -8.80 2153 |  Oakland
-1576  Helen Holley              =  -0.05      166  |   -0.06 1576 |   +0.00 1571 |   -7.41 2049 |  Ball St.
-1577  Joy Madison-Key           =  -0.06      236  |   -0.18 1694 |   +0.13 1438 |   +8.59  815 |  Louisiana Tech
-1578  Cherish Haywood           =  -0.06      193  |   -0.59 2101 |   +0.53 1027 |   -1.61 1612 |  Radford
-1579  Kyndall Hunter            =  -0.06      342  |   +0.64  990 |   -0.70 2299 |   +5.26 1040 |  Purdue
-1580  Alena Fusetti             =  -0.06      200  |   -0.14 1649 |   +0.08 1489 |   -2.94 1709 |  Mercyhurst
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1581  Hanna Medina Kajevic      =  -0.06      129  |   -1.34 2674 |   +1.28  466 |   +2.48 1257 |  Cleveland St.
-1582  Silvia Gonzalez           =  -0.06      240  |   +0.86  824 |   -0.92 2469 |   +1.62 1348 |  Cleveland St.
-1583  Madison Fitzgibbon        =  -0.06      279  |   +0.54 1070 |   -0.60 2202 |   -4.75 1849 |  Milwaukee
-1584  Beautiful Waheed          =  -0.07      209  |   -0.73 2238 |   +0.67  893 |   +7.95  849 |  Arkansas
-1585  Laura Hauge               =  -0.07      175  |   -0.20 1703 |   +0.13 1426 |   +0.96 1398 |  St. Thomas (MN)
-1586  Olivia Stephens           =  -0.07      106  |   +0.14 1395 |   -0.21 1807 |   +0.55 1438 |  Utah Valley
-1587  Sophie Lentfer            =  -0.07      200  |   -0.80 2300 |   +0.73  844 |   -0.56 1525 |  UC Davis
-1588  Nyla McFadden             =  -0.08      190  |   -0.03 1555 |   -0.05 1623 |   +7.27  900 |  UCF
-1589  Giana Hoddinott           =  -0.08      151  |   -0.55 2066 |   +0.47 1090 |   -1.23 1586 |  Rider
-1590  Sarah Taub                =  -0.08       92  |   -0.80 2295 |   +0.71  857 |  -10.11 2247 |  McNeese
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1591  Jacklynn Hosier           =  -0.08      263  |   +1.27  595 |   -1.36 2768 |   -0.15 1495 |  Vermont
-1592  Morgan Borgstadt          =  -0.09      227  |   -1.83 2931 |   +1.74  284 |   -6.11 1958 |  UIW
-1593  Yahmani McKayle           =  -0.09      311  |   -0.15 1665 |   +0.07 1503 |   -2.83 1704 |  Massachusetts
-1594  Kirstine Munk             =  -0.09      194  |   -0.51 2030 |   +0.41 1145 |  -12.51 2394 |  Portland St.
-1595  Paula Lopez               =  -0.09      391  |   +0.16 1376 |   -0.25 1850 |   -0.66 1533 |  Detroit Mercy
-1596  Toni Smith                =  -0.10       95  |   +0.61 1022 |   -0.70 2296 |   -5.94 1944 |  American
-1597  Carol Silva               =  -0.10      225  |   -0.03 1553 |   -0.07 1646 |   +1.89 1322 |  Bowling Green
-1598  Talasia Thomas            =  -0.10      152  |   -0.03 1558 |   -0.07 1645 |   -7.45 2053 |  Kansas City
-1599  Madyson Elliott           =  -0.10      125  |   +0.16 1372 |   -0.25 1853 |   -7.00 2018 |  Kennesaw St.
-1600  Anja Ekstrom              =  -0.11      162  |   +1.03  731 |   -1.13 2644 |   -9.12 2182 |  McNeese
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1601  Elizabeth Lavoie          =  -0.11      136  |   -0.16 1670 |   +0.05 1513 |   +3.18 1209 |  New Hampshire
-1602  Valencia Fontenelle-Posso =  -0.11      251  |   -0.28 1798 |   +0.17 1384 |  -13.58 2451 |  McNeese
-1603  Colleena Bryant           =  -0.11      145  |   +1.47  502 |   -1.58 2874 |   -1.65 1616 |  Detroit Mercy
-1604  Mia Hammonds              =  -0.11      239  |   -0.43 1949 |   +0.32 1229 |   -5.00 1862 |  UTSA
-1605  Magda Freire              =  -0.11      113  |   -0.18 1689 |   +0.07 1500 |   -0.51 1520 |  Dartmouth
-1606  Winner Bartholomew        =  -0.11      199  |   +0.55 1061 |   -0.66 2259 |   +3.21 1207 |  Georgetown
-1607  Aliyah Duval              =  -0.12      151  |   +0.33 1222 |   -0.45 2049 |  -16.74 2610 |  Oral Roberts
-1608  Maayan Cohen              =  -0.12      200  |   +0.16 1371 |   -0.28 1883 |   +5.06 1054 |  Middle Tenn.
-1609  Brooke Nichelson          =  -0.13      132  |   -0.07 1582 |   -0.06 1638 |   +0.37 1455 |  Eastern Ky.
-1610  Kiaya Davis               =  -0.13      139  |   +0.59 1027 |   -0.72 2307 |   -7.73 2070 |  Campbell
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1611  Damara Allen              =  -0.13      199  |   -0.47 1987 |   +0.35 1196 |   -4.27 1811 |  UTSA
-1612  Mylea Monahan             =  -0.13      279  |   -0.94 2401 |   +0.81  780 |   -5.80 1930 |  Drake
-1613  Lily Graves               =  -0.13      129  |   -0.82 2316 |   +0.69  870 |  -11.79 2350 |  Southern Ind.
-1614  Destiny Lewis             =  -0.13       87  |   -0.93 2388 |   +0.79  795 |  -19.23 2715 |  Grambling
-1615  Chikae Desdunes           =  -0.13      152  |   -1.12 2524 |   +0.99  642 |  +10.02  730 |  Rutgers
-1616  Hope Counts               =  -0.13      185  |   +0.23 1314 |   -0.36 1969 |  -10.84 2288 |  Lipscomb
-1617  Anna Bassett              =  -0.13      175  |   -0.34 1857 |   +0.21 1330 |   -0.78 1544 |  UC Davis
-1618  Josie Gilvin              =  -0.14      226  |   -0.22 1727 |   +0.08 1491 |   -0.78 1545 |  Western Ky.
-1619  Payton Montgomery         =  -0.14       85  |   -0.17 1679 |   +0.04 1537 |   -3.88 1780 |  Pacific
-1620  Clara Koulibaly           =  -0.14      134  |   -0.22 1737 |   +0.08 1485 |   -3.01 1713 |  Wichita St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1621  Sidney Quinn              =  -0.14       85  |   -0.40 1921 |   +0.26 1273 |   -4.25 1810 |  Navy
-1622  Hannah Robbins            =  -0.14      193  |   -0.26 1780 |   +0.12 1446 |   +2.33 1273 |  Weber St.
-1623  Kennedy Hall              =  -0.14       98  |   -0.33 1842 |   +0.19 1358 |   -7.13 2027 |  Hampton
-1624  Ella Brow                 =  -0.14       84  |   +0.15 1384 |   -0.29 1900 |  +17.25  442 |  Baylor
-1625  Marya Hudgins             =  -0.14      108  |   -0.38 1902 |   +0.24 1298 |  +13.27  582 |  West Virginia
-1626  Jordyn Dyer               =  -0.14      226  |   -0.46 1975 |   +0.32 1225 |   -7.47 2054 |  Pacific
-1627  Kayla Washington          =  -0.14      107  |   +0.84  840 |   -0.98 2527 |   -6.99 2016 |  Longwood
-1628  Nevaeh Caffey             =  -0.15      388  |   +1.13  662 |   -1.28 2727 |   +4.31 1113 |  Missouri
-1629  Myriam Traore             =  -0.15      238  |   -0.49 2006 |   +0.34 1201 |   -0.23 1500 |  Robert Morris
-1630  Ave Odegard               =  -0.15      130  |   +0.41 1164 |   -0.56 2164 |  -10.21 2254 |  Saint Mary's (CA)
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1631  Karma Wynn                =  -0.15      181  |   -0.35 1865 |   +0.20 1347 |  -12.20 2376 |  Northwestern St.
-1632  Mar'Cyah Willis           =  -0.15       89  |   +0.07 1462 |   -0.22 1818 |  -10.50 2269 |  Sam Houston
-1633  Quinn Boettinger          =  -0.15      174  |   -0.03 1554 |   -0.12 1706 |   -4.58 1836 |  Navy
-1634  Kamryn Mafua              =  -0.15       82  |   +0.48 1110 |   -0.63 2232 |   +5.86  992 |  Utah
-1635  Kobi Barnes               =  -0.15      194  |   +1.08  696 |   -1.23 2694 |   +2.47 1259 |  West Ga.
-1636  Shelcie LeBlanc           =  -0.15      139  |   -0.18 1685 |   +0.02 1550 |   +0.06 1478 |  Nicholls
-1637  Karis Thomas              =  -0.15      212  |   +0.18 1349 |   -0.34 1944 |   -0.53 1522 |  Purdue Fort Wayne
-1638  Fatima Ibrahim            =  -0.15      137  |   +0.31 1240 |   -0.47 2068 |   +4.79 1079 |  Dayton
-1639  Daisia Mitchell           =  -0.16      208  |   -1.51 2781 |   +1.36  432 |   -2.59 1686 |  App State
-1640  Desireck Nieves           =  -0.16      241  |   -0.44 1959 |   +0.29 1254 |  -12.61 2400 |  Stetson
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1641  Kaylee Yarbrough          =  -0.16      220  |   -0.36 1876 |   +0.21 1337 |  -10.23 2255 |  Samford
-1642  Shariah Gailes            =  -0.16      190  |   +1.10  679 |   -1.26 2714 |   -5.25 1884 |  Canisius
-1643  Elizabeth Johnson         =  -0.16      160  |   -0.71 2219 |   +0.55 1010 |  -13.67 2455 |  CSU Bakersfield
-1644  Leah West                 =  -0.16       84  |   +0.78  884 |   -0.95 2495 |  -11.02 2297 |  Belmont
-1645  Myah Hazelton             =  -0.16      144  |   -1.04 2473 |   +0.87  726 |  +11.48  658 |  Rice
-1646  Gabby Mundy               =  -0.16      148  |   +0.22 1319 |   -0.38 1998 |   -5.40 1898 |  Wofford
-1647  Inés Sotelo Míguez        =  -0.17      353  |   -0.27 1786 |   +0.10 1470 |   -5.09 1867 |  Stanford
-1648  Camri Hobbs               =  -0.17      145  |   +0.31 1244 |   -0.48 2090 |   +7.34  895 |  Western Caro.
-1649  Mary Copple               =  -0.17       98  |   -1.23 2598 |   +1.05  605 |   -5.00 1863 |  Canisius
-1650  Miya Giles-Jones          =  -0.17      156  |   -0.02 1546 |   -0.16 1747 |  -10.04 2244 |  Florida A&M
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1651  Kimora Jenkins            =  -0.18      105  |   +0.14 1393 |   -0.32 1925 |   -2.91 1706 |  Mercer
-1652  Aliya McIver              =  -0.18      246  |   -0.82 2315 |   +0.64  915 |   -1.11 1577 |  Rider
-1653  Celena Grant              =  -0.18      174  |   +0.38 1185 |   -0.56 2159 |   -5.39 1894 |  Canisius
-1654  Wilma Tuomi               =  -0.18      226  |   -0.47 1979 |   +0.29 1253 |   -0.93 1553 |  Iona
-1655  Kat Righeimer             =  -0.18      144  |   +2.23  237 |   -2.41 3082 |   +0.43 1446 |  Northwestern
-1656  Yirsy Quéliz              =  -0.18      243  |   -0.78 2282 |   +0.60  960 |   +0.74 1419 |  Northeastern
-1657  Nevaeh Scott              =  -0.18      244  |   -0.10 1619 |   -0.08 1659 |   -3.89 1783 |  ULM
-1658  Peyton Jones              =  -0.18      203  |   +0.08 1448 |   -0.26 1864 |   +9.71  753 |  Utah
-1659  Sienna Papanastasiou-Thom =  -0.19      239  |   +1.25  605 |   -1.44 2814 |   -0.69 1536 |  Vermont
-1660  Brenna Burk               =  -0.19      251  |   -0.54 2051 |   +0.35 1190 |   -9.45 2201 |  Little Rock
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1661  Joi Williams              =  -0.19      281  |   +0.72  931 |   -0.90 2459 |   -2.97 1711 |  App State
-1662  Francesca Schiro          =  -0.19      363  |   +0.09 1434 |   -0.28 1877 |   +0.20 1467 |  Siena
-1663  Angelina Nice             =  -0.19      249  |   -0.89 2362 |   +0.70  865 |   -4.01 1791 |  Radford
-1664  Alana Rouser              =  -0.19      150  |   +0.03 1497 |   -0.23 1832 |   -3.18 1724 |  Charlotte
-1665  Charia Smith              =  -0.20      327  |   +0.80  875 |   -1.00 2539 |   +0.16 1471 |  Bradley
-1666  Emma Zuniga               =  -0.20      232  |   +0.87  819 |   -1.07 2596 |  -11.89 2356 |  Portland St.
-1667  Angel Jones               =  -0.20      246  |   -1.49 2769 |   +1.29  464 |   -3.39 1742 |  Hofstra
-1668  Kyraha Parnell            =  -0.20      125  |   +0.07 1454 |   -0.28 1879 |   +7.06  913 |  Furman
-1669  Georgi Buzzetti           =  -0.21      101  |   -0.02 1544 |   -0.19 1781 |   -3.99 1789 |  North Florida
-1670  Lanelle Wright            =  -0.21      188  |   -0.01 1541 |   -0.19 1787 |   +1.05 1392 |  Grand Canyon
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1671  Deja Evans                =  -0.21      241  |   +0.08 1447 |   -0.29 1894 |   -5.86 1940 |  Saint Joseph's
-1672  Rita Nazario              =  -0.21      196  |   +0.03 1499 |   -0.24 1845 |   -5.07 1866 |  CSUN
-1673  Chloe Oliver              =  -0.21      281  |   +0.52 1089 |   -0.73 2322 |   -0.03 1484 |  Cleveland St.
-1674  Kendal Brueggen           =  -0.21      164  |   -0.24 1756 |   +0.02 1549 |   +2.14 1296 |  Missouri St.
-1675  Mary Carden               =  -0.21       90  |   -0.24 1759 |   +0.03 1545 |   -0.54 1523 |  Cincinnati
-1676  Maria Serrano             =  -0.21      149  |   -0.69 2198 |   +0.47 1088 |  -13.94 2463 |  Evansville
-1677  Keelie O'Hollaren         =  -0.22      326  |   -0.03 1562 |   -0.18 1771 |   +1.65 1344 |  Air Force
-1678  Tiani Ellison             =  -0.22      141  |   -0.14 1652 |   -0.08 1655 |   -5.50 1905 |  Central Ark.
-1679  Mia Mancini               =  -0.23      302  |   -0.24 1760 |   +0.02 1555 |   +3.84 1156 |  Bryant
-1680  Crislyn Rose              =  -0.23      362  |   +0.88  813 |   -1.11 2625 |   -5.65 1919 |  Arkansas St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1681  Klarissa Goode            =  -0.23      135  |   +0.75  904 |   -0.98 2525 |   -3.35 1735 |  Binghamton
-1682  Na'Kayjah Holman          =  -0.23       84  |   -0.00 1532 |   -0.23 1830 |   -5.73 1928 |  UT Martin
-1683  Carla Viegas              =  -0.23      316  |   +0.62 1012 |   -0.85 2414 |   +4.19 1127 |  Duquesne
-1684  Caitlin Frost             =  -0.23      191  |   -0.10 1616 |   -0.13 1716 |   +1.86 1325 |  Stony Brook
-1685  Savannah White            =  -0.24      265  |   -0.11 1624 |   -0.13 1713 |  -13.07 2425 |  Penn St.
-1686  Katlin Kangur             =  -0.24       92  |   +0.37 1193 |   -0.61 2211 |   +5.61 1010 |  Idaho
-1687  Cristina Osazuwa          =  -0.24      162  |   -0.16 1668 |   -0.08 1658 |   +8.44  821 |  Kansas St.
-1688  ZaRihanna Rudolph         =  -0.24      184  |   +0.47 1119 |   -0.71 2303 |   -4.80 1853 |  Jacksonville
-1689  Eanae Dagons              =  -0.24      240  |   -0.88 2353 |   +0.64  923 |   +0.78 1411 |  Indiana St.
-1690  Sarah Deng                =  -0.24      211  |   -1.17 2560 |   +0.93  675 |   +1.28 1373 |  LMU (CA)
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1691  Skylie Barker             =  -0.24       83  |   +0.73  918 |   -0.98 2522 |   -3.43 1746 |  Idaho St.
-1692  Amber Scalia              =  -0.24      187  |   -0.71 2223 |   +0.47 1094 |   +9.77  750 |  Miami (OH)
-1693  Caroline Lyles            =  -0.25      185  |   -0.86 2334 |   +0.61  950 |   -9.77 2229 |  Tarleton St.
-1694  Isabel Joao               =  -0.25      235  |   -0.59 2110 |   +0.35 1197 |   +1.87 1323 |  UTEP
-1695  Dora Kastl                =  -0.25      174  |   +0.07 1453 |   -0.32 1929 |   +0.60 1434 |  Yale
-1696  Peyton White              =  -0.25       99  |   -0.69 2204 |   +0.44 1113 |   -5.50 1907 |  Towson
-1697  Samantha Serrano          =  -0.25      145  |   -0.67 2179 |   +0.42 1141 |   -7.81 2074 |  East Texas A&M
-1698  Kiarra McElrath           =  -0.25      243  |   -1.60 2829 |   +1.35  436 |   -6.67 1991 |  Hampton
-1699  Madilyn Dogs              =  -0.26      236  |   -1.10 2515 |   +0.85  747 |   +2.22 1285 |  NJIT
-1700  Kenleigh Woods            =  -0.26      276  |   -0.66 2169 |   +0.40 1156 |   -0.73 1542 |  Eastern Ky.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1701  Maya Woodson              =  -0.26      159  |   -0.76 2256 |   +0.49 1062 |   -7.60 2063 |  Hampton
-1702  Izzy Adams                =  -0.26      257  |   -0.30 1817 |   +0.04 1534 |   +3.93 1148 |  Bryant
-1703  Tina Njike                =  -0.26      262  |   -0.45 1965 |   +0.19 1359 |   +2.37 1270 |  Penn
-1704  Alexis Hess               =  -0.27      163  |   -0.82 2318 |   +0.56 1003 |   +3.55 1181 |  Sacramento St.
-1705  Maya Thompson             =  -0.27      132  |   +1.79  378 |   -2.06 3016 |   -6.27 1966 |  New Mexico
-1706  Alayna Kraus              =  -0.27      188  |   -0.04 1567 |   -0.23 1833 |   +0.91 1402 |  San Diego St.
-1707  Clearia Peterson          =  -0.27      131  |   -1.06 2489 |   +0.79  796 |   +5.25 1041 |  Austin Peay
-1708  Mya Wardle                =  -0.27      383  |   -1.09 2507 |   +0.82  773 |   -1.27 1591 |  Bradley
-1709  Eva Wilkerson             =  -0.27      202  |   -1.27 2624 |   +0.99  639 |   -4.55 1832 |  Towson
-1710  Morgan Matthews           =  -0.27      229  |   -0.20 1709 |   -0.07 1650 |   +0.52 1439 |  Northeastern
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1711  Audrey Annee              =  -0.27      108  |   -0.47 1985 |   +0.20 1353 |   +0.69 1423 |  Army West Point
-1712  Maren Schmotzer           =  -0.27      168  |   -0.73 2234 |   +0.45 1106 |  -12.56 2398 |  UNI
-1713  Braxcynn Baker            =  -0.28      284  |   -0.76 2259 |   +0.48 1076 |   +3.66 1175 |  Southern Ill.
-1714  Paris Lauro               =  -0.28      115  |   +0.44 1138 |   -0.72 2309 |   +1.05 1391 |  Weber St.
-1715  Chloe Vasquez             =  -0.28      314  |   -0.37 1889 |   +0.09 1474 |   -1.71 1620 |  Iona
-1716  Ella Wickstrom            =  -0.28      225  |   +0.04 1487 |   -0.32 1931 |   -6.22 1963 |  Buffalo
-1717  Alexis Eberz              =  -0.28      200  |   +0.91  795 |   -1.19 2672 |   -1.02 1564 |  Villanova
-1718  Celaine Ricco             =  -0.28      115  |   -0.80 2294 |   +0.51 1045 |  +11.12  677 |  Syracuse
-1719  Olivia Fleming            =  -0.28      271  |   -0.55 2065 |   +0.27 1267 |   -5.70 1926 |  Lehigh
-1720  Quinn Eubank              =  -0.28      289  |   -0.25 1771 |   -0.03 1613 |   -9.53 2207 |  Belmont
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1721  JaKayla Thompson          =  -0.28      173  |   -1.46 2756 |   +1.18  537 |   -6.00 1947 |  Liberty
-1722  Kearra Jones              =  -0.29      187  |   -0.24 1757 |   -0.05 1628 |   -1.42 1601 |  Howard
-1723  Emerie Bohanon            =  -0.29       96  |   -0.02 1550 |   -0.26 1867 |   -2.26 1663 |  Central Ark.
-1724  Jayla McClinton           =  -0.29      174  |   +0.62 1014 |   -0.91 2460 |   -8.27 2110 |  SIUE
-1725  Sydney-James Desroches    =  -0.29      215  |   -0.90 2371 |   +0.61  949 |   -0.20 1497 |  ETSU
-1726  Naia Tanuvasa             =  -0.29      195  |   -0.60 2118 |   +0.31 1233 |   -0.12 1493 |  Utah Valley
-1727  Lydia Cajuste             =  -0.29      160  |   -0.10 1617 |   -0.19 1783 |   -7.30 2043 |  SFA
-1728  Shakirah Edwards          =  -0.29      222  |   -0.74 2247 |   +0.45 1107 |   -7.87 2082 |  Troy
-1729  Princess Moody            =  -0.29      327  |   -1.55 2804 |   +1.25  486 |   -5.72 1927 |  Providence
-1730  Alaina Dadzie             =  -0.30      106  |   +0.99  746 |   -1.29 2733 |   -0.36 1510 |  Bucknell
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1731  Isobel Bunyan             =  -0.30      100  |   -0.82 2312 |   +0.52 1031 |   -5.91 1942 |  Montana St.
-1732  Blayke Brackens           =  -0.30      114  |   -0.48 1998 |   +0.18 1365 |   -7.02 2020 |  East Texas A&M
-1733  Paige Engels              =  -0.31      156  |   -0.19 1698 |   -0.12 1701 |   -6.22 1964 |  Cornell
-1734  Jocelyn Tate              =  -0.31      180  |   -0.66 2175 |   +0.35 1192 |  -25.54 2941 |  Southern U.
-1735  Hayden Hearst             =  -0.31       99  |   +0.50 1099 |   -0.81 2391 |  +13.59  573 |  Texas St.
-1736  Carolina Williams         =  -0.31      248  |   -0.48 2002 |   +0.17 1382 |   +4.03 1140 |  New Hampshire
-1737  Jalyn Brown               =  -0.32      223  |   +0.92  781 |   -1.23 2697 |   -1.73 1621 |  UT Arlington
-1738  Shyla Montgomery          =  -0.32      300  |   -0.92 2385 |   +0.60  958 |   +1.77 1334 |  UAlbany
-1739  Gabby Wilke               =  -0.32      158  |   -0.57 2085 |   +0.25 1291 |   -7.32 2044 |  Loyola Chicago
-1740  Sydney Mobley             =  -0.32      150  |   -0.10 1607 |   -0.23 1829 |  +13.21  585 |  Ohio St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1741  Sofia Vitucci             =  -0.32      252  |   +1.08  694 |   -1.41 2795 |   -4.54 1831 |  Canisius
-1742  Stacy Chovino             =  -0.32      235  |   -0.42 1934 |   +0.09 1476 |   +4.10 1136 |  New Mexico St.
-1743  Makayla Johnson           =  -0.32      248  |   -1.20 2582 |   +0.88  718 |   +1.29 1371 |  George Mason
-1744  Kendall Barnes            =  -0.33      110  |   -0.30 1816 |   -0.02 1602 |   -5.49 1904 |  Milwaukee
-1745  Rosa Smith                =  -0.33      176  |   -0.85 2332 |   +0.52 1037 |   +0.68 1425 |  UC San Diego
-1746  Mya Skoff                 =  -0.33      303  |   +0.45 1131 |   -0.78 2368 |   -3.57 1756 |  Omaha
-1747  Johlana Tatum             =  -0.33      143  |   -0.95 2409 |   +0.62  944 |  -13.15 2431 |  Grambling
-1748  Rezia Castillo            =  -0.33      232  |   -0.30 1818 |   -0.03 1606 |   -4.52 1828 |  East Texas A&M
-1749  Aoibhe Gormley            =  -0.33      146  |   +0.17 1364 |   -0.50 2112 |   -4.20 1808 |  Boston U.
-1750  Lorena Awou               =  -0.34      116  |   +0.09 1442 |   -0.42 2032 |  +21.74  313 |  Baylor
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1751  Khloe Lemon               =  -0.34      194  |   -0.49 2014 |   +0.16 1396 |   +4.93 1062 |  High Point
-1752  Olivia Rodrigues          =  -0.34      228  |   -0.54 2053 |   +0.20 1342 |   -6.72 1995 |  Providence
-1753  Emma Deste                =  -0.34      113  |   -0.81 2307 |   +0.47 1086 |  -15.26 2543 |  North Ala.
-1754  Trinity Massenberg        =  -0.34      190  |   -0.01 1537 |   -0.33 1941 |   +0.05 1480 |  George Mason
-1755  Claudia Fiel              =  -0.34      231  |   -0.86 2337 |   +0.52 1038 |   +0.79 1410 |  Iona
-1756  Mary Gibbons              =  -0.34      243  |   -0.59 2111 |   +0.25 1280 |   -5.86 1939 |  Navy
-1757  Milagros Morell           =  -0.34      176  |   +0.36 1205 |   -0.70 2298 |   -7.07 2022 |  Oakland
-1758  Sam Wills                 =  -0.35      110  |   +0.03 1498 |   -0.38 1991 |   -4.68 1842 |  Harvard
-1759  Aniyah Ruddock            =  -0.35      194  |   +0.09 1433 |   -0.44 2042 |   -6.98 2013 |  Arkansas St.
-1760  McKenna Johnson           =  -0.35       96  |   -0.48 1993 |   +0.13 1428 |   -4.93 1861 |  North Dakota St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1761  Doyinsola Modesayor Lijir =  -0.35      219  |   +1.76  390 |   -2.11 3027 |   +3.35 1195 |  DePaul
-1762  Ella Mahaffey             =  -0.35      198  |   +0.12 1410 |   -0.47 2072 |   -5.50 1906 |  Colgate
-1763  Katelyn Field             =  -0.35       90  |   +0.23 1307 |   -0.59 2186 |   +2.20 1288 |  Oregon St.
-1764  Charlotte Tuhy            =  -0.36      117  |   +0.12 1412 |   -0.48 2079 |   -5.66 1921 |  Stanford
-1765  Destinee Salgado          =  -0.36      119  |   +0.29 1263 |   -0.65 2250 |   -3.39 1743 |  Charlotte
-1766  Addison Rhodes            =  -0.36      176  |   -0.53 2045 |   +0.17 1388 |   +2.44 1264 |  Fairfield
-1767  Claudia Xaudaro           =  -0.36       87  |   +0.36 1199 |   -0.73 2315 |   -1.40 1597 |  Monmouth
-1768  Caylee Simpson            =  -0.36      139  |   -1.03 2464 |   +0.66  902 |  -13.51 2450 |  Alabama St.
-1769  Grace Carstensen          =  -0.37      122  |   -1.23 2600 |   +0.86  733 |   -8.03 2095 |  Fla. Atlantic
-1770  Alyvia McCorkle           =  -0.37      248  |   +0.62 1010 |   -0.99 2529 |   +8.41  822 |  Houston
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1771  Carla Ramirez             =  -0.37      339  |   -1.03 2465 |   +0.66  904 |   -6.83 2004 |  New Haven
-1772  Amiyah Buchanan           =  -0.37      160  |   +0.27 1277 |   -0.65 2247 |  -14.29 2479 |  Southern Ind.
-1773  Keyarah Rainey            =  -0.37       88  |   +0.62 1007 |   -1.00 2537 |   -3.68 1768 |  Towson
-1774  Maddie Heiss              =  -0.38      280  |   +0.17 1363 |   -0.55 2152 |   -7.28 2040 |  Wofford
-1775  D'Asia Thomas-Harris      =  -0.38      221  |   -0.20 1716 |   -0.18 1765 |   +8.78  806 |  Arkansas
-1776  Bolanle Yussuf            =  -0.38      108  |   -0.69 2201 |   +0.31 1235 |  +11.16  675 |  BYU
-1777  Karsen Marshall           =  -0.38      200  |   -0.87 2351 |   +0.49 1061 |   +0.40 1452 |  Indiana St.
-1778  Jing Xuan Zheng           =  -0.38      310  |   -0.77 2267 |   +0.39 1171 |  -11.16 2307 |  Tennessee St.
-1779  AISSATOU.KEITA            =  -0.38       87  |   -0.68 2192 |   +0.30 1243 |   +2.62 1248 |  New Mexico St.
-1780  Alexandra Eldredge        =  -0.39      148  |   -1.62 2835 |   +1.23  502 |   +0.37 1454 |  Dartmouth
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1781  Arynn Finley              =  -0.39      188  |   -1.56 2808 |   +1.17  539 |   -1.92 1636 |  Arizona
-1782  Chloe Escanillas          =  -0.39      170  |   +0.42 1162 |   -0.81 2383 |   -5.18 1873 |  Marist
-1783  Emily Bratton             =  -0.39      189  |   +0.25 1297 |   -0.63 2233 |   -2.40 1677 |  Marshall
-1784  Emma Najjuma              =  -0.39      133  |   -0.33 1848 |   -0.06 1632 |   +1.15 1381 |  Santa Clara
-1785  Mikayla Johnson           =  -0.39      127  |   +0.17 1365 |   -0.56 2163 |   +9.14  785 |  UCF
-1786  Yaiza Paredes Diaz        =  -0.39      138  |   -0.55 2062 |   +0.16 1395 |   +4.82 1074 |  Southern Ill.
-1787  Shanaii Gamble            =  -0.39      248  |   -0.50 2024 |   +0.11 1453 |  -16.16 2579 |  Coppin St.
-1788  Carsyn Swaney             =  -0.39      170  |   -0.37 1888 |   -0.02 1597 |   -3.45 1748 |  Middle Tenn.
-1789  Denver Carlton            =  -0.39      174  |   -0.20 1713 |   -0.19 1785 |   +1.25 1374 |  William & Mary
-1790  Olivia Shaughnessy        =  -0.40      143  |   -1.73 2881 |   +1.34  444 |   -0.58 1526 |  Loyola Maryland
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1791  Jamiria Jones             =  -0.40      205  |   -0.91 2380 |   +0.52 1044 |   +0.48 1443 |  Ga. Southern
-1792  Logan Luebbers Palmer     =  -0.40      167  |   -0.04 1563 |   -0.36 1971 |   -5.07 1865 |  Radford
-1793  Audreonia Benson          =  -0.40      180  |   -1.42 2725 |   +1.02  625 |   -7.63 2066 |  Arkansas St.
-1794  Drew Jordon               =  -0.40      144  |   -1.39 2709 |   +0.99  640 |   -7.18 2031 |  New Mexico
-1795  Aurelie Vanderstraeten    =  -0.40      151  |   -0.65 2155 |   +0.24 1293 |   -2.24 1661 |  Bowling Green
-1796  Malaya Jones              =  -0.40      315  |   -1.11 2518 |   +0.71  861 |   -1.12 1579 |  Louisiana
-1797  Aidan Langley             =  -0.40      201  |   -0.30 1814 |   -0.11 1686 |   -1.49 1605 |  Loyola Maryland
-1798  Lina Falk                 =  -0.40      272  |   -0.88 2356 |   +0.48 1079 |   -1.34 1595 |  Pepperdine
-1799  Kiara Croskey             =  -0.41      189  |   -1.55 2806 |   +1.15  556 |   +5.73 1001 |  Austin Peay
-1800  Fernanda Ovalle           =  -0.41      270  |   -0.22 1745 |   -0.19 1780 |  -13.46 2448 |  Eastern Mich.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1801  Nina Horvath              =  -0.42      109  |   -0.82 2317 |   +0.41 1152 |   -4.70 1844 |  East Texas A&M
-1802  Sophia Loden              =  -0.42      194  |   +0.22 1316 |   -0.64 2237 |  -15.30 2544 |  Southern Ind.
-1803  Kiyoko Proctor            =  -0.42      311  |   -0.75 2251 |   +0.33 1212 |   -7.10 2024 |  SIUE
-1804  Laura Silva               =  -0.42      227  |   -1.18 2563 |   +0.76  814 |   -5.69 1922 |  Winthrop
-1805  Elizabeth Abiara          =  -0.42      172  |   +0.42 1158 |   -0.84 2407 |   +3.35 1196 |  Sacramento St.
-1806  Jaeda Wilson              =  -0.42      193  |   -0.14 1650 |   -0.28 1882 |   -1.19 1584 |  George Washington
-1807  Angela Carroll            =  -0.42      196  |   +0.06 1475 |   -0.48 2078 |   -6.66 1990 |  Arkansas St.
-1808  Bailey Barnhard           =  -0.42      309  |   -0.16 1667 |   -0.26 1868 |   +0.59 1435 |  San Diego St.
-1809  Olivia Kulyk              =  -0.42      191  |   -1.34 2677 |   +0.92  678 |   -2.39 1673 |  Fordham
-1810  Karis Finley              =  -0.42      159  |   -0.75 2253 |   +0.33 1217 |   -5.51 1908 |  Drake
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1811  Tegan Young               =  -0.43      122  |   -0.14 1648 |   -0.29 1890 |   -3.64 1763 |  UC Davis
-1812  Aisha Dabo                =  -0.43      133  |   -0.52 2037 |   +0.09 1475 |   -1.45 1603 |  Drexel
-1813  Erica Finney              =  -0.43      178  |   +1.02  734 |   -1.45 2819 |   +0.48 1442 |  LMU (CA)
-1814  Akilah Shelton            =  -0.43      203  |   -1.29 2644 |   +0.86  739 |   -0.29 1505 |  Bethune-Cookman
-1815  Mallory McQuietor         =  -0.43      222  |   -0.23 1750 |   -0.20 1796 |  -12.72 2405 |  Denver
-1816  Jada Kennedy              =  -0.43      117  |   +0.96  762 |   -1.39 2788 |   +6.18  977 |  Portland
-1817  Jaida Mcdonald            =  -0.44      137  |   -1.07 2492 |   +0.63  927 |   -8.27 2109 |  Old Dominion
-1818  Briana Rivera             =  -0.44      262  |   -0.59 2107 |   +0.15 1398 |  -10.36 2260 |  Samford
-1819  Anika Hyland              =  -0.44      128  |   -0.62 2133 |   +0.18 1367 |   -9.84 2231 |  SFA
-1820  Asa Wolfram               =  -0.44      147  |   -0.32 1834 |   -0.12 1702 |   +1.48 1359 |  Idaho St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1821  Tamar Bargal              =  -0.44       87  |   -0.15 1662 |   -0.29 1896 |   -7.78 2073 |  San Jose St.
-1822  Sarah Miller              =  -0.45      147  |   -0.96 2418 |   +0.51 1046 |   -1.11 1578 |  UC Irvine
-1823  Charish Thompson          =  -0.45      190  |   -0.51 2033 |   +0.06 1506 |   -3.40 1744 |  Charlotte
-1824  Liz Freihofer             =  -0.45      316  |   -0.66 2166 |   +0.20 1339 |   -0.66 1531 |  Eastern Ky.
-1825  Emory Klatt               =  -0.46      202  |   +0.71  938 |   -1.17 2659 |  -11.81 2351 |  Kent St.
-1826  Grace Foster              =  -0.46      220  |   -0.06 1577 |   -0.40 2015 |   +0.75 1416 |  Boise St.
-1827  Sanai Tyler               =  -0.46      115  |   -0.70 2215 |   +0.24 1297 |   +0.70 1422 |  Monmouth
-1828  Emerald Parker            =  -0.46      223  |   -0.56 2082 |   +0.10 1462 |  +10.08  726 |  Texas A&M
-1829  Kodee Williams-Sefo       =  -0.46      148  |   -0.57 2084 |   +0.10 1460 |   +2.12 1298 |  Xavier
-1830  Chanel Ndi                =  -0.46       98  |   -0.10 1610 |   -0.36 1977 |   -8.39 2122 |  Col. of Charleston
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1831  Destini Craig             =  -0.46      257  |   +1.01  741 |   -1.47 2829 |   -1.89 1634 |  IU Indy
-1832  Jacei Denley              =  -0.46      227  |   -0.61 2126 |   +0.15 1408 |   -7.88 2083 |  Lamar University
-1833  Tyana Walker              =  -0.46      233  |   -0.21 1718 |   -0.26 1854 |   +1.28 1372 |  Elon
-1834  Peyton Hoblock            =  -0.47      137  |   -0.91 2373 |   +0.44 1118 |   -0.26 1503 |  Dartmouth
-1835  Ofek Talker               =  -0.47      129  |   +0.19 1346 |   -0.66 2256 |   +5.64 1007 |  DePaul
-1836  Abigail Holtman           =  -0.47      244  |   -0.56 2078 |   +0.09 1482 |   +1.18 1379 |  Mercer
-1837  Alex Pirog                =  -0.47      130  |   -0.56 2074 |   +0.08 1486 |   -8.24 2106 |  Northern Colo.
-1838  Lexi Carlsen              =  -0.47      193  |   +0.70  951 |   -1.17 2660 |   -8.23 2105 |  Drake
-1839  Finley van Bree           =  -0.47      115  |   -0.30 1821 |   -0.17 1757 |   +4.62 1094 |  Western Caro.
-1840  Zaniah Zellous            =  -0.47       86  |   -0.39 1908 |   -0.09 1667 |   -8.83 2156 |  East Carolina
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1841  Elyse Mitchell            =  -0.48      168  |   -0.66 2173 |   +0.19 1360 |  -14.60 2503 |  CSU Bakersfield
-1842  Maria Mejia               =  -0.48      101  |   -0.48 1991 |   -0.00 1577 |  -12.96 2418 |  UC Riverside
-1843  Nalyce Dudley             =  -0.48      253  |   -1.15 2548 |   +0.68  888 |   -9.04 2174 |  Sacred Heart
-1844  Vanessa Sepulveda         =  -0.48      149  |   -0.66 2167 |   +0.18 1373 |   -6.97 2011 |  Old Dominion
-1845  Gracie Gallegos           =  -0.48      243  |   -0.49 2010 |   +0.01 1561 |   +0.31 1463 |  UC Irvine
-1846  Amiyah Ferguson           =  -0.48      164  |   -1.82 2924 |   +1.34  439 |   +3.90 1152 |  Bethune-Cookman
-1847  Aniya Palmer              =  -0.48      127  |   -1.46 2755 |   +0.98  649 |   -9.45 2202 |  Alabama A&M
-1848  Antil Snoddy              =  -0.48      109  |   -0.52 2035 |   +0.03 1543 |   +2.73 1239 |  Missouri St.
-1849  Elyse MacDonough          =  -0.49      268  |   -0.79 2285 |   +0.30 1241 |   +1.12 1384 |  St. Bonaventure
-1850  Zoe Shanahan              =  -0.49       95  |   -0.18 1691 |   -0.31 1919 |   -5.38 1893 |  Pepperdine
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1851  Sophia LeGoullon          =  -0.49       84  |   -0.63 2144 |   +0.14 1414 |   -2.41 1678 |  William & Mary
-1852  Abbie Boutilier           =  -0.49      204  |   -1.86 2943 |   +1.37  427 |  -14.75 2514 |  Eastern Ill.
-1853  Jada Graves               =  -0.50      141  |   -1.27 2630 |   +0.78  804 |  -11.45 2325 |  Lamar University
-1854  Maddie Rice               =  -0.50      229  |   +0.49 1106 |   -0.99 2534 |   +4.30 1116 |  UMass Lowell
-1855  Da’Nae Jefferson          =  -0.50       93  |   -0.41 1928 |   -0.09 1668 |   -9.08 2177 |  Northern Colo.
-1856  Esther Kursite            =  -0.50      171  |   -0.65 2161 |   +0.15 1397 |   -8.65 2139 |  South Alabama
-1857  Maya Chocano              =  -0.50      145  |   -0.67 2177 |   +0.16 1392 |   -6.98 2014 |  Arkansas St.
-1858  Precious Omoshola         =  -0.50      159  |   -0.47 1986 |   -0.03 1612 |   -1.26 1590 |  Fordham
-1859  Hannah Coons              =  -0.51      148  |   +0.67  976 |   -1.18 2666 |  -17.52 2641 |  Oral Roberts
-1860  Kirsten Lewis-Williams    =  -0.51      272  |   -0.36 1869 |   -0.16 1749 |   -1.00 1563 |  Eastern Ky.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1861  Allyson Ferguson          =  -0.52      148  |   -1.16 2552 |   +0.64  919 |   -7.95 2088 |  Arkansas St.
-1862  KK Brodie                 =  -0.52      207  |   -0.81 2304 |   +0.29 1255 |  -11.45 2326 |  Belmont
-1863  Linda Amaning             =  -0.52      144  |   -0.54 2048 |   +0.01 1558 |   -6.11 1959 |  Central Ark.
-1864  Helena Danielewicz        =  -0.52      181  |   -0.03 1560 |   -0.49 2096 |   +4.49 1099 |  Wake Forest
-1865  Kaiya Rain Tucker         =  -0.52      325  |   -0.69 2206 |   +0.17 1383 |   +1.31 1370 |  Siena
-1866  Olivia Moore              =  -0.53      171  |   +0.36 1201 |   -0.89 2445 |  -16.87 2618 |  Northern Ariz.
-1867  Madison Ruff              =  -0.53      212  |   -0.82 2320 |   +0.29 1247 |   -6.60 1986 |  Winthrop
-1868  Hannah Griffin            =  -0.53      280  |   +0.80  871 |   -1.33 2753 |   -6.72 1994 |  Holy Cross
-1869  Kaleigh Thompson          =  -0.53      167  |   +0.22 1321 |   -0.75 2343 |   +7.50  880 |  Louisiana Tech
-1870  Dagny Slomack             =  -0.53      167  |   +0.00 1529 |   -0.53 2137 |   +6.81  928 |  UMBC
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1871  Ava Markowski             =  -0.53      215  |   -0.36 1874 |   -0.17 1763 |   -5.93 1943 |  Omaha
-1872  Indya Davis               =  -0.53      247  |   -1.04 2474 |   +0.50 1054 |  -19.33 2721 |  Central Mich.
-1873  Savannah McGowan          =  -0.53      106  |   -0.28 1804 |   -0.25 1849 |   -4.37 1817 |  St. Thomas (MN)
-1874  Myka Perry                =  -0.54      236  |   -0.37 1892 |   -0.16 1752 |   -8.76 2147 |  SFA
-1875  Elise Horne               =  -0.54       97  |   +0.07 1460 |   -0.61 2212 |  -13.98 2465 |  UTRGV
-1876  Jessie Joaquim            =  -0.54      251  |   -1.08 2495 |   +0.54 1015 |   -9.60 2211 |  Akron
-1877  Vivian Onugha             =  -0.54      175  |   -0.66 2164 |   +0.12 1449 |   -7.11 2025 |  Fla. Atlantic
-1878  Millie Perry              =  -0.54      122  |   +0.05 1477 |   -0.59 2190 |   -2.72 1695 |  Rider
-1879  Casey Vyverman            =  -0.54      172  |   -0.98 2434 |   +0.44 1116 |   -3.11 1723 |  Western Mich.
-1880  Noelle Anthon             =  -0.55       82  |   -0.62 2131 |   +0.07 1496 |   +0.43 1448 |  Marquette
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1881  Eunicia Salgado           =  -0.55      323  |   +0.03 1506 |   -0.58 2177 |   +1.76 1335 |  Boston College
-1882  Deborah Orianegbena       =  -0.55      258  |   +0.61 1020 |   -1.16 2652 |   -9.07 2175 |  South Alabama
-1883  Erin Sellers              =  -0.55      145  |   -0.17 1677 |   -0.38 1997 |   -4.82 1854 |  Seattle U
-1884  Felicia Jacobs            =  -0.55      163  |   -1.52 2787 |   +0.97  658 |   -5.05 1864 |  Hofstra
-1885  Emilie Brzoňová           =  -0.56      126  |   -0.27 1789 |   -0.29 1895 |   -1.53 1609 |  Virginia
-1886  Addison Godby             =  -0.56      191  |   -1.36 2691 |   +0.81  784 |  -13.11 2428 |  Stetson
-1887  Giselle Grant             =  -0.56      154  |   -1.40 2714 |   +0.84  751 |   -4.16 1806 |  Iona
-1888  Elle Blatchford           =  -0.56      187  |   +0.32 1231 |   -0.88 2437 |   -3.96 1786 |  North Florida
-1889  Jada Leonard              =  -0.56      142  |   -0.42 1938 |   -0.14 1731 |   -1.15 1581 |  Youngstown St.
-1890  Britiya Curtis            =  -0.56      296  |   -0.57 2091 |   +0.01 1559 |   -2.77 1698 |  Nicholls
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1891  Sophi Hutchison           =  -0.57      104  |   -1.10 2513 |   +0.53 1020 |   -7.89 2084 |  La Salle
-1892  Ma'Riya Vincent           =  -0.57      250  |   -0.49 2003 |   -0.08 1661 |   -5.61 1916 |  Wichita St.
-1893  Tatiana Collazo           =  -0.57      132  |   -1.26 2621 |   +0.69  867 |   -2.05 1649 |  UTEP
-1894  Alex Newson               =  -0.57      230  |   +0.04 1490 |   -0.61 2214 |   +3.04 1222 |  Rhode Island
-1895  Kate Holmquist            =  -0.57       86  |   -0.77 2273 |   +0.20 1352 |   -8.46 2131 |  Montana
-1896  Gabby Scott               =  -0.58      101  |   +0.77  894 |   -1.34 2759 |   +1.10 1388 |  UMBC
-1897  Amy Kurkowski             =  -0.58      235  |   -0.79 2292 |   +0.22 1320 |   -6.95 2008 |  North Ala.
-1898  Isabella Miljkovic        =  -0.58       82  |   -0.48 1997 |   -0.10 1676 |   -5.30 1887 |  Western Mich.
-1899  Noa Lopez Tallon          =  -0.58      201  |   -0.34 1860 |   -0.23 1840 |   -2.49 1681 |  UAlbany
-1900  Elizabeth Archer          =  -0.58      163  |   +0.53 1081 |   -1.11 2623 |   -9.87 2235 |  American
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1901  Colleen Phiri             =  -0.58      253  |   -0.77 2270 |   +0.18 1366 |   -6.44 1979 |  Holy Cross
-1902  Laila Abdurraqib          =  -0.59      190  |   +0.48 1116 |   -1.06 2588 |   -7.66 2067 |  New Mexico
-1903  Peyton Hill               =  -0.59      316  |   +0.54 1063 |   -1.13 2640 |  -13.39 2442 |  Eastern Mich.
-1904  Kyaija Stewart            =  -0.59      113  |   -0.54 2052 |   -0.05 1625 |  -14.27 2477 |  Presbyterian
-1905  Jadeah Marshall           =  -0.59      115  |   -0.38 1904 |   -0.20 1800 |   -7.52 2060 |  Buffalo
-1906  Lexi Sepulveda            =  -0.59      166  |   -0.38 1901 |   -0.21 1804 |  -14.55 2499 |  Southern Ind.
-1907  Dylan Philip              =  -0.59      111  |   -0.72 2230 |   +0.13 1429 |  -10.15 2250 |  Montana St.
-1908  Meghan Murray             =  -0.59      214  |   +0.86  828 |   -1.45 2821 |   +0.40 1451 |  Robert Morris
-1909  Cora Olsen                =  -0.59      158  |   -1.17 2559 |   +0.58  988 |   -5.43 1899 |  Omaha
-1910  Karsyn Norman             =  -0.60      334  |   +0.59 1032 |   -1.18 2667 |   -8.78 2148 |  Ball St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1911  Promise Njoku             =  -0.60      103  |   -1.79 2907 |   +1.19  522 |   +2.71 1240 |  UNCW
-1912  Brooklyn Hall             =  -0.60      250  |   -0.07 1583 |   -0.53 2136 |   -2.55 1683 |  Marquette
-1913  Erin Rodgers              =  -0.60      178  |   -0.56 2081 |   -0.04 1618 |   -6.39 1974 |  Fla. Atlantic
-1914  Deena Holmes              =  -0.60       84  |   -0.09 1605 |   -0.51 2114 |  -23.80 2878 |  Southeastern La.
-1915  Tessa Towers              =  -0.60      251  |   +0.51 1095 |   -1.11 2622 |   -7.12 2026 |  Ball St.
-1916  Justine Mouyokolo         =  -0.60      102  |   +0.18 1348 |   -0.79 2370 |   +3.26 1203 |  New Mexico St.
-1917  Makiah Asidanya           =  -0.60      110  |   -0.87 2339 |   +0.26 1272 |   -3.58 1757 |  UC Irvine
-1918  Anja Djukic               =  -0.61      181  |   -0.63 2146 |   +0.03 1546 |   -4.50 1825 |  Coastal Carolina
-1919  Mia Galbraith             =  -0.61      148  |   -0.10 1606 |   -0.51 2116 |   -8.13 2102 |  Northern Colo.
-1920  Nuria Mucongo             =  -0.61       96  |   -0.97 2427 |   +0.36 1186 |  -11.69 2341 |  ULM
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1921  Nora Arozena              =  -0.61       94  |   -0.94 2404 |   +0.33 1210 |   -1.64 1614 |  Boston College
-1922  Lianna Baxter             =  -0.61      164  |   -1.04 2472 |   +0.43 1129 |   -4.02 1794 |  Oakland
-1923  Alanna Tatum              =  -0.61      115  |   -1.41 2723 |   +0.80  788 |   -4.36 1816 |  ETSU
-1924  Tkiyah Nelson             =  -0.61      301  |   +0.21 1323 |   -0.83 2396 |   +4.17 1130 |  Southern Ill.
-1925  Mia Gaines                =  -0.61      116  |   -0.65 2158 |   +0.04 1535 |   -0.11 1491 |  Southern Ill.
-1926  Denver Anderson           =  -0.61      191  |   -1.37 2694 |   +0.75  825 |   -4.79 1852 |  Southern Utah
-1927  Janie Bachmann            =  -0.62      247  |   -0.73 2240 |   +0.12 1448 |   -7.34 2046 |  Holy Cross
-1928  London Harvey             =  -0.62      163  |   -1.45 2750 |   +0.83  758 |   -6.98 2015 |  Longwood
-1929  Rachel Kaus               =  -0.62      264  |   -0.15 1664 |   -0.47 2073 |   -5.57 1913 |  Cornell
-1930  Katie Fox                 =  -0.62      138  |   -0.83 2322 |   +0.20 1340 |   -8.79 2150 |  SFA
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1931  Trinity Jones             =  -0.62      125  |   +0.33 1221 |   -0.96 2508 |   +0.13 1474 |  Cornell
-1932  Caitlyn Jones             =  -0.62      434  |   +0.58 1042 |   -1.20 2679 |   +6.62  941 |  UCF
-1933  Jaidyn Elam               =  -0.63       91  |   -1.04 2476 |   +0.41 1143 |   -8.98 2168 |  Arkansas St.
-1934  Mia Moore                 =  -0.63      158  |   -2.15 3026 |   +1.52  361 |   -9.86 2233 |  Queens (NC)
-1935  T'yana Todd               =  -0.63      278  |   +0.28 1273 |   -0.91 2462 |   +1.62 1346 |  Grand Canyon
-1936  Ineivi Plata              =  -0.63      209  |   -0.46 1971 |   -0.17 1758 |  -17.72 2650 |  Saint Peter's
-1937  Jasmine Nivar             =  -0.63      156  |   -0.70 2209 |   +0.07 1502 |   +3.84 1157 |  Florida St.
-1938  Sahnya Jah                =  -0.63      155  |   -0.61 2127 |   -0.02 1600 |   -3.06 1718 |  Cincinnati
-1939  Dylan Mogel               =  -0.64       83  |   -0.14 1654 |   -0.49 2102 |   -0.90 1549 |  Seattle U
-1940  Cha Gardner               =  -0.64      152  |   -0.77 2275 |   +0.13 1420 |   -9.85 2232 |  SFA
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1941  Madison Ohm               =  -0.64      283  |   +0.12 1409 |   -0.76 2353 |   -6.04 1952 |  Marist
-1942  Amy Jakpa                 =  -0.64      140  |   -1.02 2462 |   +0.38 1173 |   -8.27 2108 |  UNC Greensboro
-1943  Nuria Ausaverri           =  -0.64      107  |   +0.10 1430 |   -0.74 2334 |   +1.94 1316 |  Boston College
-1944  Tyler Edwards             =  -0.64      172  |   -0.36 1873 |   -0.28 1885 |   -2.44 1680 |  Loyola Maryland
-1945  Natalia Hall-Rosa         =  -0.64       82  |   +0.39 1180 |   -1.03 2566 |   +0.01 1482 |  Boston College
-1946  Anilys Rolon              =  -0.64      172  |   -0.66 2174 |   +0.02 1554 |   -5.70 1924 |  Col. of Charleston
-1947  Reagan Sipla              =  -0.65      264  |   -0.14 1655 |   -0.50 2109 |   -3.50 1752 |  IU Indy
-1948  Arionna Patterson         =  -0.65      141  |   -0.27 1787 |   -0.38 1994 |   -3.59 1758 |  Louisiana
-1949  Kyara Champagne           =  -0.65      141  |   +0.10 1426 |   -0.75 2348 |  -23.76 2875 |  Chicago St.
-1950  Melissa Odom              =  -0.65      125  |   -0.31 1829 |   -0.34 1947 |   +5.36 1033 |  Florida St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1951  Keke Butler               =  -0.65      184  |   -0.80 2302 |   +0.15 1402 |   -7.29 2042 |  Fla. Atlantic
-1952  Aaryn Battle              =  -0.65      214  |   -1.46 2753 |   +0.80  791 |   -9.07 2176 |  Hampton
-1953  Liv Yergensen             =  -0.66      154  |   -1.45 2749 |   +0.80  794 |   -7.87 2080 |  Pacific
-1954  Nia Coleman               =  -0.66      253  |   +0.30 1254 |   -0.96 2506 |  -11.88 2355 |  West Florida
-1955  Justus Fitzgerald         =  -0.66      111  |   -0.79 2286 |   +0.12 1439 |   -7.82 2076 |  Hampton
-1956  Miriam Diala              =  -0.66       88  |   +0.60 1025 |   -1.26 2720 |   -9.57 2210 |  Toledo
-1957  Meghan Gentile            =  -0.66      232  |   +0.46 1128 |   -1.12 2631 |   +1.43 1364 |  West Ga.
-1958  Elizaveta Filchagina      =  -0.66       91  |   +0.27 1281 |   -0.93 2482 |  -10.99 2295 |  Washington St.
-1959  Sophie Sene               =  -0.67      120  |   -1.08 2501 |   +0.42 1134 |   +6.42  954 |  Colorado St.
-1960  Shaine Parker             =  -0.67      151  |   -1.50 2776 |   +0.83  756 |  -22.79 2847 |  Southeastern La.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1961  Savanna Jones             =  -0.67      150  |   -0.32 1839 |   -0.34 1955 |   -0.34 1509 |  Seton Hall
-1962  Terryauna Griffin         =  -0.67       86  |   -0.50 2021 |   -0.17 1759 |   -4.50 1826 |  UAB
-1963  Alli Carlson              =  -0.67      208  |   -1.82 2926 |   +1.16  544 |   -3.89 1781 |  Western Mich.
-1964  Maia Rhay                 =  -0.67      103  |   -0.25 1769 |   -0.42 2028 |  -11.61 2336 |  Utah Tech
-1965  Ava Locklear              =  -0.67      293  |   -1.26 2619 |   +0.59  975 |   +2.37 1271 |  NJIT
-1966  Grace Koepke              =  -0.67      149  |   -0.99 2440 |   +0.32 1221 |  -11.57 2334 |  American
-1967  Anaya Karriem             =  -0.67      138  |   -0.63 2136 |   -0.04 1622 |  -14.26 2475 |  N.C. A&T
-1968  Kayden Clark              =  -0.67      187  |   +0.24 1303 |   -0.91 2464 |  -12.40 2385 |  Le Moyne
-1969  Rose Azmoudeh             =  -0.67      255  |   +0.01 1515 |   -0.69 2284 |   -6.59 1985 |  Boston U.
-1970  Mackenzie Blackford       =  -0.68      260  |   -0.47 1978 |   -0.21 1810 |   -1.53 1608 |  Robert Morris
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1971  Isa Grant                 =  -0.68      113  |   +0.64 1000 |   -1.31 2745 |   -8.51 2133 |  Navy
-1972  Grace O'Gara              =  -0.68      308  |   +0.45 1135 |   -1.12 2637 |   +2.16 1291 |  West Ga.
-1973  Ariana Williams           =  -0.68       88  |   -0.23 1749 |   -0.45 2058 |   -8.99 2170 |  IU Indy
-1974  Rachael Chilicki          =  -0.68      157  |   +0.20 1330 |   -0.88 2442 |  -17.40 2633 |  Mount St. Mary's
-1975  Chloe Parker              =  -0.68      127  |   -0.28 1796 |   -0.40 2019 |   -1.03 1567 |  Air Force
-1976  N'na Konate               =  -0.68      130  |   -0.54 2047 |   -0.15 1736 |   -2.23 1659 |  George Washington
-1977  Nicole Melious            =  -0.69      382  |   +0.97  755 |   -1.66 2910 |   +2.02 1307 |  Siena
-1978  Channing Williams         =  -0.69      187  |   -0.92 2387 |   +0.24 1301 |  -17.17 2627 |  Delaware St.
-1979  Cristina Sánchez Cerqueir =  -0.69      209  |   -1.34 2672 |   +0.65  910 |  -11.45 2327 |  San Jose St.
-1980  Stephie Salumu            =  -0.69      216  |   -1.29 2648 |   +0.60  962 |  -16.32 2589 |  Northwestern St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1981  Jelena Savic              =  -0.69      213  |   -0.91 2377 |   +0.22 1317 |   +3.08 1217 |  Sacramento St.
-1982  Zaviyana Madison          =  -0.69      174  |   -0.91 2374 |   +0.21 1327 |   -8.80 2151 |  UIW
-1983  Ella Kreuzer              =  -0.70      210  |   +0.05 1483 |   -0.75 2344 |   -3.78 1774 |  Bucknell
-1984  Skyla Tuthill             =  -0.70      273  |   -0.14 1644 |   -0.56 2165 |   -6.83 2003 |  Fla. Atlantic
-1985  Kinley Paterson           =  -0.70      127  |   -0.16 1674 |   -0.54 2143 |   -2.39 1675 |  USC Upstate
-1986  Sophia Dignadice          =  -0.70       91  |   +0.43 1155 |   -1.13 2638 |  -12.28 2380 |  CSUN
-1987  Kali Barrett              =  -0.70       94  |   -1.20 2577 |   +0.50 1059 |   -1.04 1570 |  Cincinnati
-1988  Cheyanne Kemp             =  -0.70      139  |   -0.37 1884 |   -0.34 1950 |   -5.15 1870 |  Central Ark.
-1989  Nia Chima                 =  -0.71      219  |   -0.83 2323 |   +0.12 1442 |   +1.96 1312 |  UMass Lowell
-1990  Jasmine Jordan            =  -0.71       89  |   -0.11 1629 |   -0.60 2197 |  -12.08 2368 |  Arkansas St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1991  Avery Cooper              =  -0.71       83  |   +0.31 1243 |   -1.02 2557 |   -5.33 1890 |  Creighton
-1992  Alisha Murray             =  -0.71      156  |   -1.14 2539 |   +0.43 1125 |  -13.41 2443 |  Alabama A&M
-1993  Samari Bankhead           =  -0.71      227  |   +1.39  529 |   -2.10 3026 |   -5.85 1938 |  Seton Hall
-1994  Maiesha Washington        =  -0.71      195  |   -1.11 2517 |   +0.39 1162 |   -0.58 1527 |  Missouri St.
-1995  Carly Sweazie             =  -0.71      112  |   -0.56 2076 |   -0.16 1748 |   -2.01 1643 |  NJIT
-1996  Isabella Ragone           =  -0.71       91  |   -0.07 1589 |   -0.64 2244 |  +13.68  568 |  Notre Dame
-1997  Micaela Carter            =  -0.72      330  |   +0.47 1121 |   -1.18 2668 |   -9.68 2218 |  Kansas City
-1998  Diamond Hunter            =  -0.72      114  |   -1.27 2628 |   +0.55 1006 |  -31.59 3047 |  Southern U.
-1999  Kamryn Kitchen            =  -0.72      219  |   +0.65  986 |   -1.37 2776 |   -2.76 1697 |  Coastal Carolina
-2000  Jade Crook                =  -0.72      169  |   -0.36 1879 |   -0.36 1968 |   +8.01  845 |  Colorado
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2001  Izzy Pugh                 =  -0.72      228  |   +0.13 1402 |   -0.86 2420 |   -7.41 2050 |  Milwaukee
-2002  Alexis Riggs              =  -0.72      136  |   -0.59 2104 |   -0.14 1724 |   -2.58 1684 |  VCU
-2003  Breah Franks              =  -0.73       97  |   -1.00 2444 |   +0.27 1265 |  -11.99 2362 |  Queens (NC)
-2004  Christa Ramos             =  -0.73       89  |   -0.34 1858 |   -0.38 1996 |  -14.40 2488 |  Central Conn. St.
-2005  A'Maya Holton             =  -0.73      199  |   -0.50 2022 |   -0.23 1835 |   -9.75 2226 |  UIW
-2006  Jarahle Daniels           =  -0.73      220  |   -1.28 2640 |   +0.55 1007 |   +2.09 1300 |  Bethune-Cookman
-2007  Sira Diarra               =  -0.73       92  |   -0.95 2411 |   +0.21 1326 |   -2.82 1703 |  Robert Morris
-2008  Joi Johnson               =  -0.73      111  |   -0.35 1863 |   -0.39 2000 |  -13.61 2453 |  Jackson St.
-2009  Alena Cofield             =  -0.73      129  |   -0.31 1828 |   -0.42 2030 |   -4.37 1818 |  Rider
-2010  Cloe Vecina               =  -0.74      284  |   +0.18 1355 |   -0.92 2465 |   -0.06 1485 |  Yale
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2011  Alanna Neale              =  -0.75      291  |   +0.00 1527 |   -0.75 2342 |   -2.38 1672 |  Seattle U
-2012  Brooklyn Fely             =  -0.75      246  |   -0.28 1800 |   -0.47 2071 |   -3.91 1784 |  Southern Utah
-2013  Molly O'Riordan           =  -0.75      251  |   -0.90 2370 |   +0.15 1405 |   -2.64 1690 |  Dayton
-2014  Sophia Pearl              =  -0.75      290  |   +0.67  977 |   -1.42 2805 |   +6.52  946 |  Furman
-2015  Kadidia Toure             =  -0.75       93  |   +0.46 1127 |   -1.21 2686 |   +2.13 1297 |  Wisconsin
-2016  Olivia Tredrea            =  -0.76      132  |   -0.31 1823 |   -0.45 2050 |   -6.82 2002 |  North Ala.
-2017  Leah Crosby               =  -0.76      326  |   -0.75 2254 |   -0.00 1582 |  -11.42 2322 |  FDU
-2018  Malvina Haziri            =  -0.76      123  |   -0.38 1900 |   -0.38 1992 |   -9.88 2236 |  Washington St.
-2019  Danielle Bennett          =  -0.76      127  |   -0.49 2008 |   -0.27 1873 |   -4.22 1809 |  Nicholls
-2020  Allie Roden               =  -0.76       88  |   -0.12 1633 |   -0.65 2248 |   +3.52 1182 |  Colorado St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2021  Mame Kane                 =  -0.76      135  |   -0.87 2340 |   +0.10 1464 |  -30.35 3032 |  Texas Southern
-2022  Zoey Rixter               =  -0.77      165  |   -1.26 2616 |   +0.49 1065 |  -10.31 2258 |  Hampton
-2023  Maeve McErlane            =  -0.77       91  |   -0.38 1897 |   -0.39 2002 |   +4.45 1102 |  Colorado
-2024  LaReesha Cawthorn         =  -0.77      198  |   +0.31 1242 |   -1.08 2605 |   -8.90 2160 |  Tennessee Tech
-2025  Aubrey Cook               =  -0.77       92  |   -1.08 2499 |   +0.31 1230 |  -14.42 2491 |  Utah Tech
-2026  Nora Ezike                =  -0.77      278  |   +0.19 1343 |   -0.96 2513 |   -6.64 1988 |  Stanford
-2027  Camille Wiley             =  -0.77      118  |   -1.10 2516 |   +0.33 1211 |  -24.20 2894 |  LIU
-2028  Cam Ward                  =  -0.77      170  |   +0.57 1045 |   -1.35 2761 |  -10.03 2243 |  Jacksonville St.
-2029  Mariah Sain               =  -0.78      259  |   -0.39 1909 |   -0.39 2003 |   -3.48 1751 |  Charlotte
-2030  Eva DeChent               =  -0.78      300  |   -0.46 1976 |   -0.31 1922 |   +0.11 1475 |  San Diego St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2031  Aysia Hinton              =  -0.79      219  |   -0.67 2186 |   -0.12 1698 |  -24.26 2896 |  N.C. Central
-2032  Rylie Whitehair           =  -0.79      133  |   +0.32 1235 |   -1.10 2618 |  -14.46 2497 |  UTRGV
-2033  Taylor Derkack            =  -0.79      128  |   +0.16 1375 |   -0.94 2494 |   -6.51 1981 |  Massachusetts
-2034  Mia Gestosani             =  -0.79      310  |   -1.32 2662 |   +0.54 1018 |   +2.71 1241 |  NJIT
-2035  Aniya Hubbard             =  -0.79      253  |   -0.32 1836 |   -0.47 2069 |   -9.25 2190 |  Troy
-2036  SAMIAH.PUCKETT            =  -0.79       99  |   -0.43 1946 |   -0.37 1980 |  -10.68 2279 |  South Carolina St.
-2037  Maria Anais Rodriguez     =  -0.80      197  |   -0.68 2195 |   -0.12 1700 |   -0.39 1513 |  Xavier
-2038  Jaida Redwine             =  -0.80      240  |   -1.26 2617 |   +0.46 1099 |   -9.55 2208 |  South Alabama
-2039  Ny'Keria Flowers          =  -0.80      103  |   +0.15 1383 |   -0.95 2504 |  -14.88 2520 |  Alabama St.
-2040  Kaylea Lacey              =  -0.80      238  |   -0.23 1752 |   -0.57 2172 |   -5.34 1891 |  Wichita St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2041  Kali Fortson              =  -0.80       89  |   -2.12 3015 |   +1.32  452 |   -7.16 2029 |  Bradley
-2042  CJ Wilson                 =  -0.81      305  |   -0.84 2326 |   +0.03 1540 |   -8.99 2169 |  South Alabama
-2043  Lucia Moreno              =  -0.81       96  |   -0.90 2369 |   +0.09 1473 |  -15.90 2564 |  UC Riverside
-2044  Tracey Bershers           =  -0.81      158  |   -0.12 1634 |   -0.69 2282 |  -10.02 2241 |  Kennesaw St.
-2045  Gabriella Morales         =  -0.81      114  |   -0.52 2038 |   -0.29 1889 |  -10.81 2286 |  Jacksonville St.
-2046  Jana Falsdottir           =  -0.81      218  |   -0.05 1572 |   -0.76 2351 |   -6.42 1977 |  Cal St. Fullerton
-2047  Marley Long               =  -0.81      134  |   -0.30 1819 |   -0.51 2113 |   -3.02 1715 |  William & Mary
-2048  Otaifo Esenabhalu         =  -0.81      184  |   -0.82 2319 |   +0.01 1562 |   +1.60 1350 |  North Texas
-2049  Amiyah Donaldson          =  -0.81      114  |   -1.46 2757 |   +0.65  912 |   -8.88 2158 |  Hampton
-2050  Rita Gomes                =  -0.82      106  |   -0.08 1600 |   -0.73 2319 |  -10.85 2289 |  Milwaukee
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2051  MORGAN.COCHRAN            =  -0.82      129  |   -1.85 2937 |   +1.03  620 |   -6.18 1962 |  South Carolina St.
-2052  Colleen Besachio          =  -0.82      131  |   -0.39 1912 |   -0.44 2037 |   -4.57 1834 |  Rider
-2053  Reagan Jackson            =  -0.83      166  |   -0.68 2194 |   -0.15 1734 |   -1.02 1565 |  Cincinnati
-2054  Viktoria Ranisavljevic    =  -0.83      189  |   -0.78 2277 |   -0.05 1626 |   -5.52 1909 |  UAB
-2055  Kimora Smith              =  -0.83      102  |   -0.87 2348 |   +0.04 1523 |   -9.56 2209 |  South Carolina St.
-2056  Victoria Rivera           =  -0.83      209  |   -1.03 2468 |   +0.20 1349 |  -11.25 2319 |  Pacific
-2057  Avery Gordon              =  -0.84      163  |   -0.41 1930 |   -0.42 2031 |   +1.48 1360 |  Purdue
-2058  Osadebamwen Igbinedion Om =  -0.84      197  |   -0.93 2395 |   +0.09 1472 |  -11.24 2317 |  Valparaiso
-2059  Catherine Gilwee          =  -0.84      287  |   +1.32  572 |   -2.16 3034 |   -2.39 1674 |  Vermont
-2060  Zeynep Ozel               =  -0.84      258  |   -0.67 2181 |   -0.18 1766 |   -0.95 1556 |  Dartmouth
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2061  Hannah Moss               =  -0.85      147  |   +0.02 1509 |   -0.87 2432 |   +3.28 1201 |  Western Caro.
-2062  Kayanna Cox               =  -0.85      198  |   -0.24 1761 |   -0.61 2210 |   -8.26 2107 |  UIW
-2063  Laura Molnárová           =  -0.85      119  |   +0.10 1421 |   -0.96 2510 |  -18.94 2707 |  LIU
-2064  JoJo Nworie               =  -0.85      178  |   -0.56 2079 |   -0.29 1903 |  -12.71 2403 |  Pacific
-2065  Jadyn Fife                =  -0.85      172  |   -0.55 2060 |   -0.31 1917 |   -6.15 1960 |  East Texas A&M
-2066  Jailah Pelly              =  -0.86      246  |   +0.16 1373 |   -1.01 2553 |  -17.41 2635 |  Ark.-Pine Bluff
-2067  Aiyanna Culver            =  -0.86      114  |   +0.02 1508 |   -0.88 2440 |   -8.36 2118 |  ULM
-2068  Ari Turla                 =  -0.86       98  |   +0.06 1468 |   -0.93 2477 |  -10.61 2278 |  FGCU
-2069  Leyocha Marigney          =  -0.86      126  |   -1.34 2675 |   +0.48 1078 |   -8.28 2111 |  Marshall
-2070  Jada Cook                 =  -0.87      170  |   +0.14 1394 |   -1.01 2548 |   -2.89 1705 |  Stony Brook
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2071  Allison Schwertner        =  -0.87      217  |   -0.32 1835 |   -0.55 2148 |   -6.78 2000 |  Boston U.
-2072  Taylor Smith              =  -0.87      303  |   -0.06 1575 |   -0.81 2388 |   -0.70 1538 |  Gonzaga
-2073  Kylie Marshall            =  -0.87      169  |   -1.43 2732 |   +0.56 1000 |   +5.28 1036 |  Southern Miss.
-2074  Sa'Mahn Johnson           =  -0.87      207  |   +0.64  996 |   -1.51 2843 |   -5.44 1900 |  NIU
-2075  Zamyra Goode              =  -0.87       96  |   -0.34 1854 |   -0.53 2133 |   -8.09 2099 |  North Ala.
-2076  Parris Parham             =  -0.87      272  |   -0.87 2344 |   -0.00 1578 |   +1.83 1328 |  West Ga.
-2077  Genevive Wedemeyer        =  -0.87      212  |   -0.39 1915 |   -0.48 2082 |   +1.13 1383 |  Bryant
-2078  Kira-May Filemu           =  -0.87      217  |   -0.54 2055 |   -0.33 1936 |   -6.70 1992 |  CSUN
-2079  Nyaluak Dak               =  -0.87      128  |   -0.46 1972 |   -0.41 2021 |   -9.74 2225 |  Omaha
-2080  Jasmine Mckay             =  -0.87      248  |   -0.99 2436 |   +0.11 1451 |   -9.97 2239 |  New Haven
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2081  Anaya Harris              =  -0.87      141  |   -0.02 1543 |   -0.86 2423 |   -7.04 2021 |  Marshall
-2082  Jayla Williams            =  -0.88      122  |   -1.14 2540 |   +0.26 1269 |   -6.03 1950 |  Creighton
-2083  Lexi Blue                 =  -0.89      231  |   -0.01 1540 |   -0.88 2438 |   +0.35 1458 |  Northwestern
-2084  Achol Agok                =  -0.89      269  |   -1.19 2567 |   +0.30 1245 |   +0.96 1399 |  UMass Lowell
-2085  Christina Liggio          =  -0.89      153  |   -1.01 2455 |   +0.12 1441 |   -6.40 1975 |  Navy
-2086  Cici Hernandez            =  -0.89      267  |   +0.23 1315 |   -1.12 2632 |   -4.68 1841 |  Mercyhurst
-2087  MELONEY.THAMES            =  -0.89      226  |   -0.05 1573 |   -0.84 2409 |   +4.12 1135 |  Southern Miss.
-2088  Arly Zapata               =  -0.89      130  |   -0.55 2073 |   -0.34 1952 |  -18.74 2693 |  Coppin St.
-2089  Maeva Fotsa               =  -0.90       99  |   -0.07 1581 |   -0.83 2399 |   -7.28 2039 |  Robert Morris
-2090  Nadia Bernard             =  -0.90      155  |   -0.77 2274 |   -0.12 1711 |   -7.75 2071 |  CSUN
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2091  Cameron McNamara          =  -0.90      251  |   -0.40 1923 |   -0.50 2104 |   +2.30 1278 |  Bryant
-2092  Nika Lokica               =  -0.90      299  |   +0.72  933 |   -1.62 2895 |   -2.80 1701 |  Purdue Fort Wayne
-2093  Ayianna Johnson           =  -0.90      148  |   -0.20 1714 |   -0.70 2293 |   +5.82  994 |  Arkansas
-2094  Olivia Flynn              =  -0.90      199  |   +0.15 1381 |   -1.06 2583 |   -3.99 1788 |  IU Indy
-2095  Enjulina Gonzalez         =  -0.91      299  |   +0.81  862 |   -1.71 2928 |  -15.09 2532 |  Penn St.
-2096  Inieye Oruh               =  -0.91      141  |   -1.33 2665 |   +0.42 1130 |   -6.09 1957 |  Seton Hall
-2097  Jenna Cook                =  -0.91       82  |   -0.52 2040 |   -0.38 1995 |  -14.22 2473 |  Central Ark.
-2098  Teriyah McFadden          =  -0.91      287  |   -1.85 2940 |   +0.95  670 |  -12.06 2366 |  LIU
-2099  Ava Marr                  =  -0.91      213  |   -0.33 1846 |   -0.58 2178 |   +4.98 1060 |  Fresno St.
-2100  Teyahna Bond              =  -0.91      155  |   +0.05 1485 |   -0.96 2511 |  -12.43 2391 |  Hawaii
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2101  Keshia Vitalicio          =  -0.91      113  |   -0.39 1920 |   -0.52 2119 |   -7.21 2035 |  Lehigh
-2102  Takeira Ramey             =  -0.91      143  |   -1.23 2603 |   +0.32 1223 |   -5.81 1931 |  Loyola Maryland
-2103  Skylar Durley             =  -0.91      194  |   -0.38 1899 |   -0.54 2139 |  -14.46 2496 |  Penn St.
-2104  Rory Conboy               =  -0.92      112  |   -0.65 2162 |   -0.26 1865 |  -12.94 2416 |  SIUE
-2105  Danielle Cameron          =  -0.92      250  |   -0.28 1801 |   -0.64 2236 |   -1.04 1569 |  Youngstown St.
-2106  Ali'a Matavao             =  -0.92      116  |   -1.43 2728 |   +0.51 1053 |   -3.33 1733 |  LMU (CA)
-2107  Dylan Tse                 =  -0.92       82  |   -1.52 2785 |   +0.59  974 |  -15.03 2530 |  UC Riverside
-2108  Zy Thompson               =  -0.92      128  |   -0.06 1574 |   -0.87 2428 |   -5.83 1933 |  McNeese
-2109  Amina Gray                =  -0.93      344  |   -0.93 2396 |   +0.01 1568 |   -7.00 2019 |  Arkansas St.
-2110  Madison Carlton           =  -0.93      186  |   +0.01 1518 |   -0.94 2490 |   +6.25  970 |  Houston
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2111  Brianna Hill              =  -0.93      125  |   -1.29 2650 |   +0.36 1182 |  -24.61 2910 |  Chicago St.
-2112  Ema Karim                 =  -0.93      205  |   -0.25 1767 |   -0.69 2281 |   -4.12 1800 |  Hofstra
-2113  Alex Covill               =  -0.93      206  |   -0.48 1994 |   -0.46 2062 |   -9.14 2184 |  Washington St.
-2114  Elauni Bennett            =  -0.93      253  |   +0.10 1427 |   -1.04 2569 |  -10.55 2274 |  Kansas City
-2115  Breasia Coit              =  -0.93       86  |   -0.06 1579 |   -0.87 2435 |  -18.13 2669 |  Florida A&M
-2116  Mirembe Twehamye Montanan =  -0.94      227  |   +0.41 1165 |   -1.35 2760 |  -17.22 2629 |  Utah St.
-2117  Sierra Carson             =  -0.94      170  |   -1.28 2635 |   +0.34 1202 |   -1.37 1596 |  Dartmouth
-2118  Cece McNair               =  -0.94      167  |   -0.19 1702 |   -0.75 2341 |   -8.62 2137 |  Milwaukee
-2119  Aina Grane Torres         =  -0.94      184  |   -1.22 2588 |   +0.27 1264 |   -8.42 2127 |  Boston U.
-2120  Emma Bryant               =  -0.95      118  |   -2.05 2999 |   +1.10  576 |   -4.59 1837 |  Idaho St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2121  Tiarna Chambers-Desmond   =  -0.95      142  |   -1.03 2467 |   +0.08 1484 |   -6.30 1967 |  UNC Greensboro
-2122  Kennedy Herrig            =  -0.95      102  |   -0.20 1717 |   -0.74 2337 |  -12.57 2399 |  Western Ill.
-2123  Ellery Minch              =  -0.95       89  |   -0.21 1723 |   -0.73 2325 |   -8.54 2134 |  Western Ky.
-2124  Zyriah Price              =  -0.95      137  |   -0.42 1940 |   -0.53 2131 |   -8.82 2154 |  Hawaii
-2125  Hayden Kaut               =  -0.95      101  |   +0.25 1295 |   -1.20 2682 |   -9.09 2180 |  Montana
-2126  Ada Anamekwe              =  -0.95      229  |   -0.95 2417 |   +0.00 1575 |   -0.52 1521 |  Mercer
-2127  Maxine Sutisna            =  -0.95       91  |   +0.10 1432 |   -1.05 2578 |   -8.38 2121 |  Cal St. Fullerton
-2128  Azalia Hoover             =  -0.96       89  |   -0.59 2108 |   -0.36 1979 |  -21.61 2807 |  Grambling
-2129  Jasmine Matthews          =  -0.96      187  |   +0.06 1473 |   -1.01 2556 |   -4.43 1821 |  Nicholls
-2130  Lucia Navarro             =  -0.96      111  |   -0.91 2376 |   -0.05 1627 |  -15.66 2559 |  Tarleton St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2131  Ashlynn Chlarson          =  -0.96      146  |   -0.70 2212 |   -0.26 1858 |   -0.78 1546 |  Grand Canyon
-2132  Gwendlyn McGrew           =  -0.96      227  |   -0.27 1793 |   -0.69 2280 |   -8.89 2159 |  UIW
-2133  Helena Keane              =  -0.96      140  |   -0.89 2365 |   -0.06 1643 |   -1.59 1610 |  Yale
-2134  Sa'lah Hemingway          =  -0.96      212  |   -0.34 1861 |   -0.61 2215 |   -3.42 1745 |  Howard
-2135  Lucy Aherne               =  -0.96      133  |   -0.63 2141 |   -0.33 1935 |  -14.38 2486 |  Saint Mary's (CA)
-2136  Nal'La Bennett            =  -0.96      226  |   -1.77 2896 |   +0.80  787 |   -8.03 2094 |  Longwood
-2137  Kailah Correa             =  -0.97      130  |   -0.75 2249 |   -0.22 1820 |   -1.50 1607 |  Monmouth
-2138  Tyja Beans                =  -0.97      115  |   -0.16 1669 |   -0.81 2389 |  -10.54 2273 |  Col. of Charleston
-2139  Camille Nesmith           =  -0.97      127  |   -0.94 2406 |   -0.03 1604 |   +2.21 1287 |  SMU
-2140  Justine Henry             =  -0.97      314  |   +0.32 1234 |   -1.29 2738 |   -6.96 2010 |  Marist
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2141  Ari Mercado               =  -0.98       96  |   -1.31 2653 |   +0.33 1214 |   -5.20 1874 |  William & Mary
-2142  Lauren Wright             =  -0.98      184  |   -0.79 2291 |   -0.19 1779 |   -9.66 2216 |  American
-2143  Emilie Beggs              =  -0.98       99  |   +0.43 1154 |   -1.41 2798 |   +0.41 1450 |  San Francisco
-2144  Jessica Wangolo           =  -0.98      119  |   -0.37 1883 |   -0.61 2216 |  -15.20 2538 |  Le Moyne
-2145  Ally Pape                 =  -0.98      156  |   -1.14 2541 |   +0.16 1394 |   -8.46 2130 |  Cornell
-2146  Audrey Bhesania           =  -0.99      155  |   -0.48 1996 |   -0.51 2115 |  -13.04 2424 |  Saint Mary's (CA)
-2147  Bailey Tabeling           =  -0.99      187  |   -0.39 1918 |   -0.59 2192 |   -6.75 1999 |  Ohio
-2148  Clarke Jackson            =  -0.99      269  |   -0.43 1948 |   -0.56 2166 |   -6.02 1949 |  Cornell
-2149  Mia Davis                 =  -0.99      243  |   -0.22 1738 |   -0.77 2362 |   -6.73 1996 |  Old Dominion
-2150  Maya Layton               =  -0.99      183  |   -1.53 2791 |   +0.54 1017 |  -24.22 2895 |  Northern Ky.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2151  Shaena Brew               =  -0.99      296  |   +0.30 1252 |   -1.29 2736 |  -12.48 2392 |  Akron
-2152  Stephany Goncalves        =  -0.99      161  |   -0.93 2389 |   -0.07 1647 |  -12.88 2414 |  Tarleton St.
-2153  Ava Gugliuzza             =  -1.00      305  |   -0.14 1645 |   -0.86 2419 |   -8.09 2100 |  SIUE
-2154  Bria Watkins              =  -1.00      248  |   -0.57 2089 |   -0.43 2035 |   -0.65 1529 |  Drexel
-2155  Ruth Banjoko              =  -1.00      171  |   +0.11 1416 |   -1.11 2627 |  -20.40 2766 |  Ark.-Pine Bluff
-2156  Naomi Benson              =  -1.00       90  |   -0.87 2345 |   -0.13 1719 |   -1.60 1611 |  Cincinnati
-2157  Jayda Holiman             =  -1.00       88  |   -0.41 1925 |   -0.60 2195 |  -14.79 2515 |  East Carolina
-2158  Unique Horton             =  -1.01      184  |   -0.73 2235 |   -0.28 1876 |   -3.36 1737 |  Ga. Southern
-2159  Milly Sharp               =  -1.01      135  |   -0.19 1701 |   -0.82 2393 |   -1.78 1625 |  Boise St.
-2160  Tea Cleante               =  -1.02      177  |   -1.45 2740 |   +0.43 1122 |   +8.20  834 |  Kansas St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2161  Mimi Moon                 =  -1.02       91  |   -0.54 2049 |   -0.48 2088 |  -10.48 2266 |  Cal St. Fullerton
-2162  Sidni Middleton           =  -1.02      229  |   -0.76 2260 |   -0.26 1859 |  -10.77 2284 |  UT Martin
-2163  Mya Jones                 =  -1.02      171  |   +0.30 1255 |   -1.32 2749 |   -0.71 1540 |  West Ga.
-2164  Mikayla Parks             =  -1.02      247  |   +0.29 1257 |   -1.32 2747 |   +7.47  884 |  Kansas St.
-2165  Madison Hall              =  -1.03       90  |   +0.09 1437 |   -1.12 2630 |   -9.29 2194 |  Vermont
-2166  Zanai Barnett-Gay         =  -1.03      333  |   -0.15 1663 |   -0.88 2439 |   -5.96 1945 |  Navy
-2167  Tayla Barros              =  -1.03      182  |   -1.04 2477 |   +0.01 1566 |  -10.25 2256 |  Troy
-2168  Paula Pique               =  -1.03      332  |   -0.39 1913 |   -0.64 2241 |   -0.96 1557 |  Cleveland St.
-2169  Lilly Thomas              =  -1.03      211  |   +0.77  890 |   -1.81 2957 |  -10.36 2261 |  Quinnipiac
-2170  Jade Clack                =  -1.03      220  |   -0.49 2018 |   -0.54 2145 |   +9.61  761 |  Tulsa
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2171  Madison Ayers             =  -1.04      249  |   -0.07 1588 |   -0.97 2519 |  -16.47 2598 |  Southeast Mo. St.
-2172  Sravya Janapati           =  -1.04      154  |   -0.37 1890 |   -0.67 2265 |   -7.35 2047 |  Brown
-2173  April Edwards             =  -1.04      208  |   -0.33 1844 |   -0.71 2305 |   -4.51 1827 |  Howard
-2174  Jada Mills                =  -1.04      137  |   -0.94 2403 |   -0.10 1682 |  -19.28 2718 |  Saint Peter's
-2175  Khloe Miller              =  -1.05      143  |   -0.65 2163 |   -0.40 2008 |   -2.32 1666 |  Temple
-2176  Sara Barhoum              =  -1.05      207  |   -0.35 1864 |   -0.70 2297 |  -15.31 2545 |  Portland St.
-2177  Dekyra Mitchell           =  -1.05       98  |   -0.22 1739 |   -0.83 2402 |  -24.87 2921 |  Alcorn
-2178  Alyssa Bartlett           =  -1.05      162  |   -1.13 2535 |   +0.08 1487 |   -3.30 1731 |  South Dakota
-2179  Jayda Queeley             =  -1.05       98  |   -0.64 2153 |   -0.41 2020 |   -1.17 1582 |  San Francisco
-2180  Fabiana Poindujour        =  -1.05      267  |   -0.50 2025 |   -0.55 2154 |   -8.33 2114 |  LIU
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2181  Va'Nyah Otey              =  -1.06      181  |   -0.47 1988 |   -0.58 2181 |  -12.31 2381 |  Central Conn. St.
-2182  Madison Williams          =  -1.06      147  |   +0.01 1520 |   -1.07 2594 |  -10.53 2271 |  UIW
-2183  Jasmine Fearne            =  -1.06      136  |   +0.66  981 |   -1.72 2929 |  -11.47 2331 |  Wright St.
-2184  Ciniya Moore              =  -1.07      217  |   +0.07 1457 |   -1.14 2646 |   -1.11 1574 |  Yale
-2185  Lena Walz                 =  -1.07      263  |   -1.12 2523 |   +0.05 1512 |   -4.91 1859 |  Mercyhurst
-2186  Rissi Smith               =  -1.07       97  |   -0.12 1632 |   -0.95 2500 |  -19.50 2730 |  Stonehill
-2187  Tatum Brown               =  -1.07      192  |   +0.09 1436 |   -1.16 2654 |   -7.51 2056 |  Jacksonville
-2188  Audrey Shields            =  -1.07      143  |   -0.60 2115 |   -0.47 2077 |   -8.21 2104 |  Providence
-2189  Jizelle James             =  -1.08      122  |   -1.70 2868 |   +0.62  935 |  -11.45 2328 |  Norfolk St.
-2190  Maraja Pass               =  -1.08      151  |   -0.54 2054 |   -0.54 2142 |  -15.79 2563 |  N.C. A&T
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2191  Bailey Hape               =  -1.08      110  |   -1.19 2571 |   +0.11 1455 |  -18.07 2666 |  Samford
-2192  Mari Milton               =  -1.08      319  |   -1.06 2486 |   -0.02 1596 |   -6.63 1987 |  Wichita St.
-2193  Mackenzie Mori            =  -1.08       87  |   -0.83 2321 |   -0.26 1856 |  -16.98 2621 |  Maine
-2194  Aina Perez Mesquida       =  -1.08      174  |   -0.93 2394 |   -0.15 1742 |   -3.63 1762 |  Rider
-2195  Kendall Scott             =  -1.08      136  |   -0.51 2032 |   -0.57 2175 |  -15.70 2560 |  Delaware
-2196  Jenna Twedt               =  -1.09      189  |   +0.32 1233 |   -1.41 2796 |  -20.04 2754 |  UNI
-2197  Skyler Walker             =  -1.09      131  |   -1.48 2763 |   +0.39 1167 |  -16.83 2615 |  Stonehill
-2198  Anna McCarn               =  -1.09      129  |   -1.24 2610 |   +0.14 1411 |  -16.31 2588 |  Lindenwood
-2199  Mya Hamilton              =  -1.10      167  |   -0.63 2140 |   -0.47 2074 |   -7.85 2077 |  Winthrop
-2200  Destiny Robinson          =  -1.10      146  |   -0.34 1859 |   -0.76 2352 |   -6.85 2005 |  Toledo
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2201  Kamryn Corporan           =  -1.10      205  |   -0.20 1715 |   -0.90 2453 |   -9.20 2188 |  Jacksonville St.
-2202  Zahra King                =  -1.10      268  |   -0.65 2160 |   -0.45 2053 |   +0.93 1401 |  SMU
-2203  Savannah Robinson-Holmes  =  -1.11      184  |   -1.35 2680 |   +0.25 1290 |   -6.05 1953 |  UNC Greensboro
-2204  Kamryn Wilson             =  -1.11      251  |   -0.75 2248 |   -0.36 1970 |   -9.15 2185 |  Lamar University
-2205  Amelia Hobson             =  -1.11      212  |   +0.48 1117 |   -1.58 2876 |   -7.17 2030 |  FGCU
-2206  Sofia Wilson              =  -1.11      237  |   -0.81 2305 |   -0.30 1910 |   -6.08 1956 |  Mercyhurst
-2207  Dani Guedet               =  -1.11      227  |   -0.32 1832 |   -0.79 2377 |  -11.10 2303 |  Valparaiso
-2208  Kam'Ren Rhodes            =  -1.12      104  |   -0.00 1534 |   -1.11 2628 |  -18.02 2663 |  Akron
-2209  Reese Downey              =  -1.12      362  |   -1.53 2790 |   +0.41 1149 |  -11.34 2320 |  FDU
-2210  Kennedy Younkin           =  -1.12      158  |   -1.82 2923 |   +0.70  863 |  -22.47 2840 |  Northern Ky.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2211  Yves Cox                  =  -1.12      124  |   -0.49 2007 |   -0.63 2228 |  -15.93 2565 |  N.C. A&T
-2212  Olivia Owens              =  -1.12      200  |   -0.25 1773 |   -0.87 2430 |   -2.25 1662 |  San Diego
-2213  Maddison Krug             =  -1.12      116  |   -1.49 2768 |   +0.37 1178 |  -10.54 2272 |  Lafayette
-2214  Molly Mescall             =  -1.12      127  |   -1.59 2827 |   +0.47 1089 |   -8.83 2155 |  Canisius
-2215  Anica Skrivan             =  -1.13       91  |   -0.61 2123 |   -0.52 2122 |  -29.12 3015 |  Charleston So.
-2216  Trinity Vance             =  -1.13      271  |   +0.33 1226 |   -1.46 2825 |   -6.33 1969 |  Old Dominion
-2217  Juliana Aragon            =  -1.14      232  |   +1.17  647 |   -2.30 3068 |   -6.37 1973 |  Cal St. Fullerton
-2218  Angela Le Faou            =  -1.14      174  |   -0.46 1969 |   -0.68 2268 |  -11.97 2361 |  Loyola Chicago
-2219  Maddie Fitzpatrick        =  -1.14      361  |   -0.74 2244 |   -0.40 2012 |   -7.81 2075 |  Maine
-2220  Delaney Arredondo         =  -1.14      134  |   -0.91 2381 |   -0.23 1828 |  -11.74 2346 |  Nevada
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2221  Kailee Beaudion-Foliaki   =  -1.14      184  |   +0.22 1318 |   -1.36 2774 |   -2.77 1699 |  Northeastern
-2222  Ify Nwaobi                =  -1.15      201  |   -1.00 2446 |   -0.14 1733 |   -7.25 2036 |  Liberty
-2223  Wesleigh Fergsuon         =  -1.15      141  |   +0.04 1493 |   -1.18 2669 |  -18.13 2668 |  Mount St. Mary's
-2224  Kelyn Johnson             =  -1.15      115  |   -0.22 1740 |   -0.93 2474 |  -18.77 2696 |  Evansville
-2225  Hildur Gunnsteinsdóttir   =  -1.15      210  |   -0.78 2281 |   -0.37 1981 |   -7.86 2079 |  Boston U.
-2226  Aikaterini Sotiria Yfanto =  -1.15       98  |   -0.70 2211 |   -0.45 2057 |  -26.56 2961 |  Georgia St.
-2227  Ryann Jennings            =  -1.15      307  |   +0.09 1435 |   -1.24 2704 |   -7.28 2041 |  Lehigh
-2228  Alexica Murphy            =  -1.15      201  |   +0.25 1292 |   -1.41 2799 |   -9.62 2212 |  South Carolina St.
-2229  Erin Edmonds              =  -1.15      246  |   -0.88 2355 |   -0.27 1874 |   +2.19 1289 |  New Hampshire
-2230  Taylor Ross               =  -1.15      157  |   +0.60 1024 |   -1.76 2944 |   -9.37 2198 |  UTSA
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2231  Carys Roy                 =  -1.15      179  |   -0.32 1838 |   -0.83 2403 |  -17.16 2625 |  Saint Peter's
-2232  Tiana Thompson            =  -1.16      235  |   -0.20 1712 |   -0.95 2503 |   -9.78 2230 |  La Salle
-2233  Naomi Wilson              =  -1.16       95  |   -2.07 3004 |   +0.91  688 |  -25.87 2949 |  Merrimack
-2234  Lilah Turnbull            =  -1.16      208  |   -2.00 2985 |   +0.85  748 |  -22.13 2821 |  Central Mich.
-2235  Tess Wiczek               =  -1.16      185  |   +0.38 1184 |   -1.54 2859 |  -14.72 2512 |  Lipscomb
-2236  Olivia Smith              =  -1.16      282  |   -1.08 2496 |   -0.08 1656 |   -4.87 1856 |  IU Indy
-2237  Deborah Ogayemi           =  -1.16      200  |   -1.36 2690 |   +0.20 1351 |   -7.76 2072 |  Sam Houston
-2238  Maya Robinson             =  -1.16       97  |   -0.80 2296 |   -0.37 1982 |  -12.41 2389 |  Winthrop
-2239  Mildred Dibua             =  -1.16      227  |   -0.48 1999 |   -0.68 2271 |   -6.88 2006 |  East Carolina
-2240  Keileen Thompson-Edwards  =  -1.17      105  |   -1.38 2702 |   +0.22 1322 |  -33.74 3066 |  N.C. Central
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2241  MADDIE.LEACH              =  -1.17      149  |   -0.62 2132 |   -0.54 2147 |   +1.70 1337 |  James Madison
-2242  Anya George               =  -1.17      255  |   -1.39 2704 |   +0.22 1316 |  -17.94 2659 |  Coppin St.
-2243  Tia Bryant                =  -1.17      100  |   -0.44 1957 |   -0.73 2321 |  -22.71 2845 |  Gardner-Webb
-2244  Nikola Zdenkova           =  -1.17      111  |   -0.33 1845 |   -0.84 2406 |  -19.36 2724 |  Saint Peter's
-2245  Ashley Garner             =  -1.17      185  |   -1.36 2684 |   +0.18 1368 |   -6.59 1983 |  UAB
-2246  Brooklyn Vaughn           =  -1.18      258  |   +0.10 1425 |   -1.28 2728 |   -9.48 2203 |  Loyola Chicago
-2247  Lucy Hood                 =  -1.18      131  |   -0.17 1683 |   -1.00 2542 |   -4.34 1815 |  ETSU
-2248  Jameela James             =  -1.18      119  |   -0.73 2237 |   -0.45 2051 |   -4.76 1851 |  Saint Louis
-2249  Taylor Barner             =  -1.18      168  |   -0.28 1803 |   -0.90 2454 |   -9.28 2193 |  Providence
-2250  Breaunna Ward             =  -1.19      131  |   -1.48 2762 |   +0.29 1249 |   -8.43 2128 |  FIU
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2251  Mya Zaccagnini            =  -1.19      119  |   +0.76  900 |   -1.94 2992 |  -14.84 2517 |  Iona
-2252  Jermesha Frierson         =  -1.19      284  |   -1.36 2683 |   +0.17 1389 |   -8.06 2097 |  Arkansas St.
-2253  Ella Corry                =  -1.19      306  |   +0.18 1350 |   -1.37 2777 |   -8.93 2164 |  Buffalo
-2254  Alma Rashelbach           =  -1.19      129  |   -1.81 2919 |   +0.62  938 |  -24.53 2907 |  Northern Ky.
-2255  Sydne Tolbert             =  -1.19      274  |   -0.27 1788 |   -0.93 2475 |   +0.60 1432 |  West Ga.
-2256  Amaya Williams            =  -1.20      113  |   -0.49 2019 |   -0.70 2295 |   -5.64 1918 |  UT Arlington
-2257  Mia Nicastro              =  -1.20      263  |   +0.05 1480 |   -1.25 2707 |   -8.41 2125 |  Western Ill.
-2258  Mariyah Brown             =  -1.20       86  |   -0.07 1584 |   -1.13 2642 |  -19.12 2710 |  Jacksonville
-2259  Evelyn Martyn             =  -1.20       89  |   -0.18 1692 |   -1.02 2558 |  -11.63 2338 |  Pepperdine
-2260  Faith Acker               =  -1.20      145  |   -0.34 1855 |   -0.86 2422 |  -12.20 2378 |  SFA
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2261  Malia Tharpe              =  -1.21      122  |   +0.56 1053 |   -1.77 2948 |   -4.88 1858 |  FIU
-2262  Tabi Clark                =  -1.21      134  |   -1.73 2883 |   +0.52 1029 |   -5.45 1901 |  Utah Valley
-2263  Siena Guttadauro          =  -1.21      156  |   +0.64  999 |   -1.85 2964 |   -4.09 1798 |  Weber St.
-2264  Amaya Robinson            =  -1.22      132  |   +0.95  764 |   -2.17 3041 |   -3.89 1782 |  Duquesne
-2265  Jasmine Davis             =  -1.22      239  |   -0.59 2102 |   -0.63 2229 |  -19.72 2742 |  Ark.-Pine Bluff
-2266  Ryiah Wilson              =  -1.22      136  |   -1.36 2682 |   +0.13 1421 |  -10.97 2293 |  Winthrop
-2267  Meegan Fahy               =  -1.23      231  |   -0.46 1968 |   -0.77 2358 |   -3.65 1765 |  Purdue Fort Wayne
-2268  Faith McCallop            =  -1.23      130  |   -1.01 2449 |   -0.22 1817 |  -11.25 2318 |  Central Ark.
-2269  Lili Harrison             =  -1.23      101  |   -1.69 2862 |   +0.46 1098 |  -13.45 2447 |  Wichita St.
-2270  Kiyah Lewis               =  -1.23       84  |   -0.78 2280 |   -0.45 2047 |   -4.58 1835 |  Ga. Southern
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2271  Eve Blagrove              =  -1.23      188  |   -0.31 1824 |   -0.92 2467 |  -14.70 2509 |  San Jose St.
-2272  Lara Langermann           =  -1.23      325  |   -0.74 2241 |   -0.50 2105 |   -0.90 1550 |  UAlbany
-2273  Meioshe Mason             =  -1.24      181  |   -0.24 1758 |   -1.00 2545 |  -15.33 2546 |  Eastern Ill.
-2274  Susan Fahnbulleh          =  -1.24      186  |   -0.80 2301 |   -0.44 2043 |  -24.80 2920 |  Southeastern La.
-2275  Chloe Chard Peloquin      =  -1.24      142  |   -0.76 2262 |   -0.48 2085 |  -19.86 2750 |  UT Martin
-2276  Nya Burns                 =  -1.24      214  |   -1.02 2460 |   -0.22 1822 |   -5.59 1915 |  UAB
-2277  Ellie Taylor              =  -1.24      126  |   -0.22 1729 |   -1.03 2565 |  -16.54 2603 |  Utah Tech
-2278  Destiny Macharia          =  -1.25      109  |   -0.51 2026 |   -0.74 2336 |   +7.60  873 |  Butler
-2279  Charlotte Abraham         =  -1.25      262  |   -0.76 2258 |   -0.49 2099 |   -8.28 2112 |  Washington St.
-2280  Asianae Nicholson         =  -1.25      160  |   -0.61 2125 |   -0.64 2239 |  -22.90 2853 |  Alabama A&M
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2281  Caydence Hadley           =  -1.25      326  |   +0.50 1100 |   -1.75 2942 |   +0.48 1441 |  Siena
-2282  Mikaylah Manley           =  -1.25      111  |   -0.57 2087 |   -0.68 2277 |   -8.34 2117 |  Louisiana
-2283  Kensley Feltner           =  -1.26      343  |   +0.00 1525 |   -1.26 2719 |  -12.78 2408 |  Morehead St.
-2284  Emilie Sorensen           =  -1.26      257  |   -0.86 2335 |   -0.40 2018 |   -4.73 1846 |  NIU
-2285  KP Parr                   =  -1.26       99  |   -0.49 2005 |   -0.77 2364 |  -31.36 3042 |  Northwestern St.
-2286  Angel Wilkinson           =  -1.26      225  |   -2.02 2988 |   +0.75  822 |  -13.20 2433 |  Grambling
-2287  Amijah Price              =  -1.26      209  |   -0.19 1700 |   -1.07 2595 |   -3.37 1738 |  Louisiana
-2288  Julia Hall                =  -1.27      248  |   -0.21 1719 |   -1.06 2589 |   -5.52 1910 |  IU Indy
-2289  Callie Levin              =  -1.27      279  |   +0.70  943 |   -1.97 2996 |  -16.20 2583 |  UNI
-2290  Taryn Bond                =  -1.27      149  |   -1.23 2602 |   -0.04 1616 |  -12.38 2384 |  Hawaii
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2291  Molly Driscoll            =  -1.27      258  |   -0.27 1791 |   -1.00 2544 |  -10.44 2263 |  American
-2292  Tylissa Henderson         =  -1.27      220  |   -0.07 1593 |   -1.20 2677 |  -16.40 2595 |  Grambling
-2293  Laila Tull                =  -1.28      177  |   -1.13 2533 |   -0.15 1739 |  -17.37 2632 |  Gardner-Webb
-2294  Kendall Eddy              =  -1.28      279  |   -0.51 2028 |   -0.78 2367 |   -8.01 2092 |  Holy Cross
-2295  Alejandra Rioja           =  -1.29      146  |   +0.29 1259 |   -1.58 2873 |  -22.84 2849 |  Niagara
-2296  Samiya Jones              =  -1.29      133  |   -0.29 1805 |   -1.00 2541 |  -12.09 2372 |  Belmont
-2297  Kourtney Grossman         =  -1.29      188  |   -0.34 1852 |   -0.95 2499 |   -2.93 1708 |  Eastern Wash.
-2298  Bojana Radnjic            =  -1.30      220  |   -1.72 2876 |   +0.43 1128 |   -1.11 1575 |  Idaho St.
-2299  Lea Vukic                 =  -1.30      204  |   -1.69 2864 |   +0.39 1169 |   -1.08 1572 |  Yale
-2300  Aminata Sowe              =  -1.30      269  |   -0.69 2207 |   -0.61 2209 |   -3.38 1740 |  Louisiana
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2301  NyAsia McKelvey           =  -1.30      205  |   -1.98 2979 |   +0.68  883 |  -11.67 2340 |  Central Conn. St.
-2302  Cire Worley               =  -1.30      210  |   -1.26 2620 |   -0.04 1621 |  -14.33 2482 |  Norfolk St.
-2303  Jenna Hopp                =  -1.31      149  |   -1.09 2504 |   -0.22 1819 |   -3.08 1720 |  South Dakota
-2304  Faith Walker              =  -1.31      174  |   -0.22 1736 |   -1.09 2608 |   -9.90 2238 |  Ball St.
-2305  Bailey Breen              =  -1.31      127  |   -1.19 2566 |   -0.12 1709 |  -17.96 2662 |  Maine
-2306  Maci Rhoades              =  -1.31      172  |   -0.58 2097 |   -0.73 2317 |  -15.34 2547 |  Valparaiso
-2307  Abby Duchscherer          =  -1.31      102  |   -0.42 1942 |   -0.89 2447 |  -19.85 2749 |  North Dakota
-2308  Kitali Youmans            =  -1.31      133  |   -1.22 2594 |   -0.09 1673 |  -18.44 2679 |  Chicago St.
-2309  Lisa Thompson             =  -1.32      212  |   -0.22 1734 |   -1.10 2612 |  -16.54 2601 |  Utah St.
-2310  Laryn Scott               =  -1.32      220  |   -0.82 2313 |   -0.50 2108 |   -4.12 1802 |  Nicholls
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2311  Sanyiah Littlejohn        =  -1.33      128  |   +0.13 1406 |   -1.45 2820 |  -12.53 2395 |  Delaware
-2312  Katarina Knezevic         =  -1.33       93  |   -0.76 2261 |   -0.57 2174 |   +0.57 1436 |  VCU
-2313  Giselle Eke               =  -1.33      102  |   +0.39 1177 |   -1.72 2931 |  -18.79 2699 |  West Florida
-2314  Violet McNece             =  -1.33      248  |   -1.77 2899 |   +0.44 1115 |  -12.42 2390 |  Lindenwood
-2315  Kristian Hieskill         =  -1.33      116  |   -0.23 1746 |   -1.11 2620 |  -17.78 2653 |  Tarleton St.
-2316  Jordanna Schrecker        =  -1.33      217  |   -1.91 2955 |   +0.57  990 |  -11.73 2345 |  Sacred Heart
-2317  Ari Mason                 =  -1.34      118  |   -0.41 1931 |   -0.92 2472 |  -22.02 2815 |  LSU New Orleans
-2318  Kasey Bretones            =  -1.34      254  |   -0.22 1744 |   -1.11 2629 |   -7.53 2061 |  Marist
-2319  Payton Dulin              =  -1.34      173  |   -0.11 1621 |   -1.24 2699 |  -12.40 2387 |  Quinnipiac
-2320  Fantasia James            =  -1.34      163  |   -1.41 2719 |   +0.07 1499 |  -10.29 2257 |  FIU
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2321  Taylor Spencer            =  -1.34       90  |   -0.04 1568 |   -1.30 2742 |  -13.23 2435 |  Sam Houston
-2322  Lexi Carnegie             =  -1.35      166  |   -0.74 2242 |   -0.61 2213 |   -1.70 1618 |  Monmouth
-2323  Amanda Ajobiewe           =  -1.35      238  |   -0.76 2265 |   -0.59 2187 |   +0.66 1428 |  Georgetown
-2324  Milee Smith               =  -1.35      132  |   -1.09 2508 |   -0.26 1866 |   -4.04 1795 |  Dayton
-2325  Erika Mace                =  -1.35      298  |   -0.52 2041 |   -0.83 2397 |  -11.71 2343 |  San Jose St.
-2326  Laia Izquierdo Altimira   =  -1.36      177  |   -1.56 2813 |   +0.21 1335 |   -7.87 2081 |  Manhattan
-2327  Alahnna Simpson           =  -1.36      182  |   -0.17 1676 |   -1.19 2674 |  -17.24 2630 |  Eastern Ill.
-2328  Ongolea Afu               =  -1.36      151  |   -0.00 1530 |   -1.36 2771 |   -1.25 1589 |  West Ga.
-2329  Payton Rechlicz           =  -1.36      346  |   -0.49 2011 |   -0.87 2431 |   -7.89 2085 |  Milwaukee
-2330  Rania Curry               =  -1.36      123  |   -0.26 1784 |   -1.10 2614 |  -18.44 2678 |  N.C. A&T
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2331  Maliyah Lofton            =  -1.37      170  |   -1.55 2807 |   +0.19 1361 |   -0.89 1548 |  Mercer
-2332  Emma Heaney               =  -1.37      129  |   -1.41 2721 |   +0.04 1531 |  -10.17 2252 |  Lafayette
-2333  Naiya Carney              =  -1.38      151  |   -1.52 2786 |   +0.14 1413 |  -17.07 2622 |  A&M-Corpus Christi
-2334  Zhen Verburgt             =  -1.38      226  |   -0.98 2432 |   -0.40 2011 |  -10.73 2282 |  Ball St.
-2335  Karris Allen              =  -1.38      286  |   +0.15 1389 |   -1.53 2853 |  -17.53 2642 |  Southeast Mo. St.
-2336  Kaylen Reed               =  -1.38      285  |   +0.02 1514 |   -1.40 2789 |   -8.72 2144 |  Western Ill.
-2337  Joya Crawford             =  -1.38      214  |   +0.15 1382 |   -1.54 2858 |   -2.06 1651 |  Cincinnati
-2338  Matilde Motta             =  -1.38      185  |   -1.46 2758 |   +0.08 1493 |  -16.10 2574 |  McNeese
-2339  Malohni Warren            =  -1.39      167  |   -1.02 2461 |   -0.36 1972 |  -17.17 2626 |  CSU Bakersfield
-2340  Teaira Kelley             =  -1.39      326  |   -0.43 1950 |   -0.96 2512 |  -10.72 2281 |  New Haven
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2341  Laura Frances Willis      =  -1.39      161  |   -1.31 2654 |   -0.08 1664 |  -15.21 2539 |  A&M-Corpus Christi
-2342  Tiauna King               =  -1.40      176  |   -1.15 2549 |   -0.24 1844 |  -10.80 2285 |  Troy
-2343  Preslee Hartsock          =  -1.40      216  |   -0.41 1932 |   -0.99 2528 |  -18.29 2675 |  Oral Roberts
-2344  Averie Harding            =  -1.40      152  |   -0.13 1639 |   -1.27 2724 |   -2.43 1679 |  New Hampshire
-2345  Rhianna Battles           =  -1.40      142  |   -1.14 2542 |   -0.26 1855 |  -15.65 2557 |  Jackson St.
-2346  Kayla Lorenz              =  -1.40      198  |   -0.66 2168 |   -0.74 2339 |  -12.88 2413 |  San Jose St.
-2347  Riley Milausnic           =  -1.40      113  |   -1.53 2792 |   +0.13 1435 |  -18.16 2671 |  UNC Asheville
-2348  My'Asia Young             =  -1.40      165  |   -0.67 2180 |   -0.74 2331 |   +2.48 1258 |  Western Caro.
-2349  Amina Traore              =  -1.40      268  |   -0.15 1659 |   -1.26 2713 |   -4.88 1857 |  Marquette
-2350  Chania Price              =  -1.41      214  |   -0.43 1951 |   -0.98 2526 |   +0.02 1481 |  North Texas
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2351  McKenna Hoyt              =  -1.41       86  |   -0.45 1963 |   -0.96 2516 |  -16.18 2582 |  Longwood
-2352  Elana Weisman             =  -1.41      267  |   -0.63 2137 |   -0.79 2371 |   -4.07 1796 |  Bucknell
-2353  Olivia Austin             =  -1.42      195  |   -2.10 3010 |   +0.68  876 |   -3.24 1727 |  Dartmouth
-2354  MD Ntambue                =  -1.42      306  |   -1.25 2615 |   -0.16 1755 |  -10.50 2268 |  Loyola Chicago
-2355  Gloria Tony               =  -1.42      215  |   -1.13 2534 |   -0.29 1898 |   -6.90 2007 |  UNC Greensboro
-2356  Finley Kennedy            =  -1.43      243  |   -0.38 1895 |   -1.05 2576 |  -14.38 2485 |  West Florida
-2357  Noelia Mourino            =  -1.43      137  |   -0.72 2232 |   -0.70 2300 |   -1.09 1573 |  San Francisco
-2358  Chrishawn Coleman         =  -1.43      269  |   -0.56 2080 |   -0.87 2429 |  -12.50 2393 |  Kansas City
-2359  Aeris Macon               =  -1.43      174  |   -1.12 2526 |   -0.31 1918 |  -17.55 2645 |  Grambling
-2360  Mylee Guinn               =  -1.43      132  |   -1.61 2833 |   +0.18 1364 |   +6.41  955 |  Rice
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2361  Keira Hudson              =  -1.43      187  |   -1.53 2795 |   +0.10 1466 |   -5.55 1912 |  USC Upstate
-2362  Alex Brown                =  -1.43      121  |   -1.24 2609 |   -0.20 1788 |   -5.24 1882 |  Stony Brook
-2363  Juju Leroux               =  -1.43      238  |   -1.24 2612 |   -0.19 1782 |   -8.92 2163 |  Fla. Atlantic
-2364  Maddie Moody              =  -1.44      167  |   +0.15 1388 |   -1.58 2878 |   -8.85 2157 |  Marshall
-2365  Leah Middleton            =  -1.44      308  |   +0.27 1282 |   -1.70 2924 |   -5.40 1897 |  NIU
-2366  Riley Stack               =  -1.44      262  |   +0.86  822 |   -2.30 3066 |   -8.40 2124 |  Old Dominion
-2367  Kaylyn Lelie              =  -1.44       97  |   -1.18 2561 |   -0.26 1861 |  -31.71 3048 |  Bellarmine
-2368  Janette Aarnio            =  -1.44      325  |   +0.37 1191 |   -1.81 2959 |  -14.29 2478 |  UTRGV
-2369  Da'Naya Ross              =  -1.44      314  |   +0.62 1008 |   -2.06 3018 |  -17.46 2636 |  Grambling
-2370  Ni'Rah Clark              =  -1.45      148  |   -0.51 2029 |   -0.94 2488 |  -14.79 2516 |  Eastern Mich.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2371  Raven Sims                =  -1.45      232  |   +0.94  770 |   -2.39 3080 |  -13.44 2446 |  UT Martin
-2372  Mya Alston                =  -1.45      128  |   -0.51 2031 |   -0.94 2486 |  -13.15 2430 |  Quinnipiac
-2373  Sarah Baker               =  -1.45      160  |   -0.94 2405 |   -0.50 2111 |   -4.54 1830 |  Youngstown St.
-2374  Jordan Meulemans          =  -1.45      300  |   -0.09 1603 |   -1.36 2772 |   -5.31 1889 |  Marquette
-2375  Riley Smith               =  -1.45       96  |   -1.67 2857 |   +0.22 1318 |  -27.21 2972 |  Central Mich.
-2376  Leyla Minor               =  -1.45      216  |   -1.16 2550 |   -0.29 1902 |   -6.66 1989 |  UNC Greensboro
-2377  Kelian Cedano             =  -1.45      204  |   -0.43 1947 |   -1.02 2564 |   -7.86 2078 |  Hofstra
-2378  Nevaeh Wingate            =  -1.45      142  |   -2.18 3040 |   +0.73  843 |  -10.88 2290 |  NIU
-2379  Tamia King                =  -1.45       83  |   -0.21 1720 |   -1.24 2705 |   +2.88 1230 |  Houston
-2380  Liana Salamone            =  -1.45      287  |   -1.01 2448 |   -0.45 2048 |  -10.72 2280 |  Central Conn. St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2381  Jolie Mantz               =  -1.46      174  |   -1.38 2696 |   -0.08 1662 |  -12.40 2388 |  South Alabama
-2382  Anna Lassan               =  -1.46      127  |   -0.63 2145 |   -0.83 2395 |  -10.14 2249 |  Detroit Mercy
-2383  Emily Monson              =  -1.46      194  |   -0.52 2036 |   -0.94 2493 |  -10.56 2276 |  Jacksonville St.
-2384  Emma Kirby                =  -1.46      226  |   -1.09 2506 |   -0.38 1990 |  -10.94 2291 |  Sacred Heart
-2385  Norah Moo                 =  -1.47      228  |   -0.70 2216 |   -0.77 2357 |   -8.92 2161 |  UNLV
-2386  Carley Hamilton           =  -1.47      132  |   -0.13 1637 |   -1.34 2758 |  -21.52 2802 |  McNeese
-2387  Kaila Francis             =  -1.47      127  |   -1.67 2859 |   +0.20 1343 |  -12.06 2367 |  Colgate
-2388  Feryal Defne Atli         =  -1.48      203  |   +0.33 1228 |   -1.80 2956 |   -8.80 2152 |  App State
-2389  Addison Klosterbuer       =  -1.48      160  |   -0.81 2308 |   -0.66 2262 |  -15.21 2541 |  North Dakota
-2390  Kennedi Alexander         =  -1.48      205  |   -0.22 1731 |   -1.27 2723 |  -12.79 2409 |  Lamar University
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2391  Kamrah Banks              =  -1.48      118  |   -1.51 2778 |   +0.02 1551 |  -21.34 2799 |  Penn St.
-2392  Tyra Robinson             =  -1.48      151  |   -1.28 2639 |   -0.20 1798 |  -11.49 2332 |  SIUE
-2393  Tali Fa'i                 =  -1.49      132  |   -1.38 2701 |   -0.11 1685 |   -2.79 1700 |  Sacramento St.
-2394  Tasha Chudy               =  -1.49      163  |   +0.26 1286 |   -1.75 2940 |  -14.06 2468 |  Lafayette
-2395  Kendall Lacoste           =  -1.49      117  |   -0.92 2386 |   -0.56 2168 |  -17.88 2657 |  West Florida
-2396  Emmanuelle Kaldjob        =  -1.49      147  |   -0.87 2342 |   -0.62 2221 |  -24.47 2905 |  Chicago St.
-2397  Sophia Rampulla           =  -1.49      113  |   -0.38 1896 |   -1.11 2624 |  -14.32 2481 |  Milwaukee
-2398  Zia-Daye Anderson         =  -1.49      279  |   +0.13 1405 |   -1.62 2893 |   -3.28 1729 |  Boise St.
-2399  Alli Harness              =  -1.49      104  |   -1.16 2551 |   -0.33 1939 |  -11.16 2306 |  Western Mich.
-2400  Shariah Baynes            =  -1.49      199  |   -0.93 2398 |   -0.56 2158 |   +0.68 1426 |  UMBC
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2401  Evelyn Freeman            =  -1.50      176  |   -0.42 1941 |   -1.08 2602 |  -10.76 2283 |  Tennessee Tech
-2402  Meg Lucas                 =  -1.50      346  |   -0.54 2050 |   -0.97 2518 |   -9.26 2191 |  Buffalo
-2403  Jazlyn Powell             =  -1.50       88  |   -0.63 2138 |   -0.87 2433 |  -21.42 2800 |  Lindenwood
-2404  Evangelia Paulk           =  -1.51      104  |   -0.21 1724 |   -1.29 2740 |   -0.01 1483 |  Iowa St.
-2405  Yolanda Floyd             =  -1.51      204  |   -0.57 2090 |   -0.94 2487 |  -16.55 2605 |  Presbyterian
-2406  Breayah Jefferson         =  -1.51      118  |   -0.47 1981 |   -1.05 2572 |  -24.02 2887 |  Morehead St.
-2407  Anyra Wilson              =  -1.51      286  |   -1.08 2498 |   -0.43 2036 |   -4.83 1855 |  Nicholls
-2408  Makayla Minshall          =  -1.51      162  |   -0.56 2083 |   -0.95 2498 |  -18.21 2672 |  Queens (NC)
-2409  Morane Dossou             =  -1.52      175  |   -0.15 1666 |   -1.36 2773 |   -6.59 1984 |  UT Arlington
-2410  Mariah Knight             =  -1.52      129  |   -0.92 2384 |   -0.60 2199 |  -26.59 2964 |  Georgia St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2411  Hailey Smith              =  -1.52      187  |   -0.97 2429 |   -0.55 2150 |   -9.43 2199 |  IU Indy
-2412  Summer Faleafa            =  -1.52      226  |   -1.51 2783 |   -0.01 1588 |  -10.08 2246 |  ULM
-2413  Autumn Simon              =  -1.52      132  |   -1.69 2865 |   +0.17 1390 |  -24.28 2898 |  Delaware St.
-2414  Kiera Neal                =  -1.52      122  |   -1.34 2676 |   -0.18 1770 |   -4.48 1823 |  Bethune-Cookman
-2415  Nevaeh Williams           =  -1.52      190  |   -1.54 2796 |   +0.01 1560 |  -20.92 2783 |  Central Mich.
-2416  Amany Lopez               =  -1.53      130  |   -1.55 2805 |   +0.03 1548 |  -17.51 2640 |  UNC Asheville
-2417  Katie Duncan              =  -1.53      184  |   -0.65 2159 |   -0.87 2434 |  -11.12 2304 |  New Mexico
-2418  Keandra Koorits           =  -1.53      166  |   -0.46 1970 |   -1.07 2593 |   -5.39 1895 |  Pepperdine
-2419  Jovana Spasovski          =  -1.53      118  |   -1.53 2793 |   -0.00 1579 |  -19.58 2736 |  Tarleton St.
-2420  Monica Williams           =  -1.53      160  |   -2.40 3077 |   +0.87  730 |   -8.97 2167 |  Ohio
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2421  Ashari Cassell            =  -1.53      148  |   -0.46 1966 |   -1.08 2601 |  -11.03 2299 |  Cal St. Fullerton
-2422  Braylee Winfrey           =  -1.53      232  |   -0.53 2046 |   -1.00 2546 |  -11.73 2344 |  SFA
-2423  Avery Knapp               =  -1.54      101  |   -0.95 2408 |   -0.59 2188 |  -26.19 2957 |  Cal Poly
-2424  Graecyn Parahi            =  -1.54      205  |   -1.20 2576 |   -0.34 1951 |  -14.91 2521 |  UC Riverside
-2425  Chelsea Dike              =  -1.54       83  |   -0.96 2424 |   -0.58 2176 |  -18.37 2677 |  East Carolina
-2426  Audrey Chen               =  -1.54      196  |   -0.61 2130 |   -0.93 2476 |   -9.98 2240 |  Cornell
-2427  Kristina Rakotobe         =  -1.55      201  |   -0.94 2402 |   -0.60 2204 |   -7.37 2048 |  UNC Greensboro
-2428  Brenae Jones-Grant        =  -1.55      175  |   -1.55 2798 |   -0.00 1576 |  -14.45 2494 |  Queens (NC)
-2429  Ysabella Von Seipler      =  -1.55      121  |   -0.47 1983 |   -1.08 2603 |  -27.76 2991 |  Cal Poly
-2430  Ella Averill              =  -1.55      161  |   -1.58 2821 |   +0.03 1538 |   -6.80 2001 |  Fordham
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2431  Carlotta Cocuzza          =  -1.55      163  |   -0.60 2119 |   -0.95 2496 |   -9.77 2228 |  CSUN
-2432  Allison Clarke            =  -1.55      253  |   +0.61 1015 |   -2.16 3036 |   -1.12 1580 |  LMU (CA)
-2433  Genesis Harris            =  -1.55      173  |   -1.65 2849 |   +0.10 1471 |  -16.15 2576 |  Tennessee St.
-2434  Peyton Bradley            =  -1.56      186  |   -0.49 2012 |   -1.06 2591 |   -8.02 2093 |  UAB
-2435  Amarah Streiff            =  -1.56      205  |   -0.61 2121 |   -0.95 2497 |   -9.62 2213 |  Colgate
-2436  Haya Abdel Aal            =  -1.56      120  |   -1.33 2667 |   -0.23 1837 |  -28.08 2997 |  Bellarmine
-2437  Mya Cotto                 =  -1.56      280  |   -1.64 2845 |   +0.07 1494 |  -13.00 2422 |  Little Rock
-2438  Elise Hill                =  -1.56      182  |   -2.06 3003 |   +0.50 1058 |   -3.57 1755 |  SMU
-2439  Stella Sgro               =  -1.56      104  |   -1.33 2668 |   -0.23 1839 |  -28.46 3002 |  Wagner
-2440  Jesstynie Scott           =  -1.57      215  |   -1.15 2546 |   -0.41 2024 |   -9.13 2183 |  Longwood
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2441  Klea Kaci                 =  -1.57      102  |   -1.32 2660 |   -0.25 1846 |  -13.09 2427 |  Wichita St.
-2442  Desi Taylor               =  -1.57      205  |   -1.02 2458 |   -0.55 2153 |  -20.41 2767 |  UMES
-2443  Hailee Brennen            =  -1.57       94  |   -0.93 2399 |   -0.64 2235 |  -11.21 2313 |  IU Indy
-2444  Valerie Norwood           =  -1.58      114  |   -1.28 2633 |   -0.30 1904 |  -13.41 2444 |  New Mexico
-2445  Maleyni Tolliver          =  -1.58      162  |   -0.58 2096 |   -1.00 2540 |  -17.56 2646 |  San Jose St.
-2446  Kayla Stidham             =  -1.58      119  |   -0.89 2361 |   -0.69 2288 |   -5.64 1917 |  Bowling Green
-2447  Stephanie Utomi           =  -1.58      276  |   -1.38 2698 |   -0.20 1797 |   -4.55 1833 |  Detroit Mercy
-2448  Inés Monteagudo           =  -1.58      104  |   -0.08 1594 |   -1.50 2839 |  -15.42 2549 |  Boston U.
-2449  LAKIARA ALEXANDER         =  -1.58      254  |   -0.87 2347 |   -0.71 2306 |  -13.37 2441 |  Tennessee St.
-2450  Paris Bass                =  -1.59      112  |   -1.77 2897 |   +0.18 1369 |  -20.74 2774 |  Chicago St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2451  Presly Samz               =  -1.59      138  |   -1.28 2636 |   -0.31 1916 |  -18.83 2701 |  Lipscomb
-2452  Na-kyah Williams          =  -1.59      188  |   -1.94 2969 |   +0.35 1193 |  -13.09 2426 |  Central Conn. St.
-2453  Jenna Van Schaik          =  -1.59       82  |   -0.80 2303 |   -0.79 2374 |   -1.90 1635 |  Illinois St.
-2454  Laynee Torres-Kahapea     =  -1.59      298  |   -0.87 2343 |   -0.72 2310 |  -15.77 2562 |  Portland St.
-2455  Talia Kemp                =  -1.59      262  |   -0.82 2314 |   -0.77 2366 |  -13.73 2457 |  Little Rock
-2456  Kailey Starks             =  -1.59      200  |   -0.43 1945 |   -1.17 2658 |   -7.73 2069 |  Western Mich.
-2457  Carley Voce               =  -1.60       95  |   -1.39 2708 |   -0.21 1802 |  -17.82 2656 |  Lafayette
-2458  NiYonna Asbelle           =  -1.60      283  |   -1.04 2479 |   -0.55 2155 |  -15.61 2556 |  UNC Asheville
-2459  Ashley Buragas            =  -1.60      224  |   -0.64 2149 |   -0.96 2515 |  -15.21 2540 |  Le Moyne
-2460  Lilly Amor                =  -1.60      235  |   +0.75  903 |   -2.35 3074 |   -2.72 1694 |  San Diego
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2461  Savannah Stoker           =  -1.60      222  |   +0.64  998 |   -2.24 3053 |  -14.91 2522 |  Utah Tech
-2462  Molly Joyce               =  -1.60      296  |   -1.21 2586 |   -0.39 2004 |   +0.51 1440 |  South Dakota
-2463  Macy Wike                 =  -1.60      102  |   -0.01 1535 |   -1.60 2883 |   -8.41 2126 |  USC Upstate
-2464  MG Talle                  =  -1.60      243  |   -1.53 2789 |   -0.08 1652 |   -4.48 1824 |  Dayton
-2465  Dakota Alston             =  -1.60       96  |   -1.12 2525 |   -0.48 2092 |  -29.50 3023 |  Morgan St.
-2466  Anise Geiger              =  -1.60      133  |   +0.68  969 |   -2.28 3059 |  -30.44 3033 |  Delaware St.
-2467  Lexi Primus               =  -1.60      225  |   -0.35 1862 |   -1.26 2715 |  -16.05 2570 |  Lipscomb
-2468  Shaneka Campbell          =  -1.61       91  |   -0.10 1618 |   -1.50 2837 |   -5.65 1920 |  Richmond
-2469  Kayla Solomon             =  -1.61      262  |   -0.93 2391 |   -0.68 2275 |   -1.25 1588 |  UMass Lowell
-2470  Ana Zesati                =  -1.61      178  |   -0.61 2122 |   -1.00 2543 |  -10.18 2253 |  Manhattan
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2471  Mani Piljevic             =  -1.61      223  |   -0.88 2357 |   -0.73 2318 |   -9.00 2171 |  Fla. Atlantic
-2472  Evelini Smith             =  -1.62      145  |   +0.43 1147 |   -2.05 3013 |   -6.34 1970 |  Oregon St.
-2473  Alanah Pooler             =  -1.62      161  |   -0.95 2413 |   -0.67 2264 |  -17.64 2648 |  Alabama St.
-2474  Constanza Aravena         =  -1.63      162  |   -1.10 2511 |   -0.54 2141 |  -13.69 2456 |  Valparaiso
-2475  Shiloh Kalenga            =  -1.63      213  |   -0.25 1778 |   -1.38 2780 |  -14.42 2490 |  Kansas City
-2476  Madison Bob               =  -1.64      212  |   -0.25 1775 |   -1.39 2783 |   -3.68 1769 |  George Mason
-2477  Caroline Thiel            =  -1.64       83  |   -0.71 2224 |   -0.93 2478 |  -15.03 2529 |  Charlotte
-2478  Laniah Davis              =  -1.64      134  |   -1.28 2637 |   -0.36 1973 |  -11.43 2324 |  NIU
-2479  Kimora Berry              =  -1.65      122  |   -0.63 2135 |   -1.02 2559 |  -20.89 2781 |  Niagara
-2480  Grecia Ferrer Leal        =  -1.65      266  |   -2.28 3067 |   +0.64  926 |   -5.59 1914 |  FIU
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2481  Maddie Kiper              =  -1.65       89  |   -1.49 2770 |   -0.16 1746 |  -23.26 2862 |  Kent St.
-2482  Jolie Bonderer            =  -1.65      198  |   -1.85 2938 |   +0.20 1348 |  -21.08 2787 |  Southeast Mo. St.
-2483  Ava Miller                =  -1.65      104  |   -2.15 3030 |   +0.50 1055 |   -7.20 2033 |  South Dakota
-2484  Sydnie Rodriguez          =  -1.65      231  |   -0.79 2289 |   -0.86 2426 |  -13.03 2423 |  San Jose St.
-2485  N'Kiyah Burge             =  -1.66      108  |   -0.97 2428 |   -0.69 2287 |  -18.05 2665 |  UIW
-2486  Cassidy Gladney           =  -1.66      189  |   -0.47 1989 |   -1.19 2671 |  -15.07 2531 |  Jackson St.
-2487  Sini Luukkonen            =  -1.66      238  |   -0.25 1777 |   -1.41 2802 |  -15.60 2555 |  Kent St.
-2488  Taylor Johnson            =  -1.67      134  |   -1.02 2459 |   -0.64 2245 |  -23.79 2876 |  Central Mich.
-2489  Eva Love                  =  -1.67      152  |   -1.18 2565 |   -0.48 2086 |   -4.39 1819 |  Air Force
-2490  Kaylani Polk              =  -1.67      195  |   -0.71 2218 |   -0.96 2514 |  -16.00 2568 |  UC Riverside
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2491  Devyn Quigley             =  -1.67      333  |   +0.10 1428 |   -1.77 2950 |  -16.83 2614 |  Penn St.
-2492  Ryan Oldaker              =  -1.69      199  |   -1.55 2801 |   -0.14 1729 |   -9.71 2221 |  Marist
-2493  Lily Espelet              =  -1.69      248  |   -0.58 2099 |   -1.10 2615 |  -13.43 2445 |  UT Martin
-2494  Cristina Jones            =  -1.69      322  |   -0.25 1768 |   -1.44 2813 |   -3.51 1753 |  Seattle U
-2495  Jessica Borders           =  -1.69       98  |   -0.84 2328 |   -0.85 2415 |  -22.37 2834 |  UTRGV
-2496  Nandinkhusel Nyamjav      =  -1.69      280  |   +0.06 1466 |   -1.76 2945 |  -15.15 2535 |  Tennessee St.
-2497  Amber Furch               =  -1.70      124  |   -0.68 2191 |   -1.02 2561 |  -24.11 2890 |  Long Beach St.
-2498  Skylar White              =  -1.70       81  |   -1.21 2587 |   -0.49 2097 |  -31.74 3049 |  Alabama A&M
-2499  Lexi Castator             =  -1.71      181  |   -0.66 2165 |   -1.05 2577 |   -5.83 1936 |  USC Upstate
-2500  Olivia Grgicevich Lassey  =  -1.71      257  |   -1.19 2570 |   -0.52 2121 |   -8.71 2143 |  Manhattan
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2501  Mariah Reed-Jones         =  -1.71      159  |   -1.30 2651 |   -0.42 2025 |  -20.89 2780 |  Mississippi Val.
-2502  Dylan Swindle             =  -1.71      239  |   +0.26 1287 |   -1.97 2997 |   -8.04 2096 |  Cal St. Fullerton
-2503  Denika Lightbourne        =  -1.72      233  |   -0.60 2113 |   -1.12 2636 |   -9.17 2186 |  FGCU
-2504  Jana Nogues               =  -1.72      308  |   -1.38 2703 |   -0.34 1949 |  -11.75 2347 |  Valparaiso
-2505  Leila Nunez               =  -1.72      342  |   -1.16 2554 |   -0.56 2161 |  -11.91 2357 |  LIU
-2506  Karson Martin             =  -1.72      349  |   -0.36 1882 |   -1.36 2769 |   -7.47 2055 |  Tennessee Tech
-2507  Chazlyn Dettor            =  -1.73      158  |   -1.04 2478 |   -0.69 2283 |  -16.55 2604 |  UTRGV
-2508  Jayci Allen               =  -1.73      270  |   -0.32 1833 |   -1.41 2801 |   -3.33 1732 |  Indiana St.
-2509  Kate McGinnis             =  -1.73      155  |   +0.16 1370 |   -1.89 2980 |  -14.15 2470 |  Belmont
-2510  Senoj Jones               =  -1.73      279  |   -1.77 2898 |   +0.04 1530 |  -12.53 2397 |  Little Rock
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2511  Mahaila Harrison          =  -1.73      266  |   -0.05 1571 |   -1.69 2919 |  -12.88 2415 |  Nevada
-2512  Makylah Moore             =  -1.74      289  |   -0.39 1917 |   -1.35 2764 |  -18.86 2703 |  UMES
-2513  Tuana Coskun              =  -1.75      248  |   -1.17 2556 |   -0.58 2179 |   -8.18 2103 |  East Carolina
-2514  Yasmine Djibril           =  -1.75      224  |   -1.88 2948 |   +0.13 1423 |   -9.04 2173 |  Canisius
-2515  Diana Szakolczi           =  -1.75      210  |   -0.83 2324 |   -0.92 2470 |  -24.33 2900 |  Southeastern La.
-2516  Paulina Reichenauer       =  -1.75       95  |   -1.11 2519 |   -0.64 2242 |  -19.22 2714 |  Queens (NC)
-2517  Kendall Sneed             =  -1.75      216  |   -0.99 2438 |   -0.77 2359 |   -9.86 2234 |  East Carolina
-2518  Emmanuelle Broude         =  -1.76      141  |   -1.41 2718 |   -0.35 1960 |  -14.70 2508 |  Wofford
-2519  Fleur Gamal               =  -1.76      166  |   -1.43 2729 |   -0.34 1945 |  -11.95 2359 |  Colgate
-2520  Brooke Murrell            =  -1.77      233  |   -1.04 2471 |   -0.73 2320 |  -17.41 2634 |  Denver
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2521  Kenaya Klintman           =  -1.77      255  |   -0.76 2255 |   -1.01 2550 |  -17.74 2651 |  Georgia St.
-2522  Zoe Richardson            =  -1.77      100  |   -1.73 2880 |   -0.04 1619 |  -13.97 2464 |  USC Upstate
-2523  Ava Lamonica              =  -1.77      378  |   -1.45 2742 |   -0.33 1934 |   -9.73 2224 |  Buffalo
-2524  MADDIE.PENNEY             =  -1.77      231  |   -0.67 2187 |   -1.10 2619 |  -14.40 2487 |  UT Martin
-2525  Rachel Griffin            =  -1.78      111  |   -1.45 2748 |   -0.33 1937 |  -23.62 2869 |  Alabama St.
-2526  Mathis Dritz              =  -1.78       89  |   -0.93 2397 |   -0.85 2418 |  -12.53 2396 |  Columbia
-2527  Maya Summerville          =  -1.78      120  |   -1.75 2890 |   -0.04 1617 |  -10.13 2248 |  Northeastern
-2528  Mason Borcherding         =  -1.79      127  |   -1.00 2445 |   -0.79 2372 |   -8.73 2145 |  Boise St.
-2529  Rylie Beers               =  -1.79      116  |   -1.61 2831 |   -0.18 1769 |  -19.32 2720 |  Belmont
-2530  Trista Whitney            =  -1.79       96  |   -0.29 1808 |   -1.50 2836 |  -23.30 2863 |  UMES
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2531  Missy Nuku                =  -1.79      196  |   -2.23 3050 |   +0.44 1120 |  -13.65 2454 |  Sacred Heart
-2532  Jayden Terry              =  -1.79      252  |   +0.51 1094 |   -2.30 3067 |  -16.03 2569 |  Wright St.
-2533  Kennedy Horton            =  -1.79      137  |   -0.53 2043 |   -1.27 2722 |  -20.11 2757 |  UT Martin
-2534  Katie Criswell            =  -1.79      218  |   -1.05 2482 |   -0.74 2335 |  -12.99 2421 |  Belmont
-2535  Rebecca Moors             =  -1.80      231  |   -0.36 1870 |   -1.44 2815 |  -11.24 2316 |  Hawaii
-2536  Elise Jaeger              =  -1.80      241  |   -0.67 2189 |   -1.12 2635 |  -18.92 2706 |  UNI
-2537  Katie Ledden              =  -1.80       81  |   -1.65 2848 |   -0.15 1741 |  -20.00 2753 |  Sacred Heart
-2538  Lana Korićanac            =  -1.81      113  |   -1.15 2543 |   -0.66 2260 |  -17.80 2654 |  Eastern Ill.
-2539  Taler Thornton            =  -1.81      201  |   -1.15 2547 |   -0.66 2257 |  -15.01 2528 |  Jackson St.
-2540  Monet Witherspoon         =  -1.81       87  |   -1.08 2500 |   -0.73 2314 |  -14.68 2507 |  Brown
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2541  Arissa Jenkins            =  -1.81       88  |   -0.71 2221 |   -1.11 2621 |  -19.84 2747 |  Kennesaw St.
-2542  Cece Bonner               =  -1.82      228  |   -0.46 1974 |   -1.35 2766 |  -12.13 2374 |  Oakland
-2543  Liv Blomkvist             =  -1.82      180  |   -0.92 2383 |   -0.90 2456 |  -16.23 2585 |  Wyoming
-2544  Layke Fields              =  -1.82      139  |   -2.24 3052 |   +0.42 1137 |   -9.44 2200 |  Mercyhurst
-2545  Angie Smith               =  -1.82      205  |   -1.45 2743 |   -0.38 1988 |  -13.89 2461 |  Oakland
-2546  Anistan Leu               =  -1.82      158  |   -1.23 2601 |   -0.59 2189 |  -12.32 2383 |  Omaha
-2547  Liem Bastekar             =  -1.83       88  |   -1.21 2585 |   -0.62 2219 |  -29.76 3026 |  Niagara
-2548  Imani Warren              =  -1.83      224  |   -1.72 2877 |   -0.11 1690 |   -2.08 1654 |  UTEP
-2549  Braelynn Barnett          =  -1.83      109  |   -1.28 2631 |   -0.56 2160 |   -8.33 2115 |  San Diego
-2550  Zoe Mesuch                =  -1.84      358  |   +0.15 1379 |   -1.99 2998 |   -7.26 2037 |  Navy
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2551  Nykira Arrington          =  -1.84      115  |   -1.44 2737 |   -0.40 2017 |  -18.77 2695 |  Queens (NC)
-2552  Pearson McVay             =  -1.84      114  |   -1.74 2888 |   -0.10 1681 |  -22.23 2828 |  Little Rock
-2553  Dru Carlton               =  -1.85      265  |   +1.01  736 |   -2.86 3120 |  -23.08 2855 |  Morgan St.
-2554  Saniah Tyler              =  -1.85      225  |   -1.73 2879 |   -0.12 1699 |  -14.43 2492 |  Lindenwood
-2555  Danijela Kujovic          =  -1.85      158  |   -0.43 1952 |   -1.42 2806 |  -22.33 2832 |  Long Beach St.
-2556  Mya Crawford              =  -1.85      236  |   -0.96 2419 |   -0.89 2450 |  -12.99 2420 |  Drake
-2557  Kateri Poole              =  -1.85      151  |   -1.32 2657 |   -0.54 2140 |   +2.97 1225 |  Arkansas
-2558  Marckalia Celestine       =  -1.85      145  |   -1.72 2874 |   -0.14 1728 |   -7.98 2090 |  North Ala.
-2559  Petra Bozan               =  -1.86      301  |   -0.03 1557 |   -1.82 2960 |  -16.47 2597 |  Penn St.
-2560  Page Greenburg            =  -1.86      148  |   -0.64 2151 |   -1.21 2688 |   -7.16 2028 |  Robert Morris
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2561  Jade Brown                =  -1.86      184  |   -2.18 3042 |   +0.33 1219 |  -10.98 2294 |  Omaha
-2562  Charlotte Adams-Lopez     =  -1.86      323  |   -0.34 1856 |   -1.52 2850 |   -6.35 1971 |  Brown
-2563  Ugne Sirtautaite          =  -1.86      214  |   -1.22 2589 |   -0.65 2249 |   -8.00 2091 |  Fordham
-2564  Madeline Gibbs            =  -1.87      130  |   +0.34 1219 |   -2.21 3049 |   -8.33 2116 |  Eastern Wash.
-2565  Emily VanTimmeren         =  -1.87      136  |   -1.04 2475 |   -0.83 2401 |  -12.00 2363 |  Western Mich.
-2566  Hayley Johnson            =  -1.87       86  |   -1.45 2745 |   -0.42 2027 |  -21.53 2803 |  Wyoming
-2567  Kaylin Jackson            =  -1.87      168  |   -1.75 2893 |   -0.12 1697 |   -4.12 1801 |  SMU
-2568  Olivia Young              =  -1.87      376  |   -1.58 2822 |   -0.29 1893 |   -5.69 1923 |  Brown
-2569  Alondra Lizama            =  -1.87       90  |   -0.29 1810 |   -1.58 2877 |  -29.30 3020 |  Northern Ariz.
-2570  Hailey Jackson            =  -1.87      229  |   -0.67 2185 |   -1.20 2681 |   -6.41 1976 |  UAB
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2571  Carla Baguda              =  -1.88      113  |   -1.83 2927 |   -0.05 1630 |  -22.44 2838 |  Samford
-2572  Rosalie Mercille          =  -1.88      288  |   -0.13 1636 |   -1.75 2943 |  -12.08 2369 |  Loyola Chicago
-2573  Brooklin Dailey           =  -1.88      231  |   -1.40 2713 |   -0.49 2094 |  -10.41 2262 |  Drake
-2574  Avani Tella               =  -1.89      138  |   -2.49 3088 |   +0.61  951 |   -6.23 1965 |  Mercer
-2575  Madison Davis             =  -1.89      241  |   -0.36 1875 |   -1.53 2856 |   -9.50 2206 |  Western Ill.
-2576  Alexis Davis              =  -1.89      149  |   -2.14 3022 |   +0.25 1288 |  -17.54 2644 |  Norfolk St.
-2577  Hannah Smith              =  -1.89      224  |   -0.43 1954 |   -1.46 2826 |  -14.03 2467 |  Troy
-2578  Hana Predojevic           =  -1.90      250  |   +0.39 1183 |   -2.28 3060 |  -15.70 2561 |  Campbell
-2579  Kamryn Grant              =  -1.90      205  |   -1.35 2679 |   -0.55 2151 |  -16.84 2616 |  Florida A&M
-2580  Maya Zilbershlag          =  -1.90      139  |   -1.30 2652 |   -0.59 2193 |   -4.16 1805 |  Purdue
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2581  Taliah Martin             =  -1.90       87  |   -1.55 2799 |   -0.35 1964 |  -23.72 2872 |  Troy
-2582  Kayla Lee                 =  -1.90      105  |   -0.85 2333 |   -1.05 2574 |  -11.10 2302 |  Bethune-Cookman
-2583  Karly Fischer             =  -1.90      196  |   -1.58 2819 |   -0.32 1930 |  -11.17 2308 |  Marist
-2584  Londyn Walker             =  -1.90      186  |   -1.29 2643 |   -0.62 2218 |  -18.91 2705 |  Alabama St.
-2585  Anna Becker               =  -1.90      252  |   -1.29 2645 |   -0.62 2217 |  -10.44 2264 |  Drake
-2586  Ashanti Dias              =  -1.90      173  |   -0.95 2415 |   -0.95 2501 |  -22.54 2842 |  Long Beach St.
-2587  Aaliyah Gayles            =  -1.90      278  |   -0.22 1735 |   -1.69 2918 |  -19.26 2717 |  Utah St.
-2588  Ophir Weintraub           =  -1.91      145  |   -1.83 2932 |   -0.08 1653 |  -25.05 2928 |  FDU
-2589  Kennedy Moore             =  -1.91       96  |   -0.94 2400 |   -0.97 2521 |  -22.28 2831 |  Montana
-2590  Shaila Forman             =  -1.91      220  |   -0.78 2276 |   -1.13 2643 |  -16.09 2573 |  Lamar University
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2591  Ciona Wells               =  -1.91      179  |   -1.92 2960 |   +0.01 1563 |  -16.08 2572 |  North Dakota
-2592  Kailani Merrell           =  -1.91      120  |   -1.74 2889 |   -0.17 1756 |   -8.92 2162 |  George Mason
-2593  Isis Johnson-Musah        =  -1.91      175  |   -1.08 2502 |   -0.83 2398 |   -9.89 2237 |  Charlotte
-2594  Natiah Nelson             =  -1.92      218  |   -1.43 2734 |   -0.48 2087 |   -8.31 2113 |  Toledo
-2595  Hannah Richardson         =  -1.92      110  |   -0.42 1936 |   -1.50 2841 |  -23.84 2881 |  Lipscomb
-2596  Eszter Turi               =  -1.92      127  |   -0.90 2368 |   -1.02 2562 |  -28.95 3012 |  Saint Peter's
-2597  Abby Eller                =  -1.92      101  |   -1.50 2774 |   -0.43 2034 |  -17.22 2628 |  Wofford
-2598  Megan Campbell            =  -1.92      115  |   +0.11 1419 |   -2.03 3003 |  -16.39 2593 |  Wright St.
-2599  Amaya Harris              =  -1.93      227  |   -0.99 2435 |   -0.94 2489 |  -24.37 2902 |  N.C. Central
-2600  Arlisha Boston            =  -1.93       99  |   -1.19 2572 |   -0.74 2330 |  -18.33 2676 |  Hampton
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2601  Jessica Woods             =  -1.93      297  |   -0.69 2203 |   -1.24 2702 |  -14.01 2466 |  Campbell
-2602  Niylia Wilkins            =  -1.93       96  |   -1.05 2481 |   -0.88 2441 |  -25.11 2931 |  Norfolk St.
-2603  Dylande Innocent          =  -1.93      106  |   -0.13 1640 |   -1.80 2955 |  -23.81 2879 |  Presbyterian
-2604  Brenna Rucker             =  -1.94      260  |   -1.73 2884 |   -0.21 1803 |  -14.33 2483 |  Lindenwood
-2605  Kelsey Langston           =  -1.94      230  |   -2.19 3043 |   +0.25 1285 |  -11.70 2342 |  Cornell
-2606  Shayla Cordis             =  -1.94      124  |   -1.11 2520 |   -0.83 2400 |  -24.98 2923 |  Northern Ariz.
-2607  Mariah Jones              =  -1.94       96  |   -1.40 2716 |   -0.54 2146 |  -25.95 2951 |  Delaware St.
-2608  Makayla Roberson          =  -1.95      238  |   -1.27 2623 |   -0.68 2274 |  -14.35 2484 |  Samford
-2609  Lexi Salazar              =  -1.95      221  |   -0.36 1878 |   -1.59 2881 |  -11.46 2329 |  American
-2610  Zoe Guice                 =  -1.95      240  |   -0.66 2176 |   -1.29 2735 |  -18.45 2680 |  Eastern Mich.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2611  Maya Anderson             =  -1.96      236  |   -1.27 2629 |   -0.68 2278 |   -8.57 2136 |  Detroit Mercy
-2612  Kayla Hopson              =  -1.96      234  |   -0.91 2379 |   -1.05 2575 |  -11.79 2349 |  Quinnipiac
-2613  Keiryn McGuff             =  -1.96       87  |   -0.97 2430 |   -0.99 2530 |   -7.63 2065 |  San Francisco
-2614  Chloe Donnell             =  -1.96      200  |   -0.48 1992 |   -1.49 2833 |  -23.97 2885 |  Northwestern St.
-2615  London Gamble             =  -1.97      194  |   -1.29 2646 |   -0.67 2266 |  -16.76 2611 |  UC Riverside
-2616  Jesslynn Jalomo           =  -1.97      165  |   -0.91 2372 |   -1.06 2585 |  -14.85 2518 |  UTRGV
-2617  Raimi McCrary             =  -1.97       84  |   +0.16 1367 |   -2.13 3032 |   -9.48 2204 |  Abilene Christian
-2618  Ebba Zalamans             =  -1.97      162  |   -0.76 2264 |   -1.21 2683 |  -18.61 2684 |  West Florida
-2619  Samaria Taylor            =  -1.97       94  |   -1.48 2765 |   -0.49 2095 |  -29.27 3018 |  Morehead St.
-2620  Dalanna Carter            =  -1.97      289  |   -0.46 1977 |   -1.51 2842 |   -8.64 2138 |  Old Dominion
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2621  Kylie Morris              =  -1.97      162  |   -0.74 2243 |   -1.23 2695 |  -16.53 2600 |  LIU
-2622  Kylani Rookstool          =  -1.97      333  |   -0.57 2088 |   -1.40 2792 |  -18.03 2664 |  Utah St.
-2623  Olivia Johnson            =  -1.97      133  |   -1.66 2856 |   -0.31 1921 |  -19.75 2744 |  UNC Asheville
-2624  Elliott Jessup            =  -1.98      130  |   -1.32 2661 |   -0.65 2252 |  -20.37 2765 |  Alabama St.
-2625  Audia Young               =  -1.98       86  |   -0.44 1960 |   -1.53 2857 |  -19.15 2712 |  Charlotte
-2626  Atreonia Garner           =  -1.98      110  |   -1.63 2841 |   -0.35 1959 |  -22.15 2824 |  Little Rock
-2627  Kailani Lindsey           =  -1.98      174  |   -1.10 2514 |   -0.87 2436 |   -7.19 2032 |  Eastern Ky.
-2628  Azjah Reeves              =  -1.98      175  |   -0.87 2350 |   -1.10 2617 |  -19.84 2746 |  Presbyterian
-2629  Sara Menendez             =  -1.98      103  |   -0.65 2156 |   -1.33 2754 |  -22.80 2848 |  Gardner-Webb
-2630  Paige Lofing              =  -1.98      166  |   -0.59 2103 |   -1.39 2787 |  -13.77 2458 |  Montana
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2631  Sol Depetris              =  -1.98      138  |   -0.17 1678 |   -1.81 2958 |   -9.28 2192 |  Bowling Green
-2632  Amaris Timmons            =  -1.99       98  |   -1.25 2613 |   -0.73 2327 |  -14.26 2476 |  Purdue Fort Wayne
-2633  Kyra Taylor               =  -1.99       98  |   -1.91 2956 |   -0.08 1654 |  -16.56 2606 |  Winthrop
-2634  Jah'Naesia Spiers         =  -1.99       82  |   -1.46 2759 |   -0.52 2129 |  -18.82 2700 |  Mercer
-2635  Ndeye Sokhna Konteye      =  -1.99       87  |   -1.36 2686 |   -0.63 2231 |  -16.17 2581 |  Bethune-Cookman
-2636  Riley Rismiller           =  -1.99      181  |   -1.29 2649 |   -0.70 2294 |  -20.06 2756 |  Kent St.
-2637  Charlese McClendon        =  -1.99      167  |   -1.28 2641 |   -0.71 2304 |  -19.63 2737 |  Alabama St.
-2638  Savannah Rowland          =  -2.00      158  |   -1.59 2823 |   -0.41 2023 |  -31.42 3044 |  Bellarmine
-2639  Rayne Durant              =  -2.00      248  |   -1.42 2724 |   -0.59 2184 |   -7.10 2023 |  Howard
-2640  Yasmeen Brightwell        =  -2.00      119  |   -0.99 2441 |   -1.01 2549 |  -24.06 2888 |  Presbyterian
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2641  Janavia Gage              =  -2.01      118  |   -1.95 2971 |   -0.05 1631 |  -14.18 2471 |  Charlotte
-2642  Reneyia Pickering         =  -2.01      223  |   -0.58 2093 |   -1.43 2811 |  -11.20 2312 |  Lafayette
-2643  Riley Stoker              =  -2.01       96  |   -0.47 1984 |   -1.55 2863 |  -14.23 2474 |  App State
-2644  Ana Oliveira Dias         =  -2.02      166  |   -0.36 1880 |   -1.65 2906 |  -21.69 2809 |  Georgia St.
-2645  Yonta Vaughn              =  -2.02      280  |   -0.49 2004 |   -1.53 2854 |  -29.06 3013 |  Morgan St.
-2646  Adriana Blazquez          =  -2.02      271  |   -0.80 2298 |   -1.22 2692 |  -10.55 2275 |  SIUE
-2647  Ta'Niyah Davis            =  -2.02       98  |   -0.52 2039 |   -1.50 2835 |  -23.80 2877 |  Arkansas St.
-2648  Anna Campanelli           =  -2.02      153  |   -1.99 2980 |   -0.03 1614 |  -21.48 2801 |  Kent St.
-2649  Lila Posthuma             =  -2.02      205  |   -0.79 2288 |   -1.24 2701 |   -7.43 2052 |  Bradley
-2650  Claudia Crespo Sanchez    =  -2.03      161  |   -1.17 2557 |   -0.86 2421 |  -25.47 2939 |  Merrimack
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2651  Paula Acin                =  -2.03      126  |   -2.04 2997 |   +0.01 1564 |  -12.73 2406 |  FIU
-2652  Jaela Smith               =  -2.03      133  |   -0.96 2422 |   -1.07 2597 |  -29.53 3024 |  Alcorn
-2653  Laura Di Stefano          =  -2.03      141  |   -2.03 2994 |   -0.01 1586 |   +3.68 1170 |  Tulsa
-2654  Sidney Smith              =  -2.04      128  |   -0.25 1779 |   -1.78 2953 |  -16.14 2575 |  Elon
-2655  Ashley Childers           =  -2.04      175  |   -0.98 2433 |   -1.06 2582 |  -11.07 2300 |  Cornell
-2656  Nyah Hardy                =  -2.04      145  |   -1.78 2903 |   -0.26 1860 |  -21.13 2790 |  Eastern Ill.
-2657  Lanae Riley               =  -2.04      269  |   -0.29 1811 |   -1.75 2941 |  -15.95 2566 |  Morehead St.
-2658  Amerie Flowers            =  -2.05      170  |   -0.90 2366 |   -1.15 2650 |   -8.71 2142 |  Indiana St.
-2659  Alia Cordone              =  -2.05       99  |   -1.95 2970 |   -0.10 1680 |   -9.64 2215 |  New Hampshire
-2660  Jawelle Daquin            =  -2.05      155  |   -1.84 2935 |   -0.21 1809 |  -27.38 2977 |  Central Mich.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2661  Gia Powell                =  -2.05      284  |   -1.31 2656 |   -0.74 2332 |   -7.72 2068 |  Brown
-2662  Kylah Silver              =  -2.05      207  |   -1.59 2826 |   -0.46 2064 |   -9.01 2172 |  Providence
-2663  Jalei Pillow              =  -2.05      196  |   -0.18 1687 |   -1.88 2976 |  -12.87 2412 |  FGCU
-2664  Brooke Paquette           =  -2.06      247  |   -1.12 2528 |   -0.93 2485 |  -18.57 2683 |  Stonehill
-2665  Kaitlyn Adams             =  -2.06      239  |   -1.36 2687 |   -0.70 2292 |  -34.87 3080 |  Texas Southern
-2666  Nalah Smith               =  -2.06      189  |   -1.78 2902 |   -0.29 1888 |  -12.06 2365 |  Brown
-2667  Jarius Powers             =  -2.06      211  |   -1.92 2963 |   -0.14 1727 |  -14.59 2502 |  Lindenwood
-2668  Sumer Lee                 =  -2.06      168  |   -0.87 2346 |   -1.19 2676 |  -22.85 2850 |  Cal Poly
-2669  Julia Webster             =  -2.06      178  |   -1.28 2632 |   -0.79 2369 |  -20.29 2762 |  Stonehill
-2670  Lily Esparza              =  -2.07      101  |   -1.22 2593 |   -0.84 2412 |  -27.87 2993 |  Denver
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2671  Kamryn McLaurin           =  -2.07      201  |   -1.71 2873 |   -0.35 1963 |  -19.24 2716 |  UTRGV
-2672  Ava Stoller               =  -2.07      348  |   -0.87 2341 |   -1.20 2680 |  -16.49 2599 |  Eastern Ill.
-2673  Carla Subirats            =  -2.07      209  |   -1.86 2942 |   -0.22 1812 |   -6.97 2012 |  UMass Lowell
-2674  Skyla Mastronardi         =  -2.07      127  |   -1.22 2596 |   -0.85 2417 |  -10.03 2242 |  William & Mary
-2675  Aaliyah Broadus           =  -2.08      160  |   -1.18 2564 |   -0.90 2457 |  -11.20 2311 |  Wichita St.
-2676  Saoirse Smart             =  -2.08       99  |   -1.41 2717 |   -0.68 2270 |  -25.35 2937 |  Presbyterian
-2677  Terren Coffil             =  -2.08      283  |   -0.45 1964 |   -1.63 2901 |  -13.27 2439 |  South Alabama
-2678  Kenedie Haruna            =  -2.09      196  |   -1.42 2726 |   -0.66 2261 |  -19.72 2743 |  Niagara
-2679  Mydrea Moore              =  -2.09      228  |   -1.79 2906 |   -0.30 1906 |  -19.57 2733 |  CSU Bakersfield
-2680  Hannah Wallace            =  -2.10      127  |   -1.45 2746 |   -0.64 2243 |  -16.67 2609 |  Sam Houston
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2681  Kyra Webb                 =  -2.10      152  |   -1.83 2929 |   -0.27 1872 |  -12.40 2386 |  Hawaii
-2682  Jayden Sonnenberg         =  -2.10       90  |   -1.01 2453 |   -1.09 2609 |  -24.77 2917 |  North Dakota
-2683  Kaliya Perry              =  -2.10      266  |   -0.89 2360 |   -1.21 2684 |  -20.94 2784 |  UMES
-2684  Jasmine Perry             =  -2.10      187  |   -0.24 1755 |   -1.87 2972 |  -15.21 2542 |  Loyola Chicago
-2685  Acacia Hayes              =  -2.10      218  |   -1.41 2722 |   -0.69 2286 |  -22.49 2841 |  Utah St.
-2686  Gentry Baldwin            =  -2.10      320  |   -0.51 2027 |   -1.60 2885 |  -20.16 2760 |  Oral Roberts
-2687  Ava Sollenne              =  -2.11      103  |   -1.21 2583 |   -0.91 2461 |  -17.50 2639 |  Quinnipiac
-2688  Mylee Stiefel             =  -2.12      124  |   -1.31 2655 |   -0.81 2384 |  -18.73 2691 |  Western Ill.
-2689  Shun'teria Anumele        =  -2.12      117  |   -1.36 2688 |   -0.76 2356 |  -24.61 2909 |  Alabama A&M
-2690  Olivia Smith              =  -2.13      333  |   -0.50 2020 |   -1.63 2900 |  -14.59 2501 |  UT Martin
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2691  Ashantay Noble            =  -2.13      193  |   -2.19 3045 |   +0.06 1507 |  -17.48 2638 |  Queens (NC)
-2692  Aaliyah Grant             =  -2.13      241  |   -1.80 2912 |   -0.33 1938 |  -26.64 2966 |  N.C. Central
-2693  Arene Iyekekpolor         =  -2.14      110  |   -1.10 2512 |   -1.04 2570 |  -30.75 3035 |  Alcorn
-2694  Draya Wacker              =  -2.14      111  |   -0.28 1795 |   -1.86 2970 |  -11.58 2335 |  Weber St.
-2695  London Harris             =  -2.14      146  |   -1.24 2607 |   -0.90 2458 |  -17.96 2660 |  North Dakota
-2696  Kristen Johnson           =  -2.14      183  |   -0.89 2364 |   -1.25 2708 |  -18.78 2697 |  Florida A&M
-2697  Lauren Gerken             =  -2.14      275  |   -0.73 2239 |   -1.41 2797 |   -3.38 1741 |  Bowling Green
-2698  Nevaeh Dickman            =  -2.15      377  |   -0.80 2297 |   -1.35 2762 |  -16.22 2584 |  Eastern Ill.
-2699  Gianna Nichols            =  -2.15      254  |   -0.32 1831 |   -1.83 2961 |  -16.37 2592 |  Le Moyne
-2700  Olivia Poulivaati         =  -2.15      251  |   -0.54 2058 |   -1.61 2890 |  -14.95 2524 |  Nevada
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2701  Ava Black                 =  -2.15      294  |   -1.01 2452 |   -1.14 2648 |  -16.36 2590 |  Penn St.
-2702  Mecca Alexander           =  -2.15      109  |   -0.90 2367 |   -1.25 2711 |  -28.08 2998 |  Cal Poly
-2703  Karen Nimo                =  -2.15      281  |   -1.22 2591 |   -0.93 2484 |  -19.95 2752 |  Coppin St.
-2704  Riley Talbert             =  -2.15      214  |   -0.49 2017 |   -1.66 2909 |  -15.56 2553 |  Kennesaw St.
-2705  Gemma Wichmann            =  -2.15      208  |   -1.62 2838 |   -0.53 2135 |  -14.72 2510 |  Loyola Chicago
-2706  Madisyn Moore-Nicholson   =  -2.15      158  |   -1.25 2614 |   -0.90 2452 |  -15.11 2534 |  American
-2707  Kellyn Hunter             =  -2.17       92  |   -1.32 2658 |   -0.85 2416 |  -35.49 3083 |  Bellarmine
-2708  Zala Srot                 =  -2.17      214  |   -0.82 2311 |   -1.35 2767 |   -9.63 2214 |  Fordham
-2709  Kyera Thornsbury          =  -2.17      201  |   -0.58 2094 |   -1.59 2882 |  -12.76 2407 |  Jacksonville St.
-2710  Teresa Kiewiet            =  -2.17      170  |   -1.63 2844 |   -0.54 2144 |  -15.19 2537 |  Lafayette
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2711  Madison Watts             =  -2.18      195  |   -1.56 2810 |   -0.62 2220 |  -24.34 2901 |  Northern Ariz.
-2712  Ava Thomas                =  -2.18      200  |   -0.55 2063 |   -1.63 2898 |  -13.48 2449 |  Quinnipiac
-2713  Corniya Clay              =  -2.18      184  |   -1.19 2568 |   -0.99 2533 |  -11.23 2315 |  Canisius
-2714  Kamora Morgan             =  -2.18      222  |   -1.13 2530 |   -1.05 2573 |  -17.76 2652 |  Morehead St.
-2715  Jordyn Coleman            =  -2.18      113  |   -1.44 2736 |   -0.74 2340 |  -18.79 2698 |  Delaware
-2716  Meja Jägerskog            =  -2.18      101  |   +0.02 1511 |   -2.20 3048 |  -12.80 2410 |  Vermont
-2717  Ne'vaeh Buntley           =  -2.19      204  |   -0.48 1995 |   -1.71 2927 |  -15.99 2567 |  Jackson St.
-2718  Payton Dunbar             =  -2.19      200  |   -0.47 1980 |   -1.72 2930 |  -11.66 2339 |  Providence
-2719  Nisaa Muhammad            =  -2.19      101  |   -1.57 2816 |   -0.63 2225 |  -14.61 2504 |  UT Arlington
-2720  Asiah Baxter              =  -2.20      160  |   -1.28 2634 |   -0.92 2468 |  -12.65 2401 |  Ohio
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2721  Laura Vera Ramirez        =  -2.20      321  |   -1.55 2800 |   -0.65 2254 |   -9.69 2219 |  New Haven
-2722  Alyssa Bowen              =  -2.20      143  |   -0.70 2213 |   -1.50 2840 |  -19.58 2735 |  Utah Tech
-2723  Falon Bedke               =  -2.20       82  |   -2.53 3091 |   +0.32 1220 |   -9.10 2181 |  Chattanooga
-2724  Lina Fimbo                =  -2.21      222  |   -1.19 2574 |   -1.01 2555 |  -19.40 2725 |  UTRGV
-2725  Claire Gregwer            =  -2.21      323  |   -0.71 2220 |   -1.50 2838 |   -5.31 1888 |  Purdue Fort Wayne
-2726  McKayla Miller            =  -2.21      252  |   -1.20 2579 |   -1.01 2551 |  -17.67 2649 |  Lipscomb
-2727  Frode Flos van der Schans =  -2.22      109  |   -1.91 2958 |   -0.30 1907 |  -18.84 2702 |  FIU
-2728  Jayleen Jones             =  -2.22      225  |   -0.33 1841 |   -1.89 2981 |  -20.44 2768 |  Coppin St.
-2729  Nyodie Guerard            =  -2.22      262  |   -2.15 3025 |   -0.07 1651 |  -22.39 2836 |  Mount St. Mary's
-2730  Emma Dasovich             =  -2.22      193  |   -1.27 2627 |   -0.96 2505 |  -25.03 2925 |  Northern Ariz.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2731  Persais Williams          =  -2.22      182  |   -1.46 2754 |   -0.77 2361 |  -20.47 2769 |  Florida A&M
-2732  Ane Valle                 =  -2.22      284  |   -1.81 2920 |   -0.41 2022 |  -12.09 2370 |  FDU
-2733  Bella Edwards             =  -2.23       89  |   -0.77 2269 |   -1.46 2823 |  -22.75 2846 |  Kansas City
-2734  Summer Henderson          =  -2.23       96  |   -1.71 2871 |   -0.52 2124 |  -20.86 2778 |  Winthrop
-2735  Chasity Wilson            =  -2.24      191  |   -1.39 2712 |   -0.84 2411 |  -25.15 2934 |  UMES
-2736  Claudia Marina Gonzalez   =  -2.24      218  |   -0.93 2393 |   -1.31 2743 |  -20.76 2775 |  Merrimack
-2737  Cadence Dykstra           =  -2.24      277  |   -2.16 3032 |   -0.08 1660 |  -14.57 2500 |  Lindenwood
-2738  Comari Mitchell           =  -2.24      132  |   -2.48 3087 |   +0.24 1299 |  -12.32 2382 |  Hofstra
-2739  Mia Jordan                =  -2.25      167  |   -1.81 2917 |   -0.44 2040 |  -13.15 2432 |  Fla. Atlantic
-2740  Mariah Hardy              =  -2.25      154  |   -1.57 2817 |   -0.68 2273 |  -10.83 2287 |  Bucknell
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2741  Sophie Alexander          =  -2.25       91  |   -1.86 2941 |   -0.40 2009 |  -13.24 2436 |  Bowling Green
-2742  Kendall Dykstra           =  -2.26      166  |   -1.07 2490 |   -1.19 2675 |  -19.10 2709 |  Utah Tech
-2743  Kayla Sullivan            =  -2.26       96  |   -0.71 2225 |   -1.54 2860 |  -23.72 2873 |  Kennesaw St.
-2744  Jakyra Jackson            =  -2.26      208  |   -0.81 2306 |   -1.45 2822 |  -24.15 2892 |  Ark.-Pine Bluff
-2745  ALEX.CROUSE               =  -2.27      202  |   -0.79 2287 |   -1.48 2830 |  -14.41 2489 |  SFA
-2746  Sumayah McIntosh          =  -2.27      117  |   -2.06 3002 |   -0.21 1805 |  -23.98 2886 |  Alabama A&M
-2747  Niveya Henley             =  -2.27      172  |   +0.08 1443 |   -2.35 3072 |  -19.55 2732 |  Saint Mary's (CA)
-2748  Sophie Chard Peloquin     =  -2.27       92  |   -0.21 1721 |   -2.06 3014 |  -26.33 2959 |  UT Martin
-2749  Alexa Hocevar             =  -2.27      270  |   -0.67 2188 |   -1.60 2886 |   -4.73 1845 |  Cleveland St.
-2750  Dianna Blake              =  -2.27      169  |   -1.76 2894 |   -0.51 2118 |  -34.96 3081 |  N.C. Central
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2751  Josefine Enander          =  -2.27      197  |   -0.84 2325 |   -1.44 2812 |  -13.26 2438 |  McNeese
-2752  Hillary Offing            =  -2.27      152  |   -0.76 2263 |   -1.51 2847 |  -16.81 2613 |  Valparaiso
-2753  Kendal Robinson           =  -2.27      146  |   -1.20 2580 |   -1.07 2598 |  -12.12 2373 |  Wichita St.
-2754  Ryan Davis                =  -2.28      164  |   -0.95 2410 |   -1.34 2756 |  -19.35 2723 |  Queens (NC)
-2755  Alexa Washington          =  -2.29      213  |   -1.29 2647 |   -1.00 2538 |   -7.97 2089 |  North Florida
-2756  Miracle Akpotayobo        =  -2.29       87  |   -1.74 2885 |   -0.56 2157 |  -31.18 3041 |  Alabama A&M
-2757  Kyori Lloyd               =  -2.30      113  |   -1.50 2777 |   -0.79 2379 |  -23.23 2861 |  UC Riverside
-2758  Kimora Fagan              =  -2.30       92  |   -0.42 1937 |   -1.88 2978 |  -22.23 2829 |  Kansas City
-2759  Sophie Buzzard            =  -2.30      237  |   -1.20 2578 |   -1.10 2613 |   -5.22 1881 |  Seattle U
-2760  Venla Ulander             =  -2.30      186  |   -1.64 2846 |   -0.66 2263 |  -15.11 2533 |  North Ala.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2761  Dezuray McGill            =  -2.30      157  |   -1.67 2858 |   -0.63 2226 |  -12.21 2379 |  North Florida
-2762  Jaida Cameron             =  -2.30      181  |   -1.05 2483 |   -1.25 2709 |  -22.64 2844 |  UMES
-2763  Avery Simmons             =  -2.31      105  |   -0.76 2257 |   -1.55 2866 |  -14.31 2480 |  Loyola Maryland
-2764  Danyelle London           =  -2.31       89  |   -1.29 2642 |   -1.02 2563 |   -9.33 2195 |  UIC
-2765  Kyleigh Brown             =  -2.31      326  |   -0.39 1916 |   -1.92 2988 |  -17.15 2624 |  Portland St.
-2766  Yazmin Edwards            =  -2.32      141  |   -2.43 3079 |   +0.11 1454 |  -10.47 2265 |  UMass Lowell
-2767  Simran Williams           =  -2.32      108  |   -1.75 2892 |   -0.57 2170 |  -37.45 3094 |  Morgan St.
-2768  Jayda Maves               =  -2.32      228  |   -1.83 2928 |   -0.50 2106 |  -16.27 2587 |  North Dakota
-2769  Celina Vilcinskas         =  -2.33      172  |   -2.47 3084 |   +0.15 1404 |  -26.11 2954 |  Charleston So.
-2770  Sille-Liis Mölder         =  -2.33      152  |   -1.56 2811 |   -0.77 2365 |  -17.90 2658 |  A&M-Corpus Christi
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2771  Hailey Buckman            =  -2.33      325  |   -0.71 2226 |   -1.62 2896 |  -20.83 2777 |  Southeast Mo. St.
-2772  Madison Johnson           =  -2.34      197  |   -2.05 3000 |   -0.29 1901 |  -23.93 2883 |  CSU Bakersfield
-2773  Kailey Kalet              =  -2.34      172  |   -0.99 2437 |   -1.35 2765 |   -8.75 2146 |  Loyola Maryland
-2774  Tyla Heard                =  -2.34      284  |   -1.51 2782 |   -0.83 2405 |  -15.44 2551 |  Akron
-2775  Stella Allison            =  -2.35      257  |   -2.16 3033 |   -0.18 1774 |  -21.96 2812 |  Northwestern St.
-2776  Taniya Lawson             =  -2.35      187  |   -2.11 3013 |   -0.24 1843 |  -33.95 3069 |  Southern U.
-2777  Avril Smith               =  -2.36      241  |   -0.31 1825 |   -2.05 3012 |  -11.62 2337 |  Omaha
-2778  Liz Udeze                 =  -2.36      138  |   -0.11 1622 |   -2.25 3054 |  -17.35 2631 |  Hawaii
-2779  Ana Conde                 =  -2.36      133  |   -0.74 2245 |   -1.62 2894 |  -25.14 2933 |  Denver
-2780  Dresha Moore              =  -2.36      256  |   -1.14 2538 |   -1.22 2691 |  -20.32 2763 |  CSU Bakersfield
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2781  Simone Lewis              =  -2.36      118  |   -1.04 2480 |   -1.32 2746 |  -19.12 2711 |  Holy Cross
-2782  Tanavia Turpin            =  -2.36      303  |   -2.00 2981 |   -0.36 1975 |  -11.79 2348 |  New Haven
-2783  Dariasia Pitts            =  -2.37      192  |   -2.51 3090 |   +0.15 1410 |  -19.16 2713 |  UNC Asheville
-2784  Caroline Eaglin           =  -2.37      175  |   -1.67 2860 |   -0.69 2290 |  -25.57 2942 |  Northern Ky.
-2785  Haley Poser               =  -2.37      251  |   -1.24 2611 |   -1.13 2641 |  -12.09 2371 |  Lafayette
-2786  Irene Asensio Mañosa      =  -2.37      116  |   -1.45 2752 |   -0.92 2466 |  -17.57 2647 |  Ohio
-2787  Eryn McKinzie             =  -2.38      204  |   -1.08 2497 |   -1.29 2739 |  -29.19 3017 |  Southeastern La.
-2788  Kate Donovan              =  -2.38      203  |   -1.45 2741 |   -0.93 2480 |   -4.65 1839 |  NJIT
-2789  Sana'a Garrett            =  -2.38      183  |   -1.36 2685 |   -1.02 2560 |  -19.92 2751 |  Norfolk St.
-2790  Heidi Smith               =  -2.38      317  |   -1.55 2803 |   -0.83 2404 |  -15.39 2548 |  Morehead St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2791  Haylie Adamski            =  -2.39      272  |   -1.80 2910 |   -0.59 2191 |  -11.96 2360 |  Lafayette
-2792  Ava Smith                 =  -2.40      204  |   -1.00 2447 |   -1.39 2786 |  -17.46 2637 |  Utah Tech
-2793  Jaida Helm                =  -2.40      193  |   -1.23 2604 |   -1.16 2655 |  -24.63 2913 |  Delaware St.
-2794  Kambili Nelson            =  -2.40      122  |   -1.09 2505 |   -1.31 2744 |  -25.78 2945 |  Mississippi Val.
-2795  Lily Deng Lual            =  -2.40      104  |   -1.92 2959 |   -0.48 2080 |  -36.59 3090 |  Niagara
-2796  Kyla Hayes                =  -2.40      229  |   -0.36 1871 |   -2.04 3009 |   -5.22 1880 |  St. Bonaventure
-2797  Naima Diawara             =  -2.40      255  |   -1.19 2573 |   -1.21 2687 |   -7.34 2045 |  Detroit Mercy
-2798  Sydney Pettis             =  -2.40      106  |   -1.61 2832 |   -0.79 2378 |  -43.17 3125 |  Texas Southern
-2799  Iriona Gravley            =  -2.41      157  |   -0.94 2407 |   -1.46 2827 |  -24.69 2914 |  FDU
-2800  Voldie Basana             =  -2.41      138  |   -1.82 2925 |   -0.58 2183 |  -16.84 2617 |  Providence
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2801  Kiyla Fowler              =  -2.41      189  |   -1.07 2493 |   -1.34 2757 |  -22.41 2837 |  Mount St. Mary's
-2802  Elle Snyder               =  -2.41      253  |   -2.30 3070 |   -0.11 1689 |  -12.20 2377 |  Quinnipiac
-2803  Oliwia Pelka              =  -2.41      237  |   -0.63 2142 |   -1.78 2954 |  -18.73 2692 |  Eastern Mich.
-2804  TRINITY.BUTLER            =  -2.42      199  |   -1.63 2843 |   -0.79 2375 |   -8.40 2123 |  South Carolina St.
-2805  Kiara Williams            =  -2.42      191  |   -1.60 2830 |   -0.82 2392 |  -15.44 2550 |  La Salle
-2806  Peyton Wohlford           =  -2.43      120  |   -1.62 2836 |   -0.81 2385 |  -20.96 2785 |  Wyoming
-2807  Aretha Linger             =  -2.43      226  |   -0.95 2414 |   -1.48 2831 |  -20.05 2755 |  Presbyterian
-2808  Savannah Davis            =  -2.43      305  |   +0.19 1339 |   -2.62 3100 |  -10.49 2267 |  Tennessee Tech
-2809  Delora Pricop             =  -2.43      102  |   -0.71 2222 |   -1.73 2933 |  -35.58 3084 |  Northwestern St.
-2810  Kaylee Ward               =  -2.44      156  |   -0.59 2100 |   -1.85 2967 |  -26.49 2960 |  Oral Roberts
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2811  Sydney Piekny             =  -2.44      199  |   -0.89 2363 |   -1.55 2864 |  -18.64 2686 |  North Dakota
-2812  Madison Butcher           =  -2.44      116  |   -1.48 2767 |   -0.96 2507 |  -29.81 3028 |  Cal Poly
-2813  Addison Melton            =  -2.45      282  |   -0.07 1585 |   -2.38 3078 |  -15.66 2558 |  Tennessee St.
-2814  Carlota Rey Martinez      =  -2.46      103  |   -1.93 2965 |   -0.53 2132 |  -14.43 2493 |  Bradley
-2815  Taylor Swanson            =  -2.47      174  |   -1.78 2905 |   -0.68 2276 |  -19.69 2740 |  UC Riverside
-2816  Tre'Miyah Berry           =  -2.48      139  |   -1.75 2891 |   -0.73 2313 |  -21.16 2792 |  UNC Asheville
-2817  Olivia Borsutzki          =  -2.48      240  |   -2.13 3020 |   -0.35 1957 |  -22.06 2816 |  Merrimack
-2818  Kailee Bransford          =  -2.48      169  |   -1.59 2824 |   -0.89 2451 |  -19.32 2719 |  Akron
-2819  Erica Hall                =  -2.48      234  |   -0.46 1967 |   -2.02 3001 |  -11.93 2358 |  Mercyhurst
-2820  Kaelyn Flowers            =  -2.48      218  |   -0.55 2070 |   -1.93 2991 |  -14.87 2519 |  Kennesaw St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2821  Raegan Starks             =  -2.49      228  |   -0.91 2375 |   -1.58 2875 |  -16.40 2594 |  Tennessee St.
-2822  Ana Milanovic             =  -2.49      122  |   -1.89 2950 |   -0.60 2205 |  -13.59 2452 |  LMU (CA)
-2823  Gracie Kelsey             =  -2.49      204  |   -0.07 1586 |   -2.42 3083 |  -12.95 2417 |  New Mexico
-2824  Giselle Dogan             =  -2.50      132  |   -1.01 2454 |   -1.48 2832 |  -19.35 2722 |  SIUE
-2825  Isys Dunphy               =  -2.50      114  |   -1.44 2739 |   -1.05 2579 |  -22.95 2854 |  Central Conn. St.
-2826  Tove Caesar               =  -2.51      229  |   -0.92 2382 |   -1.60 2884 |  -23.94 2884 |  Houston Christian
-2827  Ella Meabon               =  -2.52      253  |   -1.78 2904 |   -0.74 2333 |  -11.42 2323 |  Colgate
-2828  Adlee Blacklock           =  -2.52      289  |   -0.78 2284 |   -1.74 2936 |  -14.46 2498 |  San Jose St.
-2829  Somah Kamara              =  -2.53      340  |   -0.60 2116 |   -1.93 2990 |  -16.54 2602 |  Tennessee St.
-2830  Alexis Swillis            =  -2.53      262  |   -1.37 2695 |   -1.16 2656 |  -15.53 2552 |  Nevada
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2831  Dalayja Hurt-Floyd        =  -2.53      160  |   -1.94 2967 |   -0.59 2194 |  -38.83 3104 |  Southern U.
-2832  Simone Pugh-Greaves       =  -2.53      100  |   -2.31 3072 |   -0.22 1823 |  -24.62 2911 |  New Haven
-2833  Anja Bukvic               =  -2.54      136  |   -1.03 2466 |   -1.51 2845 |  -11.19 2310 |  Northeastern
-2834  Tyler Jones               =  -2.54      175  |   -1.02 2457 |   -1.52 2851 |  -24.26 2897 |  UT Martin
-2835  Tyra Taylor               =  -2.54      222  |   -1.39 2711 |   -1.15 2649 |  -23.34 2864 |  Ark.-Pine Bluff
-2836  Natalia Williams          =  -2.55      158  |   -0.29 1809 |   -2.26 3056 |  -12.14 2375 |  Indiana St.
-2837  Myla Benton               =  -2.56      125  |   -0.96 2421 |   -1.60 2888 |  -10.53 2270 |  Temple
-2838  Jailyn Williams           =  -2.57      230  |   -1.76 2895 |   -0.81 2382 |   -5.81 1932 |  Ga. Southern
-2839  Armanda Sindalawa         =  -2.57      205  |   -1.51 2779 |   -1.06 2584 |   -7.57 2062 |  UTEP
-2840  Teagan Colvin             =  -2.57      319  |   -1.33 2664 |   -1.24 2703 |  -18.09 2667 |  Portland St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2841  Mireia Mustaros           =  -2.57      263  |   -1.19 2569 |   -1.38 2781 |  -19.50 2731 |  Evansville
-2842  Hana Abdel Aal            =  -2.57      149  |   -1.20 2575 |   -1.37 2778 |  -33.84 3068 |  Bellarmine
-2843  Tahjae Hawes              =  -2.58      141  |   -0.84 2330 |   -1.74 2934 |  -13.25 2437 |  Bethune-Cookman
-2844  Teniesha Clarke           =  -2.58      182  |   -1.04 2470 |   -1.55 2862 |  -19.02 2708 |  Akron
-2845  Peyton Olufson            =  -2.61      116  |   -0.68 2196 |   -1.93 2989 |  -10.35 2259 |  Saint Louis
-2846  Iva Medugorac             =  -2.61      302  |   -1.62 2834 |   -0.99 2536 |  -21.28 2797 |  Charleston So.
-2847  Selenay Tanik             =  -2.62      299  |   -0.56 2075 |   -2.06 3017 |  -21.09 2788 |  Charleston So.
-2848  CC Quigley                =  -2.62       99  |   -2.16 3031 |   -0.46 2065 |  -26.01 2953 |  Lipscomb
-2849  Chloe Gannon              =  -2.62      163  |   -0.96 2420 |   -1.66 2912 |  -23.71 2870 |  Southern Ind.
-2850  Ella Wedin                =  -2.62      163  |   -1.01 2456 |   -1.61 2892 |  -21.97 2813 |  Saint Mary's (CA)
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2851  Aliyah Collins            =  -2.63      270  |   -0.78 2278 |   -1.85 2968 |  -25.78 2946 |  Southeastern La.
-2852  Lakresha Edwards          =  -2.64      331  |   -1.70 2869 |   -0.93 2483 |   -5.26 1885 |  Fordham
-2853  Kendal Moxey              =  -2.64      215  |   -0.77 2266 |   -1.87 2974 |  -19.42 2727 |  Le Moyne
-2854  Amber Howard              =  -2.64      212  |   -1.07 2494 |   -1.57 2870 |  -21.21 2794 |  Coppin St.
-2855  Johari Hall               =  -2.65      127  |   -0.96 2426 |   -1.68 2917 |  -20.61 2773 |  Lafayette
-2856  Madison Bush-Lewis        =  -2.65      246  |   -2.55 3094 |   -0.10 1677 |  -11.47 2330 |  Winthrop
-2857  Amira Ofunniyin           =  -2.65      154  |   -2.15 3027 |   -0.50 2110 |  -21.33 2798 |  Gardner-Webb
-2858  Praise Matthews           =  -2.66      120  |   -2.27 3060 |   -0.39 2001 |  -25.53 2940 |  Le Moyne
-2859  Kayla Martin              =  -2.66      205  |   -2.14 3023 |   -0.52 2126 |  -20.35 2764 |  Gardner-Webb
-2860  Remy Hearn                =  -2.67      194  |   -1.49 2771 |   -1.17 2664 |  -27.46 2982 |  Houston Christian
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2861  Mya Mayberry              =  -2.67      110  |   -1.22 2592 |   -1.45 2817 |  -19.43 2728 |  North Florida
-2862  Maddie Vejsicky           =  -2.67      217  |   -1.44 2735 |   -1.23 2696 |  -16.81 2612 |  Valparaiso
-2863  Jayla Koser               =  -2.69      227  |   -1.55 2802 |   -1.14 2645 |  -25.45 2938 |  Mount St. Mary's
-2864  Keanna Coburn             =  -2.69      154  |   -1.51 2784 |   -1.17 2661 |  -26.61 2965 |  Mississippi Val.
-2865  Hannah Fields             =  -2.70      241  |   -2.02 2991 |   -0.68 2272 |  -25.00 2924 |  Houston Christian
-2866  Summer Davis              =  -2.72      289  |   -1.80 2914 |   -0.91 2463 |  -23.81 2880 |  Central Mich.
-2867  Victoria Baker            =  -2.72      306  |   -0.87 2349 |   -1.85 2963 |  -18.15 2670 |  Denver
-2868  Mireia Jurado             =  -2.73      208  |   -1.02 2463 |   -1.70 2925 |  -14.99 2527 |  Loyola Chicago
-2869  Safiyah Sugapong          =  -2.74       96  |   -1.84 2936 |   -0.89 2449 |  -28.80 3011 |  Denver
-2870  Anna Hamilton             =  -2.74      221  |   -1.48 2766 |   -1.25 2712 |  -26.57 2962 |  Northern Ky.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2871  Kyla Cantey               =  -2.74       81  |   -1.41 2720 |   -1.32 2751 |  -27.64 2989 |  UNC Greensboro
-2872  Ebony Taylor-Smith        =  -2.74      192  |   -0.70 2210 |   -2.04 3008 |  -24.14 2891 |  Long Beach St.
-2873  Aloni Oliver              =  -2.74      137  |   -0.55 2064 |   -2.19 3044 |  -27.26 2974 |  CSU Bakersfield
-2874  Evelyn Tounkara           =  -2.74      307  |   -1.23 2599 |   -1.51 2848 |  -16.24 2586 |  Saint Mary's (CA)
-2875  Candela Garcia-Escribano  =  -2.75      265  |   -2.80 3109 |   +0.06 1510 |  -19.47 2729 |  Stetson
-2876  Katarina Veljovic         =  -2.75      216  |   -1.47 2761 |   -1.28 2729 |  -27.40 2978 |  Niagara
-2877  Cristen Carter            =  -2.76      208  |   -2.28 3065 |   -0.48 2089 |  -22.08 2817 |  Penn St.
-2878  Aaliyah Smith             =  -2.77      219  |   -0.69 2200 |   -2.08 3020 |  -24.32 2899 |  Northern Ariz.
-2879  Konstantina Mantziori     =  -2.77      189  |   -1.44 2738 |   -1.33 2752 |  -18.48 2682 |  Lindenwood
-2880  Anna Rodgers              =  -2.77      207  |   -1.65 2850 |   -1.12 2633 |  -29.36 3021 |  Bellarmine
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2881  Sophia Georgiades         =  -2.78      284  |   -1.65 2851 |   -1.12 2634 |  -10.57 2277 |  Boston U.
-2882  Avary Brewer              =  -2.78       92  |   -1.81 2916 |   -0.97 2520 |  -30.99 3040 |  Samford
-2883  Maren McKenna             =  -2.78       97  |   -1.72 2878 |   -1.06 2586 |  -20.56 2772 |  Utah Valley
-2884  Rylan Buschell            =  -2.78      224  |   -2.43 3080 |   -0.35 1962 |  -27.44 2980 |  Central Mich.
-2885  Dallas Pierce             =  -2.79       98  |   -1.56 2815 |   -1.23 2693 |  -30.83 3037 |  Delaware St.
-2886  Olivia Alvarez            =  -2.79      358  |   -1.63 2840 |   -1.16 2657 |  -11.55 2333 |  Maine
-2887  Kristen Kelly             =  -2.79      284  |   -2.00 2984 |   -0.79 2376 |  -20.81 2776 |  Merrimack
-2888  Laura Martinez            =  -2.79      206  |   -0.42 1939 |   -2.38 3077 |  -22.16 2826 |  McNeese
-2889  Avery Blue                =  -2.81      113  |   -2.08 3006 |   -0.74 2329 |  -36.20 3088 |  Wagner
-2890  Merit Innocent            =  -2.81      266  |   -0.30 1820 |   -2.51 3090 |  -25.88 2950 |  Morgan St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2891  Jada Bates                =  -2.82      212  |   -1.36 2692 |   -1.46 2824 |  -18.88 2704 |  N.C. A&T
-2892  Chloe Sisco               =  -2.83      165  |   -1.89 2951 |   -0.94 2491 |  -27.58 2987 |  Chicago St.
-2893  Eli Clark                 =  -2.83      259  |   -1.09 2510 |   -1.74 2938 |  -17.96 2661 |  Le Moyne
-2894  CHASE.THOMAS              =  -2.84      384  |   -1.83 2930 |   -1.01 2554 |   -8.46 2129 |  South Carolina St.
-2895  Yasmyn Palmer             =  -2.85      221  |   -1.34 2670 |   -1.52 2849 |  -24.42 2904 |  Ark.-Pine Bluff
-2896  Mikayla Taborn            =  -2.85      130  |   -1.88 2946 |   -0.98 2524 |  -22.87 2851 |  Campbell
-2897  Jasmine Felton            =  -2.87      334  |   -0.77 2268 |   -2.10 3025 |  -15.15 2536 |  Campbell
-2898  Payton Miller             =  -2.87      261  |   -1.73 2882 |   -1.14 2647 |  -21.68 2808 |  Northwestern St.
-2899  Emerson Thompson          =  -2.87      215  |   -1.01 2450 |   -1.86 2971 |  -18.65 2687 |  Campbell
-2900  Sydney Postell            =  -2.87       93  |   -1.23 2597 |   -1.65 2905 |  -34.11 3072 |  Le Moyne
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2901  Demya Porter              =  -2.87      168  |   -1.82 2922 |   -1.06 2581 |  -34.22 3073 |  Southern U.
-2902  Morgan Boyd               =  -2.88      151  |   -0.36 1877 |   -2.51 3091 |  -24.80 2919 |  McNeese
-2903  LeAire Nicks              =  -2.88      125  |   -2.15 3024 |   -0.73 2323 |  -25.68 2943 |  Norfolk St.
-2904  Princess Anderson         =  -2.88      291  |   -1.84 2933 |   -1.04 2571 |  -22.13 2820 |  Grambling
-2905  Noemi Arvai               =  -2.89      257  |   -1.72 2875 |   -1.18 2665 |  -23.44 2865 |  Long Beach St.
-2906  Abby Price                =  -2.90      200  |   -2.01 2987 |   -0.89 2446 |  -18.63 2685 |  Maine
-2907  Dasia Hyams               =  -2.91      284  |   -1.13 2532 |   -1.78 2951 |  -23.49 2866 |  Houston Christian
-2908  Ebere Egbirika            =  -2.91      165  |   -1.27 2626 |   -1.64 2904 |  -27.62 2988 |  Saint Peter's
-2909  Maria Kealy               =  -2.92      170  |   -0.60 2112 |   -2.32 3069 |  -16.46 2596 |  Quinnipiac
-2910  Lauren Nelson             =  -2.94      125  |   -1.27 2625 |   -1.67 2915 |  -35.41 3082 |  Alcorn
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2911  Samari Taylor             =  -2.94      291  |   -1.16 2555 |   -1.77 2949 |  -23.11 2858 |  Coppin St.
-2912  ADENA.WEBSTER             =  -2.94      380  |   -1.53 2794 |   -1.40 2794 |   -9.69 2220 |  South Carolina St.
-2913  Kalise Hill               =  -2.94      255  |   -0.49 2009 |   -2.45 3085 |  -23.56 2867 |  UMES
-2914  Lea Nadolny               =  -2.95      227  |   -2.65 3101 |   -0.31 1914 |  -16.17 2580 |  ULM
-2915  Paris Locke               =  -2.96      200  |   -1.57 2818 |   -1.39 2782 |  -20.15 2758 |  N.C. A&T
-2916  Grace Okih                =  -2.97      122  |   -0.95 2412 |   -2.02 3000 |  -29.09 3014 |  Wright St.
-2917  Janiya Murphy             =  -2.97      132  |   -1.93 2966 |   -1.03 2567 |  -33.79 3067 |  Prairie View
-2918  Tacko Sy                  =  -2.97      114  |   -1.69 2863 |   -1.28 2732 |  -39.89 3110 |  Bellarmine
-2919  Anaja Hall                =  -2.97      117  |   -2.11 3014 |   -0.86 2424 |  -47.38 3136 |  Southern U.
-2920  Laia Monclova             =  -2.98      321  |   -1.39 2706 |   -1.59 2880 |  -18.25 2674 |  Denver
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2921  Mercy Lasu                =  -2.98      110  |   -2.00 2982 |   -0.98 2523 |  -38.30 3099 |  Morgan St.
-2922  Deniya Thornton           =  -2.98      188  |   -2.21 3048 |   -0.77 2363 |  -36.79 3092 |  Southern U.
-2923  Solene Jackson            =  -2.98      119  |   -2.33 3074 |   -0.65 2246 |  -22.18 2827 |  Jacksonville St.
-2924  Favour Anyaele            =  -2.98      182  |   -2.53 3093 |   -0.45 2059 |  -23.10 2856 |  Stetson
-2925  Camryn Golston            =  -2.98      231  |   +0.07 1463 |   -3.05 3127 |  -16.63 2608 |  South Alabama
-2926  Allia von Schlegell       =  -2.99      313  |   -1.28 2638 |   -1.71 2926 |  -13.80 2459 |  Valparaiso
-2927  Karrell Greene            =  -2.99       82  |   -1.38 2700 |   -1.61 2891 |  -35.68 3086 |  Alabama St.
-2928  Nikki Stanic              =  -2.99      162  |   -1.48 2764 |   -1.51 2844 |  -25.13 2932 |  Houston Christian
-2929  Elena Bertrand            =  -3.00      153  |   -2.13 3019 |   -0.86 2427 |  -21.23 2796 |  Lipscomb
-2930  Kayten Donley             =  -3.00      347  |   -0.96 2425 |   -2.04 3007 |  -21.18 2793 |  Oral Roberts
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2931  Erin Maguire              =  -3.02      149  |   -1.50 2775 |   -1.53 2852 |  -25.81 2947 |  UTRGV
-2932  Nahia Esnaola             =  -3.04      152  |   -1.38 2699 |   -1.66 2911 |  -33.33 3064 |  Wagner
-2933  Sara Basaran              =  -3.05      246  |   -1.15 2545 |   -1.90 2983 |  -27.32 2976 |  Northern Ky.
-2934  Sydney Huskey             =  -3.06       83  |   -1.39 2707 |   -1.67 2914 |  -41.31 3115 |  LIU
-2935  Talia Zurinskas           =  -3.06       93  |   -1.37 2693 |   -1.69 2922 |  -26.58 2963 |  Lafayette
-2936  Daniella Matus            =  -3.07      130  |   -1.12 2527 |   -1.95 2994 |  -20.50 2770 |  Delaware
-2937  Aaliyah Youngblood        =  -3.07      310  |   -0.59 2105 |   -2.48 3087 |   -4.47 1822 |  Indiana St.
-2938  Valentina Vrcan           =  -3.08      245  |   -1.24 2608 |   -1.84 2962 |  -14.67 2506 |  Central Conn. St.
-2939  Tocarra Johnson           =  -3.08      105  |   -2.00 2986 |   -1.07 2600 |  -22.24 2830 |  Winthrop
-2940  Jade Campbell             =  -3.08      130  |   -1.66 2852 |   -1.43 2809 |  -36.63 3091 |  Niagara
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2941  Kati Ollilainen           =  -3.09      275  |   -2.26 3056 |   -0.83 2394 |  -16.37 2591 |  Wyoming
-2942  Ella Pelletier            =  -3.09      268  |   -0.89 2359 |   -2.20 3046 |  -21.02 2786 |  Stonehill
-2943  Phoena Dadson             =  -3.09      111  |   -1.82 2921 |   -1.28 2725 |  -35.67 3085 |  Stonehill
-2944  Leah Bullard              =  -3.09      127  |   -2.11 3011 |   -0.99 2532 |  -30.84 3038 |  Northern Ariz.
-2945  Corynne Hauser            =  -3.10      156  |   -0.88 2352 |   -2.22 3050 |  -18.65 2688 |  Kent St.
-2946  Lauren Walker             =  -3.10      119  |   -1.69 2867 |   -1.41 2803 |  -28.63 3008 |  UNI
-2947  Maddy Tauro               =  -3.10       86  |   -2.04 2996 |   -1.07 2592 |  -45.50 3131 |  Cal Poly
-2948  Janessa Williams          =  -3.11      321  |   -1.66 2855 |   -1.45 2818 |  -14.95 2523 |  LIU
-2949  Nicole Willardson         =  -3.11      179  |   -1.56 2809 |   -1.55 2865 |   -9.24 2189 |  Weber St.
-2950  Jailynn Clayton           =  -3.11      265  |   -2.27 3061 |   -0.84 2410 |  -23.19 2860 |  UMES
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2951  Kenadi Banks              =  -3.12      137  |   -1.20 2581 |   -1.92 2987 |  -42.01 3123 |  N.C. Central
-2952  Hedda Hakanson            =  -3.14      121  |   -2.12 3017 |   -1.01 2552 |  -14.64 2505 |  UMass Lowell
-2953  Sophia Priestley          =  -3.14      155  |   -2.08 3009 |   -1.06 2587 |  -31.86 3052 |  Wagner
-2954  Jade Hamilton-Gill        =  -3.14      143  |   -1.47 2760 |   -1.68 2916 |  -34.81 3079 |  Chicago St.
-2955  Dejah Morris              =  -3.16      165  |   -1.63 2842 |   -1.53 2855 |  -41.80 3120 |  Texas Southern
-2956  Ruzgar Christina Boyle    =  -3.16      113  |   -1.90 2953 |   -1.25 2710 |  -20.90 2782 |  Manhattan
-2957  Lenora Nkangwen           =  -3.16      155  |   -1.80 2911 |   -1.36 2770 |  -31.59 3046 |  Mount St. Mary's
-2958  Avery Kelley              =  -3.16      319  |   -1.26 2618 |   -1.90 2982 |  -19.66 2738 |  Evansville
-2959  Megan Sias                =  -3.16      185  |   -0.64 2152 |   -2.52 3092 |  -27.26 2973 |  Stonehill
-2960  Aliza Murray              =  -3.17      152  |   -2.57 3096 |   -0.60 2201 |  -29.91 3029 |  UMES
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2961  Amaya Shaw                =  -3.17      192  |   -1.94 2968 |   -1.24 2698 |  -22.57 2843 |  UNC Asheville
-2962  Nseije Ortiz              =  -3.18      219  |   -1.74 2886 |   -1.44 2816 |  -22.09 2818 |  CSU Bakersfield
-2963  Asha Walker               =  -3.18      101  |   -2.13 3018 |   -1.06 2580 |  -30.82 3036 |  A&M-Corpus Christi
-2964  Taylor Donaldson          =  -3.18      212  |   -1.43 2730 |   -1.76 2946 |  -19.78 2745 |  Wyoming
-2965  Annika Corcoran           =  -3.19      164  |   -1.87 2945 |   -1.32 2748 |  -13.14 2429 |  Cleveland St.
-2966  Jamie Kent                =  -3.19      284  |   -1.06 2485 |   -2.13 3031 |  -21.54 2805 |  Merrimack
-2967  Amy Pateman               =  -3.20       98  |   -1.59 2825 |   -1.60 2889 |  -30.46 3034 |  UC Riverside
-2968  Olivia Hilliard           =  -3.20      154  |   -1.16 2553 |   -2.04 3006 |  -16.62 2607 |  East Carolina
-2969  Kara Bartels              =  -3.20      215  |   -2.53 3092 |   -0.68 2267 |  -28.21 3000 |  Central Mich.
-2970  Reese Roggenburk          =  -3.20      202  |   -2.03 2995 |   -1.17 2662 |  -24.71 2916 |  Stonehill
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2971  Raven LeXander            =  -3.21      149  |   -2.48 3086 |   -0.72 2311 |  -24.52 2906 |  Stetson
-2972  Jamaria Freeman           =  -3.21      262  |   -2.28 3064 |   -0.93 2479 |  -18.67 2690 |  UNC Asheville
-2973  Alecia Doyle              =  -3.21      216  |   -1.92 2962 |   -1.29 2734 |  -11.87 2354 |  NIU
-2974  Lena Most                 =  -3.21       87  |   -0.75 2250 |   -2.47 3086 |  -38.43 3100 |  Cal Poly
-2975  Kaylynn Janes             =  -3.22      146  |   -2.60 3098 |   -0.62 2224 |  -27.06 2970 |  UNI
-2976  Mariam Alowonle           =  -3.24      124  |   -2.11 3012 |   -1.13 2639 |  -38.14 3098 |  Grambling
-2977  Grace Lanier              =  -3.24      296  |   -0.95 2416 |   -2.29 3061 |  -22.15 2825 |  Georgia St.
-2978  Sophia Zufelt             =  -3.24      201  |   -1.34 2671 |   -1.91 2984 |  -20.54 2771 |  Utah Tech
-2979  Michaela Bogans           =  -3.24      264  |   -2.91 3113 |   -0.33 1940 |  -37.47 3095 |  Texas Southern
-2980  Marley Jeffers            =  -3.25      216  |   -2.85 3112 |   -0.39 2007 |  -28.68 3009 |  UMES
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2981  Gianna Ericksen           =  -3.25      219  |   -1.90 2952 |   -1.35 2763 |  -33.33 3065 |  LSU New Orleans
-2982  Laila Hankerson           =  -3.30      191  |   -1.91 2957 |   -1.39 2784 |  -16.90 2619 |  Colgate
-2983  Lucia Chico Fernandez     =  -3.31      102  |   -1.39 2710 |   -1.91 2986 |  -39.33 3108 |  Long Beach St.
-2984  Katie Leonard             =  -3.32      223  |   -1.58 2820 |   -1.74 2937 |  -14.20 2472 |  Cornell
-2985  JADORE.HAYES.HAYES        =  -3.32      219  |   -1.66 2853 |   -1.66 2913 |  -13.22 2434 |  South Carolina St.
-2986  Janae Tyler               =  -3.32      105  |   -1.96 2973 |   -1.37 2775 |  -35.92 3087 |  Kent St.
-2987  Cadence Johnson           =  -3.33      147  |   -1.77 2900 |   -1.55 2867 |  -19.85 2748 |  UAlbany
-2988  Lihi Azouri               =  -3.33      183  |   -1.14 2537 |   -2.20 3045 |  -21.53 2804 |  Saint Mary's (CA)
-2989  Faye Williams             =  -3.35      208  |   -2.06 3001 |   -1.29 2737 |  -28.58 3006 |  Southeast Mo. St.
-2990  Krystal Haddock           =  -3.35      227  |   -2.14 3021 |   -1.22 2689 |  -22.35 2833 |  Presbyterian
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2991  Annarose Tyre             =  -3.35      290  |   -0.54 2059 |   -2.81 3115 |  -17.54 2643 |  West Florida
-2992  Jah'Nae Stevens           =  -3.36      107  |   -1.06 2488 |   -2.30 3065 |  -28.00 2996 |  Central Conn. St.
-2993  Marianah Achol            =  -3.36      226  |   -2.19 3044 |   -1.17 2663 |  -40.12 3111 |  Texas Southern
-2994  Bray'ana Miles            =  -3.36      398  |   -2.03 2992 |   -1.34 2755 |  -21.11 2789 |  Coppin St.
-2995  Diamond Fields            =  -3.36      158  |   -1.81 2918 |   -1.55 2868 |  -12.84 2411 |  St. Bonaventure
-2996  Avari Berry               =  -3.37      356  |   -1.07 2491 |   -2.30 3063 |  -16.16 2578 |  McNeese
-2997  Shaniyah McCarthy         =  -3.38      152  |   -0.86 2336 |   -2.52 3093 |  -27.68 2990 |  Florida A&M
-2998  Mahogany Cottingham       =  -3.38      178  |   -3.80 3136 |   +0.42 1139 |  -27.82 2992 |  Delaware St.
-2999  Julieta Ceja              =  -3.38      319  |   -2.94 3115 |   -0.44 2041 |  -14.75 2513 |  South Alabama
-3000  Neta Mayshar              =  -3.40      111  |   -1.66 2854 |   -1.74 2939 |  -18.76 2694 |  Vermont
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3001  Shania Nichols            =  -3.41      182  |   -1.54 2797 |   -1.87 2973 |  -18.67 2689 |  Kennesaw St.
-3002  Marina Artero             =  -3.43      336  |   -2.23 3051 |   -1.20 2678 |  -19.70 2741 |  Evansville
-3003  Layla Mapp                =  -3.45      102  |   -1.49 2772 |   -1.95 2995 |  -40.35 3112 |  Wagner
-3004  Triniti Ralston           =  -3.45      184  |   -2.26 3058 |   -1.19 2670 |  -34.60 3077 |  Bellarmine
-3005  Kate Allard               =  -3.45      316  |   -0.72 2229 |   -2.73 3111 |  -11.13 2305 |  Boston U.
-3006  Breana Delaney            =  -3.46      215  |   -1.74 2887 |   -1.72 2932 |  -24.79 2918 |  Stonehill
-3007  Taziya Harris             =  -3.46      140  |   -1.17 2558 |   -2.30 3064 |  -28.60 3007 |  Alabama A&M
-3008  Telynn Lee-Rose           =  -3.48      295  |   -2.27 3059 |   -1.22 2690 |  -24.40 2903 |  Mississippi Val.
-3009  Karmen McDuffie           =  -3.49       92  |   -1.64 2847 |   -1.85 2965 |  -41.54 3117 |  Mount St. Mary's
-3010  Dessirae Ulmer            =  -3.51       97  |   -1.51 2780 |   -2.00 2999 |  -41.66 3118 |  Cal Poly
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3011  Talia Harris              =  -3.51      211  |   -2.00 2983 |   -1.51 2846 |  -23.73 2874 |  Kent St.
-3012  Maya McCorkle             =  -3.52      265  |   -3.03 3119 |   -0.48 2093 |  -24.56 2908 |  Delaware St.
-3013  Makayla Legette           =  -3.53      249  |   -1.96 2972 |   -1.57 2872 |  -21.14 2791 |  Gardner-Webb
-3014  Danaeja Romero- Ah Sam    =  -3.54      258  |   -1.85 2939 |   -1.69 2920 |  -26.88 2967 |  Georgia St.
-3015  Asia Wilson               =  -3.54      305  |   -1.36 2689 |   -2.18 3043 |  -13.33 2440 |  Buffalo
-3016  Lillian Merow             =  -3.55      103  |   -0.68 2193 |   -2.87 3122 |  -46.25 3133 |  Southeastern La.
-3017  Vanessa Wimberly          =  -3.55      223  |   -1.78 2901 |   -1.78 2952 |  -22.38 2835 |  Alabama A&M
-3018  Asia Keels                =  -3.56      172  |   -2.28 3063 |   -1.28 2731 |  -23.92 2882 |  Norfolk St.
-3019  Sidney Skrobot            =  -3.56      124  |   -3.16 3125 |   -0.40 2010 |  -27.53 2984 |  Western Ill.
-3020  Nicora Patrick            =  -3.56      135  |   -1.92 2961 |   -1.64 2902 |  -23.13 2859 |  Central Conn. St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3021  Jordan Brooks             =  -3.56      158  |   -1.96 2974 |   -1.60 2887 |  -25.98 2952 |  Gardner-Webb
-3022  Zoe Newland               =  -3.57      282  |   -1.71 2870 |   -1.86 2969 |  -24.16 2893 |  Southeast Mo. St.
-3023  Kennedy Coles             =  -3.57      188  |   -1.87 2944 |   -1.70 2923 |  -28.43 3001 |  Niagara
-3024  Erin Henry                =  -3.60      232  |   -2.23 3049 |   -1.38 2779 |  -18.46 2681 |  ULM
-3025  Gabrielle Edo             =  -3.60      209  |   -2.28 3066 |   -1.32 2750 |  -34.49 3074 |  LSU New Orleans
-3026  Briana Young              =  -3.61      181  |   -2.19 3046 |   -1.42 2804 |  -18.21 2673 |  Buffalo
-3027  Joy Osigwe                =  -3.61      126  |   -1.22 2595 |   -2.39 3081 |  -25.08 2929 |  Fordham
-3028  Clara Glad                =  -3.62      357  |   -1.96 2975 |   -1.66 2908 |  -19.58 2734 |  Eastern Ill.
-3029  Kailyn Berry              =  -3.62      213  |   -1.56 2814 |   -2.06 3015 |  -27.14 2971 |  Long Beach St.
-3030  Aaliyah Baldwin           =  -3.62      253  |   -2.04 2998 |   -1.59 2879 |  -24.63 2912 |  Georgia St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3031  Sophie Locatelli          =  -3.63      287  |   -3.06 3121 |   -0.57 2171 |  -19.67 2739 |  Stetson
-3032  Taryn Thompson            =  -3.63      143  |   -2.34 3075 |   -1.29 2741 |  -27.48 2983 |  Gardner-Webb
-3033  Natalie Huff              =  -3.64      244  |   -0.93 2390 |   -2.71 3110 |  -28.55 3005 |  Southeastern La.
-3034  Keelie Kronberger         =  -3.67      231  |   -1.38 2697 |   -2.29 3062 |  -24.94 2922 |  Oral Roberts
-3035  Alana Shields             =  -3.67      120  |   -0.99 2439 |   -2.68 3107 |  -41.79 3119 |  Prairie View
-3036  Yar Manyiel               =  -3.68      134  |   -2.73 3104 |   -0.96 2509 |  -31.95 3054 |  Southeast Mo. St.
-3037  Delaney Cooper            =  -3.71      168  |   -1.97 2977 |   -1.74 2935 |  -29.29 3019 |  Coppin St.
-3038  Jordan Jackson            =  -3.72      275  |   -1.03 2469 |   -2.68 3106 |  -25.03 2926 |  Houston Christian
-3039  Gabby Sweeney             =  -3.73      174  |   -2.79 3108 |   -0.94 2492 |  -15.56 2554 |  Rider
-3040  Jadaya Branch             =  -3.73      280  |   -1.45 2751 |   -2.28 3058 |  -29.80 3027 |  LSU New Orleans
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3041  Indiya Bowen              =  -3.74      281  |   -1.63 2839 |   -2.12 3028 |  -24.70 2915 |  Ark.-Pine Bluff
-3042  Rosie Akot                =  -3.75      138  |   -3.05 3120 |   -0.70 2291 |  -34.60 3078 |  Long Beach St.
-3043  Jada Landers              =  -3.76      187  |   -2.60 3099 |   -1.15 2651 |  -38.56 3102 |  Texas Southern
-3044  Blessing Teamer           =  -3.77      131  |   -2.30 3069 |   -1.47 2828 |  -29.36 3022 |  Little Rock
-3045  Izabella Asp              =  -3.78      150  |   -1.33 2663 |   -2.45 3084 |  -16.15 2577 |  UMass Lowell
-3046  Maja Dilen                =  -3.78      172  |   -1.69 2866 |   -2.09 3022 |  -26.11 2955 |  Wright St.
-3047  Molly Masingale           =  -3.79      287  |   -2.16 3035 |   -1.62 2897 |  -14.09 2469 |  Wofford
-3048  Tajenae Gooden            =  -3.81      271  |   -0.88 2358 |   -2.93 3123 |  -34.54 3075 |  LSU New Orleans
-3049  Bailey Burns              =  -3.84      190  |   -2.56 3095 |   -1.28 2726 |  -43.79 3126 |  Texas Southern
-3050  Mia Smith                 =  -3.84      136  |   -1.50 2773 |   -2.35 3071 |  -32.28 3058 |  Lipscomb
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3051  Mackenzie Joseph          =  -3.85      123  |   -2.44 3081 |   -1.41 2800 |  -41.95 3122 |  LSU New Orleans
-3052  Laura Ring                =  -3.87      198  |   -1.32 2659 |   -2.55 3097 |  -16.05 2571 |  Manhattan
-3053  Sarah Hurley              =  -3.88      204  |   -0.91 2378 |   -2.97 3125 |  -14.72 2511 |  Cleveland St.
-3054  Leigha Acoff              =  -3.90      158  |   -2.02 2989 |   -1.88 2977 |  -38.48 3101 |  Bellarmine
-3055  Niah Rhodes               =  -3.91      243  |   -0.35 1868 |   -3.55 3139 |  -22.02 2814 |  Florida A&M
-3056  Jazlyn Johnson            =  -3.91       84  |   -1.71 2872 |   -2.20 3047 |  -50.02 3139 |  Alcorn
-3057  Madison Holden            =  -3.92      287  |   -1.13 2531 |   -2.79 3113 |  -22.14 2823 |  Grambling
-3058  Payton Futch              =  -3.93      188  |   -2.27 3062 |   -1.65 2907 |  -23.60 2868 |  Little Rock
-3059  Noelle Hubert             =  -3.94      278  |   -2.18 3039 |   -1.76 2947 |  -28.70 3010 |  Northern Ky.
-3060  Sophia Ross               =  -3.95      107  |   -2.45 3083 |   -1.50 2834 |  -32.20 3056 |  UNC Asheville
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3061  Gaia Castelli             =  -3.95      245  |   -1.79 2909 |   -2.16 3037 |  -29.64 3025 |  Northern Ky.
-3062  Kayla Lindsey             =  -3.96      214  |   -2.72 3103 |   -1.24 2700 |  -20.15 2759 |  ULM
-3063  Nina Višnjevac            =  -3.97      181  |   -0.59 2106 |   -3.38 3136 |  -22.12 2819 |  American
-3064  Alana Powell              =  -3.97      289  |   -1.88 2949 |   -2.09 3023 |  -25.05 2927 |  Mount St. Mary's
-3065  Chrishunti Walker         =  -3.99       89  |   -2.08 3007 |   -1.91 2985 |  -49.17 3138 |  Alcorn
-3066  Mihjae Hayes              =  -3.99      353  |   -1.62 2837 |   -2.37 3076 |  -27.41 2979 |  Morgan St.
-3067  Eva Andrews               =  -4.00      249  |   -1.84 2934 |   -2.16 3040 |  -26.20 2958 |  Mount St. Mary's
-3068  Nihoa Dunn                =  -4.02      268  |   -1.06 2487 |   -2.96 3124 |  -21.93 2811 |  Portland St.
-3069  Rylee Sagester            =  -4.03      251  |   -0.85 2331 |   -3.18 3133 |  -22.13 2822 |  Wright St.
-3070  Ahmani Klabunde           =  -4.05      200  |   -1.35 2678 |   -2.70 3108 |  -21.74 2810 |  Queens (NC)
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3071  Zainab Olalekan           =  -4.05      143  |   -1.56 2812 |   -2.49 3088 |  -19.40 2726 |  UTEP
-3072  Natalie Barnes            =  -4.05      197  |   -1.93 2964 |   -2.12 3029 |  -24.09 2889 |  Samford
-3073  Jayden Scott              =  -4.06      349  |   -1.43 2733 |   -2.63 3102 |  -20.25 2761 |  Evansville
-3074  Lamaria Estridge          =  -4.07      213  |   -1.22 2590 |   -2.85 3118 |  -26.11 2956 |  Saint Peter's
-3075  DeAvion Wilson            =  -4.07      304  |   -1.43 2731 |   -2.65 3105 |  -36.36 3089 |  Texas Southern
-3076  Janai Jordan              =  -4.10      217  |   -2.25 3053 |   -1.85 2966 |  -22.46 2839 |  West Florida
-3077  Aunyai' Deere             =  -4.11      248  |   -2.02 2990 |   -2.10 3024 |  -27.31 2975 |  Chicago St.
-3078  LaNicia Parker            =  -4.13      266  |   -2.08 3008 |   -2.05 3010 |  -21.55 2806 |  UNC Asheville
-3079  Chloe Crawford            =  -4.13      164  |   -1.97 2978 |   -2.16 3035 |  -41.22 3114 |  N.C. Central
-3080  Amanda Baumgarte          =  -4.19      269  |   -2.31 3071 |   -1.88 2975 |  -13.89 2462 |  Manhattan
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3081  Genesis Schneeberg        =  -4.20      215  |   -2.03 2993 |   -2.17 3042 |  -23.11 2857 |  Campbell
-3082  Zara Sestan               =  -4.21      342  |   -3.39 3130 |   -0.81 2390 |  -25.30 2936 |  Charleston So.
-3083  Jacque Giron              =  -4.21      118  |   -2.57 3097 |   -1.64 2903 |  -45.32 3130 |  Prairie View
-3084  Jada Johnson              =  -4.23       93  |   -0.61 2124 |   -3.62 3140 |  -47.03 3135 |  Wagner
-3085  Ja'la Douglas             =  -4.26      258  |   -2.17 3038 |   -2.08 3021 |  -28.13 2999 |  Mississippi Val.
-3086  Zaria Hurston             =  -4.26      214  |   -3.02 3118 |   -1.24 2706 |  -41.33 3116 |  Southern U.
-3087  Sierra Chambers           =  -4.31      279  |   -2.26 3057 |   -2.05 3011 |  -17.80 2655 |  Nevada
-3088  Dzenifera Rieksta         =  -4.31      216  |   -2.16 3034 |   -2.15 3033 |  -33.27 3063 |  Northern Ky.
-3089  Skye Pepp                 =  -4.32      289  |   -2.93 3114 |   -1.39 2785 |  -25.81 2948 |  Delaware St.
-3090  Janna Dauer               =  -4.36      115  |   -2.33 3073 |   -2.03 3004 |  -44.56 3128 |  Wagner
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3091  Jailenn Green             =  -4.38      216  |   -1.80 2913 |   -2.58 3099 |  -31.89 3053 |  Central Mich.
-3092  Joi Williams              =  -4.40      256  |   -3.31 3129 |   -1.09 2610 |  -25.26 2935 |  Merrimack
-3093  Jahzara Leamon            =  -4.41      112  |   -2.17 3036 |   -2.24 3052 |  -48.25 3137 |  Morgan St.
-3094  Becca Milon               =  -4.42      225  |   -2.26 3054 |   -2.16 3039 |  -27.98 2995 |  Northwestern St.
-3095  Keona McGee               =  -4.43      280  |   -1.60 2828 |   -2.84 3116 |  -28.48 3004 |  Chicago St.
-3096  Sydnei Marshall           =  -4.44      313  |   -1.88 2947 |   -2.56 3098 |  -27.01 2969 |  Mississippi Val.
-3097  Violeta Rojas             =  -4.47      227  |   -2.84 3110 |   -1.63 2899 |  -31.51 3045 |  Niagara
-3098  Alivia Landy              =  -4.47      216  |   -3.86 3138 |   -0.61 2207 |  -32.79 3062 |  Wagner
-3099  Mazzy O'Brien             =  -4.49      189  |   -3.09 3122 |   -1.40 2790 |  -31.39 3043 |  Chicago St.
-3100  Abigail Shoff             =  -4.51      280  |   -2.34 3076 |   -2.16 3038 |  -21.22 2795 |  Saint Mary's (CA)
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3101  Dacarra Ward              =  -4.51      250  |   -1.97 2976 |   -2.54 3096 |  -27.53 2985 |  Southeast Mo. St.
-3102  Micah Cooper              =  -4.51      239  |   -1.23 2606 |   -3.28 3134 |  -32.76 3061 |  Southeastern La.
-3103  Kaylie Carr               =  -4.51      154  |   -2.48 3085 |   -2.03 3005 |  -38.99 3106 |  Prairie View
-3104  Jayla Cornelius           =  -4.52      258  |   -2.17 3037 |   -2.35 3073 |  -41.95 3121 |  Texas Southern
-3105  Coumba Keita              =  -4.58      153  |   -3.18 3126 |   -1.40 2793 |  -42.44 3124 |  Bellarmine
-3106  Shiriah Harris            =  -4.62      157  |   -2.73 3105 |   -1.89 2979 |  -29.97 3031 |  Gardner-Webb
-3107  Rhian Comery              =  -4.63      308  |   -1.12 2521 |   -3.52 3138 |  -31.77 3050 |  LSU New Orleans
-3108  Jillian Dingler           =  -4.64      342  |   -3.21 3127 |   -1.43 2810 |  -16.95 2620 |  Central Conn. St.
-3109  Iva Cholakoska            =  -4.66      226  |   -2.29 3068 |   -2.37 3075 |  -32.26 3057 |  Charleston So.
-3110  Ixana Winters             =  -4.68      357  |   -2.42 3078 |   -2.25 3055 |  -25.11 2930 |  Mississippi Val.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3111  Taylor Crawford           =  -4.68      120  |   -1.91 2954 |   -2.77 3112 |  -38.68 3103 |  Mississippi Val.
-3112  Kayce Hyman               =  -4.72      204  |   -2.78 3107 |   -1.94 2993 |  -37.53 3096 |  Bellarmine
-3113  Kaiden Kreinhagen         =  -4.75      362  |   -2.12 3016 |   -2.63 3101 |  -20.87 2779 |  Evansville
-3114  Jada Morgan               =  -4.77      117  |   -2.64 3100 |   -2.12 3030 |  -45.96 3132 |  Alcorn
-3115  Alyssa Febres             =  -4.78      218  |   -2.15 3028 |   -2.63 3103 |  -26.93 2968 |  Presbyterian
-3116  Lauren Cummings           =  -4.78      215  |   -2.15 3029 |   -2.63 3104 |  -33.97 3070 |  Charleston So.
-3117  Courtney Swider           =  -4.79      176  |   -2.26 3055 |   -2.53 3094 |  -25.74 2944 |  Wofford
-3118  Destinie Gordon           =  -4.85      314  |   -1.79 2908 |   -3.06 3129 |  -31.82 3051 |  LSU New Orleans
-3119  Shrouq Amer               =  -4.88      332  |   -2.50 3089 |   -2.38 3079 |  -34.09 3071 |  N.C. Central
-3120  Skylah Kemp               =  -4.89      223  |   -1.81 2915 |   -3.08 3131 |  -32.04 3055 |  Delaware St.
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3121  Alisha Nunley             =  -4.91      197  |   -3.51 3133 |   -1.40 2791 |  -43.92 3127 |  Southern U.
-3122  Jalyn Moore               =  -4.97      300  |   -2.44 3082 |   -2.53 3095 |  -27.58 2986 |  Niagara
-3123  Agatha Agba               =  -4.98      170  |   -2.18 3041 |   -2.80 3114 |  -38.86 3105 |  Wagner
-3124  Sophia Edwin              =  -5.02      340  |   -2.69 3102 |   -2.33 3070 |  -30.90 3039 |  LSU New Orleans
-3125  Valentina Saric           =  -5.04      258  |   -3.61 3134 |   -1.42 2807 |  -29.18 3016 |  Mount St. Mary's
-3126  Sami Mancini              =  -5.05      215  |   -2.20 3047 |   -2.84 3117 |  -32.29 3059 |  Utah St.
-3127  Saray White               =  -5.16      153  |   -2.07 3005 |   -3.08 3130 |  -27.91 2994 |  CSUN
-3128  Kenya Ramsey              =  -5.32      114  |   -3.09 3123 |   -2.23 3051 |  -55.70 3140 |  Morgan St.
-3129  Bryana Block              =  -5.50      352  |   -3.43 3131 |   -2.07 3019 |  -27.45 2981 |  Mississippi Val.
-3130  Sierra Patricio           =  -5.55      253  |   -2.85 3111 |   -2.71 3109 |  -29.97 3030 |  Saint Peter's
-
-
-2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 11
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3131  Mia Carter                =  -5.72      234  |   -3.45 3132 |   -2.27 3057 |  -32.36 3060 |  Chicago St.
-3132  Sofia Ekh                 =  -5.82      359  |   -2.96 3117 |   -2.86 3121 |  -28.47 3003 |  Charleston So.
-3133  Jisca Bila                =  -6.00      193  |   -2.94 3116 |   -3.06 3128 |  -40.59 3113 |  Niagara
-3134  Victoria Morris           =  -6.09      395  |   -3.23 3128 |   -2.86 3119 |  -34.58 3076 |  N.C. Central
-3135  Chardae Rumph             =  -6.09      161  |   -3.11 3124 |   -2.98 3126 |  -46.98 3134 |  Morgan St.
-3136  Joyce Mulumba             =  -6.11      205  |   -2.77 3106 |   -3.33 3135 |  -37.95 3097 |  Mississippi Val.
-3137  Grace Strickland          =  -6.32      248  |   -3.82 3137 |   -2.51 3089 |  -45.32 3129 |  Texas Southern
-3138  Eboni Clay                =  -6.52      314  |   -4.49 3140 |   -2.03 3002 |  -39.06 3107 |  N.C. Central
-3139  Marisa Gant               =  -7.08      251  |   -3.69 3135 |   -3.39 3137 |  -37.35 3093 |  Chicago St.
-3140  Lana Beslic               =  -7.17      237  |   -4.04 3139 |   -3.13 3132 |  -39.88 3109 |  Wagner
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+   1  Mikaylah Williams         =  +9.78      374  |   +5.77    2 |   +4.02    3 |  +53.15    3 |  LSU
+   2  JuJu Watkins              =  +9.43      317  |   +4.86   15 |   +4.57    1 |  +37.86   45 |  Southern California
+   3  Syla Swords               =  +9.01      350  |   +5.45    5 |   +3.56   11 |  +44.56   16 |  Michigan
+   4  Olivia Olson              =  +8.65      341  |   +5.08   11 |   +3.58    9 |  +44.66   15 |  Michigan
+   5  Jada Williams             =  +8.37      372  |   +4.85   16 |   +3.53   12 |  +50.48    5 |  LSU
+   6  Ajsa Sivka                =  +8.19      294  |   +4.69   18 |   +3.49   15 |  +43.08   24 |  Kentucky
+   7  Te'Yala Delfosse          =  +8.13      332  |   +5.34    6 |   +2.79   55 |  +43.57   22 |  Michigan
+   8  Zamareya Jones            =  +7.99      359  |   +4.91   14 |   +3.08   30 |  +35.75   62 |  Louisville
+   9  Tessa Johnson             =  +7.87      355  |   +5.00   12 |   +2.87   52 |  +31.41  115 |  South Carolina
+  10  Aubrey Galvan             =  +7.82      384  |   +5.32    7 |   +2.50   87 |  +34.16   78 |  Vanderbilt
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+  11  Grace Knox                =  +7.78      286  |   +3.99   38 |   +3.79    7 |  +56.08    1 |  LSU
+  12  Jayda Clark               =  +7.71      307  |   +4.46   28 |   +3.26   23 |  +38.98   40 |  Texas
+  13  Madison Booker            =  +7.48      325  |   +4.59   19 |   +2.90   50 |  +37.69   47 |  Texas
+  14  Breya Cunningham          =  +7.43      247  |   +5.48    4 |   +1.94  208 |  +44.69   14 |  Texas
+  15  Kendall Dudley            =  +7.29      295  |   +4.58   20 |   +2.71   63 |  +43.69   21 |  Michigan
+  16  Dallas Loughridge         =  +7.19      304  |   +4.98   13 |   +2.21  137 |  +44.15   19 |  Michigan
+  17  Bryanna Preston           =  +7.14      266  |   +5.08   10 |   +2.05  183 |  +39.06   39 |  Texas
+  18  ZaKiyah Johnson           =  +7.11      296  |   +3.92   44 |   +3.19   26 |  +54.15    2 |  LSU
+  19  Jadyn Wooten              =  +7.06      380  |   +4.51   24 |   +2.55   77 |  +34.54   75 |  TCU
+  20  Joyce Edwards             =  +7.02      299  |   +4.33   32 |   +2.69   65 |  +32.79   95 |  South Carolina
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+  21  Berry Wallace             =  +7.01      271  |   +5.96    1 |   +1.05  619 |  +40.28   32 |  Illinois
+  22  Saniyah Hall              =  +6.96      286  |   +4.05   36 |   +2.91   46 |  +35.69   64 |  Southern California
+  23  Donovyn Hunter            =  +6.93      311  |   +3.60   62 |   +3.33   20 |  +30.79  124 |  UCLA
+  24  Hannah Hidalgo            =  +6.93      378  |   +4.55   21 |   +2.38  103 |  +28.85  151 |  Notre Dame
+  25  Jenica Lewis              =  +6.92      301  |   +5.31    8 |   +1.61  328 |  +31.05  121 |  Notre Dame
+  26  Jaloni Cambridge          =  +6.84      327  |   +4.45   29 |   +2.39  102 |  +26.44  207 |  Ohio St.
+  27  Tianna Thompson           =  +6.81      306  |   +4.46   27 |   +2.34  110 |  +39.42   37 |  Baylor
+  28  Yuting Deng               =  +6.78      317  |   +5.48    3 |   +1.30  465 |  +28.05  164 |  Oklahoma St.
+  29  Gabby Minus               =  +6.78      272  |   +3.73   55 |   +3.05   32 |  +36.48   58 |  Tennessee
+  30  Chloe Kitts               =  +6.78      259  |   +3.73   56 |   +3.04   33 |  +32.57  102 |  South Carolina
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+  31  Jazzy Davidson            =  +6.77      310  |   +5.25    9 |   +1.52  358 |  +34.02   81 |  Southern California
+  32  Tajianna Roberts          =  +6.71      359  |   +4.50   25 |   +2.20  142 |  +31.53  112 |  Louisville
+  33  Monique Bobongie          =  +6.63      282  |   +3.30   85 |   +3.33   21 |  +36.23   61 |  Michigan St.
+  34  Laila Reynolds            =  +6.61      262  |   +3.04  103 |   +3.56   10 |  +49.77    7 |  LSU
+  35  Sarah Strong              =  +6.57      408  |   +3.45   71 |   +3.12   27 |  +14.51  540 |  UConn
+  36  Clara Strack              =  +6.56      256  |   +3.32   84 |   +3.24   24 |  +43.14   23 |  Kentucky
+  37  Gal Raviv                 =  +6.54      358  |   +3.76   54 |   +2.78   57 |  +29.51  143 |  Miami (FL)
+  38  Imari Berry               =  +6.46      316  |   +4.54   23 |   +1.93  215 |  +34.99   69 |  Louisville
+  39  Agot Makeer               =  +6.33      302  |   +4.72   17 |   +1.61  325 |  +28.33  160 |  South Carolina
+  40  Sienna Betts              =  +6.29      266  |   +2.79  132 |   +3.51   14 |  +31.69  111 |  UCLA
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+  41  Kaylene Smikle            =  +6.29      337  |   +3.88   46 |   +2.41   97 |  +29.95  139 |  Tennessee
+  42  Avery Howell              =  +6.25      331  |   +4.17   33 |   +2.08  170 |  +30.07  137 |  Washington
+  43  Grace Grocholski          =  +6.25      354  |   +3.48   70 |   +2.77   58 |  +27.00  188 |  Minnesota
+  44  Ashlynn Shade             =  +6.17      359  |   +4.55   22 |   +1.62  322 |  +15.85  490 |  UConn
+  45  Kate Koval                =  +6.07      309  |   +4.03   37 |   +2.04  187 |  +36.59   57 |  Baylor
+  46  Trinity Turner            =  +6.05      354  |   +3.93   43 |   +2.13  155 |  +34.55   74 |  Baylor
+  47  KK Arnold                 =  +6.05      345  |   +3.13   98 |   +2.93   44 |  +16.44  465 |  UConn
+  48  Mikayla Blakes            =  +6.04      402  |   +3.66   58 |   +2.38  105 |  +30.29  135 |  Vanderbilt
+  49  Kennedy Smith             =  +6.02      298  |   +3.96   41 |   +2.06  179 |  +31.93  107 |  Southern California
+  50  LeeLee Bell               =  +5.93      339  |   +2.84  127 |   +3.09   29 |  +26.96  191 |  Oklahoma
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+  51  Amiah Hargrove            =  +5.88      228  |   +2.05  293 |   +3.83    6 |  +40.54   31 |  Nebraska
+  52  Jerzy Robinson            =  +5.87      244  |   +3.58   65 |   +2.29  117 |  +32.76   96 |  South Carolina
+  53  Talaysia Cooper           =  +5.86      278  |   +1.86  354 |   +4.00    4 |  +30.80  123 |  Ole Miss
+  54  MiLaysia Fulwiley         =  +5.81      248  |   +2.37  209 |   +3.44   18 |  +49.88    6 |  LSU
+  55  Samyha Suffren            =  +5.77      285  |   +3.81   49 |   +1.96  201 |  +29.20  149 |  Virginia Tech
+  56  Addy Nyemchek             =  +5.76      327  |   +4.08   35 |   +1.68  303 |  +26.65  201 |  Indiana
+  57  Mackenly Randolph         =  +5.67      229  |   +4.49   26 |   +1.18  537 |  +33.82   86 |  Louisville
+  58  Jovana Popovic            =  +5.66      398  |   +2.97  109 |   +2.69   64 |  +12.98  594 |  UConn
+  59  Diana Collins             =  +5.65      256  |   +2.59  166 |   +3.07   31 |  +39.55   36 |  Kentucky
+  60  Emely Rodriguez           =  +5.65      269  |   +1.80  381 |   +3.84    5 |  +21.23  326 |  Syracuse
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+  61  Kylee Kitts               =  +5.65      263  |   +2.73  138 |   +2.91   45 |  +27.80  171 |  Ohio St.
+  62  Britt Prince              =  +5.62      300  |   +3.38   74 |   +2.24  133 |  +35.24   66 |  Nebraska
+  63  Sahara Williams           =  +5.61      376  |   +3.34   81 |   +2.27  123 |  +25.77  217 |  Oklahoma
+  64  Asia Boone                =  +5.57      278  |   +3.32   83 |   +2.24  128 |  +38.10   43 |  Kentucky
+  65  Kennedy Blair             =  +5.54      310  |   +3.23   88 |   +2.32  115 |  +32.10  106 |  Michigan St.
+  66  Jade Tillman              =  +5.53      203  |   +3.60   61 |   +1.93  218 |  +34.98   70 |  Ole Miss
+  67  Chazadi Wright            =  +5.53      368  |   +3.29   87 |   +2.24  131 |  +22.17  302 |  Iowa
+  68  Sayvia Sellers            =  +5.52      316  |   +3.98   40 |   +1.54  353 |  +29.28  147 |  Washington
+  69  Liv McGill                =  +5.51      307  |   +3.79   52 |   +1.73  287 |  +26.32  209 |  Oklahoma St.
+  70  Destiny Jackson           =  +5.50      151  |   +3.63   60 |   +1.87  234 |  +49.68    8 |  Illinois
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+  71  Milou van Vliet           =  +5.49      156  |   +2.87  123 |   +2.63   74 |  +29.23  148 |  Fairfield
+  72  Gretchen Dolan            =  +5.48      219  |   +3.86   47 |   +1.62  324 |  +39.86   34 |  Illinois
+  73  Taylor Stremlow           =  +5.47      235  |   +3.57   66 |   +1.90  229 |  +27.41  179 |  Iowa
+  74  Tara Daye                 =  +5.46      374  |   +3.77   53 |   +1.69  300 |  +24.19  255 |  Rutgers
+  75  Clara Bielefeld           =  +5.45      244  |   +2.11  276 |   +3.34   19 |  +37.29   50 |  TCU
+  76  Favour Nwaedozi           =  +5.39      262  |   +3.36   77 |   +2.03  189 |  +28.55  157 |  Mississippi St.
+  77  Riley Nelson              =  +5.39      211  |   +1.95  321 |   +3.44   17 |  +24.19  256 |  Duke
+  78  Jessica Dimaro            =  +5.35      260  |   +2.40  202 |   +2.95   38 |  +30.47  128 |  Virginia Tech
+  79  Aaliyah Crump             =  +5.35      227  |   +2.45  192 |   +2.90   48 |  +23.22  277 |  Duke
+  80  Courtney Ogden            =  +5.31      220  |   +1.99  311 |   +3.32   22 |  +42.36   27 |  Michigan
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+  81  Taliyah Henderson         =  +5.30      263  |   +2.20  248 |   +3.09   28 |  +27.04  187 |  Clemson
+  82  Kathy-Emma Otto           =  +5.28      200  |   +2.34  221 |   +2.94   41 |  +36.90   55 |  Michigan St.
+  83  Allison Weidner           =  +5.27      219  |   +2.89  119 |   +2.38  104 |  +38.79   41 |  Nebraska
+  84  Savannah Swords           =  +5.26      257  |   +3.32   82 |   +1.94  212 |  +36.26   60 |  Kentucky
+  85  Zahirah Walton            =  +5.22      315  |   +2.71  141 |   +2.51   86 |  +19.98  364 |  West Virginia
+  86  Madison St. Rose          =  +5.22      326  |   +4.41   31 |   +0.81  795 |  +27.85  170 |  Notre Dame
+  87  Tamar Singer              =  +5.19      399  |   +1.15  669 |   +4.05    2 |  +26.93  193 |  Butler
+  88  Tilda Trygger             =  +5.19      271  |   +2.89  121 |   +2.30  116 |  +30.57  127 |  Washington
+  89  KK Bransford              =  +5.15      272  |   +2.35  217 |   +2.79   54 |  +27.94  167 |  UCLA
+  90  Amarachi Kimpson          =  +5.13      328  |   +2.59  165 |   +2.55   79 |  +28.30  162 |  Miami (FL)
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+  91  Jada Eads                 =  +5.12      278  |   +2.45  194 |   +2.67   67 |  +26.22  213 |  Tennessee
+  92  Libby Fandel              =  +5.12      358  |   +3.14   96 |   +1.98  198 |  +14.42  546 |  Kansas
+  93  Leila Wells               =  +5.11      316  |   +2.37  211 |   +2.74   61 |  +26.68  200 |  Virginia Tech
+  94  Theryn Hallock            =  +5.10      276  |   +2.58  168 |   +2.52   84 |  +31.82  109 |  Michigan St.
+  95  Jacy Abii                 =  +5.10      309  |   +2.86  124 |   +2.24  129 |  +27.99  166 |  Notre Dame
+  96  Alayna West               =  +5.09      300  |   +3.04  104 |   +2.05  181 |  +32.58  101 |  Alabama
+  97  Jessie-May Hall           =  +5.09      279  |   +4.43   30 |   +0.66  918 |  +31.84  108 |  TCU
+  98  Elif Istanbulluoglu       =  +5.09      238  |   +2.18  253 |   +2.91   47 |  +34.58   73 |  Louisville
+  99  Kate Sears                =  +5.07      271  |   +2.83  128 |   +2.24  132 |  +28.04  165 |  Virginia Tech
+ 100  Addi Mack                 =  +5.06      315  |   +2.53  176 |   +2.53   83 |  +20.42  353 |  Maryland
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 101  Sara Sambolic             =  +5.05      138  |   +2.59  164 |   +2.46   91 |  +44.54   17 |  Michigan St.
+ 102  Kate Harpring             =  +5.05      348  |   +2.51  181 |   +2.53   81 |  +14.46  542 |  North Carolina
+ 103  Gisella Maul              =  +5.04      283  |   +2.79  131 |   +2.25  126 |  +26.39  208 |  California
+ 104  Uche Izoje                =  +5.03      321  |   +2.40  201 |   +2.63   72 |  +19.23  380 |  Syracuse
+ 105  McKenna Woliczko          =  +5.00      286  |   +4.12   34 |   +0.88  740 |  +25.05  233 |  Iowa
+ 106  Zya Vann                  =  +4.97      227  |   +3.21   91 |   +1.76  272 |  +37.14   52 |  Texas
+ 107  Clara Silva               =  +4.96      316  |   +2.68  146 |   +2.28  122 |  +31.78  110 |  TCU
+ 108  Amari Whiting             =  +4.95      280  |   +1.73  408 |   +3.22   25 |  +24.20  253 |  Iowa
+ 109  Gia Cooke                 =  +4.94      346  |   +3.34   79 |   +1.60  335 |  +19.11  384 |  West Virginia
+ 110  Timea Gardiner            =  +4.92      253  |   +2.95  112 |   +1.96  202 |  +29.46  145 |  UCLA
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 111  Jordyn Jackson            =  +4.92      199  |   +3.29   86 |   +1.62  321 |  +27.49  178 |  Maryland
+ 112  Jordan Lee                =  +4.91      338  |   +2.70  143 |   +2.21  138 |  +27.00  189 |  South Carolina
+ 113  Fadima Tall               =  +4.81      377  |   +3.49   69 |   +1.33  452 |  +11.86  636 |  Princeton
+ 114  Ahnay Adams               =  +4.81      320  |   +2.52  179 |   +2.29  119 |  +27.53  176 |  Miami (FL)
+ 115  Naomi White               =  +4.81      303  |   +3.05  102 |   +1.75  276 |  +24.80  238 |  Tennessee
+ 116  Brooklyn Stewart          =  +4.79      278  |   +2.87  122 |   +1.92  223 |  +27.90  168 |  Oklahoma
+ 117  Laci Steele               =  +4.77      241  |   +1.33  577 |   +3.45   16 |  +24.61  243 |  Wisconsin
+ 118  McKinna Brackens          =  +4.74      320  |   +3.42   72 |   +1.32  456 |  +27.71  174 |  Arizona St.
+ 119  Shaila Nde                =  +4.72      410  |   +2.48  189 |   +2.25  127 |  +18.37  405 |  Kansas St.
+ 120  Ava Heiden                =  +4.70      276  |   +1.70  418 |   +3.00   35 |  +24.36  251 |  Iowa
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 121  Anovia Sheals             =  +4.70      420  |   +2.97  108 |   +1.73  288 |  +10.61  695 |  George Mason
+ 122  Brihanna Crittendon       =  +4.69      170  |   +1.17  657 |   +3.51   13 |  +39.59   35 |  Texas
+ 123  Desiree Wooten            =  +4.68      396  |   +2.70  142 |   +1.98  199 |  +14.86  525 |  NC State
+ 124  Natalie Potts             =  +4.67      231  |   +3.16   94 |   +1.51  368 |  +36.47   59 |  Nebraska
+ 125  Solè Williams             =  +4.63      305  |   +3.13   97 |   +1.50  373 |  +20.08  361 |  Florida St.
+ 126  Lety Vasconcelos          =  +4.62      136  |   +1.98  315 |   +2.64   70 |  +46.13   13 |  Illinois
+ 127  Aaliyah Chavez            =  +4.62      326  |   +2.28  235 |   +2.34  113 |  +18.93  385 |  Oklahoma
+ 128  Toby Fournier             =  +4.61      198  |   +2.39  207 |   +2.22  135 |  +22.38  292 |  Duke
+ 129  Alicia Tournebize         =  +4.61      126  |   +2.15  259 |   +2.46   92 |  +44.22   18 |  South Carolina
+ 130  Lanie Grant               =  +4.57      325  |   +3.80   50 |   +0.77  821 |  +29.82  140 |  TCU
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 131  Ayla McDowell             =  +4.51       93  |   +2.17  255 |   +2.34  111 |  +51.41    4 |  South Carolina
+ 132  Rashunda Jones            =  +4.50      330  |   +2.69  144 |   +1.81  257 |  +26.85  194 |  Arizona St.
+ 133  Jess-Mine Zodia           =  +4.50      184  |   +2.44  197 |   +2.07  176 |  +34.11   79 |  Miami (FL)
+ 134  Kailey Woolston           =  +4.48      351  |   +2.50  186 |   +1.98  196 |  +21.17  329 |  BYU
+ 135  Karlee White              =  +4.48      386  |   +3.34   78 |   +1.13  565 |   +8.30  827 |  Harvard
+ 136  Aniya Trent               =  +4.48      269  |   +2.32  225 |   +2.16  150 |  +26.81  195 |  Virginia Tech
+ 137  Daniela Abies             =  +4.45      301  |   +2.59  163 |   +1.86  239 |  +18.47  398 |  St. John's (NY)
+ 138  Brooklyn Meyer            =  +4.45      250  |   +3.98   39 |   +0.47 1097 |   +8.90  795 |  South Dakota St.
+ 139  Aaliyah Moore             =  +4.38      237  |   +2.19  251 |   +2.19  144 |  +26.31  211 |  Tennessee
+ 140  Sienna Harvey             =  +4.36      343  |   +2.12  273 |   +2.24  130 |  +19.60  370 |  Iowa St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 141  Devin Coppinger           =  +4.35      310  |   +3.38   73 |   +0.97  670 |  +26.73  199 |  Washington
+ 142  Lara Somfai               =  +4.35      293  |   +2.36  215 |   +1.99  195 |  +32.55  103 |  TCU
+ 143  Brinley Cannon            =  +4.34      318  |   +2.50  184 |   +1.84  249 |  +21.90  305 |  BYU
+ 144  Mykelle Richards          =  +4.30      183  |   +1.34  572 |   +2.96   37 |  +37.03   53 |  Alabama
+ 145  Jada Richard              =  +4.27      301  |   +1.85  359 |   +2.42   96 |  +25.93  215 |  Ole Miss
+ 146  Kennedy Klick             =  +4.24      178  |   +3.22   89 |   +1.03  636 |  +31.40  116 |  Minnesota
+ 147  Madison Morson            =  +4.24      237  |   +1.59  455 |   +2.64   69 |  +28.41  159 |  Arizona St.
+ 148  Natalie Kussow            =  +4.22      343  |   +3.34   80 |   +0.88  741 |  +24.14  257 |  Minnesota
+ 149  Taissa Queiroz            =  +4.22      228  |   +1.67  428 |   +2.55   78 |  +20.18  358 |  North Carolina
+ 150  Zakiya Stephenson         =  +4.21      316  |   +1.46  517 |   +2.74   60 |  +14.22  553 |  James Madison
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 151  Reese Beaty               =  +4.20      303  |   +2.51  182 |   +1.70  299 |  +23.27  274 |  Mississippi St.
+ 152  Reese Ross                =  +4.20      305  |   +2.26  238 |   +1.94  211 |  +34.02   82 |  Baylor
+ 153  Blanca Quinonez           =  +4.17      284  |   +1.23  631 |   +2.94   40 |  +12.42  618 |  UConn
+ 154  Lena Girardi              =  +4.16      329  |   +2.74  137 |   +1.41  412 |  +18.61  392 |  Utah
+ 155  Mia Woolfolk              =  +4.15      315  |   +2.10  279 |   +2.05  184 |  +29.37  146 |  Vanderbilt
+ 156  Sara Okeke                =  +4.14      223  |   +3.90   45 |   +0.24 1300 |  +33.85   84 |  Southern California
+ 157  Ashlyn Watkins            =  +4.13      231  |   +2.37  212 |   +1.76  271 |  +28.49  158 |  South Carolina
+ 158  Adriana Díaz              =  +4.13      172  |   +3.94   42 |   +0.19 1374 |  +28.81  152 |  Ohio St.
+ 159  Skye Belker               =  +4.12      372  |   +1.49  510 |   +2.63   73 |  +11.33  658 |  Princeton
+ 160  Camille Williams          =  +4.09      110  |   +3.07  100 |   +1.02  640 |  +48.47    9 |  TCU
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 161  Ashley Sofilkanich        =  +4.09      184  |   +1.88  348 |   +2.21  139 |  +42.82   26 |  Michigan
+ 162  Maddie Webber             =  +4.07      189  |   +2.93  117 |   +1.15  562 |  +37.02   54 |  Illinois
+ 163  Aaliyah Guyton            =  +4.07      210  |   +3.37   75 |   +0.69  890 |  +35.69   63 |  Illinois
+ 164  Saniya Jackson            =  +4.06      338  |   +1.91  341 |   +2.16  149 |  +26.06  214 |  Butler
+ 165  Rylie Theuerkauf          =  +4.06      294  |   +2.35  218 |   +1.70  298 |  +27.07  185 |  Tennessee
+ 166  Meredith Venner           =  +4.05      171  |   +2.95  115 |   +1.10  582 |  +37.81   46 |  Pittsburgh
+ 167  Kennadi Williams          =  +4.05      214  |   +1.24  618 |   +2.80   53 |  +34.98   71 |  Nebraska
+ 168  Lucia Yenes               =  +4.04      245  |   +3.11   99 |   +0.94  693 |  +16.15  476 |  San Francisco
+ 169  Naomi Jones               =  +4.03      243  |   +2.58  167 |   +1.45  399 |  +28.96  150 |  Alabama
+ 170  Judit Valero              =  +4.03      331  |   +1.03  741 |   +3.00   36 |  +27.24  180 |  Butler
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 171  Edina Strausz             =  +4.02      252  |   +1.93  329 |   +2.09  166 |  +24.53  245 |  Tulane
+ 172  Alexia Weaver             =  +4.02      308  |   +1.99  312 |   +2.03  190 |  +17.66  428 |  Louisiana Tech
+ 173  Madison Greene            =  +4.01      249  |   +1.94  323 |   +2.07  174 |  +31.10  120 |  Vanderbilt
+ 174  Meredith Mayes            =  +4.01      154  |   +2.40  204 |   +1.61  329 |  +24.72  241 |  Abilene Christian
+ 175  Laila Hull                =  +4.00      211  |   +2.06  291 |   +1.95  206 |  +20.17  359 |  North Carolina
+ 176  Kennedy Simpson           =  +4.00      169  |   +2.16  256 |   +1.84  246 |  +34.04   80 |  Tulane
+ 177  Alana Obianozie           =  +3.99      256  |   +1.90  342 |   +2.08  169 |  +21.15  330 |  Louisiana Tech
+ 178  Maya Makalusky            =  +3.98      254  |   +2.54  175 |   +1.44  403 |  +28.33  161 |  Indiana
+ 179  Kiyomi McMiller           =  +3.98      283  |   +2.40  206 |   +1.58  340 |  +12.63  607 |  Florida
+ 180  Malia Samuels             =  +3.98      332  |   +2.13  268 |   +1.85  245 |  +23.39  270 |  Indiana
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 181  Ace Austin                =  +3.97      394  |   +2.66  147 |   +1.30  458 |  +25.61  220 |  Alabama
+ 182  Taylor Feldman            =  +3.96      158  |   +2.10  278 |   +1.86  240 |  +25.57  222 |  High Point
+ 183  Isimenme Ozzy-Momodu      =  +3.96      202  |   +2.66  149 |   +1.30  463 |  +28.75  153 |  Oklahoma
+ 184  Delaney Thomas            =  +3.96      195  |   +1.82  377 |   +2.14  154 |  +21.53  314 |  Duke
+ 185  Taliah Scott              =  +3.96      357  |   +3.19   93 |   +0.76  825 |  +30.28  136 |  Baylor
+ 186  Taryn Barbot              =  +3.94      339  |   +2.72  140 |   +1.22  508 |  +27.15  183 |  Pittsburgh
+ 187  Logan Nissley             =  +3.94      162  |   +2.95  111 |   +0.98  661 |  +34.21   77 |  Nebraska
+ 188  Stailee Heard             =  +3.92      371  |   +2.91  118 |   +1.01  644 |  +20.91  338 |  Oklahoma St.
+ 189  Tjasa Turnsek             =  +3.92      306  |   +1.87  350 |   +2.05  185 |  +19.98  363 |  Iowa St.
+ 190  Qadence Samuels           =  +3.91      359  |   +3.02  105 |   +0.89  730 |  +13.47  576 |  NC State
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 191  Julia Scott               =  +3.91      150  |   +2.05  292 |   +1.86  241 |  +33.18   92 |  Clemson
+ 192  Tianna Chambers           =  +3.89      285  |   +2.13  267 |   +1.76  274 |  +29.51  142 |  Alabama
+ 193  Lola Lampley              =  +3.89      187  |   +1.78  392 |   +2.11  164 |  +43.78   20 |  LSU
+ 194  Janeya Grant              =  +3.89      285  |   +1.35  569 |   +2.53   80 |  +18.43  400 |  St. John's (NY)
+ 195  Claire O'Connor           =  +3.87      193  |   +2.28  236 |   +1.58  339 |  +22.33  296 |  Colorado
+ 196  Cearah Parchment          =  +3.86      166  |   +2.52  180 |   +1.34  446 |  +38.29   42 |  Illinois
+ 197  Tzoana Tampakou           =  +3.85      239  |   +1.80  387 |   +2.06  180 |  +21.80  308 |  Kansas St.
+ 198  Mackenzie Nelson          =  +3.85      334  |   +0.23 1315 |   +3.61    8 |  +20.70  341 |  Clemson
+ 199  Me'Arah O'Neal            =  +3.84      242  |   +1.44  524 |   +2.40   98 |  +37.24   51 |  Kentucky
+ 200  Jordan Marshall           =  +3.82      284  |   +1.23  627 |   +2.59   76 |  +19.15  382 |  Louisiana Tech
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 201  Khamil Pierre             =  +3.82      367  |   +2.79  130 |   +1.03  632 |  +13.85  563 |  NC State
+ 202  Justine Loubens           =  +3.80       89  |   +1.75  401 |   +2.05  182 |  +46.16   12 |  South Carolina
+ 203  Tori Oehrlein             =  +3.79      215  |   +3.36   76 |   +0.43 1144 |  +27.52  177 |  Minnesota
+ 204  Giselle Janowski          =  +3.78      196  |   +1.54  481 |   +2.24  134 |  +22.86  283 |  Wisconsin
+ 205  Jana Sallman              =  +3.78      217  |   +1.85  360 |   +1.93  217 |  +14.87  524 |  Grand Canyon
+ 206  Autumn Fleary             =  +3.77      210  |   +1.91  337 |   +1.86  242 |  +19.45  373 |  Duke
+ 207  Vernell Atamah            =  +3.76      193  |   +2.00  307 |   +1.76  273 |  +37.66   48 |  Vanderbilt
+ 208  Ayanna-Sarai Darrington   =  +3.75      177  |   +2.29  232 |   +1.47  393 |  +31.45  114 |  Arizona St.
+ 209  Madison Francis           =  +3.74      281  |   +2.77  133 |   +0.97  668 |  +22.87  282 |  Mississippi St.
+ 210  Avary Cain                =  +3.72      309  |   +3.05  101 |   +0.67  908 |  +18.01  414 |  Oregon
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 211  Sophia Vital              =  +3.72      337  |   +2.16  258 |   +1.56  345 |  +11.81  637 |  Rhode Island
+ 212  Ava Watson                =  +3.71      290  |   +1.52  494 |   +2.19  145 |  +19.69  369 |  Ohio St.
+ 213  Alex-Anne Bessette        =  +3.71      218  |   +2.84  126 |   +0.86  749 |  +22.36  295 |  Iowa St.
+ 214  Chloe Briggs              =  +3.71      350  |   +1.83  367 |   +1.87  235 |  +10.09  721 |  California Baptist
+ 215  Lizzy Spaight             =  +3.70      133  |   +1.93  324 |   +1.77  268 |  +39.95   33 |  Texas
+ 216  Ryann Bennett             =  +3.70      186  |   +2.97  107 |   +0.72  867 |  +31.21  117 |  Southern California
+ 217  Kymora Johnson            =  +3.69      386  |   +3.53   68 |   +0.16 1409 |  +11.62  650 |  Virginia
+ 218  Melissa Guillet           =  +3.69      221  |   +2.94  116 |   +0.75  846 |  +24.46  248 |  Mississippi St.
+ 219  Olivia Hutcherson         =  +3.68      336  |   +1.33  575 |   +2.35  109 |   +9.83  737 |  Princeton
+ 220  Bella Hines               =  +3.68      236  |   +2.17  254 |   +1.51  369 |  +33.06   93 |  TCU
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 221  Maddi Stewart             =  +3.67      163  |   +0.98  767 |   +2.69   66 |  +37.89   44 |  Nebraska
+ 222  Ashlyn Koupal             =  +3.66      219  |   +2.64  153 |   +1.02  642 |  +32.26  105 |  Nebraska
+ 223  Bri McDaniel              =  +3.65      236  |   +1.91  336 |   +1.74  281 |  +14.88  522 |  Maryland
+ 224  Ari Long                  =  +3.64      368  |   +2.54  174 |   +1.09  591 |  +15.74  493 |  Oregon
+ 225  Gina Garcia               =  +3.63      404  |   +2.76  134 |   +0.88  745 |  +16.70  453 |  Kansas St.
+ 226  Marta Llompart            =  +3.63      370  |   +2.29  233 |   +1.34  445 |  +18.05  412 |  Houston
+ 227  Achol Akot                =  +3.62      269  |   +2.00  308 |   +1.62  323 |  +14.71  531 |  North Carolina
+ 228  Brooke Quarles-Daniels    =  +3.61       98  |   +1.73  406 |   +1.88  233 |  +41.88   29 |  South Carolina
+ 229  Sydney Benally            =  +3.60      318  |   +1.88  347 |   +1.72  291 |  +21.45  319 |  BYU
+ 230  Shawnee Nordstrom         =  +3.59      281  |   +2.35  220 |   +1.24  496 |  +12.74  603 |  LMU (CA)
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 231  Nevaeh Jackson            =  +3.59      373  |   +1.50  501 |   +2.08  168 |  +25.17  231 |  Butler
+ 232  Nikki Kerstein            =  +3.58      173  |   +1.52  496 |   +2.06  177 |  +27.89  169 |  Wisconsin
+ 233  Rainey Welson             =  +3.58      229  |   +1.31  585 |   +2.27  124 |  +20.11  360 |  Maryland
+ 234  Diawna Carter-Hartley     =  +3.57      233  |   +2.59  162 |   +0.97  667 |  +14.39  549 |  Xavier
+ 235  Kenzie Hare               =  +3.57      358  |   +2.29  231 |   +1.28  474 |  +22.04  303 |  Indiana
+ 236  Leah Macy                 =  +3.56      350  |   +1.99  310 |   +1.57  343 |  +23.33  272 |  Notre Dame
+ 237  Trista Fayta              =  +3.55      316  |   +2.34  222 |   +1.22  512 |  +18.36  406 |  Illinois St.
+ 238  Kennedy Cambridge         =  +3.54      314  |   +0.52 1097 |   +3.02   34 |  +19.28  379 |  Ohio St.
+ 239  Kylie Torrence            =  +3.54      243  |   +1.32  582 |   +2.22  136 |  +30.40  133 |  Alabama
+ 240  Chyra Evans               =  +3.54      287  |   +1.87  349 |   +1.66  309 |  +18.55  394 |  Utah
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 241  Emilee Fox                =  +3.53      245  |   +3.69   57 |   -0.16 1750 |   +7.70  865 |  South Dakota St.
+ 242  Cassie Gallagher          =  +3.53      327  |   +2.42  198 |   +1.11  580 |   +7.15  908 |  Marshall
+ 243  Evalyse Cole              =  +3.51      287  |   +0.90  817 |   +2.61   75 |   +7.86  854 |  Toledo
+ 244  Nunu Agara                =  +3.50      284  |   +1.31  588 |   +2.19  143 |  +16.58  456 |  Maryland
+ 245  Audi Crooks               =  +3.50      324  |   +2.45  195 |   +1.05  615 |  +21.48  318 |  Oklahoma St.
+ 246  Anna Minaeva              =  +3.49      199  |   +1.98  314 |   +1.51  365 |  +42.01   28 |  LSU
+ 247  Jade Weathersby           =  +3.48      205  |   +2.06  288 |   +1.42  408 |  +13.34  581 |  Florida
+ 248  Claire Johnson            =  +3.47      250  |   +1.91  335 |   +1.56  346 |  +14.70  532 |  Murray St.
+ 249  Ja'Mia Harris             =  +3.47      276  |   +1.19  649 |   +2.28  121 |  +14.63  538 |  Auburn
+ 250  Ruby Whitehorn            =  +3.46      315  |   +2.02  301 |   +1.44  404 |  +25.35  227 |  Arizona St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 251  Hilke Feldrappe           =  +3.46      325  |   +0.70  957 |   +2.76   59 |   +9.24  777 |  Columbia
+ 252  Mia Pauldo                =  +3.46      445  |   +2.89  120 |   +0.56 1009 |  +18.39  402 |  Rutgers
+ 253  Erin Woodson              =  +3.46      214  |   +2.60  161 |   +0.86  755 |  +17.53  431 |  Abilene Christian
+ 254  Addison Baxter            =  +3.46      246  |   +1.01  750 |   +2.45   94 |  +19.16  381 |  Miami (OH)
+ 255  Carys Baker               =  +3.45      265  |   +1.87  351 |   +1.58  341 |  +30.43  130 |  Louisville
+ 256  Mara Braun                =  +3.45      349  |   +2.65  150 |   +0.80  803 |  +22.33  297 |  Minnesota
+ 257  Amori Jarrett             =  +3.43      215  |   +1.67  432 |   +1.77  267 |  +15.49  505 |  Rhode Island
+ 258  Anaya Hardy               =  +3.43      281  |   +1.40  542 |   +2.04  188 |  +24.75  239 |  Notre Dame
+ 259  Rusne Augustinaite        =  +3.42      236  |   +1.36  562 |   +2.06  178 |  +23.67  268 |  Clemson
+ 260  Divine Tumba              =  +3.41      185  |   +2.14  262 |   +1.27  478 |  +22.23  299 |  West Virginia
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 261  Olivia Vukosa             =  +3.41      185  |   +0.47 1133 |   +2.94   43 |  +15.20  512 |  UConn
+ 262  Kennedy Fauntleroy        =  +3.40      319  |   +2.49  187 |   +0.91  720 |  +21.04  333 |  Tennessee
+ 263  Meeyah Green              =  +3.38      151  |   +1.85  363 |   +1.53  357 |  +30.01  138 |  Clemson
+ 264  Sofia Ceppellotti         =  +3.37      318  |   +2.08  285 |   +1.29  469 |  +23.36  271 |  Texas St.
+ 265  Kennedy Sanders           =  +3.36      262  |   +1.99  309 |   +1.37  433 |  +16.48  462 |  Colorado
+ 266  Macie Phifer              =  +3.36      222  |   +1.23  625 |   +2.13  157 |  +21.56  313 |  Mississippi St.
+ 267  Mecailin Marshall         =  +3.35      249  |   +1.92  331 |   +1.43  406 |  +16.53  459 |  Colorado
+ 268  Oluchi Okananwa           =  +3.35      286  |   +2.85  125 |   +0.50 1064 |  +15.70  495 |  Maryland
+ 269  Elsa Lemmilä              =  +3.34      253  |   +0.44 1152 |   +2.90   49 |  +20.43  352 |  Ohio St.
+ 270  Danyella Mporokoso        =  +3.34      281  |   +3.56   67 |   -0.22 1834 |  +18.91  386 |  Illinois St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 271  Kennedie Shuler           =  +3.34      295  |   +2.41  200 |   +0.93  702 |   +7.91  849 |  Oregon St.
+ 272  Elodie Lutbert            =  +3.33      307  |   +2.33  224 |   +1.00  649 |  +19.13  383 |  Houston
+ 273  Kalysta Martin            =  +3.33      169  |   +1.64  443 |   +1.69  301 |  +14.25  552 |  North Texas
+ 274  Ehis Etute                =  +3.33      349  |   +3.64   59 |   -0.32 1934 |  +15.98  483 |  Oregon
+ 275  Trinity Jones             =  +3.33      254  |   +1.39  547 |   +1.94  210 |  +16.48  461 |  Maryland
+ 276  Jessica Peterson          =  +3.32      281  |   +0.92  806 |   +2.40   99 |  +14.22  554 |  Auburn
+ 277  Filipa Barros             =  +3.32      339  |   +2.19  250 |   +1.12  570 |  +16.05  478 |  Utah
+ 278  Savannah Catalon          =  +3.31      409  |   +1.19  648 |   +2.13  156 |   +3.69 1184 |  Seton Hall
+ 279  Nuria Jurjo               =  +3.31      214  |   +1.38  550 |   +1.93  216 |  +21.94  304 |  Miami (OH)
+ 280  Tatum Greene              =  +3.30      256  |   +1.43  526 |   +1.87  237 |  +20.61  348 |  Florida St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 281  Jana El Alfy              =  +3.29      141  |   +1.39  544 |   +1.90  226 |  +21.31  322 |  UConn
+ 282  Ambrosia Cole             =  +3.29      328  |   +0.93  802 |   +2.36  108 |  +15.97  484 |  Texas Tech
+ 283  Taryn Sides               =  +3.27      457  |   +0.74  933 |   +2.53   82 |  +15.43  507 |  Kansas St.
+ 284  Ellie Muller              =  +3.26      216  |   +3.16   95 |   +0.10 1480 |  +17.10  444 |  Missouri
+ 285  Jordin Blackmon           =  +3.25      261  |   +1.59  457 |   +1.67  308 |  +20.67  343 |  Rice
+ 286  Nya Smith                 =  +3.25      335  |   +1.76  397 |   +1.49  382 |  +16.15  474 |  Georgia
+ 287  Fatou Diakite             =  +3.25      273  |   +2.60  159 |   +0.65  928 |  +15.00  518 |  South Fla.
+ 288  Lulu Twidale              =  +3.25      330  |   +2.04  297 |   +1.21  518 |  +20.61  347 |  California
+ 289  Gianna Corbitt            =  +3.25      234  |   +1.52  491 |   +1.72  290 |  +26.56  204 |  Miami (FL)
+ 290  Ahrray Young              =  +3.24      218  |   +1.09  705 |   +2.15  152 |  +13.09  585 |  UC Irvine
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 291  Jacy Weisbrod             =  +3.22      118  |   +1.29  592 |   +1.93  214 |  +32.61  100 |  Butler
+ 292  Mary Moses Amaniyo        =  +3.22      251  |   +1.09  703 |   +2.12  159 |   +9.39  767 |  UTEP
+ 293  Keziah Lofton             =  +3.22      100  |   +0.96  783 |   +2.26  125 |  +46.52   11 |  Oklahoma
+ 294  Ruby Perkins              =  +3.22      317  |   +1.05  729 |   +2.16  146 |  +21.03  335 |  California
+ 295  Katie Collins             =  +3.21      311  |   +2.65  151 |   +0.57 1003 |  +10.28  711 |  Penn
+ 296  Ny'Ceara Pryor            =  +3.21      348  |   +1.80  386 |   +1.41  411 |  +14.97  520 |  St. John's (NY)
+ 297  Meghan Andersen           =  +3.21      289  |   +1.66  436 |   +1.56  349 |  +10.52  700 |  Fairfield
+ 298  Laia Conesa               =  +3.19      288  |   +2.31  226 |   +0.88  736 |  +17.22  440 |  Utah
+ 299  Olivia Jones              =  +3.17      378  |   +2.40  205 |   +0.77  820 |   +6.98  919 |  Harvard
+ 300  Lola Donez                =  +3.17      246  |   +0.69  966 |   +2.48   88 |  +15.94  486 |  Fresno St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 301  Rachel Thatcher           =  +3.16      315  |   +2.20  249 |   +0.96  673 |  +10.52  699 |  Penn
+ 302  Fliss Henderson           =  +3.16      295  |   +1.56  470 |   +1.60  334 |   +7.61  871 |  Columbia
+ 303  Macie Arzner              =  +3.15      174  |   +1.67  427 |   +1.48  386 |  +30.66  126 |  Pittsburgh
+ 304  Fatmata Janneh            =  +3.15      267  |   +2.18  252 |   +0.96  674 |  +22.70  288 |  Tennessee
+ 305  Adaline Sheplee           =  +3.14      286  |   +2.46  190 |   +0.68  901 |  +16.97  449 |  Wisconsin
+ 306  Hannah Chicken            =  +3.13      273  |   +1.23  629 |   +1.90  227 |  +18.45  399 |  Illinois St.
+ 307  Shania James              =  +3.12      326  |   +1.01  752 |   +2.12  161 |  +10.91  678 |  SMU
+ 308  Jordan Speiser            =  +3.12      343  |   +2.04  295 |   +1.08  597 |  +20.57  350 |  Oklahoma
+ 309  Cali Smallwood            =  +3.11      165  |   +2.64  152 |   +0.47 1103 |  +27.21  181 |  Mississippi St.
+ 310  Jasmine Brown-Hagger      =  +3.11      193  |   +2.29  230 |   +0.82  788 |  +34.45   76 |  Illinois
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 311  Hope Hassmann             =  +3.10      281  |   +2.36  213 |   +0.74  855 |  +15.96  485 |  Idaho
+ 312  Pania Davis               =  +3.09      117  |   +2.26  237 |   +0.82  782 |  +36.62   56 |  Southern California
+ 313  Keanna Salave'a           =  +3.07      222  |   +1.18  653 |   +1.90  228 |  +18.38  403 |  Idaho
+ 314  Erica Gribble             =  +3.07       92  |   +2.22  247 |   +0.85  762 |  +33.38   90 |  Virginia
+ 315  Saniyah Craig             =  +3.06      293  |   +1.83  368 |   +1.23  504 |  +11.11  668 |  Temple
+ 316  Candy Edokpaigbe          =  +3.06      356  |   +1.42  535 |   +1.63  318 |  +10.81  687 |  San Francisco
+ 317  Marya Boiko               =  +3.05      111  |   +1.19  647 |   +1.87  238 |  +33.92   83 |  Maryland
+ 318  Ciara Byars               =  +3.04       89  |   +1.80  384 |   +1.24  501 |  +47.08   10 |  Michigan
+ 319  Shannon Dowell            =  +3.03      281  |   +1.85  361 |   +1.19  536 |  +20.36  355 |  California
+ 320  Taylor Barbot             =  +3.03      297  |   +2.30  227 |   +0.73  858 |  +26.65  202 |  Pittsburgh
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 321  Milan Brown               =  +3.03      320  |   +0.09 1450 |   +2.95   39 |  +15.10  516 |  Georgia
+ 322  Ariyana Cradle            =  +3.03      198  |   +1.29  591 |   +1.73  285 |  +28.56  155 |  Louisville
+ 323  Mya Babbitt               =  +3.02      259  |   +2.26  239 |   +0.76  838 |  +19.83  367 |  Iowa St.
+ 324  Anya McKenzie             =  +3.00      159  |   +1.80  382 |   +1.20  524 |  +19.38  376 |  New Hampshire
+ 325  Arisa Ihara               =  +3.00      298  |   +2.34  223 |   +0.66  913 |  +16.51  460 |  Richmond
+ 326  Clare Coyle               =  +3.00      369  |   +1.08  710 |   +1.92  220 |  +12.77  601 |  Furman
+ 327  Nevaeh Thomas             =  +3.00      319  |   +2.09  280 |   +0.91  716 |  +16.66  454 |  Illinois St.
+ 328  Isi Etute                 =  +2.98      200  |   +1.80  389 |   +1.19  533 |  +30.71  125 |  Texas
+ 329  Lili Krasovec             =  +2.96      284  |   +0.80  893 |   +2.16  148 |  +25.67  219 |  Butler
+ 330  Albina Syla               =  +2.96      212  |   +1.70  419 |   +1.25  490 |  +25.60  221 |  California
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 331  Josephine Fontana         =  +2.94      264  |   +1.83  372 |   +1.12  574 |  +18.07  411 |  Richmond
+ 332  Milena Lund               =  +2.94      174  |   +1.93  325 |   +1.01  645 |  +16.33  470 |  UMass Lowell
+ 333  Addison Deal              =  +2.93      295  |   +3.19   92 |   -0.26 1876 |  +17.36  435 |  Wisconsin
+ 334  Olivia Hamlin             =  +2.93      358  |   +2.68  145 |   +0.25 1297 |  +18.78  389 |  BYU
+ 335  Amber Tretter             =  +2.93      196  |   +0.94  795 |   +1.99  194 |  +22.28  298 |  Miami (OH)
+ 336  Lainie Douglas            =  +2.92      274  |   +1.93  326 |   +0.99  656 |   +9.81  740 |  Missouri St.
+ 337  Samantha Voll             =  +2.92      195  |   +1.41  537 |   +1.51  367 |  +10.40  706 |  St. Thomas (MN)
+ 338  Anete Adler               =  +2.91      107  |   +1.83  369 |   +1.08  596 |  +27.07  186 |  Colorado
+ 339  Zennia Thomas             =  +2.91      243  |   +2.24  244 |   +0.67  905 |  +23.23  276 |  Rutgers
+ 340  Caliyah DeVillasee        =  +2.91      352  |   +1.92  334 |   +0.99  655 |   +9.27  774 |  Cincinnati
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 341  Aiyana Mitchell           =  +2.91      223  |   +1.52  497 |   +1.39  419 |  +28.15  163 |  Vanderbilt
+ 342  Shay Bollin               =  +2.90      200  |   +1.64  441 |   +1.26  484 |  +21.10  331 |  Wisconsin
+ 343  Kaylah Turner             =  +2.90      304  |   +2.75  135 |   +0.15 1424 |  +10.02  723 |  Temple
+ 344  Ky'She Lunan              =  +2.90      298  |   +0.94  792 |   +1.95  205 |  +15.24  511 |  NC State
+ 345  Lay Fantroy               =  +2.89      270  |   +1.14  675 |   +1.76  275 |  +23.22  278 |  Texas St.
+ 346  Zoe Borter                =  +2.89      246  |   +1.18  650 |   +1.71  293 |  +14.02  558 |  UC Santa Barbara
+ 347  Katie Fiso                =  +2.89      407  |   +3.86   48 |   -0.97 2525 |  +13.61  571 |  Oregon
+ 348  Kassie Ingram             =  +2.88      262  |   +1.12  683 |   +1.76  270 |   +8.53  816 |  Marshall
+ 349  Leah Harmon               =  +2.87      252  |   +1.72  413 |   +1.16  553 |  +24.59  244 |  Minnesota
+ 350  Jill Jekot                =  +2.87      263  |   +2.14  261 |   +0.73  862 |   +1.81 1341 |  Saint Joseph's
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 351  Nene Ndiaye               =  +2.87      362  |   +2.62  157 |   +0.25 1298 |  +19.33  377 |  Oklahoma St.
+ 352  Khady Leye                =  +2.87      287  |   +3.79   51 |   -0.93 2483 |  +12.82  600 |  NC State
+ 353  Phoenix Stotijn           =  +2.85      259  |   +1.06  722 |   +1.79  260 |  +14.67  535 |  Auburn
+ 354  Rhyan Mogel               =  +2.85      217  |   +1.00  755 |   +1.85  244 |  +15.98  482 |  Portland
+ 355  Mailien Rolf              =  +2.85      306  |   +1.62  445 |   +1.23  506 |  +10.60  697 |  SMU
+ 356  Gigi Bower                =  +2.85      123  |   +1.55  478 |   +1.30  459 |  +13.92  561 |  Ohio
+ 357  Nevaeh Foster             =  +2.84      276  |   +1.51  499 |   +1.33  451 |  +11.17  666 |  UIC
+ 358  Emily Fisher              =  +2.84      167  |   +0.86  849 |   +1.97  200 |  +30.92  122 |  Nebraska
+ 359  Grace McCallop            =  +2.83      199  |   +0.88  836 |   +1.94  209 |  +21.63  312 |  Arkansas
+ 360  Savannah Henderson        =  +2.82      254  |   +2.64  154 |   +0.18 1386 |  +19.50  372 |  Florida St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 361  Jacey Boesel              =  +2.81      207  |   +1.62  446 |   +1.20  525 |  +17.57  430 |  Idaho
+ 362  Gracie Merkle             =  +2.81      212  |   +1.97  318 |   +0.84  767 |  +25.24  230 |  Minnesota
+ 363  Taylor Barnes             =  +2.81      320  |   +1.57  468 |   +1.25  494 |  +20.64  345 |  California
+ 364  Talexa Weeter             =  +2.81      164  |   +0.83  864 |   +1.98  197 |  +26.99  190 |  Oklahoma St.
+ 365  Aga Makurat               =  +2.81      321  |   +1.83  370 |   +0.98  666 |  +16.46  463 |  Florida St.
+ 366  Maggie Mendelson          =  +2.81      256  |   +0.29 1264 |   +2.51   85 |   +9.43  764 |  Pepperdine
+ 367  Natasa Tausova            =  +2.80      207  |   +2.12  272 |   +0.68  895 |  +14.44  543 |  San Francisco
+ 368  Emma Broliron             =  +2.79      145  |   +0.72  947 |   +2.08  172 |  +29.46  144 |  Michigan St.
+ 369  Kyndal Walker             =  +2.79      143  |   +1.47  516 |   +1.32  455 |   +6.40  963 |  Georgia Tech
+ 370  Aneisha Scott             =  +2.78      350  |   +2.56  171 |   +0.23 1327 |  +14.63  537 |  Richmond
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 371  Journey Houston           =  +2.77      209  |   +2.15  260 |   +0.62  947 |  +20.31  356 |  Iowa
+ 372  Adeang Ring               =  +2.77      174  |   +1.65  437 |   +1.11  575 |  +15.85  488 |  Virginia
+ 373  Maya Anderson             =  +2.77      116  |   +0.61 1024 |   +2.15  151 |  +33.69   88 |  Ole Miss
+ 374  Halle Vice                =  +2.77       98  |   +1.25  611 |   +1.51  362 |  +25.91  216 |  Marquette
+ 375  Rachael Okokoh            =  +2.77      160  |   +0.29 1268 |   +2.48   90 |  +30.41  131 |  Ole Miss
+ 376  Zoe Best                  =  +2.76      278  |   +0.89  832 |   +1.87  236 |   +4.09 1151 |  Charlotte
+ 377  Caitlin Kramer            =  +2.75      327  |   +1.54  480 |   +1.21  516 |  +18.15  409 |  Colorado St.
+ 378  Alexia Bujold             =  +2.75      335  |   +1.25  615 |   +1.50  372 |   +7.81  857 |  UAlbany
+ 379  Natassja Kolff            =  +2.75       83  |   +1.07  715 |   +1.68  304 |  +39.11   38 |  Rutgers
+ 380  Tanja Valancic            =  +2.74      295  |   +1.89  344 |   +0.85  765 |   -0.44 1538 |  Washington St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 381  Ellie Brueggemann         =  +2.73      193  |   +3.59   63 |   -0.86 2432 |  +21.38  321 |  Oklahoma St.
+ 382  Maya Foz                  =  +2.72      267  |   +1.51  498 |   +1.21  513 |   +9.41  766 |  Grand Canyon
+ 383  Saniya Burks              =  +2.72      314  |   +1.68  425 |   +1.04  626 |  +22.19  301 |  Texas St.
+ 384  Skylar Forbes             =  +2.72      321  |   +1.89  345 |   +0.83  778 |  +15.48  506 |  West Virginia
+ 385  Mary Ashley Stevenson     =  +2.70      298  |   +0.94  798 |   +1.76  269 |   +8.22  834 |  Columbia
+ 386  Khyala Ngodu              =  +2.69      265  |   +0.89  829 |   +1.81  258 |  +16.55  457 |  West Virginia
+ 387  Laura Williams            =  +2.69      154  |   +0.85  854 |   +1.83  251 |  +27.71  173 |  Southern California
+ 388  Lilly Williams            =  +2.68      116  |   +1.63  444 |   +1.05  623 |  +33.82   85 |  Michigan St.
+ 389  Mariam Traore             =  +2.67      138  |   +2.45  193 |   +0.22 1330 |  +26.47  205 |  BYU
+ 390  Bree Robinson             =  +2.67      365  |   +0.56 1065 |   +2.12  162 |   +9.78  743 |  James Madison
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 391  Camdyn Nelson             =  +2.67      338  |   +2.40  203 |   +0.27 1277 |   +6.30  967 |  Northwestern
+ 392  Riley Makalusky           =  +2.66      172  |   +1.49  511 |   +1.18  541 |  +24.97  236 |  Tennessee
+ 393  Bonnie Deas               =  +2.66      219  |   +0.81  888 |   +1.86  243 |  +23.94  263 |  UCLA
+ 394  Maysen Hill               =  +2.66      240  |   +2.08  284 |   +0.58  994 |  +28.56  156 |  Pittsburgh
+ 395  Addison Bjorn             =  +2.66      160  |   +2.55  172 |   +0.11 1471 |  +32.68   98 |  Texas
+ 396  Jocelyn Faison            =  +2.66      181  |   +0.83  869 |   +1.84  250 |  +21.00  337 |  Iowa
+ 397  Mafalda Monteiro          =  +2.66      174  |   +0.73  938 |   +1.93  213 |  +13.00  591 |  Bowling Green
+ 398  Brynn McGaughy            =  +2.65      269  |   +1.89  343 |   +0.76  835 |  +25.29  229 |  Washington
+ 399  Knisha Godfrey            =  +2.65      171  |   +1.28  597 |   +1.37  432 |  +31.14  119 |  Ole Miss
+ 400  Tori Schlagel             =  +2.65      263  |   +1.20  641 |   +1.45  401 |   +9.90  729 |  South Dakota
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 401  Aaliyah Roberson          =  +2.65      278  |   +2.54  173 |   +0.11 1479 |  +26.28  212 |  Alabama
+ 402  Lourdes Da Silva Costa    =  +2.65      339  |   +0.80  890 |   +1.84  247 |   +9.20  778 |  George Mason
+ 403  LA Sneed                  =  +2.64      207  |   +2.53  177 |   +0.12 1469 |  +26.94  192 |  Oklahoma St.
+ 404  Jhai Johnson              =  +2.64      192  |   +1.28  599 |   +1.36  438 |  +30.40  132 |  Vanderbilt
+ 405  EJ Bender                 =  +2.64      179  |   +2.63  155 |   +0.01 1575 |   +6.98  920 |  Villanova
+ 406  Reychel Douglas           =  +2.64      152  |   +0.86  853 |   +1.78  262 |  +22.78  286 |  Rice
+ 407  Cyanne Coe                =  +2.64      222  |   +0.81  885 |   +1.83  252 |  +11.91  635 |  Fairfield
+ 408  Aurora Sørbye             =  +2.64      287  |   +2.36  214 |   +0.27 1276 |  +13.66  569 |  Wake Forest
+ 409  Zoey Ward                 =  +2.63      420  |   +2.13  269 |   +0.50 1073 |   +8.57  814 |  DePaul
+ 410  Aniah Alexis              =  +2.63      352  |   +0.71  950 |   +1.92  222 |  +16.15  473 |  Rice
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 411  Maddyn Greenway           =  +2.62      172  |   +1.33  574 |   +1.29  468 |  +35.27   65 |  Kentucky
+ 412  Lainey Spear              =  +2.62      180  |   +1.65  440 |   +0.98  665 |  +17.39  434 |  Portland
+ 413  Sitaya Fagan              =  +2.62      149  |   +2.14  266 |   +0.49 1082 |  +32.45  104 |  Southern California
+ 414  Mataya Gayle              =  +2.62      308  |   +2.62  156 |   -0.00 1588 |   +9.00  790 |  Penn
+ 415  Grace Ezebilo             =  +2.62      365  |   +0.73  937 |   +1.89  232 |   +8.25  829 |  SMU
+ 416  Addison Harris            =  +2.62      158  |   -0.10 1643 |   +2.72   62 |   +7.25  900 |  Montana St.
+ 417  Olivia Jones              =  +2.61      315  |   +1.68  424 |   +0.93  698 |  +25.04  234 |  Vanderbilt
+ 418  Charnelle Hoof            =  +2.61      232  |   +0.52 1094 |   +2.09  167 |   +4.79 1090 |  Nicholls
+ 419  Mia Moore                 =  +2.61      318  |   +1.02  747 |   +1.59  336 |  +17.17  442 |  Clemson
+ 420  Jayda Brown               =  +2.61      211  |   -0.04 1575 |   +2.65   68 |  +24.86  237 |  Tulane
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 421  Brooke Coffey             =  +2.61      103  |   +0.50 1113 |   +2.11  165 |  +41.65   30 |  Alabama
+ 422  Sophie Burrows            =  +2.61      208  |   +2.96  110 |   -0.35 1976 |  +16.54  458 |  North Carolina
+ 423  Dakota Howard             =  +2.60      221  |   +0.44 1159 |   +2.16  147 |  +17.68  424 |  Georgia
+ 424  Destiny Agubata           =  +2.60      344  |   +2.62  158 |   -0.02 1600 |   +7.44  888 |  Georgetown
+ 425  Saniyah King              =  +2.59      287  |   +0.13 1404 |   +2.46   93 |   +5.01 1070 |  Seton Hall
+ 426  Chrysta Narcisse          =  +2.59      288  |   +0.22 1324 |   +2.37  106 |  +12.46  615 |  Southern Miss.
+ 427  Alicia Newell             =  +2.59      322  |   +1.64  442 |   +0.95  686 |   +7.72  864 |  George Washington
+ 428  Ally Sweeney              =  +2.58      376  |   +2.57  170 |   +0.02 1562 |  +13.71  567 |  Richmond
+ 429  Clarence Djuela           =  +2.58      100  |   +0.74  927 |   +1.84  248 |  +25.15  232 |  Georgetown
+ 430  Blessing Adebanjo         =  +2.58      173  |   +0.19 1352 |   +2.39  101 |  +19.83  366 |  Georgia
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 431  Emily McElmurry           =  +2.58      262  |   +2.01  304 |   +0.57 1005 |   +8.24  830 |  Eastern Wash.
+ 432  Aliyahna Morris           =  +2.57      285  |   +1.60  454 |   +0.98  664 |   +6.45  959 |  Arizona
+ 433  Maya Hernandez            =  +2.57      267  |   +1.49  508 |   +1.08  595 |  +10.41  705 |  LMU (CA)
+ 434  Emilee Skinner            =  +2.57      164  |   +1.22  634 |   +1.35  440 |  +17.25  436 |  Duke
+ 435  Callin Hake               =  +2.56      294  |   +1.37  556 |   +1.19  526 |  +18.49  397 |  Oklahoma St.
+ 436  Ines Noguero              =  +2.56      241  |   +1.74  405 |   +0.82  783 |   +7.75  862 |  Georgia Tech
+ 437  Doneelah Washington       =  +2.56      240  |   +1.09  706 |   +1.47  389 |  +25.42  225 |  Ole Miss
+ 438  Alisa Williams            =  +2.56      182  |   +1.70  417 |   +0.85  758 |  +24.39  250 |  Indiana
+ 439  Ines Goryanova            =  +2.56      169  |   +1.96  319 |   +0.60  974 |  +34.74   72 |  Baylor
+ 440  Ella Uriarte              =  +2.55      281  |   +1.36  559 |   +1.19  532 |  +14.84  527 |  Idaho
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 441  Lauryn Madsen             =  +2.55      223  |   +1.07  720 |   +1.48  385 |  +10.11  718 |  UC Irvine
+ 442  Bella Flemings            =  +2.54      193  |   +1.49  505 |   +1.05  622 |  +15.80  492 |  Duke
+ 443  Ja'Kyah Smith             =  +2.54      248  |   +0.76  920 |   +1.78  263 |  +22.81  284 |  Tulane
+ 444  Sophie Glancey            =  +2.54      276  |   +2.72  139 |   -0.18 1783 |   +9.84  736 |  Santa Clara
+ 445  Shailyn Pinkney           =  +2.53      117  |   +0.90  823 |   +1.63  317 |  +13.78  566 |  Seton Hall
+ 446  Reniya Kelly              =  +2.52      292  |   +1.80  388 |   +0.72  866 |  +10.25  712 |  North Carolina
+ 447  Kristina Ouimette         =  +2.50      260  |   +2.14  265 |   +0.36 1208 |   +6.14  980 |  Green Bay
+ 448  Amiya Joyner              =  +2.50      191  |   +1.97  317 |   +0.53 1037 |  +28.65  154 |  Louisville
+ 449  Jadyn Donovan             =  +2.50       95  |   +0.60 1037 |   +1.90  230 |  +25.52  223 |  Duke
+ 450  Bralyah Miller            =  +2.49       92  |   +1.89  346 |   +0.61  963 |  +21.27  324 |  North Texas
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 451  Hailey Adams              =  +2.49      361  |   +0.01 1519 |   +2.48   89 |  +15.52  503 |  Rice
+ 452  Gabby Grantham-Medley     =  +2.48      257  |   +2.50  183 |   -0.02 1607 |  +11.05  672 |  Duquesne
+ 453  Olivia Anderson           =  +2.48      139  |   +0.58 1050 |   +1.90  225 |  +18.67  390 |  UC Santa Barbara
+ 454  Alancia Ramsey            =  +2.48      251  |   +1.69  421 |   +0.79  812 |  +25.47  224 |  Pittsburgh
+ 455  Vittoria Blasigh          =  +2.48      450  |   +2.12  271 |   +0.36 1209 |  +11.17  665 |  UCF
+ 456  Rhema Collins             =  +2.48      193  |   +1.71  415 |   +0.77  822 |  +16.05  479 |  Texas Tech
+ 457  Maggie Warpus             =  +2.48      169  |   +0.70  958 |   +1.78  261 |  +10.66  692 |  Oregon St.
+ 458  Louann Battiston          =  +2.48      377  |   +0.19 1354 |   +2.29  120 |  +15.28  508 |  Rice
+ 459  Emily McDonald            =  +2.47      168  |   +2.29  229 |   +0.18 1391 |  +33.82   87 |  Kentucky
+ 460  Stefanie Ingram           =  +2.47      337  |   +1.84  365 |   +0.63  941 |  +11.99  631 |  South Fla.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 461  Meadow Roland             =  +2.46      249  |   +1.39  548 |   +1.08  602 |   +2.54 1275 |  UNLV
+ 462  Kayla Nelms               =  +2.46      176  |   +2.48  188 |   -0.02 1608 |  +31.17  118 |  Baylor
+ 463  Lauren Whittaker          =  +2.46      319  |   +1.25  612 |   +1.20  521 |   +6.76  934 |  Gonzaga
+ 464  Jamison Philip            =  +2.46      153  |   +0.63 1006 |   +1.82  254 |   +8.67  809 |  Montana St.
+ 465  Chloe Sotell              =  +2.45       95  |   +1.54  482 |   +0.91  710 |  +35.15   67 |  Maryland
+ 466  Shayla Smith              =  +2.45      306  |   +1.08  711 |   +1.38  430 |   +9.79  741 |  Temple
+ 467  Martina Anyango           =  +2.44      194  |   +1.71  416 |   +0.73  857 |  +17.07  446 |  Texas Tech
+ 468  Nylah Wilson              =  +2.44      176  |   +0.96  780 |   +1.48  388 |  +18.62  391 |  West Virginia
+ 469  Zania Socka-Nguemen       =  +2.43      259  |   +0.98  768 |   +1.45  397 |  +22.19  300 |  Indiana
+ 470  Kimora Fields             =  +2.43      166  |   +1.33  579 |   +1.11  581 |  +24.20  254 |  Clemson
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 471  Tiara Thompson            =  +2.43      154  |   +0.22 1325 |   +2.21  140 |  +17.80  421 |  UNCW
+ 472  Addy Brown                =  +2.41      229  |   +1.27  603 |   +1.14  563 |  +21.20  327 |  UCLA
+ 473  Dionna Gray               =  +2.41      157  |   -0.53 2061 |   +2.94   42 |  +12.95  596 |  Arizona
+ 474  LaNae' Corbett            =  +2.41      200  |   +0.01 1523 |   +2.40  100 |   +8.97  792 |  Elon
+ 475  Kendall Bennett           =  +2.38      401  |   +1.69  422 |   +0.69  893 |   +1.83 1339 |  Binghamton
+ 476  Mary Carter               =  +2.38      329  |   +1.47  514 |   +0.90  722 |  +10.18  714 |  Wake Forest
+ 477  Jailyn Banks              =  +2.37      231  |   +0.25 1303 |   +2.12  160 |  +14.40  547 |  Georgia
+ 478  Alicia Courthiau          =  +2.37      288  |   +2.06  289 |   +0.31 1247 |  +14.85  526 |  Wisconsin
+ 479  Lauren Olsen              =  +2.36      320  |   +2.66  148 |   -0.30 1911 |   +7.60  874 |  California Baptist
+ 480  Caya Smith                =  +2.36      276  |   +1.81  379 |   +0.55 1019 |  +23.86  266 |  Oklahoma
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 481  Johanna Potter            =  +2.36      191  |   +0.03 1502 |   +2.32  114 |  +10.84  686 |  Stony Brook
+ 482  Jillian Huerter           =  +2.36      235  |   +1.50  502 |   +0.85  757 |   +9.37  768 |  Fairfield
+ 483  Kierra Morrow             =  +2.35      200  |   +0.31 1253 |   +2.04  186 |   +6.74  936 |  Elon
+ 484  Tayla Thomas              =  +2.34      201  |   +1.74  403 |   +0.60  971 |  +23.89  265 |  Minnesota
+ 485  Kylee Fox                 =  +2.34      249  |   +2.82  129 |   -0.48 2100 |  +10.60  696 |  Santa Clara
+ 486  Jaeden Pratt              =  +2.34      217  |   +1.23  630 |   +1.11  578 |  +18.53  395 |  Illinois St.
+ 487  Tiffany Barbosa           =  +2.34      113  |   +2.01  305 |   +0.33 1234 |  +22.37  294 |  Portland
+ 488  Grace Kingery             =  +2.34      364  |   +1.06  725 |   +1.28  477 |   -1.93 1653 |  Ball St.
+ 489  Kelsey Joens              =  +2.33      341  |   +1.29  594 |   +1.04  624 |   +1.63 1360 |  Villanova
+ 490  Maia Jones                =  +2.32      250  |   +3.21   90 |   -0.89 2457 |  +10.20  713 |  Santa Clara
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 491  Delanie Hill              =  +2.32      307  |   +2.25  240 |   +0.06 1524 |   +9.86  733 |  Rhode Island
+ 492  Dora Toman                =  +2.32      254  |   +1.33  576 |   +0.99  659 |  +17.44  433 |  Tulsa
+ 493  Journee Hampton           =  +2.31      236  |   +1.28  598 |   +1.03  629 |   +7.54  879 |  UT Arlington
+ 494  Morgan Stewart            =  +2.31      279  |   +1.84  364 |   +0.47 1102 |  +17.19  441 |  Florida St.
+ 495  Alexa Kinas               =  +2.30      330  |   +0.65  992 |   +1.65  314 |  +16.83  451 |  Tulsa
+ 496  Jasmine Bascoe            =  +2.30      432  |   +2.01  302 |   +0.29 1265 |   +1.21 1393 |  Villanova
+ 497  Evelina Otto              =  +2.30      171  |   +1.95  320 |   +0.34 1222 |  +17.77  423 |  Utah
+ 498  Deb Okechukwu             =  +2.30       95  |   +1.57  465 |   +0.72  864 |  +19.95  365 |  Stony Brook
+ 499  Danielle Osho             =  +2.29      263  |   +1.12  682 |   +1.18  542 |  +12.34  619 |  Auburn
+ 500  Dally Moreno              =  +2.29      125  |   +1.26  610 |   +1.03  634 |  +12.19  624 |  Howard
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 501  Zawadi Ogot               =  +2.28      205  |   +0.60 1035 |   +1.68  302 |  +15.20  513 |  Fresno St.
+ 502  Payton Hull               =  +2.28      210  |   +1.25  616 |   +1.04  627 |  +14.83  528 |  Abilene Christian
+ 503  Madalena Amaro            =  +2.28      323  |   +0.36 1211 |   +1.92  219 |  +10.16  716 |  Monmouth
+ 504  Mekhia Chase              =  +2.28      269  |   +1.87  352 |   +0.41 1155 |  +13.06  587 |  Fresno St.
+ 505  Dyani Ananiev             =  +2.28      196  |   +1.17  660 |   +1.11  576 |  +13.34  580 |  Portland
+ 506  Sintija Aukštikalnytė     =  +2.28      165  |   +1.67  429 |   +0.61  960 |  +17.67  426 |  Virginia
+ 507  Amayah Garcia             =  +2.26      202  |   +1.57  467 |   +0.70  885 |  +24.07  259 |  Washington
+ 508  Allison Heathcock         =  +2.26      287  |   +0.62 1018 |   +1.64  316 |   +5.09 1062 |  Creighton
+ 509  Aniah Smith               =  +2.24      179  |   +2.57  169 |   -0.33 1949 |   +2.21 1306 |  Jacksonville
+ 510  Aryss Macktoon            =  +2.24      159  |   +0.83  870 |   +1.41  413 |  +22.49  291 |  Mississippi St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 511  Leah Brooks               =  +2.23      144  |   +0.48 1125 |   +1.74  279 |  +32.62   99 |  Alabama
+ 512  Madison O'Connor          =  +2.23      124  |   +0.27 1289 |   +1.96  203 |   +8.51  817 |  Montana St.
+ 513  Logyn Greer               =  +2.23      266  |   +1.16  665 |   +1.07  607 |  +13.54  573 |  Colorado
+ 514  Delaney Gibb              =  +2.22      298  |   +1.72  410 |   +0.50 1069 |  +18.56  393 |  BYU
+ 515  Kennedy Austin            =  +2.22      255  |   +1.46  518 |   +0.76  828 |  +11.68  646 |  UMBC
+ 516  Olivia Tucker             =  +2.21       93  |   +1.28  595 |   +0.93  703 |  +27.64  175 |  St. John's (NY)
+ 517  Sophie Swanson            =  +2.21      305  |   +2.35  219 |   -0.14 1734 |   +4.30 1130 |  Dayton
+ 518  Ja'Quoia Jones-Brown      =  +2.21      203  |   +1.33  573 |   +0.88  744 |  +13.78  565 |  James Madison
+ 519  Grace Oliver              =  +2.20      272  |   +1.54  483 |   +0.66  912 |   +7.36  893 |  Boston College
+ 520  Aubrey Beckham            =  +2.20      244  |   +0.13 1416 |   +2.08  171 |  +17.23  439 |  Georgia
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 521  Ksenija Scepanovic        =  +2.20      303  |   +0.45 1144 |   +1.75  277 |   +5.27 1047 |  Seton Hall
+ 522  Gabby Spink               =  +2.20      184  |   +0.46 1136 |   +1.74  283 |  +13.03  589 |  Saint Louis
+ 523  Lily Zeinstra             =  +2.20      352  |   +1.59  456 |   +0.61  956 |   +0.70 1437 |  FGCU
+ 524  S'Mya Nichols             =  +2.20      317  |   +1.26  608 |   +0.94  695 |   +9.64  751 |  Kansas
+ 525  Kambree Taylor            =  +2.19      237  |   +1.12  685 |   +1.08  598 |  +18.88  387 |  BYU
+ 526  Mariah Clayton            =  +2.19      258  |   +1.77  394 |   +0.42 1147 |  +13.14  584 |  Southern Miss.
+ 527  Peyton Gerdes             =  +2.18      308  |   +0.90  820 |   +1.29  471 |  +11.66  649 |  High Point
+ 528  Breona Hurd               =  +2.17      313  |   +1.94  322 |   +0.23 1321 |   +9.63  752 |  Virginia
+ 529  Jaylah Lampley            =  +2.17      344  |   +1.08  708 |   +1.09  594 |  +18.50  396 |  Rutgers
+ 530  Desrae Kyles              =  +2.17      168  |   +0.66  987 |   +1.51  364 |  +24.06  260 |  Ole Miss
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 531  Gracie Grzesk             =  +2.17      183  |   +2.75  136 |   -0.58 2192 |   +8.94  794 |  Green Bay
+ 532  Crystal Henderson         =  +2.17      329  |   +1.57  464 |   +0.59  980 |  +20.69  342 |  Texas St.
+ 533  Ana Pinheiro              =  +2.17      230  |   +0.96  782 |   +1.21  519 |  +16.04  480 |  Idaho
+ 534  Hila Karsh                =  +2.16      158  |   +1.49  506 |   +0.67  907 |  +12.60  608 |  Xavier
+ 535  Allie Turner              =  +2.16      387  |   +0.77  915 |   +1.40  417 |   +5.29 1044 |  Gonzaga
+ 536  Marley Washenitz          =  +2.16      194  |   +2.01  303 |   +0.15 1426 |   +4.69 1099 |  UNLV
+ 537  Johnea Donahue            =  +2.16      340  |   +2.50  185 |   -0.34 1959 |   +6.71  939 |  Georgetown
+ 538  Aina Cargol               =  +2.16      370  |   +0.69  970 |   +1.47  390 |   +9.53  758 |  San Francisco
+ 539  Natalia Chavez            =  +2.15      117  |   +1.56  471 |   +0.59  978 |  +18.13  410 |  Abilene Christian
+ 540  Izzie Harms               =  +2.15      103  |   +0.41 1177 |   +1.74  280 |  +16.15  475 |  Boise St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 541  Raina Tomasicka           =  +2.15      240  |   +0.33 1237 |   +1.82  255 |  +12.77  602 |  New Mexico St.
+ 542  Kailyn Fields             =  +2.15      233  |   +1.05  728 |   +1.10  586 |   +4.29 1132 |  Radford
+ 543  Jess Ross                 =  +2.15      228  |   +1.24  622 |   +0.91  715 |   +2.75 1256 |  Massachusetts
+ 544  Sharni Reisinger          =  +2.14      224  |   +0.43 1163 |   +1.71  294 |   +8.07  839 |  Davidson
+ 545  Ayanna Patterson          =  +2.14       84  |   +1.55  479 |   +0.59  979 |  +43.06   25 |  Kentucky
+ 546  Jalynn Bristow            =  +2.13      311  |   +0.14 1394 |   +1.99  193 |  +12.87  599 |  Texas Tech
+ 547  Thalia Shepard            =  +2.13      230  |   +0.01 1525 |   +2.12  158 |   +1.96 1330 |  Towson
+ 548  Brooke Moore              =  +2.13      160  |   +0.84  863 |   +1.29  467 |  +20.07  362 |  St. John's (NY)
+ 549  Ella Weaver               =  +2.13      311  |   +0.64 1001 |   +1.49  383 |   +5.12 1059 |  Toledo
+ 550  Divine Dibula             =  +2.13      252  |   +1.43  528 |   +0.69  888 |   +9.73  746 |  Monmouth
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 551  Emma Troxell              =  +2.12      140  |   +1.19  645 |   +0.93  700 |  +17.08  445 |  Abilene Christian
+ 552  Alyssa Ervin              =  +2.12      364  |   +1.61  450 |   +0.51 1053 |  +11.50  653 |  Furman
+ 553  Alisha Peavy              =  +2.11      252  |   +0.85  855 |   +1.26  485 |  +17.45  432 |  Tulsa
+ 554  Carter McCray             =  +2.11      103  |   +1.03  738 |   +1.08  603 |  +33.33   91 |  Michigan St.
+ 555  Leah Philpotts            =  +2.10      198  |   -0.79 2288 |   +2.89   51 |  +10.66  691 |  Stony Brook
+ 556  Leia Edwards              =  +2.10      207  |   +1.54  485 |   +0.56 1014 |   +1.07 1407 |  Lehigh
+ 557  Jasia Ross                =  +2.10      131  |   -0.19 1724 |   +2.29  118 |  +18.29  407 |  Austin Peay
+ 558  Laniah Wills              =  +2.10      171  |   +2.60  160 |   -0.50 2117 |  +23.93  264 |  Butler
+ 559  Natalie Wetzel            =  +2.09      170  |   +1.55  473 |   +0.54 1028 |  +26.46  206 |  Miami (FL)
+ 560  Elisabeth Aegisdottir     =  +2.09      183  |   +0.97  776 |   +1.12  568 |   +2.71 1262 |  Liberty
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 561  Heidi Williams            =  +2.08      286  |   +0.92  807 |   +1.16  549 |  +10.39  708 |  UMBC
+ 562  Nyadieng Yiech            =  +2.08      340  |   +1.37  555 |   +0.71  878 |   +6.72  937 |  Grand Canyon
+ 563  Edessa Noyan              =  +2.08      138  |   +2.24  245 |   -0.16 1754 |  +31.51  113 |  Nebraska
+ 564  Safi Kolliegbo            =  +2.07      253  |   +1.36  561 |   +0.71  876 |   +3.61 1195 |  Delaware
+ 565  Brittani Wells            =  +2.07      311  |   +1.28  596 |   +0.78  813 |  +14.69  534 |  Louisiana Tech
+ 566  Blair Baugus              =  +2.07      349  |   +0.36 1216 |   +1.71  295 |   +6.10  985 |  Middle Tenn.
+ 567  Kendall Puryear           =  +2.06      277  |   +0.82  876 |   +1.25  495 |  +10.12  717 |  South Fla.
+ 568  Maddie Cox                =  +2.06       90  |   +0.56 1061 |   +1.50  377 |  +24.12  258 |  NC State
+ 569  Channah Gannon            =  +2.06      148  |   +0.28 1276 |   +1.78  264 |   -3.28 1739 |  Southern Ind.
+ 570  Tutu Clayton              =  +2.05      295  |   +1.12  680 |   +0.93  701 |   +9.33  770 |  UIC
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 571  Kate Hollifield           =  +2.05      247  |   +1.52  493 |   +0.53 1031 |  +12.54  612 |  Western Caro.
+ 572  Kaety L'Amoreaux          =  +2.05      336  |   +1.59  458 |   +0.47 1101 |   +7.54  878 |  Fairfield
+ 573  Mary-Anna Asare           =  +2.05      383  |   +2.08  283 |   -0.03 1616 |   +8.70  808 |  Virginia
+ 574  Raegan McCowan            =  +2.05      381  |   +2.53  178 |   -0.48 2094 |  +14.39  548 |  Houston
+ 575  Ashley Knox               =  +2.04       89  |   +1.60  452 |   +0.44 1127 |  +21.25  325 |  Auburn
+ 576  Mayenabasi Akpan          =  +2.04       85  |   +1.93  328 |   +0.11 1470 |  +16.41  467 |  San Diego St.
+ 577  Rylee Little              =  +2.04      208  |   +1.10  692 |   +0.94  691 |  +18.40  401 |  Utah
+ 578  Ashanti Fox               =  +2.04      295  |   +1.52  495 |   +0.52 1047 |   +3.86 1170 |  Elon
+ 579  Heather Baymon            =  +2.04      249  |   +1.58  461 |   +0.46 1115 |   -1.31 1600 |  Northern Colo.
+ 580  Koko Akridge              =  +2.03      357  |   -0.04 1577 |   +2.07  173 |   +7.61  872 |  Sacramento St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 581  Dani Carnegie             =  +2.03      287  |   +1.37  558 |   +0.66  916 |  +17.79  422 |  Iowa
+ 582  Adja Kane                 =  +2.03      327  |   +1.53  490 |   +0.50 1071 |   +9.26  776 |  SMU
+ 583  Caitlyn Martin            =  +2.02      172  |   -0.04 1580 |   +2.07  175 |  +15.85  489 |  Fordham
+ 584  Kaniya Boyd               =  +2.02      306  |   +0.96  779 |   +1.06  608 |   +8.85  799 |  Texas A&M
+ 585  Kamora Pruitt             =  +2.02      201  |   +0.27 1284 |   +1.75  278 |  +12.19  623 |  NC State
+ 586  Prasayus Notoa            =  +2.02      282  |   +1.49  509 |   +0.53 1032 |  +17.99  416 |  BYU
+ 587  Laura Vilcinskas          =  +2.01      129  |   +1.83  371 |   +0.18 1380 |  +33.48   89 |  TCU
+ 588  Maddy Skorupski           =  +2.00      360  |   +2.06  290 |   -0.05 1640 |   +3.98 1158 |  Green Bay
+ 589  Gina Davorija             =  +2.00      313  |   +3.59   64 |   -1.59 2895 |   +9.87  730 |  DePaul
+ 590  Tateyoina Harris          =  +2.00      233  |   +1.20  643 |   +0.80  800 |   +4.73 1095 |  Coastal Carolina
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 591  Júlia Garcia Roig         =  +2.00      283  |   +0.48 1123 |   +1.51  363 |   +6.49  954 |  Drexel
+ 592  Breanna Williams          =  +2.00      164  |   +2.28  234 |   -0.29 1905 |  +10.95  676 |  Arizona
+ 593  Abigail Wright            =  +1.98      350  |   +1.04  733 |   +0.94  692 |   +5.08 1064 |  Harvard
+ 594  Martina Borrellas         =  +1.98      252  |   +1.58  460 |   +0.40 1173 |   +9.93  727 |  Rhode Island
+ 595  Yu Han Lin                =  +1.98      296  |   +1.50  504 |   +0.48 1090 |   +1.93 1333 |  Marquette
+ 596  Brooklynn Haywood         =  +1.97      249  |   +1.84  366 |   +0.13 1449 |  +13.96  560 |  Oregon
+ 597  Gianna Smith              =  +1.97      109  |   +1.62  448 |   +0.35 1211 |  +21.51  315 |  Colorado St.
+ 598  Alice Veilleux            =  +1.97      319  |   +1.47  515 |   +0.50 1070 |   +2.17 1310 |  Bradley
+ 599  Tootie Lockett            =  +1.96      229  |   +1.07  716 |   +0.89  728 |  +18.03  413 |  Mississippi St.
+ 600  Amaya Stewart             =  +1.96      242  |   +1.66  435 |   +0.30 1256 |   +9.69  749 |  Rhode Island
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 601  Jamisyn Stinson           =  +1.96      205  |   +1.79  391 |   +0.17 1395 |   +4.13 1146 |  North Florida
+ 602  Adora Nwude               =  +1.95      179  |   +0.44 1158 |   +1.51  361 |  +12.99  593 |  Wake Forest
+ 603  Jordan Hunter             =  +1.95      267  |   +1.16  664 |   +0.79  808 |   +3.85 1172 |  Memphis
+ 604  Alyssa Jackson            =  +1.95      209  |   +1.14  677 |   +0.81  790 |   +9.08  786 |  San Diego St.
+ 605  Daniela López             =  +1.94      247  |   +0.21 1338 |   +1.74  284 |   +6.18  977 |  ETSU
+ 606  Clare Valentine           =  +1.94      245  |   +0.37 1206 |   +1.57  344 |   +7.29  898 |  Idaho St.
+ 607  Jianna Morris             =  +1.94      346  |   +2.39  208 |   -0.46 2070 |  +12.59  610 |  Arkansas
+ 608  Katie Vasecka             =  +1.94      254  |   +2.14  264 |   -0.20 1809 |   +2.54 1274 |  South Dakota St.
+ 609  Addison Carr              =  +1.94      119  |   +1.04  734 |   +0.89  724 |  +26.80  197 |  Texas St.
+ 610  McKenna Johnson           =  +1.93      251  |   +1.60  453 |   +0.33 1236 |   +5.26 1048 |  Green Bay
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 611  Kejia Ran                 =  +1.92      181  |   +0.26 1297 |   +1.67  307 |  +12.67  606 |  Xavier
+ 612  Jaecy Eggers              =  +1.92      301  |   +2.14  263 |   -0.22 1826 |   +5.71 1008 |  Eastern Wash.
+ 613  McKenzie Mathurin         =  +1.92      353  |   +3.01  106 |   -1.09 2615 |   +9.08  784 |  Missouri
+ 614  Sina Höllerl              =  +1.92      163  |   +1.03  740 |   +0.89  735 |  +26.77  198 |  Oklahoma
+ 615  Madison Naro              =  +1.92      236  |   +0.77  912 |   +1.15  559 |  +11.52  651 |  UC Santa Barbara
+ 616  Brooke Zartman            =  +1.91      137  |   -0.10 1640 |   +2.01  191 |  +23.13  279 |  Miami (OH)
+ 617  Florence Dallow           =  +1.91      144  |   +0.58 1051 |   +1.34  447 |  +17.82  419 |  Portland
+ 618  Lani Smallwood            =  +1.91      115  |   +0.68  973 |   +1.23  505 |  +25.29  228 |  Mississippi St.
+ 619  Khia Miller               =  +1.91      356  |   +1.82  374 |   +0.08 1501 |   +7.19  904 |  Georgetown
+ 620  Molly Lavin               =  +1.90      216  |   +0.94  794 |   +0.96  678 |   +8.06  840 |  Drexel
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 621  Julianna LaMendola        =  +1.89      232  |   +1.53  489 |   +0.37 1203 |  +16.01  481 |  Miami (OH)
+ 622  Taylee Chirrick           =  +1.89      207  |   +0.52 1095 |   +1.37  434 |   +3.20 1224 |  Montana St.
+ 623  GiGi Battle               =  +1.89      160  |   +1.70  420 |   +0.20 1355 |  +25.03  235 |  Indiana
+ 624  London Weaver             =  +1.89      153  |   +0.35 1218 |   +1.54  356 |  +15.65  498 |  Chattanooga
+ 625  Sa'Myah Smith             =  +1.89      249  |   +1.55  477 |   +0.34 1224 |  +20.77  340 |  Oklahoma
+ 626  Lilly Taulelei            =  +1.89      182  |   +0.72  943 |   +1.16  550 |  +17.63  429 |  Rice
+ 627  Taylor Young              =  +1.88      287  |   +1.86  355 |   +0.02 1560 |   +4.64 1107 |  Oregon St.
+ 628  Latazia Williamson        =  +1.88      240  |   +0.97  773 |   +0.91  719 |   +9.00  791 |  South Dakota
+ 629  Ayanna Franks             =  +1.87      279  |   +1.32  580 |   +0.55 1018 |   +2.04 1325 |  Massachusetts
+ 630  Halli Poock               =  +1.87      327  |   +2.95  113 |   -1.08 2609 |   +9.03  789 |  Murray St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 631  Alli Zajac                =  +1.87      136  |   +1.93  327 |   -0.06 1645 |   -3.82 1787 |  Eastern Mich.
+ 632  Niamya Holloway           =  +1.87      224  |   -0.09 1626 |   +1.96  204 |   +5.96  993 |  Creighton
+ 633  MacKenzie Givens          =  +1.87      271  |   +1.91  340 |   -0.04 1626 |   +3.69 1185 |  Marquette
+ 634  Tabitha Betson            =  +1.86      194  |   +0.97  772 |   +0.89  725 |  +27.73  172 |  Michigan St.
+ 635  Libby Hutton              =  +1.86      269  |   +2.41  199 |   -0.55 2160 |   +4.76 1093 |  Boise St.
+ 636  Asani Ceaser              =  +1.86      205  |   +1.36  568 |   +0.50 1067 |   +6.08  986 |  Harvard
+ 637  Emilija Dakic             =  +1.86      115  |   +0.89  830 |   +0.97  671 |  +22.38  293 |  Iowa St.
+ 638  Divine Bourrage           =  +1.86       86  |   +0.83  871 |   +1.03  633 |  +37.55   49 |  Illinois
+ 639  Karina Bystry             =  +1.85      210  |   +0.74  931 |   +1.11  577 |  +21.82  307 |  Butler
+ 640  Dymonique Maxie           =  +1.84      179  |   +1.10  693 |   +0.74  852 |   +7.90  850 |  UC San Diego
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 641  Kayla King                =  +1.84      178  |   +0.89  831 |   +0.95  682 |  +15.90  487 |  Houston
+ 642  Elisa Mevius              =  +1.84      344  |   +1.40  543 |   +0.44 1123 |   +3.82 1175 |  Green Bay
+ 643  Emma Risch                =  +1.84      228  |   +1.67  430 |   +0.17 1397 |  +14.55  539 |  Florida St.
+ 644  Jaliya Davis              =  +1.83      328  |   +1.54  486 |   +0.30 1260 |  +10.18  715 |  Kansas
+ 645  Tyreona Sibley            =  +1.83      187  |   +1.25  614 |   +0.58  995 |  +17.02  448 |  Georgia
+ 646  Alexis Bordas             =  +1.82      105  |   +0.42 1167 |   +1.40  415 |  +27.18  182 |  West Virginia
+ 647  Ivana Krajina             =  +1.82      105  |   +0.33 1235 |   +1.49  381 |  +21.07  332 |  LMU (CA)
+ 648  Sarah Rambus              =  +1.82      270  |   +1.00  759 |   +0.83  781 |  +13.64  570 |  Syracuse
+ 649  Kaylinn Bethea            =  +1.82      198  |   +2.06  287 |   -0.24 1856 |   +0.43 1467 |  Saint Joseph's
+ 650  Camryn Runner             =  +1.82      323  |   +1.59  459 |   +0.23 1316 |  +15.55  501 |  Colorado St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 651  Mallory Heyer             =  +1.81      319  |   +1.91  338 |   -0.10 1685 |  +14.15  557 |  Oregon
+ 652  Averie Lower              =  +1.81      172  |   +0.96  781 |   +0.84  766 |  +23.69  267 |  Arizona St.
+ 653  Alyssa Sand               =  +1.80      217  |   +0.59 1046 |   +1.22  511 |   +6.52  950 |  St. Thomas (MN)
+ 654  Marie Outlay              =  +1.80      288  |   +0.65  989 |   +1.15  558 |   +4.19 1138 |  Detroit Mercy
+ 655  Ella Riggs                =  +1.80      133  |   +0.87  847 |   +0.94  696 |   -2.02 1662 |  Oakland
+ 656  Leyre Urdiain             =  +1.80       87  |   +0.89  835 |   +0.92  709 |  +25.73  218 |  Georgia Tech
+ 657  Ja'Kahla Craft            =  +1.80      351  |   +0.80  894 |   +1.00  651 |   +2.81 1251 |  Seton Hall
+ 658  Taylor Wilson             =  +1.80      291  |   +0.54 1079 |   +1.26  483 |   +4.90 1077 |  Army West Point
+ 659  Avery Wagner              =  +1.80      284  |   +0.56 1066 |   +1.24  500 |   +3.99 1157 |  Purdue Fort Wayne
+ 660  Whitley Rogers            =  +1.79      232  |   +1.91  339 |   -0.12 1710 |  +13.44  579 |  Arkansas
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 661  Daejah Richmond           =  +1.79      261  |   +0.70  954 |   +1.09  592 |   +5.12 1060 |  Memphis
+ 662  Amber Bullard             =  +1.78      241  |   +0.62 1015 |   +1.16  551 |   +8.84  801 |  Cincinnati
+ 663  Abbey Schreacke           =  +1.78      160  |   +1.72  412 |   +0.06 1522 |  +13.48  575 |  Missouri
+ 664  Allison Kaminski          =  +1.78       96  |   +1.57  462 |   +0.20 1347 |   -2.01 1659 |  FDU
+ 665  Mady Cartwright           =  +1.78      268  |   +0.76  919 |   +1.02  641 |  +16.32  471 |  Tulsa
+ 666  Riley Weiss               =  +1.77      369  |   +1.98  313 |   -0.21 1816 |   +5.35 1038 |  Columbia
+ 667  Chelby Jordan             =  +1.77      299  |   +1.86  356 |   -0.09 1680 |   -5.22 1893 |  Belmont
+ 668  Marley Bell               =  +1.77      129  |   +1.81  378 |   -0.04 1628 |   +9.41  765 |  Bethune-Cookman
+ 669  Kaelyn Hamilton           =  +1.77      290  |   +2.04  299 |   -0.27 1887 |  +14.50  541 |  Houston
+ 670  Lydia Chatira             =  +1.76      375  |   +1.42  533 |   +0.34 1227 |   +4.80 1089 |  Harvard
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 671  Caitlyn Kramer            =  +1.76      285  |   +0.93  804 |   +0.83  776 |   +1.80 1343 |  Brown
+ 672  Riley Grohman             =  +1.76      156  |   +1.08  709 |   +0.68  900 |  +13.08  586 |  Abilene Christian
+ 673  Esmeralda Enriquez        =  +1.76      361  |   +1.38  551 |   +0.38 1188 |  +14.72  530 |  Houston
+ 674  Kyla Abraham              =  +1.76      127  |   +0.54 1080 |   +1.22  507 |  +29.54  141 |  Baylor
+ 675  Lala Woods                =  +1.76      171  |   +1.27  602 |   +0.48 1086 |   +6.99  917 |  Maine
+ 676  Eva Ruse                  =  +1.76      301  |   +2.07  286 |   -0.32 1937 |   +6.12  984 |  San Diego
+ 677  Nyla Brooks               =  +1.75      363  |   +2.13  270 |   -0.37 1999 |   +8.95  793 |  North Carolina
+ 678  Brilee Price              =  +1.75      125  |   +0.70  955 |   +1.05  617 |  +17.02  447 |  Austin Peay
+ 679  Jaida Civil               =  +1.75      264  |   +0.69  962 |   +1.05  616 |  +21.63  311 |  Ole Miss
+ 680  Kinley Asp                =  +1.74      344  |   +1.68  426 |   +0.06 1526 |   +1.65 1355 |  Marquette
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 681  Chloe Spreen              =  +1.74      135  |   +0.53 1084 |   +1.21  517 |  +16.40  468 |  Illinois St.
+ 682  Eva Hamlil                =  +1.74      184  |   +0.89  824 |   +0.85  764 |  +11.92  634 |  New Mexico St.
+ 683  Zoe Brooks                =  +1.74      222  |   +1.26  609 |   +0.48 1088 |  +11.21  662 |  NC State
+ 684  Juliann Woodard           =  +1.74      368  |   +0.36 1214 |   +1.38  426 |   +9.44  763 |  High Point
+ 685  Rebecca Donnelly          =  +1.74      249  |   +1.93  330 |   -0.19 1792 |   +4.67 1101 |  UC Davis
+ 686  Blanca Thomas             =  +1.73      146  |   +0.83  868 |   +0.91  718 |  +13.86  562 |  North Carolina
+ 687  Kathy Kersaint            =  +1.73      301  |   +0.47 1130 |   +1.26  486 |   +7.87  853 |  Monmouth
+ 688  Amy Terrian               =  +1.73      224  |   +0.19 1351 |   +1.54  354 |  +22.80  285 |  Michigan St.
+ 689  Brianna McDermott         =  +1.73      193  |   +0.97  774 |   +0.76  826 |   +0.72 1435 |  Holy Cross
+ 690  Ashlyn Rean               =  +1.73      239  |   +0.56 1064 |   +1.17  545 |  +12.73  604 |  Fresno St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 691  Alana Reddy               =  +1.73      218  |   +0.08 1454 |   +1.65  315 |   -0.37 1533 |  Lehigh
+ 692  Julia Dalan               =  +1.73      172  |   +0.47 1134 |   +1.26  487 |  +15.26  510 |  Portland
+ 693  Lauryn Swann              =  +1.72      143  |   +0.22 1323 |   +1.50  375 |  +26.81  196 |  Rutgers
+ 694  Hayleigh Breland          =  +1.72      331  |   +1.65  439 |   +0.07 1518 |  +10.09  720 |  Southern Miss.
+ 695  Emma Schoen               =  +1.71      145  |   +1.73  407 |   -0.02 1613 |  +18.23  408 |  Richmond
+ 696  Mya Pauldo                =  +1.70      238  |   +0.04 1486 |   +1.66  311 |  +17.68  425 |  Rutgers
+ 697  Skylar Jones              =  +1.69      209  |   +1.85  358 |   -0.16 1751 |  +24.48  247 |  Baylor
+ 698  Ella Bobe                 =  +1.69      144  |   +1.11  688 |   +0.58  990 |   -3.88 1791 |  Southern Ind.
+ 699  Laine McGurk              =  +1.69      288  |   +0.43 1166 |   +1.26  482 |   +5.39 1035 |  Drexel
+ 700  Aaliyah Blanchard         =  +1.68      289  |   +0.30 1258 |   +1.38  425 |   +5.60 1017 |  Middle Tenn.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 701  Isaline Alexander         =  +1.68       91  |   +0.82  875 |   +0.86  751 |  +35.04   68 |  Michigan St.
+ 702  Kierra Merchant           =  +1.68      195  |   +0.53 1085 |   +1.15  561 |   +0.75 1428 |  UTSA
+ 703  Alaina Williams           =  +1.68      197  |   +1.06  726 |   +0.62  949 |  +12.99  592 |  UMBC
+ 704  Dani Ceseretti            =  +1.67      372  |   +2.04  298 |   -0.37 1995 |   +1.18 1395 |  Villanova
+ 705  Alexis Black              =  +1.67       83  |   +0.06 1475 |   +1.61  326 |  +21.83  306 |  Fordham
+ 706  Eve Alexander             =  +1.67      150  |   +0.78  906 |   +0.89  726 |   +5.30 1042 |  FGCU
+ 707  Jaleesa Molina            =  +1.67      200  |   +0.37 1202 |   +1.30  461 |  +12.59  609 |  Syracuse
+ 708  TaTianna Stovall          =  +1.67      174  |   +1.36  563 |   +0.31 1249 |  +11.97  633 |  Chattanooga
+ 709  Tyi Skinner               =  +1.67      242  |   +1.18  651 |   +0.48 1087 |  +13.02  590 |  Syracuse
+ 710  Moriah Murray             =  +1.66      286  |   +1.65  438 |   +0.01 1573 |   +6.72  938 |  Florida
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 711  Aniya Hooker              =  +1.66      261  |   +2.11  275 |   -0.45 2065 |   +8.60  812 |  Santa Clara
+ 712  Taliyah Logwood           =  +1.66      171  |   +1.77  393 |   -0.11 1702 |  +11.68  645 |  Temple
+ 713  Sylvie Jackson            =  +1.66      101  |   +0.17 1376 |   +1.49  379 |  +12.43  617 |  Davidson
+ 714  Landon Forbes             =  +1.66      181  |   +1.14  674 |   +0.52 1043 |   +9.57  756 |  Missouri St.
+ 715  Yohana Fami               =  +1.66      146  |   -0.08 1615 |   +1.74  282 |  +17.81  420 |  St. John's (NY)
+ 716  Rhian Stokes              =  +1.66      127  |   -0.07 1613 |   +1.73  286 |   +2.27 1300 |  Saint Joseph's
+ 717  Maliyah Meeks             =  +1.66      138  |   +1.22  637 |   +0.44 1128 |   +0.39 1473 |  Troy
+ 718  Kaleo Anderson            =  +1.66      192  |   +0.15 1391 |   +1.51  366 |  +19.55  371 |  Virginia Tech
+ 719  Bryn Martin               =  +1.65      131  |   +1.16  666 |   +0.49 1078 |  +22.72  287 |  Ohio St.
+ 720  Cristina Parrella         =  +1.65      128  |   +0.19 1353 |   +1.46  395 |  +11.21  663 |  Princeton
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 721  Sa'Mya Wyatt              =  +1.65      259  |   +1.53  488 |   +0.12 1464 |  +14.70  533 |  St. John's (NY)
+ 722  KLEIGHONNA.GRABLE         =  +1.65       84  |   -0.27 1799 |   +1.92  221 |   +2.39 1291 |  South Carolina St.
+ 723  Maya Braxton-Young        =  +1.63      264  |   +0.62 1020 |   +1.02  643 |   +9.18  779 |  New Hampshire
+ 724  Alonya Waldon             =  +1.63      136  |   +2.08  282 |   -0.45 2066 |   +5.87  997 |  North Florida
+ 725  Syvannah Dawson           =  +1.63      205  |   +1.56  472 |   +0.07 1513 |  +14.43  544 |  St. John's (NY)
+ 726  Paloma Garcia Rosado      =  +1.63      227  |   +0.11 1429 |   +1.52  359 |   +2.64 1267 |  Hofstra
+ 727  Queen Ikhiuwu             =  +1.62      175  |   +0.15 1392 |   +1.48  387 |  +11.78  639 |  Rhode Island
+ 728  Brooke Carlson            =  +1.62      165  |   +0.98  764 |   +0.64  934 |  +24.01  261 |  Washington
+ 729  Teigh Yeast               =  +1.62      333  |   +0.40 1185 |   +1.22  509 |   +4.19 1137 |  Robert Morris
+ 730  Kyiah Prestridge          =  +1.62      231  |   +1.83  373 |   -0.21 1815 |  +14.82  529 |  Arkansas
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 731  Molly Rullo               =  +1.62      290  |   +1.05  731 |   +0.57 1006 |   +4.94 1075 |  Drexel
+ 732  Jasmyn Cooper-Derba       =  +1.62      337  |   +2.35  216 |   -0.74 2340 |   +4.52 1113 |  Northwestern
+ 733  Samirah Mamoudou          =  +1.62      198  |   +1.72  411 |   -0.10 1686 |   -1.42 1608 |  Jacksonville
+ 734  McKenna Murphy            =  +1.62      309  |   +1.55  476 |   +0.07 1521 |  +15.06  517 |  Colorado St.
+ 735  Kylie Buckley             =  +1.61      196  |   +0.98  766 |   +0.63  938 |   +7.85  856 |  St. Bonaventure
+ 736  Hannah Wickstrom          =  +1.61      368  |   +1.86  357 |   -0.25 1859 |   +7.17  907 |  Purdue
+ 737  Taya Ellis                =  +1.61      210  |   -0.02 1555 |   +1.63  320 |  +21.49  316 |  Butler
+ 738  Ava Uhrich                =  +1.61      331  |   +0.95  791 |   +0.66  920 |   +1.25 1390 |  Southern Utah
+ 739  Alyssa Latham             =  +1.60      206  |   +1.10  695 |   +0.51 1058 |  +17.87  418 |  Virginia Tech
+ 740  Vanessa McManus           =  +1.60      190  |   +1.26  607 |   +0.35 1219 |  +10.68  690 |  Monmouth
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 741  Mary Hollensteiner        =  +1.60      165  |   +0.53 1083 |   +1.07  605 |   +8.66  811 |  Harvard
+ 742  Katie Donovan             =  +1.60      276  |   +0.40 1183 |   +1.20  522 |   +1.37 1378 |  Davidson
+ 743  Mikaia Litza              =  +1.60      431  |   +2.24  243 |   -0.64 2252 |   +7.49  883 |  DePaul
+ 744  Addie Biel                =  +1.60      174  |   +1.23  626 |   +0.37 1200 |   +5.62 1014 |  App State
+ 745  Taylor Henderson          =  +1.60      326  |   +2.04  294 |   -0.44 2056 |   +6.99  916 |  Purdue
+ 746  Nastja Claessens          =  +1.60      449  |   +0.04 1493 |   +1.56  348 |  +13.06  588 |  Kansas St.
+ 747  Lucile Jerome             =  +1.59      339  |   +2.25  241 |   -0.66 2260 |   +6.26  971 |  Xavier
+ 748  Ann Zachariah             =  +1.59      256  |   +1.19  646 |   +0.40 1170 |  +11.19  664 |  VCU
+ 749  Kyla Bryant               =  +1.59      233  |   +0.52 1101 |   +1.07  606 |   +6.65  944 |  Ga. Southern
+ 750  Natalie Picton            =  +1.58      358  |   -0.01 1540 |   +1.59  338 |   +6.95  921 |  Sacramento St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 751  Lily Carmody              =  +1.58      323  |   +1.38  553 |   +0.20 1348 |   +5.09 1061 |  Northwestern
+ 752  Marisa Frost              =  +1.58      281  |   +2.45  191 |   -0.88 2443 |   +0.20 1489 |  North Dakota St.
+ 753  Jayda McNabb              =  +1.58      340  |   +0.69  965 |   +0.89  734 |   +5.24 1053 |  Air Force
+ 754  Daniah Trammell           =  +1.58      193  |   +0.19 1357 |   +1.39  421 |  +15.13  515 |  Arkansas
+ 755  Jada Kendrick             =  +1.58      193  |   -0.63 2149 |   +2.21  141 |   +5.51 1024 |  Howard
+ 756  Michaela Fairwell         =  +1.58      119  |   +1.92  332 |   -0.34 1970 |  +14.17  556 |  UC San Diego
+ 757  Mya Moore                 =  +1.57      292  |   +0.81  887 |   +0.76  830 |   +4.21 1136 |  Creighton
+ 758  Myanna Hatchette          =  +1.57      317  |   +0.47 1129 |   +1.10  589 |   +5.63 1012 |  Siena
+ 759  Ariel Little              =  +1.56      228  |   +0.22 1329 |   +1.35  444 |   +7.88  852 |  Stony Brook
+ 760  Jenessa Cotton            =  +1.56      142  |   -0.09 1632 |   +1.65  312 |  +11.51  652 |  Sacramento St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 761  Olivia Klanac             =  +1.55      262  |   +2.95  114 |   -1.40 2807 |   +2.91 1246 |  Coastal Carolina
+ 762  Meghan Schultz            =  +1.55      182  |   -0.10 1647 |   +1.65  313 |   +6.57  949 |  Green Bay
+ 763  Lauren Johnson            =  +1.55      244  |   +0.10 1434 |   +1.44  402 |   +2.07 1322 |  Utah Valley
+ 764  Maya Aguilar              =  +1.55      152  |   +0.76  922 |   +0.79  810 |   +3.71 1182 |  Mercyhurst
+ 765  Taliyah Parker            =  +1.54      141  |   +0.28 1274 |   +1.26  489 |   +8.24  831 |  Florida
+ 766  Savi Mi                   =  +1.54      178  |   +1.29  593 |   +0.25 1292 |  +11.67  648 |  San Francisco
+ 767  Emma Briggs               =  +1.54      336  |   +0.40 1188 |   +1.14  564 |  +11.76  641 |  Furman
+ 768  Joy Egbuna                =  +1.53       91  |   +0.90  816 |   +0.63  936 |  +24.50  246 |  Florida St.
+ 769  Stella Lockhart           =  +1.53      146  |   +0.59 1044 |   +0.94  694 |   +8.04  841 |  Georgetown
+ 770  Manuella Alves            =  +1.53      107  |   +0.65  991 |   +0.88  743 |  +32.90   94 |  Illinois
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 771  Zachara Perkins           =  +1.53      385  |   +1.52  492 |   +0.00 1582 |  +14.96  521 |  Rutgers
+ 772  Nadia Moore               =  +1.53      312  |   +1.36  560 |   +0.16 1408 |   +9.09  783 |  Duquesne
+ 773  GiGi Gamble               =  +1.52      347  |   +1.43  527 |   +0.09 1492 |   +7.45  886 |  Monmouth
+ 774  Jordan Ode                =  +1.52      313  |   +1.74  404 |   -0.22 1828 |   +4.98 1072 |  Georgia Tech
+ 775  Erin Condron              =  +1.52      218  |   +0.26 1296 |   +1.27  480 |   +3.74 1179 |  UC San Diego
+ 776  Jami Hill                 =  +1.52      157  |   +1.54  484 |   -0.02 1603 |  +26.32  210 |  Pittsburgh
+ 777  Inia Jones                =  +1.52      262  |   +2.02  300 |   -0.50 2115 |   +5.07 1065 |  Bradley
+ 778  Ella Trinkaus             =  +1.52      175  |   +0.28 1279 |   +1.24  497 |   +7.13  910 |  St. Bonaventure
+ 779  Ainaya Williams           =  +1.52      198  |   +0.45 1149 |   +1.07  604 |   +4.82 1086 |  Memphis
+ 780  Lauren Jacobs             =  +1.52      166  |   +0.52 1096 |   +0.99  653 |  +24.33  252 |  Ole Miss
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 781  Idara Udo                 =  +1.51      227  |   +0.18 1362 |   +1.33  450 |   -0.81 1565 |  UTSA
+ 782  Awa Fane                  =  +1.51      133  |   +0.36 1210 |   +1.15  555 |  +10.88  683 |  Stony Brook
+ 783  Baylee Lowder             =  +1.51      179  |   +0.86  850 |   +0.65  925 |   +4.22 1135 |  Coastal Carolina
+ 784  Ally Hollifield           =  +1.51      262  |   +0.17 1366 |   +1.33  448 |  +10.84  685 |  Western Caro.
+ 785  Destiny Thomas            =  +1.50      124  |   +2.09  281 |   -0.59 2200 |  +15.17  514 |  Murray St.
+ 786  Orlagh Gormley            =  +1.50      394  |   +1.55  474 |   -0.05 1639 |   -2.82 1712 |  Providence
+ 787  Jocelyn Land              =  +1.50      151  |   +1.36  566 |   +0.14 1443 |   +2.15 1314 |  Montana
+ 788  Ja'naya Meyers            =  +1.49      176  |   +1.41  538 |   +0.08 1503 |  -12.68 2417 |  Morgan St.
+ 789  Darrionna Howard          =  +1.49      187  |   +1.03  744 |   +0.47 1106 |   -2.25 1674 |  N.C. A&T
+ 790  Rachel Wirts              =  +1.49      111  |   +0.39 1192 |   +1.10  588 |   +6.30  968 |  Villanova
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 791  Daniele Paunksnyte        =  +1.49      367  |   +0.93  803 |   +0.56 1016 |   +5.47 1027 |  Boston College
+ 792  Layla Davis               =  +1.49       91  |   +1.06  724 |   +0.43 1142 |   -5.40 1908 |  Northern Ariz.
+ 793  Brooke Bender             =  +1.49       97  |   +0.55 1067 |   +0.93  699 |  +10.80  689 |  Villanova
+ 794  Cassidy Geddes            =  +1.49      225  |   -0.46 1994 |   +1.95  207 |   +6.46  958 |  William & Mary
+ 795  Natalya Hodge             =  +1.48      233  |   -0.18 1711 |   +1.66  310 |  +11.76  640 |  Missouri
+ 796  Harmonie Ware             =  +1.48      141  |   +0.43 1165 |   +1.05  614 |  +16.20  472 |  Georgia
+ 797  Magdalena Winter          =  +1.48      193  |   -0.10 1637 |   +1.58  342 |   +9.65  750 |  UIC
+ 798  Angelica Velez            =  +1.47      165  |   +0.86  848 |   +0.61  964 |  +14.63  536 |  Syracuse
+ 799  Ashlinn James             =  +1.47      153  |   +0.84  859 |   +0.63  940 |  +22.68  289 |  Indiana
+ 800  Carleigh Wenzel           =  +1.47      197  |   +0.52 1098 |   +0.95  684 |  +23.58  269 |  Virginia Tech
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 801  Evie Bruce                =  +1.47      104  |   +0.71  948 |   +0.76  839 |  +17.66  427 |  Chattanooga
+ 802  Trystan James             =  +1.47      218  |   +1.77  395 |   -0.30 1912 |   +0.31 1484 |  UNLV
+ 803  Kendall Carruthers        =  +1.47      247  |   +0.51 1105 |   +0.96  680 |   +3.21 1223 |  Toledo
+ 804  Karisma Flores            =  +1.46      163  |   +0.22 1332 |   +1.25  492 |  +11.97  632 |  UC Santa Barbara
+ 805  Natalia Martinez          =  +1.46      381  |   +0.66  979 |   +0.80  806 |   +4.26 1133 |  San Diego St.
+ 806  Key Roseby                =  +1.46      350  |   +1.80  383 |   -0.34 1965 |  +11.09  671 |  UCF
+ 807  Raevin Washington         =  +1.46      249  |   +1.43  531 |   +0.03 1547 |   +9.97  725 |  Duquesne
+ 808  Kloe Froebe               =  +1.46      323  |   +1.45  520 |   +0.01 1577 |  +15.71  494 |  Colorado St.
+ 809  Dominique Nesland         =  +1.46      177  |   +1.57  466 |   -0.11 1700 |   +0.45 1464 |  Montana
+ 810  Macie Mays                =  +1.46      262  |   +0.80  897 |   +0.66  917 |   +6.51  951 |  Missouri St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 811  Kate Clarke               =  +1.45      411  |   +1.00  756 |   +0.45 1119 |   +7.88  851 |  DePaul
+ 812  Kennedy Henry             =  +1.45      420  |   +2.44  196 |   -0.99 2542 |   -0.37 1534 |  Villanova
+ 813  Brooklynn Renn            =  +1.45      217  |   +1.14  676 |   +0.31 1246 |   +9.78  744 |  Kansas
+ 814  La'Nya Foster             =  +1.44      259  |   +2.30  228 |   -0.85 2425 |   +9.27  775 |  Georgia Tech
+ 815  Dee Alexander             =  +1.44      221  |   +1.57  463 |   -0.13 1726 |   +8.83  802 |  Cincinnati
+ 816  Lilyana Fontcha           =  +1.44      162  |   -0.01 1541 |   +1.45  400 |  +12.44  616 |  New Mexico St.
+ 817  Keslyn Secrist            =  +1.44      280  |   +1.66  434 |   -0.22 1837 |   +9.28  772 |  Murray St.
+ 818  Diana Sorrondo            =  +1.44       85  |   +0.15 1390 |   +1.29  470 |  +10.48  701 |  Southern Utah
+ 819  Arianna Roberson          =  +1.43      156  |   +0.74  930 |   +0.69  892 |  +12.91  597 |  Duke
+ 820  Saroiya Ajomale           =  +1.43      292  |   +1.35  570 |   +0.08 1504 |   +4.64 1105 |  Indiana St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 821  Harissoum Coulibaly       =  +1.43      219  |   +0.92  805 |   +0.50 1060 |  +17.13  443 |  Tennessee
+ 822  Hadley Thul               =  +1.42      231  |   +2.16  257 |   -0.74 2334 |   +0.74 1432 |  South Dakota St.
+ 823  Brooke Walker             =  +1.42      134  |   +0.71  949 |   +0.71  875 |  +16.64  455 |  Colorado
+ 824  Gift Ezekiel              =  +1.42      117  |   +1.04  735 |   +0.38 1184 |  +21.64  310 |  Iowa St.
+ 825  Rieyan DeSouze            =  +1.42      174  |   +0.65  990 |   +0.76  832 |  +11.68  647 |  Texas A&M
+ 826  Amanda Muse               =  +1.40      108  |   +0.81  889 |   +0.59  983 |  +24.71  242 |  UCLA
+ 827  Paulina Hernandez         =  +1.40      191  |   +1.08  712 |   +0.32 1239 |   +4.64 1106 |  Youngstown St.
+ 828  Lauren Bailey             =  +1.40      153  |   -0.32 1856 |   +1.72  292 |  +16.81  452 |  Furman
+ 829  Jailynn Brill             =  +1.40      207  |   +0.44 1160 |   +0.96  679 |   +0.69 1440 |  East Texas A&M
+ 830  Tahira Muhammad           =  +1.39      155  |   +1.14  672 |   +0.25 1296 |   +9.73  747 |  Dartmouth
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 831  Anastasija Veljovic       =  +1.39      282  |   -1.04 2472 |   +2.42   95 |   +6.43  960 |  Fordham
+ 832  Payton Muma               =  +1.38      193  |   +1.56  469 |   -0.18 1771 |   -4.39 1834 |  Wyoming
+ 833  Cate MacDonald            =  +1.38      273  |   +1.26  605 |   +0.12 1462 |   +6.04  988 |  Dartmouth
+ 834  Marissa Gingrich          =  +1.38      114  |   -0.01 1547 |   +1.39  420 |  +15.53  502 |  NJIT
+ 835  Kamie Ellis               =  +1.38      138  |   +1.45  521 |   -0.07 1663 |   +5.82  999 |  Ohio
+ 836  Meri Kanerva              =  +1.37      359  |   +0.54 1073 |   +0.83  780 |   +6.12  983 |  Xavier
+ 837  Neleigh Gessert           =  +1.37      233  |   +0.87  845 |   +0.50 1072 |   +3.03 1240 |  Creighton
+ 838  Jasmyn Lott               =  +1.37      283  |   +0.95  788 |   +0.42 1150 |   -1.03 1583 |  UNLV
+ 839  Candace Kpetikou          =  +1.37      313  |   +0.90  813 |   +0.46 1109 |  +11.44  657 |  UCF
+ 840  Bri Robinson              =  +1.36      195  |   +0.76  918 |   +0.60  972 |  +10.85  684 |  South Dakota
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 841  Xamiya Walton             =  +1.36      180  |   +1.32  584 |   +0.05 1536 |   +5.27 1046 |  Northwestern
+ 842  Maddy Potts               =  +1.36      174  |   +0.19 1356 |   +1.17  546 |   -1.80 1639 |  Saint Joseph's
+ 843  De'Naya Rippey            =  +1.36      204  |   +1.66  433 |   -0.30 1916 |  +10.39  709 |  Duquesne
+ 844  Miriley Simon             =  +1.36      207  |   +1.05  730 |   +0.31 1253 |   +1.54 1365 |  North Dakota St.
+ 845  Rayna Williams            =  +1.35      152  |   -0.79 2287 |   +2.14  153 |   -3.00 1721 |  A&M-Corpus Christi
+ 846  Mackenzie Pettinelli      =  +1.35      247  |   +0.74  929 |   +0.61  958 |   +6.18  976 |  St. Bonaventure
+ 847  Sara Mangan               =  +1.35      221  |   +1.62  447 |   -0.27 1891 |   +9.82  738 |  Portland
+ 848  Camryn Tade               =  +1.35      337  |   +1.12  684 |   +0.23 1323 |   +3.94 1164 |  Army West Point
+ 849  Elli Guiney               =  +1.34      340  |   -0.15 1686 |   +1.50  378 |   +3.85 1171 |  Pepperdine
+ 850  Tish Blackwood            =  +1.34      159  |   -0.33 1862 |   +1.67  305 |  +12.97  595 |  Austin Peay
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 851  Carmen Morales Romero     =  +1.34      175  |   +1.53  487 |   -0.20 1805 |  +11.73  643 |  Southern Ill.
+ 852  Olivia Downs              =  +1.33      232  |   +0.54 1076 |   +0.79  809 |   +7.55  877 |  South Dakota
+ 853  Taija Sta. Maria          =  +1.33      284  |   -0.15 1687 |   +1.48  384 |   +4.80 1088 |  Pepperdine
+ 854  Reganne Reardon           =  +1.33      234  |   +1.23  628 |   +0.10 1481 |   +4.17 1141 |  Army West Point
+ 855  Ramiah Augurson           =  +1.33      195  |   -0.50 2035 |   +1.82  253 |  +12.17  625 |  Southern Miss.
+ 856  Alannah Nerocker          =  +1.33      170  |   -1.01 2453 |   +2.34  112 |   +5.74 1005 |  Bethune-Cookman
+ 857  Maggie Hutka              =  +1.33      204  |   +0.41 1176 |   +0.91  713 |   +5.24 1052 |  Idaho St.
+ 858  Kortney Doman             =  +1.32      337  |   +0.13 1407 |   +1.19  528 |   +0.58 1454 |  Southern Utah
+ 859  Aubrey Shaw               =  +1.32      173  |   +0.04 1499 |   +1.28  472 |   +6.48  955 |  Harvard
+ 860  Michelle Ugwah            =  +1.32      161  |   -0.05 1588 |   +1.37  437 |   +5.82 1001 |  Eastern Ky.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 861  Zyanna Walker             =  +1.32      283  |   +0.10 1437 |   +1.21  515 |  +11.69  644 |  Colorado
+ 862  Shelley Duchemin          =  +1.31      167  |   -0.08 1616 |   +1.39  423 |   +2.15 1313 |  Seattle U
+ 863  Destiny Bynum-Johnson     =  +1.31      265  |   +1.11  689 |   +0.20 1351 |   +0.15 1497 |  Howard
+ 864  Delaney White             =  +1.31      181  |   -0.04 1576 |   +1.35  442 |   +8.32  825 |  UC Irvine
+ 865  Kylie Ray                 =  +1.31      365  |   +1.73  409 |   -0.42 2042 |   +4.17 1142 |  San Diego
+ 866  Chelsea Bishop            =  +1.30      167  |   +1.41  539 |   -0.11 1692 |   +5.44 1028 |  UT Arlington
+ 867  Carmen Richardson         =  +1.30      211  |   -1.33 2687 |   +2.64   71 |   +5.01 1071 |  ETSU
+ 868  Anna Liepina              =  +1.30      135  |   +0.94  799 |   +0.37 1204 |  +23.26  275 |  Miami (FL)
+ 869  Lucía Martínez López      =  +1.30      160  |   +0.70  960 |   +0.60  969 |  +15.63  499 |  Miami (OH)
+ 870  Loghan Johnson            =  +1.30      171  |   +0.64  999 |   +0.65  924 |  +12.73  605 |  UNCW
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 871  Kinley Lewis              =  +1.29      156  |   -0.08 1621 |   +1.38  429 |   +9.60  755 |  James Madison
+ 872  Kennedy Umeh              =  +1.29       94  |   +0.10 1435 |   +1.19  534 |   +3.47 1201 |  Stanford
+ 873  Asha Sra                  =  +1.28      167  |   -0.61 2134 |   +1.89  231 |  +19.40  375 |  Tulane
+ 874  Talayah Walker            =  +1.28      323  |   +1.37  557 |   -0.09 1682 |   +4.81 1087 |  Georgia Tech
+ 875  Izzy Sullivan             =  +1.28      144  |   +0.95  790 |   +0.33 1231 |   -0.28 1525 |  Nevada
+ 876  Trinity Moore             =  +1.28      257  |   +0.58 1052 |   +0.70  881 |   +7.68  867 |  James Madison
+ 877  Malia Ruud                =  +1.28      210  |   -0.10 1638 |   +1.37  431 |   -2.92 1717 |  Washington St.
+ 878  Emilie Bessell            =  +1.27      233  |   +0.83  865 |   +0.44 1121 |   +5.43 1030 |  Davidson
+ 879  Courtenay Lee             =  +1.27      107  |   -0.01 1545 |   +1.28  473 |   -6.98 2027 |  Southeast Mo. St.
+ 880  Louis Volker              =  +1.27      361  |   +1.75  400 |   -0.48 2091 |   +8.41  821 |  DePaul
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 881  Spela Brecelj             =  +1.27      283  |   +0.83  867 |   +0.45 1120 |   +7.50  881 |  California Baptist
+ 882  Kate Amelotte             =  +1.26      154  |   +0.00 1528 |   +1.26  488 |   +5.04 1069 |  Creighton
+ 883  Kobe Johnson              =  +1.26      126  |   +0.54 1077 |   +0.72  865 |   +4.18 1139 |  UTEP
+ 884  Kendall Hendrix           =  +1.26      210  |   +0.16 1385 |   +1.10  585 |   -1.84 1644 |  Loyola Chicago
+ 885  Gerda Raulusaityte        =  +1.25      215  |   +0.57 1055 |   +0.68  896 |   +3.48 1200 |  Arizona
+ 886  NYA.ROBERTSON             =  +1.25      161  |   +0.80  896 |   +0.45 1116 |  +20.52  351 |  Tennessee
+ 887  Emily Robinson            =  +1.25      378  |   +1.30  590 |   -0.04 1631 |  +11.27  661 |  Arkansas
+ 888  Elyn Bowers               =  +1.25      302  |   +2.01  306 |   -0.76 2354 |   +4.63 1108 |  Eastern Wash.
+ 889  Amandine Amorich          =  +1.24      201  |   -0.42 1963 |   +1.67  306 |   +3.66 1192 |  Loyola Maryland
+ 890  Viki Matulevicius         =  +1.24      133  |   +0.67  977 |   +0.57 1000 |   +3.01 1241 |  Towson
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 891  Lynn Peters               =  +1.23      103  |   +1.05  732 |   +0.19 1372 |   +5.87  998 |  Liberty
+ 892  Lyriq Mastin              =  +1.23      174  |   +0.07 1461 |   +1.16  552 |   +2.29 1298 |  Tennessee Tech
+ 893  Jessica Petrie            =  +1.23      188  |   +0.45 1143 |   +0.78  816 |  +15.66  497 |  Indiana
+ 894  Keiara Curtis             =  +1.23      158  |   +0.49 1120 |   +0.74  853 |   +1.11 1404 |  New Mexico
+ 895  Toby Nweke                =  +1.23       95  |   -0.14 1675 |   +1.36  439 |  +12.08  629 |  Princeton
+ 896  Cerina Rolle              =  +1.22      323  |   +1.03  742 |   +0.19 1357 |   -0.15 1516 |  FGCU
+ 897  London Caldwell           =  +1.22      142  |   +1.10  698 |   +0.12 1461 |   +4.32 1126 |  Delaware
+ 898  Sinai Douglas             =  +1.21      229  |   +1.43  529 |   -0.22 1829 |   -1.63 1626 |  FGCU
+ 899  Jasleen Green             =  +1.21      254  |   +1.97  316 |   -0.76 2361 |   +4.06 1153 |  Arizona
+ 900  Nasi Simmons              =  +1.21      162  |   +0.45 1142 |   +0.76  836 |   +7.12  911 |  Columbia
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 901  Hodaya Kabada             =  +1.21      119  |   +0.65  995 |   +0.57 1007 |   +4.12 1148 |  CSUN
+ 902  Kayla Cooper              =  +1.21      354  |   +1.11  687 |   +0.10 1490 |   +7.38  892 |  Southern Ill.
+ 903  Zara Russell              =  +1.21      164  |   +1.01  751 |   +0.20 1354 |  +16.86  450 |  California
+ 904  Kayla Mount               =  +1.21      184  |   +1.42  536 |   -0.21 1817 |  +10.39  707 |  Western Caro.
+ 905  Keira Lindemans           =  +1.20      107  |   +1.22  635 |   -0.02 1606 |   +5.23 1055 |  Oregon St.
+ 906  Elena Alvarez Castellanos =  +1.20      240  |   +0.17 1373 |   +1.03  631 |   +3.29 1214 |  Davidson
+ 907  Claudia Acin              =  +1.20      113  |   +1.92  333 |   -0.72 2318 |   +2.47 1280 |  Liberty
+ 908  Eva Agba                  =  +1.20      245  |   +0.80  891 |   +0.40 1174 |   +9.36  769 |  New Mexico St.
+ 909  Ella Johnson              =  +1.19      140  |   -0.31 1842 |   +1.50  376 |   +1.53 1366 |  Montana St.
+ 910  Kynnedi Davis             =  +1.19      267  |   +1.38  552 |   -0.19 1794 |   +7.58  875 |  Southern Ill.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 911  Brooke Wilson             =  +1.17      266  |   -0.13 1673 |   +1.30  460 |   +4.41 1120 |  Army West Point
+ 912  Sammie Wagner             =  +1.17      271  |   +1.43  525 |   -0.26 1883 |   +4.59 1109 |  San Diego
+ 913  Atlee Vanesko             =  +1.17       98  |   +0.91  809 |   +0.26 1284 |  +26.57  203 |  Ohio St.
+ 914  Jordana Codio             =  +1.17      189  |   +0.26 1291 |   +0.90  721 |  +14.43  545 |  Georgia
+ 915  Anna Shreeve              =  +1.17      231  |   -1.20 2592 |   +2.36  107 |   +2.75 1258 |  Utah Valley
+ 916  Grace McDonough           =  +1.17      254  |   +0.89  827 |   +0.28 1271 |   +8.70  807 |  James Madison
+ 917  Aniss Tagayi              =  +1.17      253  |   +0.91  811 |   +0.26 1285 |   -2.33 1682 |  Ball St.
+ 918  Grace Ndubueze            =  +1.16      105  |   -0.34 1879 |   +1.51  370 |  +21.30  323 |  Mississippi St.
+ 919  Reyleigh Hess             =  +1.16      252  |   +1.22  636 |   -0.06 1648 |   +6.92  923 |  California Baptist
+ 920  Ava Leroux                =  +1.16      204  |   +1.10  694 |   +0.06 1530 |   +4.32 1125 |  Robert Morris
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 921  Gabriella Kelley          =  +1.15      127  |   +0.64  997 |   +0.51 1055 |   +9.53  757 |  Penn
+ 922  Lilah Moore               =  +1.15      153  |   -0.06 1594 |   +1.21  514 |   -3.88 1793 |  Northern Colo.
+ 923  Ivona Djikanovic          =  +1.15      281  |   +0.85  857 |   +0.31 1252 |   +4.84 1083 |  St. Bonaventure
+ 924  Trynce Taylor             =  +1.15      188  |   -0.96 2420 |   +2.11  163 |  +11.00  674 |  James Madison
+ 925  Emmie Streams-Stevens     =  +1.15      204  |   +1.05  727 |   +0.10 1487 |   -3.08 1729 |  Maine
+ 926  Alyssa Berry              =  +1.15      176  |   +1.04  736 |   +0.11 1474 |   +4.31 1128 |  Purdue Fort Wayne
+ 927  Tessa Liggio              =  +1.15      267  |   +1.41  540 |   -0.26 1880 |   +2.50 1277 |  Bucknell
+ 928  Teryn Gardner             =  +1.14      316  |   +2.12  274 |   -0.97 2528 |   +3.95 1162 |  Gonzaga
+ 929  Anne Bair                 =  +1.14      284  |   +0.96  784 |   +0.18 1381 |   +5.20 1056 |  George Washington
+ 930  Imani Lester              =  +1.14      183  |   -0.30 1826 |   +1.44  405 |  +15.83  491 |  Rutgers
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 931  Deborah Davenport         =  +1.14      140  |   -0.66 2184 |   +1.80  259 |  +20.62  346 |  Arizona St.
+ 932  Kaliyah Sain              =  +1.13      304  |   +1.09  704 |   +0.04 1542 |   -3.97 1803 |  Maine
+ 933  Kate Novik                =  +1.13      256  |   +0.18 1365 |   +0.95  683 |  +10.42  704 |  South Fla.
+ 934  Stephanie Okechukwu       =  +1.13      160  |   -0.20 1735 |   +1.33  449 |  +15.68  496 |  Texas Tech
+ 935  Tierney Madigan           =  +1.13      295  |   +1.80  385 |   -0.67 2277 |   -3.02 1722 |  Milwaukee
+ 936  Grace Mbugua              =  +1.13      123  |   +0.73  935 |   +0.39 1175 |  +27.11  184 |  Louisville
+ 937  McKynnlie Dalan           =  +1.13      184  |   +0.59 1047 |   +0.54 1025 |   +6.34  966 |  Gonzaga
+ 938  Oshauna Holland           =  +1.13      241  |   +1.87  353 |   -0.74 2344 |   +8.77  805 |  Wake Forest
+ 939  Ashleigh Battle           =  +1.13      200  |   -0.29 1818 |   +1.42  409 |   -7.42 2069 |  Charleston So.
+ 940  Emma Leon                 =  +1.12      108  |   +1.00  754 |   +0.12 1456 |   +3.42 1206 |  Liberty
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 941  Stella Sakalas            =  +1.12      108  |   +1.50  500 |   -0.38 2006 |  +21.04  334 |  BYU
+ 942  Gabbie Grooms             =  +1.12      198  |   +0.74  932 |   +0.39 1182 |  +10.96  675 |  Chattanooga
+ 943  Katie Reed                =  +1.12      146  |   +0.90  815 |   +0.21 1334 |  +13.45  578 |  Murray St.
+ 944  Bergan Kinnebrew          =  +1.12      221  |   +0.53 1089 |   +0.59  987 |   -1.45 1611 |  UNLV
+ 945  Tatum West                =  +1.11      237  |   +0.49 1117 |   +0.62  945 |   -3.89 1797 |  Northern Colo.
+ 946  Marta Guilera             =  +1.11      179  |   -0.06 1596 |   +1.17  544 |   +0.36 1477 |  Winthrop
+ 947  Rylie Hite                =  +1.11      208  |   +1.17  656 |   -0.06 1650 |   -1.46 1613 |  East Carolina
+ 948  Kristen McMillan          =  +1.11      238  |   +0.35 1222 |   +0.76  834 |   +5.56 1022 |  Indiana St.
+ 949  Theresa Hagans            =  +1.11      402  |   -0.11 1653 |   +1.22  510 |   +5.80 1003 |  SMU
+ 950  Jahda Denis               =  +1.11      347  |   +1.67  431 |   -0.56 2174 |   +7.02  914 |  Saint Louis
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 951  Summer Yancy              =  +1.10      335  |   +0.29 1273 |   +0.82  789 |   +4.86 1080 |  George Mason
+ 952  Quanirah Montague         =  +1.10      191  |   +0.27 1287 |   +0.83  777 |   +8.00  844 |  Auburn
+ 953  Sophia Gregory            =  +1.09      200  |   -0.68 2199 |   +1.77  265 |   -0.60 1544 |  Liberty
+ 954  Danae Powell              =  +1.09      234  |   -1.69 2880 |   +2.79   56 |   +6.61  947 |  LMU (CA)
+ 955  Ayala Oren                =  +1.09      327  |   +0.68  972 |   +0.41 1160 |   +8.34  824 |  Duquesne
+ 956  Haven Ford                =  +1.09      288  |   +2.25  242 |   -1.16 2660 |   +7.63  870 |  Murray St.
+ 957  Shannon Blacher           =  +1.09      210  |   +0.13 1412 |   +0.96  677 |   -9.48 2218 |  Southern Ind.
+ 958  McKinley Willardson       =  +1.09      206  |   -0.82 2310 |   +1.91  224 |   +5.62 1013 |  California Baptist
+ 959  Laylah Reese              =  +1.09      232  |   -0.29 1812 |   +1.38  428 |   -2.59 1698 |  Central Ark.
+ 960  Elina Aarnisalo           =  +1.09      183  |   +1.36  567 |   -0.27 1893 |  +13.18  583 |  UCLA
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 961  Eleonora Villa            =  +1.09      301  |   -0.05 1584 |   +1.13  566 |   -4.43 1835 |  Washington St.
+ 962  Brooke McLeod             =  +1.09      249  |   -0.09 1634 |   +1.18  540 |   +2.30 1296 |  Dayton
+ 963  Amelia Pfeiffer           =  +1.08      125  |   +0.33 1231 |   +0.75  849 |   +6.28  970 |  Tennessee Tech
+ 964  Hannah Kohn               =  +1.08      313  |   +1.07  717 |   +0.01 1578 |  +10.07  722 |  South Fla.
+ 965  Olivia Johnston           =  +1.08      217  |   -0.13 1670 |   +1.20  520 |   -0.92 1574 |  Lehigh
+ 966  Raiane Dos Santos         =  +1.07      158  |   +0.84  862 |   +0.24 1312 |   +4.87 1079 |  Stony Brook
+ 967  Pinja Paananen            =  +1.07      101  |   +0.36 1213 |   +0.71  871 |  +10.66  694 |  Sacramento St.
+ 968  Trinity Holsinger         =  +1.07       94  |   +1.25  617 |   -0.18 1770 |   +5.93  995 |  Liberty
+ 969  Ellie McDermid            =  +1.06      352  |   +0.04 1492 |   +1.02  637 |   +1.03 1409 |  Bradley
+ 970  Alayna Rocco              =  +1.06      151  |   +0.32 1246 |   +0.74  850 |   +5.35 1036 |  Harvard
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 971  Kennedy Langham           =  +1.06      136  |   -0.57 2101 |   +1.63  319 |   +1.77 1345 |  Southern Miss.
+ 972  Angela Williams           =  +1.05      220  |   +0.71  951 |   +0.35 1218 |   +8.48  819 |  UMBC
+ 973  Tiara Bellamy             =  +1.05      212  |   +0.44 1156 |   +0.61  962 |  +10.10  719 |  UMBC
+ 974  Edie Clarke               =  +1.04      224  |   -0.56 2089 |   +1.60  333 |  +13.46  577 |  Clemson
+ 975  Pien Steenbergen          =  +1.04      169  |   +0.08 1458 |   +0.97  672 |   +8.70  806 |  Texas A&M
+ 976  Mimi Thiero               =  +1.04       83  |   +0.30 1263 |   +0.74  851 |  +23.97  262 |  Maryland
+ 977  Ava Schmidt               =  +1.04      109  |   +0.54 1075 |   +0.50 1068 |  +16.42  466 |  Santa Clara
+ 978  Naomy Zonzon-Huyghe       =  +1.04      174  |   -0.42 1953 |   +1.46  396 |   +8.32  826 |  UC Santa Barbara
+ 979  Ni'Kiah Chesterfield      =  +1.04      212  |   +1.36  565 |   -0.32 1939 |   +6.60  948 |  Marshall
+ 980  Jade Jones                =  +1.04      263  |   -0.57 2102 |   +1.61  327 |   +7.46  885 |  Cincinnati
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 981  Chloe Dix                 =  +1.04      142  |   +0.96  778 |   +0.08 1510 |   +5.68 1010 |  Columbia
+ 982  Maren Westin              =  +1.04      126  |   +0.43 1164 |   +0.60  968 |   +7.77  859 |  Green Bay
+ 983  Vanessa Harris            =  +1.03      289  |   +0.32 1240 |   +0.71  872 |   +4.83 1084 |  Florida
+ 984  Torin Rogers              =  +1.03      247  |   -0.20 1732 |   +1.23  502 |   -0.34 1530 |  App State
+ 985  Monet Dance               =  +1.03      175  |   +0.37 1204 |   +0.66  914 |   +6.24  974 |  William & Mary
+ 986  Alexis Cortez             =  +1.03      302  |   +0.79  901 |   +0.24 1306 |   +4.58 1110 |  Air Force
+ 987  Kaitlin Cassidy           =  +1.03      175  |   +0.95  785 |   +0.08 1507 |   -2.06 1665 |  SIUE
+ 988  Alyssa Koerkenmeier       =  +1.03      270  |   -0.07 1603 |   +1.09  590 |   +7.75  861 |  Saint Louis
+ 989  Noa Morro                 =  +1.03      149  |   -0.34 1880 |   +1.37  436 |  +32.68   97 |  LSU
+ 990  Nicole Torresani          =  +1.02      328  |   +0.14 1402 |   +0.89  729 |   +7.85  855 |  VCU
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 991  Aima Ofunrein             =  +1.02      246  |   +1.31  587 |   -0.29 1906 |   +1.34 1380 |  Brown
+ 992  Terrayah McCoy            =  +1.02      197  |   +1.76  398 |   -0.74 2346 |   -2.08 1666 |  East Texas A&M
+ 993  Yasmeen Schmidt           =  +1.02      178  |   +0.73  934 |   +0.29 1266 |   +8.55  815 |  Grand Canyon
+ 994  Caitlin Staley            =  +1.02      116  |   +1.16  663 |   -0.15 1738 |  +30.32  134 |  Alabama
+ 995  Heloisa Carrera           =  +1.02      232  |   +0.10 1436 |   +0.91  712 |  +21.20  328 |  Arizona St.
+ 996  Fiona Hastick             =  +1.01      307  |   +0.39 1191 |   +0.62  946 |   +3.30 1213 |  Army West Point
+ 997  Nile Muguira Orbe         =  +1.01      108  |   +0.26 1293 |   +0.75  843 |   +2.64 1266 |  Western Mich.
+ 998  Ava Andrews               =  +1.01      224  |   +0.81  883 |   +0.20 1350 |   +0.17 1492 |  Delaware
+ 999  Anaiah Jenkins            =  +1.01      119  |   +0.06 1472 |   +0.95  687 |   +2.02 1326 |  Radford
+1000  Caroline Mullins          =  +1.01      206  |   +1.42  534 |   -0.42 2038 |   +2.90 1247 |  Coastal Carolina
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1001  Nicole Ogun               =  +1.00      289  |   +0.48 1124 |   +0.52 1045 |   -7.75 2090 |  Utah St.
+1002  Anala Nelson              =  +1.00      251  |   +0.17 1375 |   +0.83  775 |   +4.65 1104 |  ETSU
+1003  J'Niya Weaver             =  +1.00      167  |   +1.24  623 |   -0.24 1853 |   -1.41 1607 |  Jacksonville
+1004  Olivia Schmitt            =  +0.99       97  |   +0.29 1270 |   +0.70  880 |  +17.93  417 |  Syracuse
+1005  Gina Nikola Pirjak        =  +0.99      224  |   -0.60 2130 |   +1.59  337 |  +15.62  500 |  Tulsa
+1006  Francie Morris            =  +0.99      212  |   +0.23 1318 |   +0.76  840 |   -5.83 1940 |  Samford
+1007  Ashleigh Connor           =  +0.98      287  |   +0.63 1005 |   +0.35 1214 |  +12.48  614 |  Iowa St.
+1008  Regan Williams            =  +0.98      144  |   +0.70  961 |   +0.29 1264 |   +8.13  836 |  Kansas
+1009  Aspen Caldwell            =  +0.98      314  |   +0.30 1262 |   +0.69  894 |   +4.30 1131 |  Idaho St.
+1010  Seleh Harmon              =  +0.98      267  |   +1.46  519 |   -0.47 2089 |   +4.71 1098 |  Pepperdine
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1011  Dany Diaz                 =  +0.98      184  |   -0.17 1710 |   +1.16  554 |   +8.67  810 |  Siena
+1012  Kailyn Gilbert            =  +0.98      369  |   -0.26 1787 |   +1.24  498 |   +9.06  787 |  Texas A&M
+1013  Jayden McBride            =  +0.98      163  |   +1.14  673 |   -0.16 1752 |   +2.70 1263 |  App State
+1014  Ines Garcia Monje         =  +0.98      145  |   +0.26 1292 |   +0.72  870 |   +5.43 1031 |  Davidson
+1015  Gabby White               =  +0.98      224  |   +1.01  749 |   -0.03 1619 |  +10.66  693 |  North Carolina
+1016  Nataliyah Gray            =  +0.98      170  |   -0.10 1645 |   +1.08  600 |  +17.24  438 |  Tulane
+1017  Jazzy Wilkerson           =  +0.98      193  |   -0.40 1941 |   +1.38  427 |   +5.09 1063 |  Idaho St.
+1018  Amaia Jackson             =  +0.97       91  |   +1.21  640 |   -0.24 1849 |  +20.59  349 |  Clemson
+1019  Lana McCarthy             =  +0.97      146  |   +0.07 1469 |   +0.91  717 |   +7.51  880 |  Fairfield
+1020  Xiao Zhang                =  +0.97      157  |   +0.44 1161 |   +0.54 1030 |  +14.99  519 |  Iowa St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1021  Sophie Hawkinson          =  +0.97      229  |   +1.02  746 |   -0.05 1636 |   -0.83 1568 |  North Dakota St.
+1022  Lydia Ledford             =  +0.97      181  |   -0.74 2247 |   +1.71  296 |  +10.90  680 |  Chattanooga
+1023  Paris Gilmore             =  +0.97      123  |   +0.44 1153 |   +0.52 1039 |   +6.22  975 |  Marshall
+1024  Vivian Iwuchukwu          =  +0.97      269  |   +1.39  546 |   -0.42 2041 |   +3.93 1166 |  Florida
+1025  Makena Christian          =  +0.97      140  |   +0.31 1248 |   +0.66  923 |  +22.51  290 |  Minnesota
+1026  Amor Harris               =  +0.97      172  |   +0.63 1012 |   +0.34 1225 |   +7.43  889 |  George Washington
+1027  Julia Coleman             =  +0.97      257  |   +1.61  451 |   -0.64 2249 |   +7.99  845 |  UIC
+1028  Jalayah Ingram            =  +0.97      154  |   +1.24  621 |   -0.27 1896 |  +14.37  551 |  Texas Tech
+1029  Sela Klein                =  +0.96       83  |   +0.20 1345 |   +0.76  831 |   +3.66 1191 |  Brown
+1030  Asha Nightingale          =  +0.96      130  |   +0.42 1170 |   +0.54 1024 |   +6.63  945 |  Davidson
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1031  Ashlynn Brooke            =  +0.96      216  |   +0.90  822 |   +0.06 1523 |   +0.62 1446 |  NIU
+1032  Anyla Herbert             =  +0.96      297  |   +0.89  834 |   +0.07 1514 |   +1.43 1375 |  Iona
+1033  Believe Tshibangu         =  +0.96      169  |   +0.52 1102 |   +0.44 1126 |   -7.51 2075 |  Eastern Mich.
+1034  Jane Rumpf                =  +0.95       83  |   +0.04 1488 |   +0.91  714 |   -0.63 1545 |  Wyoming
+1035  Brianna Mead              =  +0.95      190  |   +0.94  797 |   +0.01 1570 |   +1.12 1401 |  North Florida
+1036  Evyn Carrier              =  +0.95      143  |   +1.17  658 |   -0.23 1840 |   +9.86  732 |  UIC
+1037  Nohealani Stores          =  +0.94      103  |   -0.33 1870 |   +1.28  475 |  +11.80  638 |  UC Irvine
+1038  Sydney Bass               =  +0.94      200  |   +0.09 1444 |   +0.85  763 |   +3.09 1233 |  Loyola Maryland
+1039  Janessa Kelley            =  +0.94      136  |   +0.02 1510 |   +0.92  708 |   -9.17 2199 |  Alabama A&M
+1040  Kayl Petersen             =  +0.94      280  |   +1.07  719 |   -0.13 1727 |   +1.86 1338 |  Marquette
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1041  Piper Engelby             =  +0.94      292  |   -0.25 1775 |   +1.18  539 |   +5.73 1007 |  NJIT
+1042  Khloe Ford                =  +0.93      270  |   +1.44  523 |   -0.51 2122 |   +6.36  964 |  Missouri
+1043  Sofia Munoz               =  +0.93      141  |   +1.14  671 |   -0.21 1819 |  +11.09  670 |  Georgia Tech
+1044  Tanyuel Welch             =  +0.93      257  |   +1.71  414 |   -0.79 2375 |   +6.67  943 |  Missouri
+1045  Hayven Smith              =  +0.92      191  |   +1.24  619 |   -0.32 1944 |   +3.14 1230 |  Western Ky.
+1046  Deniya Prawl              =  +0.92      127  |   -0.35 1888 |   +1.27  479 |  +22.89  281 |  Louisville
+1047  Princess Okafor Nweze     =  +0.92      142  |   +0.60 1033 |   +0.31 1245 |   +0.80 1423 |  CSUN
+1048  Aimee Michel              =  +0.92      304  |   +0.70  959 |   +0.22 1332 |   +7.65  868 |  New Mexico St.
+1049  Gabriela Escorial Ferrero =  +0.92      145  |   +0.16 1381 |   +0.76  837 |   +4.66 1103 |  Seattle U
+1050  Athena Tomlinson          =  +0.91      406  |   +0.30 1261 |   +0.61  953 |   +4.73 1094 |  Boston College
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1051  Brittany Harshaw          =  +0.91      304  |   +0.47 1131 |   +0.44 1132 |   +9.86  731 |  Kansas
+1052  Ajong Lual                =  +0.90      100  |   +0.05 1481 |   +0.85  761 |   +9.33  771 |  Sacramento St.
+1053  Mikayla Werner            =  +0.90      221  |   -0.70 2222 |   +1.61  330 |   +3.82 1176 |  St. Thomas (MN)
+1054  Karrington Asp            =  +0.90      264  |   +0.77  913 |   +0.13 1452 |   -1.28 1598 |  North Dakota St.
+1055  Marta Fernandez           =  +0.90      210  |   +0.53 1090 |   +0.37 1202 |   +6.14  981 |  Cincinnati
+1056  Jenna Lawrence            =  +0.90       89  |   +0.89  826 |   +0.00 1584 |  +18.37  404 |  Clemson
+1057  Chaney Spencer            =  +0.90      179  |   +0.31 1254 |   +0.59  985 |  +14.37  550 |  Texas A&M
+1058  Nila Giraud               =  +0.90      134  |   +0.32 1242 |   +0.57  999 |   +8.30  828 |  Siena
+1059  Sara Caetano              =  +0.89      214  |   +1.09  702 |   -0.20 1801 |   +3.69 1186 |  Bowling Green
+1060  Kiera Pemberton           =  +0.89      265  |   +1.16  662 |   -0.27 1888 |   +5.57 1019 |  San Diego
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1061  Tamya Smith               =  +0.88      197  |   +1.76  399 |   -0.88 2444 |   +1.22 1392 |  Memphis
+1062  Martina Boba              =  +0.88      229  |   +0.42 1173 |   +0.46 1111 |   +6.82  929 |  Bryant
+1063  Madison Howard            =  +0.88      185  |   +1.13  679 |   -0.25 1861 |   +9.08  785 |  Syracuse
+1064  Caterina Piatti           =  +0.88      298  |   +1.33  578 |   -0.45 2061 |   +8.10  837 |  Virginia
+1065  Ines Bettencourt          =  +0.87      332  |   -0.12 1665 |   +1.00  652 |   +3.04 1239 |  Gonzaga
+1066  Hilary Behrens            =  +0.87       95  |   +1.39  545 |   -0.52 2129 |   +3.37 1209 |  South Dakota St.
+1067  Haeli Tart                =  +0.87      108  |   -0.18 1713 |   +1.04  625 |   +8.81  803 |  Southern Ill.
+1068  Jessica Ajayi             =  +0.87      135  |   +0.70  953 |   +0.16 1405 |   +7.99  846 |  San Diego
+1069  Alyse Aby                 =  +0.87      191  |   -0.08 1614 |   +0.94  690 |   +4.49 1116 |  Eastern Wash.
+1070  Delilah Soltys            =  +0.86      253  |   -0.33 1860 |   +1.19  529 |   +6.50  952 |  James Madison
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1071  Kate Wernli               =  +0.86      191  |   +0.86  851 |   +0.00 1583 |   -0.98 1578 |  New Mexico
+1072  Casey Harter              =  +0.86      355  |   +2.04  296 |   -1.18 2678 |   +2.45 1281 |  Northwestern
+1073  E'Marriha Johnson         =  +0.86      149  |   +1.55  475 |   -0.69 2292 |  +12.10  628 |  Louisiana Tech
+1074  Jyah LoVett               =  +0.85      265  |   +0.34 1225 |   +0.51 1054 |   +1.69 1352 |  Toledo
+1075  Grace Slaughter           =  +0.85      395  |   +2.10  277 |   -1.25 2725 |   +6.75  935 |  Missouri
+1076  Molly Ladwig              =  +0.85      159  |   +0.09 1443 |   +0.75  842 |   +8.51  818 |  Arizona
+1077  Kam Herring               =  +0.85      106  |   +0.99  760 |   -0.14 1736 |   +6.07  987 |  Marquette
+1078  Jada Gay                  =  +0.85      182  |   -0.39 1926 |   +1.23  503 |   +9.62  753 |  Southern Miss.
+1079  Praise Egharevba          =  +0.84      126  |   +0.36 1208 |   +0.48 1089 |   +2.92 1244 |  UTSA
+1080  Alicia Mitchell           =  +0.84      100  |   +0.66  980 |   +0.18 1383 |   +8.85  800 |  Columbia
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1081  Ashley Redd               =  +0.84      208  |   -0.57 2104 |   +1.42  410 |   +1.61 1363 |  Binghamton
+1082  Mauriana Hashemian-Orr    =  +0.84       90  |   +0.22 1330 |   +0.63  942 |  +14.02  559 |  UC Santa Barbara
+1083  Natalie Fox               =  +0.84      189  |   -0.66 2177 |   +1.50  374 |   +4.84 1082 |  William & Mary
+1084  Adama Badjie Coly         =  +0.84      161  |   +0.66  984 |   +0.18 1382 |   +2.09 1319 |  FIU
+1085  Allie Ziebell             =  +0.84      157  |   +0.78  907 |   +0.06 1525 |   +7.78  858 |  UConn
+1086  Maggie Taylor             =  +0.83      104  |   +0.40 1189 |   +0.44 1129 |   -3.08 1727 |  Drake
+1087  Courtney Smith            =  +0.83      156  |   +1.00  758 |   -0.17 1756 |   -5.17 1887 |  Morehead St.
+1088  Shakara McCline           =  +0.83      211  |   -0.12 1659 |   +0.95  685 |   +8.24  832 |  Southern Ill.
+1089  Amirah Anderson           =  +0.82      278  |   +1.82  375 |   -1.00 2551 |  +21.01  336 |  Alabama
+1090  Krista Lukasevica         =  +0.82      167  |   +0.13 1411 |   +0.69  891 |   +3.47 1202 |  UTEP
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1091  Adrianna Gonzalez         =  +0.82      327  |   +1.17  655 |   -0.36 1987 |   +1.64 1359 |  Iona
+1092  Brooke Winchester         =  +0.81      145  |   +0.45 1150 |   +0.36 1206 |   +1.36 1379 |  North Florida
+1093  Amourie Porter            =  +0.81      268  |   +0.66  983 |   +0.14 1432 |   +8.02  842 |  South Fla.
+1094  Ashley Singhateh          =  +0.80      314  |   +0.79  902 |   +0.02 1564 |   +1.80 1342 |  Indiana St.
+1095  Shakira Gresham           =  +0.80      156  |   -0.26 1780 |   +1.06  612 |   -2.19 1670 |  Longwood
+1096  Naya Ojukwu               =  +0.80      133  |   +0.69  967 |   +0.11 1472 |  +16.11  477 |  California
+1097  Adriana Robles            =  +0.80      249  |   +0.11 1432 |   +0.69  889 |   -2.59 1699 |  UTSA
+1098  Sarah Owona               =  +0.80      224  |   +0.66  985 |   +0.14 1438 |   +8.89  796 |  Chattanooga
+1099  Yakiya Milton             =  +0.80       89  |   +0.44 1157 |   +0.35 1212 |  +18.00  415 |  Clemson
+1100  Anna Foley                =  +0.79      201  |   +0.57 1059 |   +0.23 1326 |   +1.00 1412 |  Villanova
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1101  Jovi Lefotu               =  +0.79      208  |   -0.63 2148 |   +1.42  407 |   -3.46 1761 |  Hawaii
+1102  Kendall Perry             =  +0.79      119  |   -0.21 1740 |   +1.01  646 |  +12.10  627 |  Georgetown
+1103  Tessa Grady               =  +0.79      259  |   +1.34  571 |   -0.55 2168 |   +1.11 1403 |  Coastal Carolina
+1104  Kya Hurt                  =  +0.79      119  |   +1.10  696 |   -0.31 1927 |  +13.80  564 |  UCF
+1105  Lilli Onnela              =  +0.79      228  |   +0.24 1309 |   +0.55 1022 |   -1.84 1643 |  Davidson
+1106  Raven Preston             =  +0.78      196  |   +0.90  819 |   -0.11 1703 |   -0.17 1518 |  App State
+1107  Jelena Bulajic            =  +0.78      339  |   +1.26  606 |   -0.48 2096 |   +6.24  973 |  Purdue
+1108  Juliana Rodger            =  +0.78      166  |   +1.81  380 |   -1.03 2570 |   -1.93 1654 |  Morehead St.
+1109  Tristen Taylor            =  +0.77      265  |   +0.46 1135 |   +0.31 1248 |   +6.83  928 |  Temple
+1110  Tyonna Bailey             =  +0.77      333  |   +0.61 1027 |   +0.16 1410 |   +6.47  956 |  Saint Louis
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1111  Allie Daniels             =  +0.77      196  |   +1.40  541 |   -0.63 2242 |   -8.78 2163 |  Wright St.
+1112  Francesca Baldassarre     =  +0.77       84  |   +0.11 1425 |   +0.66  922 |  +24.44  249 |  Virginia Tech
+1113  Peris Smith               =  +0.77      140  |   +0.11 1431 |   +0.66  915 |   -3.45 1759 |  Campbell
+1114  Mia Kalich                =  +0.77      209  |   +0.34 1227 |   +0.43 1146 |   +3.71 1181 |  Youngstown St.
+1115  Tatum Woodson             =  +0.77      174  |   +0.00 1535 |   +0.77  823 |   -6.16 1970 |  Belmont
+1116  Brianne Bailey            =  +0.77      100  |   +0.40 1187 |   +0.37 1197 |   -0.67 1552 |  Montana St.
+1117  Whitney Hart              =  +0.77      195  |   +0.94  796 |   -0.17 1761 |   +7.48  884 |  Southern Miss.
+1118  Salma Khedr               =  +0.76      222  |   -0.42 1961 |   +1.19  531 |   +7.24  901 |  UIC
+1119  Devin Cosgriff            =  +0.76       88  |   +0.77  911 |   -0.01 1594 |  +30.45  129 |  Michigan
+1120  Macy Spencer              =  +0.76      360  |   -0.39 1928 |   +1.15  556 |   +6.68  942 |  VCU
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1121  Morgan Trigueiro          =  +0.76      158  |   +0.25 1302 |   +0.51 1048 |   +3.19 1226 |  Southern Utah
+1122  Shadasia Brackens         =  +0.76      235  |   +0.75  926 |   +0.01 1569 |   -1.49 1617 |  Old Dominion
+1123  Belle Ratliff             =  +0.76      172  |   +0.41 1180 |   +0.35 1215 |   -0.23 1521 |  North Florida
+1124  Jim'Miyah Branton         =  +0.75      187  |   -0.51 2053 |   +1.27  481 |   +9.90  728 |  Austin Peay
+1125  JaNyla Bush               =  +0.75      216  |   -0.56 2087 |   +1.31  457 |   +5.39 1034 |  Missouri St.
+1126  Savanna Creal             =  +0.75      212  |   +0.65  994 |   +0.10 1483 |   +1.91 1334 |  Vermont
+1127  Xai Whitfield             =  +0.75      207  |   +0.04 1498 |   +0.71  874 |   +2.44 1284 |  Middle Tenn.
+1128  CJ Latta                  =  +0.74      185  |   +0.90  814 |   -0.16 1749 |   +2.59 1272 |  Boise St.
+1129  Kyra Anderson             =  +0.74      193  |   +0.79  898 |   -0.05 1638 |  +19.29  378 |  Texas St.
+1130  Kamari Sims               =  +0.74      239  |   +0.82  873 |   -0.08 1670 |   +5.50 1025 |  George Washington
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1131  Sofia Alonso              =  +0.74      346  |   +2.37  210 |   -1.63 2912 |   +4.95 1074 |  California Baptist
+1132  TeSani Green              =  +0.74       85  |   +0.14 1397 |   +0.59  977 |   -0.67 1551 |  Lamar University
+1133  Bella Hasan               =  +0.74      169  |   +0.72  946 |   +0.02 1563 |   +1.30 1383 |  Southern Utah
+1134  Marisa Chapman            =  +0.73      273  |   -0.87 2356 |   +1.60  332 |   +4.55 1112 |  Yale
+1135  Claire Fraser             =  +0.73      278  |   +0.81  878 |   -0.08 1674 |   +0.75 1430 |  Seattle U
+1136  Morgan Hawkins            =  +0.73      148  |   +0.84  858 |   -0.12 1709 |  -17.10 2651 |  Northern Ariz.
+1137  Olivia Ostoni             =  +0.73      188  |   -0.09 1631 |   +0.82  787 |   -2.88 1714 |  La Salle
+1138  Amani Jenkins             =  +0.72       89  |   +0.15 1393 |   +0.58  997 |  +23.31  273 |  Virginia Tech
+1139  Mable Doumbia             =  +0.72      182  |   -0.16 1697 |   +0.88  742 |   +2.16 1311 |  FIU
+1140  Reese Zemitis             =  +0.71      290  |   +0.91  810 |   -0.19 1797 |   +1.00 1411 |  Bucknell
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1141  Rebecca Osei-Owusu        =  +0.71      273  |   +0.50 1110 |   +0.21 1341 |   -7.93 2105 |  FDU
+1142  Emmah McAmis              =  +0.71      255  |   +1.13  678 |   -0.42 2040 |   +3.28 1215 |  ETSU
+1143  Vivien Nejašmić           =  +0.71      232  |   -0.79 2294 |   +1.50  371 |   -3.34 1743 |  La Salle
+1144  Taylah Murtagh            =  +0.71      200  |   +0.09 1446 |   +0.62  950 |   -2.05 1663 |  Manhattan
+1145  Mia Broom                 =  +0.71      350  |   +0.49 1116 |   +0.21 1339 |   +4.08 1152 |  Columbia
+1146  Kaylea Lacey              =  +0.70      264  |   +0.59 1045 |   +0.12 1466 |   +1.86 1337 |  Wichita St.
+1147  Shay Ijiwoye              =  +0.70      380  |   +0.88  837 |   -0.18 1769 |   -3.27 1736 |  Stanford
+1148  McKayla Hosley            =  +0.70      165  |   +0.66  981 |   +0.04 1544 |   -2.61 1701 |  Longwood
+1149  Joanie Quinn              =  +0.69      266  |   +0.27 1286 |   +0.43 1143 |   -5.84 1943 |  La Salle
+1150  Ava Miles                 =  +0.69      141  |   +0.75  924 |   -0.06 1649 |  +25.36  226 |  Nebraska
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1151  Sara Lewis                =  +0.69      312  |   +0.82  872 |   -0.13 1728 |   +4.66 1102 |  George Washington
+1152  Neenah George             =  +0.69      236  |   +1.24  624 |   -0.55 2153 |   -6.24 1975 |  Northern Colo.
+1153  J'Adore Young             =  +0.69      344  |   +0.98  770 |   -0.29 1907 |   -3.70 1778 |  Providence
+1154  Macey Fegan               =  +0.69      273  |   +1.07  718 |   -0.38 2004 |   -8.54 2147 |  Akron
+1155  Ava Sawi                  =  +0.69      194  |   -0.20 1731 |   +0.89  731 |  +10.44  702 |  Furman
+1156  Mya Kone                  =  +0.68      300  |   -0.78 2283 |   +1.47  392 |   +2.44 1283 |  Middle Tenn.
+1157  Jayci Rath                =  +0.68      147  |   -0.23 1761 |   +0.92  707 |   +5.56 1021 |  St. Thomas (MN)
+1158  Greta Ramon               =  +0.68      143  |   -0.37 1906 |   +1.05  621 |   -2.38 1684 |  North Ala.
+1159  Angeliki Ziaka            =  +0.68      269  |   -0.44 1976 |   +1.12  571 |   +1.50 1368 |  UC Davis
+1160  Kyndal Graham             =  +0.67      141  |   +0.30 1256 |   +0.37 1201 |   +6.41  962 |  North Texas
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1161  Aryelle Stevens           =  +0.67      197  |   +0.88  841 |   -0.20 1812 |  -10.44 2274 |  Georgia St.
+1162  Jocelyn Schiller          =  +0.66      259  |   +0.99  762 |   -0.32 1941 |   -1.08 1588 |  North Dakota St.
+1163  Millie Pearson            =  +0.66      121  |   +0.62 1017 |   +0.04 1538 |   -6.95 2024 |  Morehead St.
+1164  Olivia O'Meally           =  +0.66      115  |   -0.40 1938 |   +1.06  609 |   +6.91  925 |  NJIT
+1165  Marta Moscarella          =  +0.66      142  |   +0.81  884 |   -0.15 1743 |   +8.40  822 |  Xavier
+1166  Amiya Moses               =  +0.66      200  |   -0.09 1633 |   +0.75  844 |   -4.73 1862 |  La Salle
+1167  Tahys Da Silva            =  +0.66      238  |   -0.38 1921 |   +1.04  628 |  +10.42  703 |  Texas Tech
+1168  Jordin Richardson         =  +0.66      130  |   -0.40 1943 |   +1.06  613 |   -2.27 1676 |  Radford
+1169  Melicia Nelson            =  +0.65      169  |   -0.03 1562 |   +0.68  899 |   +0.16 1493 |  Southern Utah
+1170  Amit Arieli               =  +0.65      169  |   +0.78  910 |   -0.12 1716 |   -4.93 1874 |  Campbell
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1171  Milana Nenadic            =  +0.65      108  |   +1.28  600 |   -0.62 2235 |   +0.72 1436 |  Seattle U
+1172  Chloe Mann                =  +0.65      281  |   +0.25 1306 |   +0.40 1165 |   +3.24 1220 |  Grand Canyon
+1173  Eris Lester               =  +0.65      100  |   +0.82  877 |   -0.17 1757 |  +14.87  523 |  Virginia
+1174  Erica Moon                =  +0.65      262  |   +0.22 1328 |   +0.43 1139 |   +3.90 1167 |  Georgia Tech
+1175  Antonicia Moultrie        =  +0.65      143  |   -0.21 1742 |   +0.86  752 |   -0.46 1539 |  Ohio
+1176  Gia Vukona                =  +0.64      107  |   -0.19 1725 |   +0.84  772 |   +3.44 1204 |  Idaho St.
+1177  Layla Hays                =  +0.64       84  |   -0.25 1772 |   +0.89  732 |  +20.37  354 |  Iowa
+1178  Kyra Bruyndoncx           =  +0.64      256  |   +0.13 1406 |   +0.51 1057 |   -0.11 1514 |  Davidson
+1179  Kirston Verhulst          =  +0.64      273  |   +0.24 1312 |   +0.40 1169 |   +1.66 1354 |  Middle Tenn.
+1180  Gabby Casey               =  +0.64      302  |   +0.90  818 |   -0.26 1881 |   -3.86 1789 |  Saint Joseph's
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1181  Sharnecce Currie-Jelks    =  +0.64      281  |   +1.15  667 |   -0.51 2126 |   +6.69  941 |  Murray St.
+1182  Aubree Hupp               =  +0.64      217  |   -0.17 1704 |   +0.80  801 |   -1.41 1606 |  Canisius
+1183  Destinee Hooks            =  +0.64      287  |   +0.07 1468 |   +0.57 1002 |  +10.89  682 |  Texas Tech
+1184  Kamryn Doty               =  +0.63      220  |   -0.54 2073 |   +1.18  543 |   +0.31 1482 |  Elon
+1185  Tristan Rickenbacker      =  +0.63      143  |   +0.63 1010 |   +0.00 1585 |   -3.37 1750 |  East Carolina
+1186  Kennedy Harris            =  +0.63      235  |   +0.49 1118 |   +0.14 1435 |  +12.17  626 |  West Virginia
+1187  Mackenzie Wright-Rawls    =  +0.63      233  |   -0.25 1778 |   +0.88  737 |   +5.91  996 |  NJIT
+1188  Trinity Rowe              =  +0.62      236  |   +1.21  639 |   -0.58 2196 |   +2.53 1276 |  Western Ky.
+1189  Nevaeh Parrish            =  +0.62      127  |   +0.90  821 |   -0.27 1894 |   +5.33 1041 |  Eastern Wash.
+1190  Dakota Nap                =  +0.62      182  |   -0.34 1878 |   +0.96  675 |   +5.29 1043 |  Weber St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1191  Mahli Abdouch             =  +0.62      242  |   +1.10  699 |   -0.48 2090 |   -1.00 1579 |  South Dakota St.
+1192  Mariyah Noel              =  +0.62      182  |   -0.84 2331 |   +1.46  394 |   +5.42 1032 |  Kansas
+1193  Maria Konstantinidou      =  +0.61      107  |   +0.15 1386 |   +0.46 1112 |   +4.31 1127 |  San Diego St.
+1194  Sienna Wolfe              =  +0.61      168  |   +1.32  581 |   -0.71 2309 |   -5.25 1900 |  Wofford
+1195  Lia Anderson              =  +0.61      140  |   +0.22 1327 |   +0.39 1179 |   +5.34 1040 |  Ga. Southern
+1196  Megan Hollingsworth       =  +0.60      314  |   -0.38 1916 |   +0.98  662 |   +4.02 1155 |  Boston College
+1197  Shorna Preston            =  +0.60      115  |   -1.10 2516 |   +1.70  297 |   +5.98  991 |  FIU
+1198  Amiyah Reynolds           =  +0.60      148  |   +0.33 1232 |   +0.27 1281 |   +1.26 1388 |  UT Arlington
+1199  Laia Crespin Pastor       =  +0.60      295  |   +0.81  882 |   -0.21 1822 |   +5.70 1009 |  VCU
+1200  Ma'Riya Vincent           =  +0.60      281  |   +0.16 1378 |   +0.43 1135 |   +0.99 1413 |  Wichita St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1201  Justice Zimmerman         =  +0.59      109  |   -0.59 2121 |   +1.19  535 |  +12.26  621 |  Western Caro.
+1202  Reagan Hurst              =  +0.59      188  |   +1.20  642 |   -0.61 2224 |   +1.32 1381 |  Massachusetts
+1203  Karolina Padilla          =  +0.59      134  |   -0.71 2227 |   +1.30  464 |   -9.37 2207 |  Denver
+1204  Kaitlyn Duhon             =  +0.58      245  |   +0.66  988 |   -0.07 1660 |   +7.39  891 |  Auburn
+1205  Vienna Murray             =  +0.58      102  |   +0.70  956 |   -0.12 1714 |  +24.72  240 |  Oklahoma
+1206  Amaya Williams            =  +0.57      144  |   -0.01 1551 |   +0.59  986 |  +19.45  374 |  Arizona St.
+1207  Taliah Cornish            =  +0.57       87  |   +0.33 1238 |   +0.24 1309 |   +3.15 1229 |  Charlotte
+1208  Mahogany Chandler-Roberts =  +0.57      433  |   +1.36  564 |   -0.79 2376 |   +8.02  843 |  UCF
+1209  Madisyn Jordan            =  +0.57      113  |   -0.10 1641 |   +0.67  910 |   +9.14  781 |  Wake Forest
+1210  Rubi Gray                 =  +0.57      224  |   -0.27 1801 |   +0.84  768 |   +9.81  739 |  Fresno St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1211  Journee Harris            =  +0.56       88  |   +0.33 1234 |   +0.23 1318 |   -3.36 1746 |  Southeast Mo. St.
+1212  Caroline Dotsey           =  +0.56      245  |   +0.89  828 |   -0.32 1943 |   -0.94 1576 |  Massachusetts
+1213  Arianna Jackson           =  +0.56      304  |   -0.01 1553 |   +0.58  996 |  +12.34  620 |  Iowa St.
+1214  Ariana Meriedy            =  +0.56      143  |   +0.78  904 |   -0.22 1836 |   +5.05 1068 |  Temple
+1215  Kamille Brown             =  +0.56      200  |   +1.48  512 |   -0.92 2479 |   +1.79 1344 |  Western Ky.
+1216  Addisen Mastriano         =  +0.56       94  |   +0.18 1361 |   +0.38 1190 |   -2.02 1661 |  Detroit Mercy
+1217  Hailee Swain              =  +0.56      396  |   +0.42 1168 |   +0.14 1445 |   -3.60 1770 |  Stanford
+1218  Kameryn Dorsey            =  +0.56      253  |   -0.24 1766 |   +0.80  804 |   +0.60 1451 |  Binghamton
+1219  Sienna Dauer              =  +0.55      181  |   -0.38 1922 |   +0.93  697 |   +9.05  788 |  UNCW
+1220  PATIENCE JOHN             =  +0.55      113  |   +0.37 1201 |   +0.18 1388 |  -11.17 2316 |  UMES
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1221  Isla Juffermans           =  +0.55      201  |   +0.16 1380 |   +0.39 1177 |   -2.10 1667 |  Col. of Charleston
+1222  Soma Okolo                =  +0.55      100  |   +0.17 1374 |   +0.38 1185 |  +23.02  280 |  Miami (FL)
+1223  Paige Kohler              =  +0.55      209  |   -0.80 2298 |   +1.35  441 |   +4.35 1124 |  Fairfield
+1224  Kimmie Hicks              =  +0.55      131  |   +0.55 1070 |   -0.00 1590 |  +11.32  659 |  UNCW
+1225  Reagan Wilson             =  +0.55      171  |   +0.69  971 |   -0.14 1733 |   +2.77 1255 |  Toledo
+1226  Bella Pucci               =  +0.55      424  |   +0.07 1462 |   +0.47 1095 |   -0.94 1575 |  Binghamton
+1227  Aiyanna Perkins           =  +0.54      254  |   -0.38 1924 |   +0.93  704 |   -0.71 1556 |  Massachusetts
+1228  Jocelyne Grier            =  +0.54      417  |   +0.35 1219 |   +0.19 1368 |   +3.95 1161 |  Boston College
+1229  Ande'a Cherisier          =  +0.54       92  |   +0.28 1275 |   +0.26 1283 |  +21.48  317 |  Pittsburgh
+1230  Ada Toribio               =  +0.54      349  |   +0.49 1115 |   +0.05 1537 |   +7.42  890 |  VCU
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1231  Stella Szabo              =  +0.54      203  |   +1.01  753 |   -0.47 2079 |   -5.83 1941 |  Pacific
+1232  Destiny Thomas            =  +0.54      217  |   +0.61 1031 |   -0.07 1658 |   +1.46 1372 |  Memphis
+1233  Angelina Hodgens          =  +0.54       95  |   -0.27 1798 |   +0.81  793 |   -8.36 2135 |  Sacred Heart
+1234  Lea Bartelme              =  +0.54      212  |   +0.19 1355 |   +0.35 1220 |   +6.70  940 |  Maryland
+1235  Jaidyn Gunter             =  +0.53      136  |   -0.30 1821 |   +0.83  773 |   +7.17  905 |  Cincinnati
+1236  Raina McGowens            =  +0.53      318  |   +0.04 1494 |   +0.49 1077 |   +8.88  797 |  Furman
+1237  Shamira Morton            =  +0.53      157  |   +1.30  589 |   -0.77 2367 |   -0.33 1529 |  Seton Hall
+1238  Aurora Almón              =  +0.53       96  |   -0.32 1854 |   +0.85  760 |   +9.85  735 |  Florida
+1239  Rose Simpson              =  +0.53      185  |   +0.72  945 |   -0.19 1790 |   +0.19 1491 |  UNC Greensboro
+1240  Julia Corsentino          =  +0.53      196  |   +0.96  777 |   -0.43 2052 |   -1.43 1610 |  Marist
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1241  Caitie Gingras            =  +0.53      105  |   +1.08  713 |   -0.55 2156 |   +1.51 1367 |  Eastern Wash.
+1242  Macie Taylor              =  +0.53      306  |   +0.64  998 |   -0.11 1701 |   +1.74 1347 |  Cleveland St.
+1243  Cail Jahnke               =  +0.53       93  |   -0.18 1716 |   +0.71  877 |  +15.52  504 |  Colorado
+1244  Miyah Brown               =  +0.53      261  |   +0.35 1220 |   +0.17 1393 |   +6.88  926 |  UIC
+1245  Samara Morrow             =  +0.52      145  |   +1.50  503 |   -0.97 2529 |  +10.80  688 |  Abilene Christian
+1246  Indiah Hutchinson         =  +0.52       99  |   +0.53 1087 |   -0.01 1595 |   +0.08 1501 |  Howard
+1247  Avery Sussex              =  +0.52      290  |   +0.62 1014 |   -0.11 1691 |   +1.10 1405 |  UC Davis
+1248  Theresa Biladi            =  +0.52      269  |   +0.63 1007 |   -0.12 1708 |   -7.28 2054 |  FDU
+1249  Brecken Snotherly         =  +0.52      359  |   +0.12 1417 |   +0.39 1176 |   +7.72  863 |  High Point
+1250  Dora Kastl                =  +0.52      196  |   +0.87  843 |   -0.36 1983 |   +4.88 1078 |  Yale
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1251  Miyah Verse               =  +0.51      288  |   +0.14 1399 |   +0.37 1194 |   +6.50  953 |  Texas A&M
+1252  Summer Bostock            =  +0.51       89  |   -0.13 1674 |   +0.65  927 |   +2.29 1299 |  Northeastern
+1253  Kira Reynolds             =  +0.51      153  |   -0.35 1885 |   +0.86  753 |  +11.74  642 |  Colorado
+1254  Taelar Felton             =  +0.51      134  |   -0.03 1566 |   +0.54 1026 |  -22.89 2876 |  Southern U.
+1255  Cora Horvath              =  +0.51      208  |   +0.77  916 |   -0.26 1870 |   -2.31 1678 |  East Texas A&M
+1256  Ariadna Termis            =  +0.51      265  |   +0.23 1320 |   +0.28 1268 |   +2.41 1288 |  Georgia Tech
+1257  Sadie Sin                 =  +0.51      212  |   +0.98  763 |   -0.48 2092 |   +4.16 1145 |  UC San Diego
+1258  Cyriah Griffin            =  +0.51      217  |   -0.55 2082 |   +1.06  611 |   +6.94  922 |  VCU
+1259  Talia Maxwell             =  +0.50      180  |   +1.69  423 |   -1.18 2680 |   -0.69 1554 |  Cal St. Fullerton
+1260  Naylee Cortes             =  +0.50      141  |   -0.10 1639 |   +0.60  973 |   +9.71  748 |  UNCW
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1261  Kayla Greyvensteyn        =  +0.50       97  |   +0.98  765 |   -0.48 2103 |   -4.15 1820 |  American
+1262  Hillary Dawson            =  +0.49      159  |   -0.01 1548 |   +0.50 1062 |  +12.49  613 |  Louisiana Tech
+1263  Danni Scully              =  +0.49      103  |   +0.98  769 |   -0.49 2106 |   +3.05 1236 |  Ohio
+1264  Alexis Leyva              =  +0.49      320  |   -0.46 1987 |   +0.94  688 |   -0.02 1507 |  Wichita St.
+1265  Imani Daniel              =  +0.48      273  |   +0.08 1459 |   +0.41 1162 |   +1.03 1410 |  Louisiana
+1266  Grace Hintz               =  +0.48      232  |   +1.28  601 |   -0.80 2382 |   +2.60 1271 |  Weber St.
+1267  Taia McMechan             =  +0.48      153  |   +0.85  856 |   -0.37 1996 |   -1.81 1640 |  Sacred Heart
+1268  Vera Söderblom            =  +0.48      172  |   +0.06 1478 |   +0.42 1149 |   +1.30 1384 |  USC Upstate
+1269  Jaelynn Housey            =  +0.48      254  |   -0.41 1949 |   +0.89  733 |   -3.34 1744 |  Fla. Atlantic
+1270  Krystal Arnason           =  +0.48      217  |   -0.12 1661 |   +0.60  976 |   +2.91 1245 |  Idaho St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1271  Cate Carlson              =  +0.47      216  |   +0.07 1463 |   +0.40 1167 |   -1.29 1599 |  Radford
+1272  Keiara Gregory            =  +0.47      112  |   -0.65 2165 |   +1.12  572 |   +3.78 1178 |  Bethune-Cookman
+1273  Evelyn Shane              =  +0.47      187  |   +0.64 1003 |   -0.17 1755 |   +6.77  933 |  Saint Louis
+1274  Dorja Zaja                =  +0.47      125  |   -0.21 1738 |   +0.68  902 |  +11.46  656 |  Wisconsin
+1275  Abby Tuttle               =  +0.47      262  |   +0.61 1023 |   -0.15 1741 |  -13.76 2476 |  UNI
+1276  Erica Carr                =  +0.47      204  |   +0.40 1184 |   +0.07 1517 |  -11.82 2360 |  Northwestern St.
+1277  Jestiny Dixon             =  +0.47      176  |   -1.08 2503 |   +1.55  350 |  -23.70 2898 |  Southern U.
+1278  Zoe Shaw                  =  +0.47       85  |   +0.22 1322 |   +0.24 1307 |  +16.37  469 |  UC Santa Barbara
+1279  Luisa Vydrova             =  +0.46      275  |   -0.56 2085 |   +1.02  639 |   +3.98 1159 |  Yale
+1280  Jadyn Atchison            =  +0.46      221  |   +1.38  554 |   -0.91 2471 |   -2.36 1683 |  App State
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1281  Kaylah Thornton           =  +0.46      205  |   -0.08 1618 |   +0.54 1027 |   -9.67 2230 |  Akron
+1282  Abby Krzewinski           =  +0.46      114  |   -0.59 2119 |   +1.05  618 |   -0.81 1566 |  North Dakota St.
+1283  Claire Sheppard           =  +0.46      158  |   -0.10 1649 |   +0.56 1013 |   -0.72 1558 |  South Dakota St.
+1284  Karina Gordon             =  +0.46      217  |   +0.67  976 |   -0.21 1823 |   -0.77 1560 |  FGCU
+1285  Kanija Daniel             =  +0.45      217  |   +0.13 1405 |   +0.32 1238 |  +16.45  464 |  Tulane
+1286  Jala Wilson               =  +0.45      179  |   -0.63 2156 |   +1.09  593 |   +5.13 1058 |  Mercer
+1287  Abbey Vallance            =  +0.45      153  |   -1.56 2826 |   +2.01  192 |   +2.31 1294 |  St. Thomas (MN)
+1288  Saniya Jones              =  +0.45       85  |   +0.31 1249 |   +0.14 1440 |   +1.44 1374 |  Howard
+1289  Brianna Byars             =  +0.45      399  |   +1.18  652 |   -0.73 2333 |   +2.40 1290 |  Georgetown
+1290  Aili Tanke                =  +0.45      323  |   -0.41 1951 |   +0.86  754 |   -6.25 1976 |  Nevada
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1291  Addy Horsley              =  +0.44      146  |   +0.57 1060 |   -0.12 1715 |   -2.18 1669 |  Utah St.
+1292  Stella Mavuanga           =  +0.44      148  |   +0.23 1316 |   +0.21 1336 |   +5.97  992 |  Xavier
+1293  Diamond Watters           =  +0.43      134  |   +0.78  903 |   -0.35 1973 |   -0.66 1547 |  Towson
+1294  Amya Moody                =  +0.43       99  |   +0.29 1271 |   +0.15 1430 |   -1.64 1628 |  CSUN
+1295  Gracyn Lovette            =  +0.43      343  |   +0.33 1233 |   +0.10 1485 |   -4.62 1852 |  Lehigh
+1296  Autumn McCall             =  +0.43      163  |   -0.07 1608 |   +0.50 1066 |   +1.97 1329 |  St. Thomas (MN)
+1297  Nia Scott                 =  +0.43      279  |   -0.15 1683 |   +0.58  992 |   +5.59 1018 |  Bryant
+1298  Elisha Dykstra            =  +0.43      105  |   -0.37 1912 |   +0.80  799 |   -3.81 1786 |  Lindenwood
+1299  Emily Eadie               =  +0.43      198  |   +0.23 1317 |   +0.20 1356 |   +3.13 1231 |  Princeton
+1300  Isabella Wesley           =  +0.42      266  |   +0.53 1086 |   -0.11 1694 |   -0.90 1573 |  Brown
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1301  Mary-Kate Tshibuabua      =  +0.42      262  |   +0.72  942 |   -0.30 1913 |   +4.13 1147 |  George Mason
+1302  Quinn Vice                =  +0.42      230  |   +0.73  939 |   -0.30 1917 |   -5.46 1912 |  Drake
+1303  Celeste Harper            =  +0.42      185  |   +0.10 1441 |   +0.33 1235 |   -1.48 1615 |  Manhattan
+1304  Alexandra Cummins         =  +0.42      190  |   +0.55 1071 |   -0.13 1724 |   +2.14 1316 |  UC San Diego
+1305  Sophia Askew-Goncalves    =  +0.42      115  |   +0.60 1034 |   -0.18 1776 |  -11.00 2305 |  Grambling
+1306  Jeriyah Baines            =  +0.42       88  |   +0.45 1141 |   -0.04 1621 |   -4.53 1843 |  East Texas A&M
+1307  Lizzy Gruber              =  +0.42      270  |   +1.15  668 |   -0.73 2331 |   -2.81 1710 |  Maine
+1308  Anna Kunzwiler            =  +0.42      203  |   -0.08 1617 |   +0.49 1079 |   +0.67 1443 |  Bucknell
+1309  Jada Williams             =  +0.41      169  |   +0.76  923 |   -0.34 1964 |   -6.45 1994 |  Milwaukee
+1310  Sumayah Sugapong          =  +0.41      287  |   +0.43 1162 |   -0.02 1611 |   +3.37 1210 |  Arizona
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1311  Jordyn DeVaughn           =  +0.41      302  |   +0.56 1063 |   -0.15 1742 |   +2.81 1252 |  Air Force
+1312  Akeelah Lafleur           =  +0.41       92  |   -0.32 1848 |   +0.73  863 |   +0.74 1433 |  Towson
+1313  Grace Sundback            =  +0.41      165  |   -0.20 1727 |   +0.61  957 |   +4.41 1121 |  Siena
+1314  Zoe Stewart               =  +0.40      384  |   +0.20 1347 |   +0.20 1349 |   -0.42 1536 |  Howard
+1315  Jaeda Murphy              =  +0.40      292  |   -0.33 1861 |   +0.73  859 |   -4.02 1807 |  Milwaukee
+1316  Opal Bird                 =  +0.40      282  |   -0.25 1774 |   +0.64  929 |   +6.12  982 |  Wake Forest
+1317  Natalie Ramsey            =  +0.40       85  |   -0.22 1757 |   +0.62  943 |   +7.29  897 |  South Dakota
+1318  Diann Jackson             =  +0.40      198  |   +0.51 1106 |   -0.11 1698 |   -5.70 1931 |  Buffalo
+1319  Nevaeh Lucious            =  +0.40      176  |   -0.51 2047 |   +0.90  723 |   +4.37 1123 |  Missouri St.
+1320  Grace Galbavy             =  +0.39      222  |   -1.38 2712 |   +1.77  266 |   +6.46  957 |  Wake Forest
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1321  Ari Woodard               =  +0.39      251  |   +1.03  739 |   -0.64 2250 |   -0.09 1510 |  Seton Hall
+1322  Solenne Olenga            =  +0.39      187  |   +0.50 1112 |   -0.12 1706 |   -6.01 1957 |  Lamar University
+1323  Komari Booker             =  +0.39       93  |   +0.73  936 |   -0.34 1968 |   +2.44 1282 |  NIU
+1324  Makayla Presser-Palmer    =  +0.39      234  |   -0.03 1567 |   +0.42 1153 |   +0.89 1418 |  Arizona
+1325  Shirel Nahum              =  +0.39      218  |   +0.31 1251 |   +0.08 1508 |   +5.23 1054 |  UC Irvine
+1326  Ava Zediker               =  +0.39      335  |   +0.80  892 |   -0.41 2036 |   +1.46 1373 |  Creighton
+1327  Dayana Mendes             =  +0.38      149  |   +0.63 1008 |   -0.25 1860 |  +20.67  344 |  Miami (FL)
+1328  Meredith Tippner          =  +0.38      337  |   -0.16 1700 |   +0.54 1023 |   +7.01  915 |  High Point
+1329  Layla-J Cameron           =  +0.38       94  |   +0.11 1427 |   +0.27 1279 |   -4.08 1812 |  Central Ark.
+1330  Jaeda Wilson              =  +0.38      208  |   +0.32 1243 |   +0.06 1529 |   +3.49 1199 |  George Washington
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1331  Kaemyn Bekemeier          =  +0.38      326  |   -0.70 2220 |   +1.08  599 |   +3.45 1203 |  Missouri St.
+1332  Magda Freire              =  +0.38      141  |   +0.49 1122 |   -0.11 1696 |   +4.47 1119 |  Dartmouth
+1333  Brooke Suttle             =  +0.37      311  |   +0.55 1068 |   -0.18 1775 |   +4.49 1115 |  Penn
+1334  Olivia Olson              =  +0.37      301  |   +0.16 1379 |   +0.21 1338 |   +2.15 1315 |  Marshall
+1335  Teagan Mallegni           =  +0.37      280  |   +0.37 1207 |   +0.00 1581 |  +11.28  660 |  Wisconsin
+1336  Anjanae Richardson        =  +0.37      272  |   +0.94  800 |   -0.56 2182 |   +0.31 1483 |  Memphis
+1337  Fanta Kone                =  +0.37      198  |   -0.46 1989 |   +0.83  774 |   -2.75 1705 |  Sam Houston
+1338  Camryn Collins            =  +0.37      250  |   +0.54 1078 |   -0.17 1758 |   +0.48 1462 |  Northeastern
+1339  Breauna Ware              =  +0.36      273  |   -0.16 1694 |   +0.52 1038 |   +6.02  989 |  Wake Forest
+1340  Reagan Bender             =  +0.36      113  |   +0.17 1367 |   +0.19 1369 |  +19.76  368 |  Louisville
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1341  Taryn Campbell            =  +0.36      227  |   +0.57 1054 |   -0.21 1818 |   -6.70 2007 |  Central Conn. St.
+1342  Sanaa Tripp               =  +0.36      135  |   -0.46 1993 |   +0.82  784 |  +12.24  622 |  St. John's (NY)
+1343  Lucia France              =  +0.36      153  |   +0.24 1313 |   +0.12 1453 |   +3.04 1237 |  ETSU
+1344  Cherie Spencer            =  +0.36      224  |   +0.07 1467 |   +0.29 1262 |   +5.80 1002 |  North Texas
+1345  Jayla Constant            =  +0.36      260  |   +0.09 1451 |   +0.27 1274 |   -3.73 1780 |  UNLV
+1346  Olivia Kulyk              =  +0.36      220  |   -0.74 2245 |   +1.10  587 |   +3.95 1163 |  Fordham
+1347  Heidur Karlsdottir        =  +0.36      162  |   +0.61 1028 |   -0.25 1867 |  +13.53  574 |  Colorado St.
+1348  Jaidyn Harper             =  +0.36       87  |   -0.70 2221 |   +1.06  610 |   +4.24 1134 |  ETSU
+1349  Ilse de Vries             =  +0.35      155  |   +0.20 1349 |   +0.16 1412 |   -1.94 1655 |  Stanford
+1350  Anisa Akinola             =  +0.35      181  |   -1.46 2773 |   +1.82  256 |   -2.97 1720 |  Queens (NC)
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1351  Esther Rodellar           =  +0.35      166  |   +0.20 1350 |   +0.16 1411 |   -3.71 1779 |  Sam Houston
+1352  Emma Zuccon               =  +0.35      160  |   +0.87  844 |   -0.52 2128 |   -0.90 1572 |  UAlbany
+1353  Giana Hoddinott           =  +0.35      152  |   -0.40 1942 |   +0.75  845 |   -1.23 1594 |  Rider
+1354  Anna Gooden               =  +0.35      234  |   +0.21 1334 |   +0.13 1451 |   +7.56  876 |  Kansas
+1355  Brynna Pukis              =  +0.35      188  |   -1.05 2479 |   +1.40  418 |   +9.50  760 |  Idaho
+1356  Kayleigh Heckel           =  +0.34      100  |   -0.30 1830 |   +0.64  930 |   +0.80 1424 |  UConn
+1357  Anna Wypych               =  +0.34      103  |   -0.19 1720 |   +0.53 1034 |  +20.22  357 |  Michigan St.
+1358  Grace Booth               =  +0.34      273  |   +0.81  879 |   -0.47 2087 |   +0.80 1422 |  USC Upstate
+1359  Mia James                 =  +0.34      204  |   -0.04 1579 |   +0.38 1186 |   -3.04 1726 |  Col. of Charleston
+1360  Rosalie Esser             =  +0.34       90  |   +0.37 1203 |   -0.03 1620 |   +7.13  909 |  San Diego
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1361  Hilary Fuller             =  +0.33      118  |   -0.69 2212 |   +1.02  638 |  +11.01  673 |  Oregon
+1362  Emmy Stout                =  +0.33      199  |   -0.66 2175 |   +0.99  657 |   -3.61 1771 |  Liberty
+1363  Olivia Leung              =  +0.33      330  |   +0.45 1148 |   -0.12 1707 |   +0.84 1421 |  Dayton
+1364  Stanislava Kabernick      =  +0.33       90  |   +0.27 1285 |   +0.06 1527 |   +3.80 1177 |  Middle Tenn.
+1365  Chauncey Andersen         =  +0.33      160  |   -0.51 2049 |   +0.84  769 |   +8.86  798 |  UC Santa Barbara
+1366  Jada Hunter               =  +0.33      218  |   -0.85 2335 |   +1.18  538 |   +7.23  902 |  Fresno St.
+1367  Evelyn McKnight           =  +0.33      204  |   +0.64 1000 |   -0.31 1929 |   +1.97 1328 |  Youngstown St.
+1368  Jasmynne Gibson           =  +0.33      221  |   +0.51 1107 |   -0.18 1781 |   +9.96  726 |  UCF
+1369  Tamia Watkins             =  +0.32      252  |   +0.41 1178 |   -0.09 1677 |   -0.31 1528 |  Elon
+1370  Avery Mier                =  +0.32       99  |   -0.71 2224 |   +1.03  630 |   -1.86 1648 |  Central Ark.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1371  Mackenzie Shivers         =  +0.32      106  |   +0.14 1401 |   +0.19 1370 |   +7.69  866 |  Oregon St.
+1372  Keira Scott               =  +0.32      190  |   -0.32 1852 |   +0.64  931 |  +12.01  630 |  Syracuse
+1373  Katie Diao                =  +0.32      140  |   +0.67  978 |   -0.35 1971 |   +4.48 1118 |  Yale
+1374  Claudia Clement Marsan    =  +0.32      100  |   +0.58 1049 |   -0.26 1873 |   +0.35 1479 |  Marist
+1375  Micah O'Dell              =  +0.32      264  |   -1.09 2507 |   +1.41  414 |   +3.26 1217 |  Mercer
+1376  Bailey Timmons            =  +0.32      228  |   -0.56 2084 |   +0.87  747 |   +1.15 1398 |  Louisiana
+1377  Georgia Simonsen          =  +0.32      200  |   -0.16 1699 |   +0.48 1092 |   -1.87 1649 |  Radford
+1378  Maria Burliga             =  +0.31      253  |   -0.53 2062 |   +0.84  770 |   +7.36  894 |  San Francisco
+1379  Chinenye Odenigbo         =  +0.31      200  |   +0.24 1311 |   +0.07 1519 |   -0.09 1511 |  Massachusetts
+1380  Mason Quinn               =  +0.30      255  |   +1.22  638 |   -0.91 2473 |   +2.04 1324 |  Boise St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1381  Ava Raymond               =  +0.30      212  |   +0.14 1395 |   +0.16 1416 |   +2.80 1253 |  UT Arlington
+1382  Marina Radocaj            =  +0.30      117  |   -0.69 2215 |   +0.99  654 |   -5.52 1918 |  Pacific
+1383  Emma Blair                =  +0.30      172  |   -0.12 1664 |   +0.42 1148 |   +0.32 1481 |  USC Upstate
+1384  Delainey Miller           =  +0.30      217  |   +0.57 1057 |   -0.27 1889 |   +3.87 1169 |  Santa Clara
+1385  Simone Pelish             =  +0.30      216  |   +0.94  793 |   -0.65 2254 |   +0.36 1476 |  Villanova
+1386  Ines Zounia               =  +0.30      123  |   +0.67  975 |   -0.37 2000 |   +3.24 1219 |  Grand Canyon
+1387  Camryn O'Neil             =  +0.29      178  |   +0.10 1442 |   +0.20 1352 |   -8.67 2154 |  Jackson St.
+1388  Karissa Antoine           =  +0.29      209  |   +0.39 1190 |   -0.10 1687 |   +3.68 1188 |  Siena
+1389  Dionne Madjo              =  +0.29      211  |   +0.29 1269 |   +0.00 1586 |   +4.72 1096 |  San Diego St.
+1390  Carmaya Bowman            =  +0.29      117  |   -0.32 1850 |   +0.61  965 |   -1.03 1581 |  Mercyhurst
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1391  Maja Rohkohl              =  +0.29      127  |   -0.03 1560 |   +0.32 1244 |   +7.92  848 |  Duquesne
+1392  Sara Schmerbach           =  +0.29      137  |   +0.74  928 |   -0.45 2068 |   +2.64 1268 |  Santa Clara
+1393  Eva Levingston            =  +0.29      160  |   +0.44 1151 |   -0.16 1747 |   -0.23 1523 |  Robert Morris
+1394  Liv Collins               =  +0.29       96  |   +0.26 1295 |   +0.03 1549 |   -8.68 2155 |  Portland St.
+1395  Jasmine Timmerson         =  +0.29      134  |   +0.07 1470 |   +0.22 1331 |   +2.59 1273 |  Davidson
+1396  AVERY.HURST               =  +0.28      278  |   +0.64 1004 |   -0.35 1974 |  -11.94 2368 |  Kansas City
+1397  Nayli Padilla             =  +0.28      260  |   +0.04 1495 |   +0.24 1305 |   +2.26 1301 |  San Diego St.
+1398  Hannah Robbins            =  +0.28      229  |   -0.03 1565 |   +0.31 1251 |   +3.20 1225 |  Weber St.
+1399  Sydney Huber              =  +0.28      238  |   +1.82  376 |   -1.54 2873 |   +7.34  895 |  Murray St.
+1400  Rayne Wright              =  +0.28      184  |   +1.85  362 |   -1.57 2884 |   +9.11  782 |  Richmond
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1401  Ayla Habbal               =  +0.27       87  |   +0.66  986 |   -0.38 2008 |   +7.02  913 |  George Washington
+1402  Nilah Rivera              =  +0.27       90  |   +0.02 1516 |   +0.26 1287 |   -3.91 1801 |  Hampton
+1403  Timberlynn Yeast          =  +0.27      103  |   +0.67  974 |   -0.40 2028 |   +2.31 1295 |  Robert Morris
+1404  Abigail Casper            =  +0.27      163  |   +0.00 1534 |   +0.27 1280 |   -3.21 1733 |  Holy Cross
+1405  Kylie Diaz                =  +0.27      184  |   -0.24 1769 |   +0.51 1052 |   +2.42 1286 |  UMass Lowell
+1406  Justice Tramble           =  +0.27      212  |   +1.10  691 |   -0.84 2408 |   +1.20 1394 |  Northeastern
+1407  Morgan Maldonado          =  +0.27      236  |   +0.69  969 |   -0.42 2043 |   +2.73 1259 |  Boise St.
+1408  Ella Wigal                =  +0.26      162  |   -1.20 2597 |   +1.47  391 |   -5.20 1889 |  Winthrop
+1409  Jayla Hearp               =  +0.26      263  |   +0.61 1032 |   -0.34 1966 |   -2.71 1704 |  East Carolina
+1410  Isabella Casey            =  +0.26      207  |   +1.17  661 |   -0.90 2462 |   +1.96 1331 |  Bucknell
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1411  Skye Owen                 =  +0.26      133  |   +0.11 1422 |   +0.15 1428 |   +2.75 1257 |  Florida
+1412  Jovana Jevtovic           =  +0.26      115  |   +0.46 1140 |   -0.20 1799 |  +14.20  555 |  California
+1413  Zaniyah Williams          =  +0.26       97  |   -0.15 1680 |   +0.41 1163 |   +4.38 1122 |  Auburn
+1414  Summah Hanson             =  +0.26      171  |   -0.67 2188 |   +0.93  705 |   +5.35 1039 |  UC Irvine
+1415  Veronaye Charlton         =  +0.25      160  |   -0.49 2031 |   +0.75  847 |   +6.34  965 |  Austin Peay
+1416  Lanaijha Johnson          =  +0.25      165  |   -0.16 1695 |   +0.41 1156 |   -4.73 1861 |  Sam Houston
+1417  Yana Karamfilova          =  +0.25      159  |   +0.02 1509 |   +0.22 1329 |   -5.97 1954 |  Pacific
+1418  Paris Santacaterina       =  +0.25      149  |   -0.83 2321 |   +1.08  601 |   -4.10 1814 |  Central Ark.
+1419  Ella Ryan                 =  +0.24      133  |   -0.28 1802 |   +0.52 1044 |  +18.80  388 |  Arizona St.
+1420  Izzy McPherson            =  +0.24      245  |   -0.24 1770 |   +0.49 1081 |   +7.30  896 |  Chattanooga
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1421  Jazmyne Jackson           =  +0.24      269  |   +1.32  583 |   -1.08 2607 |   +0.20 1487 |  Louisiana
+1422  Grace O'Sullivan          =  +0.24      297  |   +0.88  840 |   -0.64 2246 |   +4.17 1143 |  Princeton
+1423  Alden Yergey              =  +0.24      179  |   +0.60 1038 |   -0.36 1988 |   +6.91  924 |  UMBC
+1424  Khadee Hession            =  +0.24      210  |   +0.20 1343 |   +0.04 1543 |  +15.26  509 |  Tulane
+1425  NaTallia Urlacher         =  +0.24      227  |   -0.55 2080 |   +0.79  811 |   -9.09 2190 |  Saint Mary's (CA)
+1426  Larissa Hubbard           =  +0.24      102  |   -1.15 2550 |   +1.38  424 |   +0.56 1456 |  Lamar University
+1427  Jorey Buwalda             =  +0.24      158  |   +0.53 1088 |   -0.29 1908 |   +0.52 1459 |  Green Bay
+1428  Jordan Jones              =  +0.23      145  |   -0.34 1873 |   +0.57 1001 |   +5.94  994 |  Florida
+1429  Gabby Mundy               =  +0.23      148  |   +0.34 1228 |   -0.11 1690 |   -5.40 1909 |  Wofford
+1430  Ava Persichetti           =  +0.23      315  |   +1.11  686 |   -0.88 2454 |   +9.79  742 |  Richmond
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1431  Avery Waddington          =  +0.23      194  |   +0.91  808 |   -0.68 2282 |   -5.77 1935 |  Montana
+1432  Madison Austin            =  +0.23      117  |   +0.97  775 |   -0.74 2345 |  +10.59  698 |  Illinois St.
+1433  Hannah Linthacum          =  +0.22      208  |   +0.52 1099 |   -0.30 1910 |   +3.71 1180 |  Missouri St.
+1434  Maggie Cavanaugh          =  +0.22      332  |   -0.22 1750 |   +0.44 1124 |   +5.16 1057 |  New Hampshire
+1435  Shay Shippen              =  +0.22      129  |   +0.56 1062 |   -0.34 1962 |   -4.30 1829 |  Montana
+1436  Aolani Woldai             =  +0.22      217  |   -1.03 2469 |   +1.25  493 |   +2.42 1287 |  UTEP
+1437  Cori Allen                =  +0.22      192  |   +0.31 1255 |   -0.09 1679 |   -0.11 1512 |  Dayton
+1438  Lev Feiman                =  +0.22      221  |   -0.42 1959 |   +0.64  933 |   +3.67 1189 |  UC San Diego
+1439  Ayse Melek Demirer        =  +0.22       84  |   -0.38 1917 |   +0.59  982 |  +20.84  339 |  Louisville
+1440  Maya Linton               =  +0.21      117  |   +0.04 1485 |   +0.17 1396 |   -2.69 1703 |  UTSA
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1441  SaBreya Monsanto          =  +0.21      141  |   -1.24 2624 |   +1.45  398 |   -0.29 1527 |  ETSU
+1442  Kassidy Thompson          =  +0.21      193  |   -0.09 1635 |   +0.31 1250 |   +6.00  990 |  New Hampshire
+1443  Savannah Curry            =  +0.21      177  |   -0.34 1884 |   +0.56 1015 |   +9.28  773 |  South Fla.
+1444  Geren Hawthorne           =  +0.21       86  |   -0.37 1910 |   +0.58  991 |   -6.57 1996 |  Jacksonville
+1445  Kennedy Holman            =  +0.21      114  |   -1.12 2527 |   +1.33  453 |  +10.91  679 |  Oregon
+1446  Shelby Bowman             =  +0.21      189  |   +0.03 1506 |   +0.18 1377 |   -2.49 1693 |  Western Ill.
+1447  Averi Aaron               =  +0.21      264  |   +0.46 1137 |   -0.25 1864 |   +5.61 1015 |  Purdue
+1448  Bailey Flavell            =  +0.21      305  |   +0.13 1403 |   +0.07 1511 |   -5.35 1905 |  Hawaii
+1449  Ava Card                  =  +0.21      130  |   +0.79  900 |   -0.58 2194 |   +9.85  734 |  Chattanooga
+1450  Rylee Bess                =  +0.21      269  |   -1.40 2731 |   +1.61  331 |   +7.17  906 |  High Point
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1451  Maria Sánchez Pitarch     =  +0.21      249  |   -0.13 1668 |   +0.33 1230 |   -4.18 1822 |  Canisius
+1452  Carrington Jones          =  +0.20      291  |   +0.45 1147 |   -0.25 1857 |  -14.97 2546 |  Southeast Mo. St.
+1453  Filippa Tilliander        =  +0.20       88  |   -1.35 2696 |   +1.55  352 |   +8.09  838 |  Oregon
+1454  Lina Falk                 =  +0.19      302  |   -0.39 1935 |   +0.59  984 |   +2.24 1303 |  Pepperdine
+1455  Savannah Stricker         =  +0.19      133  |   +0.07 1465 |   +0.12 1455 |   -3.02 1724 |  New Mexico
+1456  Apostolia Zormpala        =  +0.19       84  |   +1.23  632 |   -1.03 2574 |   -3.79 1785 |  UTEP
+1457  Mari Milton               =  +0.19      351  |   -0.26 1789 |   +0.45 1117 |   -0.67 1550 |  Wichita St.
+1458  Tierney Kelsey            =  +0.19      247  |   +1.08  714 |   -0.89 2455 |   +0.15 1496 |  Memphis
+1459  Yanniah Boyd              =  +0.18      378  |   +0.99  761 |   -0.80 2385 |   -1.95 1657 |  Binghamton
+1460  Ally Timm                 =  +0.18      371  |   +1.06  723 |   -0.88 2447 |   +5.26 1049 |  DePaul
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1461  Sophie Sene               =  +0.18      140  |   -0.49 2028 |   +0.67  904 |  +12.88  598 |  Colorado St.
+1462  Alexandra Eschmeyer       =  +0.18      292  |   -0.03 1571 |   +0.21 1335 |   -3.86 1790 |  Stanford
+1463  Emma Haan                 =  +0.18      281  |   +1.44  522 |   -1.27 2734 |   -0.15 1515 |  Vermont
+1464  Kayla Jones               =  +0.18      266  |   +0.02 1512 |   +0.16 1414 |   +4.69 1100 |  LMU (CA)
+1465  Audrey Shindelar          =  +0.18      197  |   +0.36 1215 |   -0.18 1778 |   -2.24 1672 |  South Dakota St.
+1466  Ruke Ogbevire             =  +0.18      100  |   +0.06 1473 |   +0.12 1468 |   -3.65 1773 |  Sam Houston
+1467  Torri James               =  +0.17      188  |   +0.89  825 |   -0.73 2324 |   +1.70 1350 |  Western Ky.
+1468  Marta Forsline            =  +0.17      250  |   +0.29 1267 |   -0.12 1713 |   +0.20 1490 |  UC Davis
+1469  Makenzie Luehring         =  +0.17      225  |   +0.73  940 |   -0.56 2172 |   -6.74 2012 |  Oakland
+1470  Pahlyss Hokianga          =  +0.17      144  |   +0.02 1508 |   +0.14 1433 |   +7.76  860 |  Portland
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1471  Julia Wilson              =  +0.17      114  |   +1.22  633 |   -1.06 2593 |   +4.58 1111 |  Gonzaga
+1472  Brynn Lusby               =  +0.17      119  |   -0.24 1771 |   +0.41 1157 |   -3.99 1805 |  North Ala.
+1473  Amaya Redd                =  +0.17      183  |   -0.45 1979 |   +0.61  952 |   -0.47 1540 |  Tennessee Tech
+1474  Jade Rucker               =  +0.16      142  |   -1.13 2535 |   +1.29  466 |   +9.47  762 |  Austin Peay
+1475  D'Myjah Bolds             =  +0.16      295  |   +1.42  532 |   -1.26 2731 |   +5.57 1020 |  Saint Louis
+1476  Mariah Cross              =  +0.16      178  |   +0.57 1053 |   -0.41 2034 |   +3.59 1196 |  Temple
+1477  Ariella Henigan           =  +0.16      310  |   -0.64 2163 |   +0.80  796 |   -1.68 1632 |  Howard
+1478  Joniyah Bland-Fitzpatrick =  +0.16      211  |   -0.29 1808 |   +0.44 1122 |   +2.06 1323 |  Bowling Green
+1479  Cloe Vecina               =  +0.16      314  |   +0.69  963 |   -0.54 2146 |   +3.67 1190 |  Yale
+1480  Lara Alonso               =  +0.16      196  |   -0.01 1552 |   +0.17 1398 |   +0.88 1419 |  Oregon St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1481  Zeryhia Aokuso            =  +0.15      232  |   +0.51 1108 |   -0.35 1977 |   +2.40 1289 |  Gonzaga
+1482  Madison Huhn              =  +0.15      106  |   +0.76  921 |   -0.61 2217 |  -11.22 2320 |  UTRGV
+1483  Sania Richardson          =  +0.15      247  |   -0.98 2436 |   +1.13  567 |   +5.54 1023 |  Auburn
+1484  Whitney Stafford          =  +0.15      287  |   +0.00 1529 |   +0.14 1434 |  -11.30 2326 |  Kent St.
+1485  Maren Schmotzer           =  +0.14      179  |   -0.68 2203 |   +0.83  779 |  -11.31 2329 |  UNI
+1486  Daisia Mitchell           =  +0.14      236  |   -1.42 2738 |   +1.56  347 |   -1.40 1604 |  App State
+1487  Aubrey Hishaw             =  +0.14      171  |   -0.23 1763 |   +0.37 1195 |  -12.50 2407 |  Oral Roberts
+1488  Eleecia Carter            =  +0.14      170  |   +0.21 1340 |   -0.07 1654 |   +0.45 1465 |  UAB
+1489  Erica King                =  +0.14      213  |   +0.13 1409 |   +0.01 1579 |   +0.80 1425 |  Youngstown St.
+1490  Olivia Rodrigues          =  +0.14      254  |   -0.29 1815 |   +0.43 1141 |   -4.11 1815 |  Providence
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1491  Olivia Medford            =  +0.13      178  |   -0.78 2277 |   +0.91  711 |   -7.92 2104 |  Tarleton St.
+1492  Lizzie Holder             =  +0.13      177  |   +0.02 1507 |   +0.11 1475 |   -5.09 1883 |  Navy
+1493  Zoli Khalil               =  +0.13      217  |   -0.13 1667 |   +0.26 1289 |   -3.76 1781 |  Towson
+1494  Julia Leach               =  +0.13      216  |   -0.97 2432 |   +1.10  584 |   +2.25 1302 |  Air Force
+1495  Paula Tirado              =  +0.12       96  |   +0.00 1531 |   +0.12 1458 |   +8.37  823 |  San Francisco
+1496  Emma Lizotte              =  +0.12       90  |   -0.55 2078 |   +0.67  906 |   -1.94 1656 |  Holy Cross
+1497  Ema Rychtecka             =  +0.12      175  |   +0.91  812 |   -0.78 2373 |   -2.06 1664 |  Delaware
+1498  Ellie Richardson          =  +0.12      238  |   +0.39 1196 |   -0.27 1885 |   +8.22  833 |  Western Caro.
+1499  Kate Schat                =  +0.11      161  |   +0.58 1048 |   -0.47 2080 |   +3.96 1160 |  Santa Clara
+1500  Jamila Ray                =  +0.11       98  |   +0.17 1368 |   -0.06 1647 |   -1.71 1634 |  Western Ky.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1501  Ericka Huggins            =  +0.11      109  |   +0.83  866 |   -0.72 2315 |   -2.94 1718 |  Northern Colo.
+1502  Mia Bergstrom             =  +0.11      288  |   -0.03 1563 |   +0.14 1442 |   +4.72 1097 |  Saint Louis
+1503  Olivia Brown              =  +0.11      228  |   +0.70  952 |   -0.60 2209 |  -11.41 2333 |  Wright St.
+1504  Denza Allen               =  +0.11      209  |   +0.12 1420 |   -0.01 1597 |   -7.21 2049 |  Valparaiso
+1505  Jahzara Green             =  +0.10       93  |   -0.65 2169 |   +0.76  841 |   -5.28 1902 |  Saint Joseph's
+1506  Claudia Lazaro            =  +0.10      235  |   -0.34 1876 |   +0.44 1125 |   -5.24 1898 |  New Haven
+1507  Kenley McCarn             =  +0.10      307  |   +0.40 1181 |   -0.31 1925 |   -8.94 2178 |  Belmont
+1508  Makayla Jackson           =  +0.09      348  |   -0.71 2223 |   +0.80  805 |   -1.34 1602 |  Detroit Mercy
+1509  Zhen Craft                =  +0.09      141  |   -0.09 1630 |   +0.18 1387 |  +21.41  320 |  Tennessee
+1510  Anna Stromberg            =  +0.09      125  |   +0.44 1154 |   -0.35 1982 |   -4.15 1819 |  NIU
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1511  Ashley Chea               =  +0.09      344  |   +1.49  507 |   -1.40 2809 |   +3.61 1194 |  Princeton
+1512  Julianna Almeida          =  +0.09      281  |   +1.77  396 |   -1.68 2930 |   -4.13 1818 |  Navy
+1513  Lilli Barnes              =  +0.09      294  |   +0.79  899 |   -0.71 2303 |   -5.16 1886 |  Ball St.
+1514  Ritorya Tamilo            =  +0.09      265  |   -0.16 1698 |   +0.25 1295 |   -6.03 1960 |  Hawaii
+1515  Aniyah Riddell            =  +0.08      113  |   +0.42 1171 |   -0.33 1951 |   +7.44  887 |  Idaho
+1516  Nicole Steiner            =  +0.08      155  |   +0.42 1172 |   -0.33 1954 |   +7.65  869 |  UC Santa Barbara
+1517  Sophie Nascimento         =  +0.08      243  |   -0.16 1688 |   +0.24 1314 |   -7.52 2076 |  Sacred Heart
+1518  Johanna Flores            =  +0.08      182  |   -0.16 1702 |   +0.24 1301 |   -3.43 1757 |  Iona
+1519  Kayte-Madison Bjornstad   =  +0.08      212  |   +0.69  964 |   -0.61 2226 |   -9.33 2205 |  Samford
+1520  Amani Williams            =  +0.07       92  |   +0.00 1536 |   +0.07 1512 |   -6.74 2011 |  ULM
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1521  Mary Amoateng             =  +0.07      413  |   -0.10 1644 |   +0.18 1390 |   +3.38 1208 |  George Mason
+1522  Holland Harris            =  +0.07      135  |   -0.43 1965 |   +0.50 1065 |  +10.89  681 |  Clemson
+1523  Jenna Villa               =  +0.07      287  |   +0.54 1072 |   -0.47 2083 |   +0.75 1429 |  Oregon St.
+1524  Chelsy Singleton          =  +0.07      139  |   -0.34 1871 |   +0.41 1161 |   -6.06 1962 |  A&M-Corpus Christi
+1525  Aleah Snead               =  +0.07      233  |   +0.18 1363 |   -0.11 1695 |   -5.20 1890 |  Saint Joseph's
+1526  Kayla Cleaveland          =  +0.07      319  |   -0.33 1868 |   +0.40 1166 |   +1.11 1402 |  Ga. Southern
+1527  Grace Nelson              =  +0.07      174  |   -0.13 1666 |   +0.19 1361 |   +9.51  759 |  Illinois St.
+1528  Alanna Benoit             =  +0.07      159  |   -0.39 1932 |   +0.46 1108 |   -5.88 1947 |  Quinnipiac
+1529  Kennedy Lee               =  +0.07      192  |   -0.61 2135 |   +0.68  898 |   +2.08 1321 |  San Diego St.
+1530  Kya Smith                 =  +0.07      297  |   -0.22 1753 |   +0.29 1263 |   +1.64 1357 |  Army West Point
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1531  Morgan Sieper             =  +0.07      255  |   +0.31 1252 |   -0.24 1854 |   -5.45 1911 |  Tennessee Tech
+1532  Madison Roman             =  +0.07      305  |   +0.04 1496 |   +0.03 1550 |   +3.26 1216 |  UAlbany
+1533  Chloe Vasquez             =  +0.06      348  |   -0.09 1624 |   +0.15 1429 |   -0.04 1509 |  Iona
+1534  Jordan Barnes             =  +0.06      104  |   +0.44 1155 |   -0.38 2007 |   -1.06 1587 |  Rider
+1535  Lamiracle Lebon           =  +0.05      152  |   -0.25 1773 |   +0.30 1258 |   -6.35 1984 |  Pacific
+1536  Janae Kent                =  +0.05      313  |   +0.29 1272 |   -0.23 1848 |   +5.06 1066 |  Texas A&M
+1537  Sahnya Jah                =  +0.05      178  |   -0.46 1991 |   +0.51 1051 |   +2.66 1265 |  Cincinnati
+1538  Madison Lepley            =  +0.05      136  |   -0.32 1858 |   +0.38 1191 |   -3.46 1760 |  Purdue Fort Wayne
+1539  Jordan Thomas             =  +0.05      133  |   +0.04 1487 |   +0.01 1580 |  +10.29  710 |  Georgia
+1540  Aubrie Kierscht           =  +0.05      174  |   -0.39 1925 |   +0.44 1131 |   +2.21 1305 |  USC Upstate
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1541  Kylee Hunt                =  +0.05      253  |   -1.06 2487 |   +1.11  579 |   -4.28 1828 |  ULM
+1542  Brynn Smith               =  +0.05      114  |   -0.29 1811 |   +0.33 1229 |   +9.48  761 |  Portland
+1543  Taliah Lee                =  +0.05      177  |   +0.60 1036 |   -0.56 2171 |   -9.76 2236 |  Lipscomb
+1544  Mallory Heise             =  +0.05       82  |   -1.45 2762 |   +1.49  380 |   +0.61 1447 |  St. Bonaventure
+1545  Jorynn Ross               =  +0.04      123  |   +0.27 1283 |   -0.23 1845 |  +11.50  654 |  Houston
+1546  Carletta Bennett          =  +0.04      316  |   +0.40 1186 |   -0.35 1980 |   -1.18 1593 |  Binghamton
+1547  Madison Eddings           =  +0.04      130  |   -0.20 1730 |   +0.24 1304 |   -8.50 2143 |  Jackson St.
+1548  Cortney Howell            =  +0.04      132  |   -0.69 2206 |   +0.73  861 |   -3.36 1747 |  Manhattan
+1549  Kyra Perkins              =  +0.04      196  |   +0.22 1326 |   -0.18 1773 |   +2.86 1249 |  Ga. Southern
+1550  Miriam Diala              =  +0.04      108  |   +1.43  530 |   -1.39 2798 |   -1.86 1647 |  Toledo
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1551  Talasia Thomas            =  +0.04      165  |   -0.11 1655 |   +0.15 1420 |   -8.84 2169 |  Kansas City
+1552  Savannah Scott            =  +0.04      104  |   +0.27 1288 |   -0.23 1846 |   +5.41 1033 |  Auburn
+1553  Riana Callihan            =  +0.03       93  |   -0.15 1684 |   +0.18 1375 |   -8.37 2136 |  Troy
+1554  Wilma Tuomi               =  +0.03      259  |   -0.20 1728 |   +0.23 1324 |   +0.74 1434 |  Iona
+1555  Camiah Muldrow            =  +0.03       96  |   +0.64  996 |   -0.62 2229 |   -0.82 1567 |  App State
+1556  Emma Hart                 =  +0.03      162  |   -0.67 2197 |   +0.70  884 |  -14.45 2515 |  Denver
+1557  Anna Habra                =  +0.03      247  |   -0.78 2281 |   +0.81  792 |  -12.05 2375 |  Eastern Mich.
+1558  Maeva GAUFFRENET          =  +0.03      157  |   -0.26 1786 |   +0.28 1267 |   +1.49 1369 |  Idaho St.
+1559  Monajah Ford              =  +0.02      339  |   -1.12 2531 |   +1.15  560 |   -5.62 1921 |  South Carolina St.
+1560  Reagan Jackson            =  +0.02      195  |   -0.46 1988 |   +0.48 1094 |   +4.86 1081 |  Cincinnati
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1561  Da'Brya Clark             =  +0.01      196  |   -0.23 1758 |   +0.24 1310 |   -1.34 1601 |  Charlotte
+1562  Oralye Kiefer             =  +0.01      212  |   +0.22 1333 |   -0.20 1811 |   -6.07 1963 |  Sacred Heart
+1563  Mya Moore                 =  +0.01      123  |   -0.67 2189 |   +0.68  897 |   +3.38 1207 |  Xavier
+1564  Janyah Bohanon            =  +0.01      310  |   +0.57 1056 |   -0.56 2175 |  -12.72 2419 |  Eastern Ill.
+1565  Jaety Mandaquit           =  +0.01      153  |   -0.24 1768 |   +0.25 1299 |   +3.70 1183 |  Sacramento St.
+1566  Sophia Mindermann         =  +0.00      225  |   -0.29 1820 |   +0.30 1261 |   -6.98 2031 |  Pacific
+1567  Maayan Cohen              =  -0.01      200  |   +0.20 1346 |   -0.20 1813 |   +5.05 1067 |  Middle Tenn.
+1568  Gianna Angiolet           =  -0.01      198  |   +0.07 1466 |   -0.08 1667 |   -9.71 2233 |  UTRGV
+1569  Taja Bennett              =  -0.01      108  |   +0.03 1505 |   -0.04 1624 |   -2.33 1681 |  SFA
+1570  Frances Ulysse            =  -0.01      205  |   +1.24  620 |   -1.25 2727 |   -1.75 1636 |  Delaware
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1571  Joy Madison-Key           =  -0.01      236  |   -0.16 1701 |   +0.15 1427 |   +8.58  813 |  Louisiana Tech
+1572  Olivia McGhee             =  -0.02      160  |   -0.37 1914 |   +0.36 1210 |   +6.30  969 |  Virginia
+1573  Aliyah Green              =  -0.02      137  |   -0.50 2042 |   +0.49 1085 |  -10.03 2253 |  North Dakota
+1574  Neso Anisiobi             =  -0.02      205  |   +0.30 1260 |   -0.32 1936 |   -8.97 2179 |  Little Rock
+1575  Sydney White              =  -0.02      228  |   -0.14 1677 |   +0.11 1473 |   +2.62 1269 |  Weber St.
+1576  Ivy Brown                 =  -0.02      213  |   -0.65 2170 |   +0.63  939 |   +7.20  903 |  Fresno St.
+1577  Desireck Nieves           =  -0.03      273  |   -0.49 2033 |   +0.47 1105 |  -11.76 2356 |  Stetson
+1578  Caia Rose                 =  -0.03      184  |   -0.30 1833 |   +0.27 1275 |  +10.94  677 |  Wisconsin
+1579  Luna Ueda                 =  -0.03      276  |   -0.53 2064 |   +0.50 1074 |   +0.27 1485 |  Eastern Ky.
+1580  Ciniya Moore              =  -0.03      249  |   +0.78  908 |   -0.81 2388 |   +3.53 1198 |  Yale
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1581  Teagan Erickson           =  -0.04       96  |   +0.36 1209 |   -0.40 2022 |   -5.84 1942 |  Montana St.
+1582  Idaysia Mercer            =  -0.04      139  |   -0.13 1669 |   +0.09 1495 |   -3.66 1774 |  Longwood
+1583  Antil Snoddy              =  -0.04      127  |   -0.28 1807 |   +0.24 1311 |   +4.78 1092 |  Missouri St.
+1584  Lucia Sotelo Miguez       =  -0.04       87  |   -0.63 2153 |   +0.59  989 |   +0.61 1448 |  VCU
+1585  Zoe Shanahan              =  -0.05      112  |   -0.15 1682 |   +0.10 1482 |   +0.54 1457 |  Pepperdine
+1586  Sarah Miller              =  -0.05      167  |   -0.76 2264 |   +0.71  873 |   +2.79 1254 |  UC Irvine
+1587  KaMyra Barber             =  -0.05      191  |   -0.00 1537 |   -0.05 1634 |   +2.69 1264 |  North Texas
+1588  Abby Jegede               =  -0.05      191  |   -1.17 2571 |   +1.12  573 |   -2.47 1692 |  Col. of Charleston
+1589  Cherish Haywood           =  -0.06      193  |   -0.58 2107 |   +0.52 1041 |   -1.61 1625 |  Radford
+1590  Mary Carden               =  -0.06       92  |   -0.05 1582 |   -0.01 1596 |   +1.67 1353 |  Cincinnati
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1591  Madison Fitzgibbon        =  -0.06      279  |   +0.54 1081 |   -0.59 2207 |   -4.74 1863 |  Milwaukee
+1592  Nyla McFadden             =  -0.06      190  |   -0.04 1572 |   -0.02 1610 |   +7.26  899 |  UCF
+1593  Maria Messling            =  -0.06      188  |   +0.14 1400 |   -0.20 1800 |   -1.82 1642 |  Western Ill.
+1594  Sarah Taub                =  -0.06       92  |   -0.81 2305 |   +0.75  848 |  -10.10 2257 |  McNeese
+1595  Helen Holley              =  -0.07      166  |   -0.06 1601 |   -0.00 1591 |   -7.41 2066 |  Ball St.
+1596  Beautiful Waheed          =  -0.07      209  |   -0.73 2237 |   +0.66  919 |   +7.95  847 |  Arkansas
+1597  Ave Odegard               =  -0.07      142  |   +0.32 1241 |   -0.40 2020 |  -10.23 2264 |  Saint Mary's (CA)
+1598  Gabby Reynolds            =  -0.07      298  |   +0.38 1198 |   -0.46 2071 |   +3.24 1221 |  George Washington
+1599  Laura Hauge               =  -0.07      175  |   -0.22 1745 |   +0.14 1437 |   +0.96 1414 |  St. Thomas (MN)
+1600  Zuri Ransom               =  -0.08      179  |   -0.84 2329 |   +0.76  829 |   -2.13 1668 |  Western Mich.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1601  Toni Smith                =  -0.08       95  |   +0.61 1029 |   -0.69 2285 |   -5.94 1951 |  American
+1602  Kirstine Munk             =  -0.08      195  |   -0.51 2046 |   +0.43 1140 |  -12.51 2408 |  Portland St.
+1603  Colleena Bryant           =  -0.08      145  |   +1.48  513 |   -1.56 2880 |   -1.65 1630 |  Detroit Mercy
+1604  Isabel Joao               =  -0.08      251  |   -0.76 2262 |   +0.68  903 |   +0.61 1449 |  UTEP
+1605  N'na Konate               =  -0.09      148  |   -0.06 1593 |   -0.03 1614 |   +3.18 1227 |  George Washington
+1606  Mia Hammonds              =  -0.09      239  |   -0.43 1970 |   +0.35 1216 |   -4.99 1876 |  UTSA
+1607  Jacklynn Hosier           =  -0.09      263  |   +1.27  604 |   -1.36 2783 |   -0.15 1517 |  Vermont
+1608  Anja Ekstrom              =  -0.09      162  |   +1.02  745 |   -1.11 2630 |   -9.12 2192 |  McNeese
+1609  Kyndall Hunter            =  -0.09      342  |   +0.63 1009 |   -0.72 2322 |   +5.26 1050 |  Purdue
+1610  Kiaya Davis               =  -0.09      139  |   +0.61 1025 |   -0.71 2304 |   -7.73 2086 |  Campbell
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1611  Damara Allen              =  -0.10      199  |   -0.48 2019 |   +0.39 1180 |   -4.27 1827 |  UTSA
+1612  Sophie Lentfer            =  -0.10      200  |   -0.83 2314 |   +0.73  860 |   -0.56 1542 |  UC Davis
+1613  Layla Gold                =  -0.10      195  |   -0.44 1975 |   +0.34 1223 |   -8.80 2166 |  Oakland
+1614  Yahmani McKayle           =  -0.10      311  |   -0.17 1708 |   +0.07 1516 |   -2.83 1713 |  Massachusetts
+1615  Cambree Blackham          =  -0.10      297  |   -0.97 2424 |   +0.86  750 |   -3.69 1777 |  Utah Valley
+1616  Winner Bartholomew        =  -0.10      199  |   +0.55 1069 |   -0.66 2259 |   +3.21 1222 |  Georgetown
+1617  Yirsy Quéliz              =  -0.10      271  |   -0.68 2200 |   +0.58  998 |   -0.77 1561 |  Northeastern
+1618  Francesca Schiro          =  -0.10      363  |   +0.13 1414 |   -0.23 1847 |   +0.20 1488 |  Siena
+1619  Hanna Medina Kajevic      =  -0.11      129  |   -1.35 2699 |   +1.25  491 |   +2.48 1278 |  Cleveland St.
+1620  Kamryn Mafua              =  -0.12       87  |   +0.60 1040 |   -0.71 2312 |   +5.49 1026 |  Utah
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1621  Paula Lopez               =  -0.12      392  |   +0.13 1415 |   -0.24 1855 |   -0.66 1549 |  Detroit Mercy
+1622  Silvia Gonzalez           =  -0.12      240  |   +0.86  852 |   -0.98 2533 |   +1.62 1362 |  Cleveland St.
+1623  Carol Silva               =  -0.12      225  |   -0.03 1570 |   -0.09 1675 |   +1.89 1335 |  Bowling Green
+1624  Alena Fusetti             =  -0.12      200  |   -0.18 1714 |   +0.06 1532 |   -2.94 1719 |  Mercyhurst
+1625  Naia Tanuvasa             =  -0.12      211  |   -0.35 1887 |   +0.23 1320 |   -1.86 1646 |  Utah Valley
+1626  Brooke Nichelson          =  -0.13      133  |   -0.07 1605 |   -0.06 1646 |   +0.37 1475 |  Eastern Ky.
+1627  Angel Jones               =  -0.13      279  |   -1.52 2800 |   +1.40  416 |   -2.19 1671 |  Hofstra
+1628  Elizabeth Gentry          =  -0.13      259  |   -1.68 2870 |   +1.55  351 |   -2.28 1677 |  Utah Valley
+1629  Lily Graves               =  -0.13      129  |   -0.83 2315 |   +0.70  887 |  -11.79 2359 |  Southern Ind.
+1630  Aicha Bah                 =  -0.13      219  |   -0.00 1538 |   -0.13 1722 |   -6.76 2015 |  Washington St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1631  Josie Gilvin              =  -0.13      226  |   -0.22 1751 |   +0.09 1494 |   -0.78 1563 |  Western Ky.
+1632  Aliya McIver              =  -0.13      269  |   -0.72 2236 |   +0.59  981 |   -3.50 1764 |  Rider
+1633  Elizabeth Lavoie          =  -0.13      136  |   -0.16 1690 |   +0.03 1555 |   +3.18 1228 |  New Hampshire
+1634  Miya Giles-Jones          =  -0.13      156  |   -0.01 1543 |   -0.12 1720 |  -10.03 2252 |  Florida A&M
+1635  Hope Counts               =  -0.13      185  |   +0.23 1321 |   -0.36 1985 |  -10.84 2299 |  Lipscomb
+1636  Valencia Fontenelle-Posso =  -0.13      251  |   -0.27 1800 |   +0.14 1441 |  -13.57 2467 |  McNeese
+1637  Saniya Jackson            =  -0.13      216  |   +1.20  644 |   -1.33 2772 |  -11.40 2332 |  Troy
+1638  Sidney Quinn              =  -0.13       85  |   -0.41 1948 |   +0.27 1273 |   -4.25 1826 |  Navy
+1639  Morgan Borgstadt          =  -0.13      228  |   -1.86 2950 |   +1.72  289 |   -6.11 1967 |  UIW
+1640  Quinn Boettinger          =  -0.13      174  |   -0.02 1559 |   -0.11 1697 |   -4.58 1848 |  Navy
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1641  Kaylee Yarbrough          =  -0.14      220  |   -0.37 1909 |   +0.24 1315 |  -10.23 2263 |  Samford
+1642  Mar'Cyah Willis           =  -0.14       89  |   +0.08 1457 |   -0.21 1820 |  -10.50 2279 |  Sam Houston
+1643  Myriam Traore             =  -0.14      238  |   -0.49 2026 |   +0.35 1213 |   -0.23 1522 |  Robert Morris
+1644  Destiny Lewis             =  -0.14       87  |   -0.94 2399 |   +0.79  807 |  -19.22 2736 |  Grambling
+1645  Kennedy Hall              =  -0.14       98  |   -0.33 1864 |   +0.19 1371 |   -7.12 2040 |  Hampton
+1646  Ella Brow                 =  -0.14       84  |   +0.15 1387 |   -0.29 1909 |  +17.25  437 |  Baylor
+1647  Chikae Desdunes           =  -0.14      152  |   -1.12 2533 |   +0.98  663 |  +10.02  724 |  Rutgers
+1648  Nevaeh Caffey             =  -0.15      388  |   +1.12  681 |   -1.27 2737 |   +4.31 1129 |  Missouri
+1649  Jorah Eppley              =  -0.15      245  |   +0.16 1384 |   -0.31 1920 |  -11.84 2361 |  Stetson
+1650  Shelcie LeBlanc           =  -0.15      139  |   -0.18 1712 |   +0.03 1552 |   +0.06 1502 |  Nicholls
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1651  Fatima Ibrahim            =  -0.15      137  |   +0.31 1247 |   -0.46 2078 |   +4.79 1091 |  Dayton
+1652  Shariah Gailes            =  -0.15      190  |   +1.10  690 |   -1.26 2730 |   -5.25 1899 |  Canisius
+1653  Brenna Burk               =  -0.15      251  |   -0.54 2068 |   +0.38 1183 |   -9.44 2213 |  Little Rock
+1654  Felicia Jacobs            =  -0.15      182  |   -1.43 2746 |   +1.28  476 |   -2.41 1689 |  Hofstra
+1655  Precious Omoshola         =  -0.15      184  |   +0.02 1514 |   -0.17 1760 |   +2.96 1243 |  Fordham
+1656  Kayla Washington          =  -0.15      107  |   +0.84  860 |   -1.00 2546 |   -6.98 2030 |  Longwood
+1657  Katlin Kangur             =  -0.15       93  |   +0.42 1174 |   -0.57 2188 |   +5.60 1016 |  Idaho
+1658  Kobi Barnes               =  -0.16      194  |   +1.08  707 |   -1.24 2714 |   +2.47 1279 |  West Ga.
+1659  Daria Shishkina           =  -0.16      293  |   -0.32 1849 |   +0.15 1417 |   +0.96 1415 |  UAlbany
+1660  Nevaeh Scott              =  -0.16      244  |   -0.08 1619 |   -0.08 1673 |   -3.89 1798 |  ULM
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1661  Mylea Monahan             =  -0.17      280  |   -0.97 2430 |   +0.81  794 |   -5.79 1937 |  Drake
+1662  Myah Hazelton             =  -0.17      145  |   -1.06 2485 |   +0.89  727 |  +11.47  655 |  Rice
+1663  Leah West                 =  -0.17       84  |   +0.78  905 |   -0.95 2500 |  -11.02 2306 |  Belmont
+1664  Anja Djukic               =  -0.17      204  |   -0.49 2020 |   +0.32 1242 |   -2.51 1694 |  Coastal Carolina
+1665  Anna Bassett              =  -0.17      175  |   -0.36 1902 |   +0.19 1360 |   -0.78 1562 |  UC Davis
+1666  Celena Grant              =  -0.17      174  |   +0.38 1197 |   -0.56 2170 |   -5.38 1907 |  Canisius
+1667  Emma Zuniga               =  -0.17      232  |   +0.89  833 |   -1.06 2595 |  -11.89 2365 |  Portland St.
+1668  Mary Copple               =  -0.17       98  |   -1.22 2613 |   +1.05  620 |   -5.00 1877 |  Canisius
+1669  Crystal Hardy             =  -0.17      112  |   -0.96 2417 |   +0.78  814 |   -7.81 2092 |  N.C. A&T
+1670  Karma Wynn                =  -0.17      181  |   -0.36 1900 |   +0.18 1378 |  -12.19 2388 |  Northwestern St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1671  Payton Montgomery         =  -0.17       85  |   -0.19 1723 |   +0.01 1567 |   -3.88 1792 |  Pacific
+1672  Inés Sotelo Míguez        =  -0.18      353  |   -0.26 1794 |   +0.09 1497 |   -5.08 1882 |  Stanford
+1673  Angelina Nice             =  -0.18      249  |   -0.88 2359 |   +0.70  879 |   -4.01 1806 |  Radford
+1674  Madyson Elliott           =  -0.18      148  |   -0.07 1607 |   -0.11 1699 |   -7.59 2080 |  Kennesaw St.
+1675  Sienna Papanastasiou-Thom =  -0.19      239  |   +1.25  613 |   -1.44 2822 |   -0.69 1553 |  Vermont
+1676  Nia Chima                 =  -0.19      240  |   -0.78 2275 |   +0.59  988 |   +3.07 1235 |  UMass Lowell
+1677  Kat Righeimer             =  -0.19      145  |   +2.22  246 |   -2.41 3101 |   +0.43 1466 |  Northwestern
+1678  Skylie Barker             =  -0.19       83  |   +0.77  917 |   -0.96 2514 |   -3.43 1756 |  Idaho St.
+1679  Kimora Jenkins            =  -0.19      105  |   +0.14 1398 |   -0.34 1956 |   -2.91 1716 |  Mercer
+1680  Markayla Holland          =  -0.20      307  |   -0.80 2295 |   +0.60  975 |   +0.63 1445 |  Ga. Southern
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1681  Carla Viegas              =  -0.20      316  |   +0.62 1019 |   -0.82 2395 |   +4.18 1140 |  Duquesne
+1682  Georgi Buzzetti           =  -0.20      101  |   -0.01 1550 |   -0.18 1785 |   -3.99 1804 |  North Florida
+1683  Deja Evans                =  -0.20      241  |   +0.08 1455 |   -0.28 1902 |   -5.86 1946 |  Saint Joseph's
+1684  Marya Hudgins             =  -0.20      114  |   -0.30 1829 |   +0.10 1489 |  +12.56  611 |  West Virginia
+1685  Samantha Serrano          =  -0.20      145  |   -0.64 2159 |   +0.43 1134 |   -7.81 2093 |  East Texas A&M
+1686  Haven Joseph              =  -0.21      156  |   -0.71 2228 |   +0.50 1061 |  -16.48 2625 |  Oral Roberts
+1687  Caitlin Frost             =  -0.21      191  |   -0.08 1623 |   -0.13 1723 |   +1.86 1336 |  Stony Brook
+1688  Kyraha Parnell            =  -0.21      125  |   +0.15 1388 |   -0.36 1990 |   +7.06  912 |  Furman
+1689  Amber Scalia              =  -0.22      187  |   -0.68 2205 |   +0.47 1100 |   +9.77  745 |  Miami (OH)
+1690  Jordyn Dyer               =  -0.22      226  |   -0.50 2036 |   +0.28 1270 |   -7.46 2071 |  Pacific
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1691  Lanelle Wright            =  -0.22      188  |   -0.02 1558 |   -0.20 1798 |   +1.05 1408 |  Grand Canyon
+1692  Sarah Deng                =  -0.22      211  |   -1.16 2567 |   +0.94  689 |   +1.28 1387 |  LMU (CA)
+1693  Charia Smith              =  -0.22      327  |   +0.81  881 |   -1.03 2578 |   +0.16 1495 |  Bradley
+1694  Tiani Ellison             =  -0.22      141  |   -0.16 1703 |   -0.06 1644 |   -5.49 1914 |  Central Ark.
+1695  Gracie Gallegos           =  -0.22      262  |   -0.55 2075 |   +0.32 1237 |   +3.10 1232 |  UC Irvine
+1696  Norah Clark               =  -0.22      287  |   -0.54 2071 |   +0.32 1243 |  -10.47 2275 |  Wyoming
+1697  ZaRihanna Rudolph         =  -0.23      184  |   +0.50 1114 |   -0.72 2321 |   -4.80 1866 |  Jacksonville
+1698  Elizabeth Johnson         =  -0.23      160  |   -0.76 2267 |   +0.54 1029 |  -13.66 2472 |  CSU Bakersfield
+1699  Crislyn Rose              =  -0.23      362  |   +0.88  838 |   -1.11 2627 |   -5.64 1925 |  Arkansas St.
+1700  Maria Serrano             =  -0.23      149  |   -0.70 2216 |   +0.47 1098 |  -13.93 2484 |  Evansville
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1701  Klarissa Goode            =  -0.23      135  |   +0.75  925 |   -0.99 2538 |   -3.35 1745 |  Binghamton
+1702  Na'Kayjah Holman          =  -0.23       84  |   -0.01 1544 |   -0.23 1838 |   -5.72 1934 |  UT Martin
+1703  Tamar Bargal              =  -0.24      105  |   -0.32 1857 |   +0.08 1500 |   -5.27 1901 |  San Jose St.
+1704  Savannah White            =  -0.24      265  |   -0.12 1656 |   -0.12 1718 |  -13.06 2437 |  Penn St.
+1705  Emily Bratton             =  -0.24      214  |   +0.47 1132 |   -0.71 2306 |   -0.26 1524 |  Marshall
+1706  Maya Thompson             =  -0.24      133  |   +1.79  390 |   -2.03 3023 |   -6.27 1978 |  New Mexico
+1707  Peyton White              =  -0.24       99  |   -0.69 2214 |   +0.45 1118 |   -5.50 1915 |  Towson
+1708  Caroline Lyles            =  -0.25      185  |   -0.86 2337 |   +0.61  955 |   -9.77 2238 |  Tarleton St.
+1709  Chloe Oliver              =  -0.25      281  |   +0.52 1100 |   -0.77 2363 |   -0.03 1508 |  Cleveland St.
+1710  Eanae Dagons              =  -0.25      240  |   -0.87 2351 |   +0.62  944 |   +0.78 1426 |  Indiana St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1711  Keelie O'Hollaren         =  -0.25      326  |   -0.06 1598 |   -0.18 1784 |   +1.65 1356 |  Air Force
+1712  Destini Craig             =  -0.25      279  |   +0.97  771 |   -1.22 2707 |   -3.77 1782 |  IU Indy
+1713  Emma Deste                =  -0.25      113  |   -0.78 2279 |   +0.53 1035 |  -15.25 2566 |  North Ala.
+1714  Alana Rouser              =  -0.26      150  |   -0.02 1554 |   -0.24 1850 |   -3.17 1732 |  Charlotte
+1715  Rita Nazario              =  -0.26      197  |   +0.00 1532 |   -0.26 1877 |   -5.07 1881 |  CSUN
+1716  Kenleigh Woods            =  -0.26      276  |   -0.66 2182 |   +0.41 1164 |   -0.73 1559 |  Eastern Ky.
+1717  Jocelyn Tate              =  -0.26      180  |   -0.63 2155 |   +0.38 1189 |  -25.53 2966 |  Southern U.
+1718  Kiarra McElrath           =  -0.26      243  |   -1.61 2844 |   +1.35  443 |   -6.66 2005 |  Hampton
+1719  Tina Njike                =  -0.26      262  |   -0.45 1980 |   +0.19 1373 |   +2.37 1292 |  Penn
+1720  Norah Gessert             =  -0.26      183  |   -0.48 2008 |   +0.21 1337 |   +0.10 1500 |  Creighton
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1721  Paris Lauro               =  -0.26      131  |   +0.53 1091 |   -0.79 2377 |   +1.22 1391 |  Weber St.
+1722  Maya Woodson              =  -0.27      159  |   -0.76 2265 |   +0.50 1075 |   -7.59 2079 |  Hampton
+1723  Olivia Fleming            =  -0.27      271  |   -0.54 2074 |   +0.28 1272 |   -5.70 1933 |  Lehigh
+1724  Alexis Eberz              =  -0.27      211  |   +0.81  880 |   -1.08 2613 |   -1.72 1635 |  Villanova
+1725  Eva Wilkerson             =  -0.27      202  |   -1.27 2652 |   +1.00  650 |   -4.54 1846 |  Towson
+1726  Alayna Kraus              =  -0.27      188  |   -0.05 1590 |   -0.22 1831 |   +0.91 1417 |  San Diego St.
+1727  Peyton Jones              =  -0.27      231  |   +0.07 1460 |   -0.35 1972 |   +8.17  835 |  Utah
+1728  Clearia Peterson          =  -0.27      131  |   -1.07 2495 |   +0.80  802 |   +5.25 1051 |  Austin Peay
+1729  Alaina Dadzie             =  -0.27      106  |   +1.00  757 |   -1.27 2738 |   -0.36 1532 |  Bucknell
+1730  Ariana Williams           =  -0.28       95  |   -0.05 1585 |   -0.23 1843 |   -7.96 2108 |  IU Indy
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1731  Maiesha Washington        =  -0.28      205  |   -1.19 2589 |   +0.92  706 |   +0.58 1452 |  Missouri St.
+1732  Kearra Jones              =  -0.28      188  |   -0.24 1765 |   -0.04 1625 |   -1.42 1609 |  Howard
+1733  Audrey Annee              =  -0.28      108  |   -0.47 2001 |   +0.19 1362 |   +0.69 1439 |  Army West Point
+1734  Braxcynn Baker            =  -0.28      284  |   -0.74 2250 |   +0.47 1099 |   +3.66 1193 |  Southern Ill.
+1735  Ella Wickstrom            =  -0.28      225  |   +0.05 1479 |   -0.33 1945 |   -6.21 1972 |  Buffalo
+1736  Celaine Ricco             =  -0.28      115  |   -0.78 2282 |   +0.50 1063 |  +11.11  669 |  Syracuse
+1737  Blayke Brackens           =  -0.28      114  |   -0.47 2004 |   +0.19 1367 |   -7.02 2033 |  East Texas A&M
+1738  Isobel Bunyan             =  -0.28      100  |   -0.83 2324 |   +0.55 1017 |   -5.91 1949 |  Montana St.
+1739  JaKayla Thompson          =  -0.28      173  |   -1.45 2765 |   +1.17  547 |   -6.00 1956 |  Liberty
+1740  Emerie Bohanon            =  -0.28       96  |   -0.03 1561 |   -0.26 1872 |   -2.26 1675 |  Central Ark.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1741  Janna Vogelaar            =  -0.28      245  |   -0.07 1602 |   -0.22 1830 |   -3.91 1800 |  Col. of Charleston
+1742  Sydney-James Desroches    =  -0.28      215  |   -0.90 2372 |   +0.61  954 |   -0.20 1519 |  ETSU
+1743  Faith Carson              =  -0.29       84  |   -0.05 1587 |   -0.24 1852 |   -1.58 1621 |  UT Arlington
+1744  Emani Bennett             =  -0.29      375  |   +1.18  654 |   -1.47 2837 |  -11.30 2327 |  Kansas City
+1745  Mia Mancini               =  -0.29      302  |   -0.29 1816 |   -0.00 1589 |   +3.84 1173 |  Bryant
+1746  Eva Bradshaw              =  -0.29       94  |   +0.20 1348 |   -0.49 2108 |   -6.00 1955 |  Stetson
+1747  Hayden Hearst             =  -0.29      100  |   +0.52 1104 |   -0.81 2390 |  +13.59  572 |  Texas St.
+1748  Alexis Hess               =  -0.30      163  |   -0.86 2341 |   +0.56 1012 |   +3.54 1197 |  Sacramento St.
+1749  Mya Wardle                =  -0.30      383  |   -1.08 2498 |   +0.78  817 |   -1.26 1597 |  Bradley
+1750  Emilia Coleman            =  -0.30      232  |   -0.64 2158 |   +0.34 1228 |   -7.82 2096 |  La Salle
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1751  Princess Moody            =  -0.30      349  |   -1.84 2944 |   +1.54  355 |   -5.04 1879 |  Providence
+1752  Madilyn Dogs              =  -0.30      236  |   -1.14 2544 |   +0.84  771 |   +2.22 1304 |  NJIT
+1753  E'Zaria Adams             =  -0.31      185  |   +1.61  449 |   -1.92 3003 |   -5.03 1878 |  IU Indy
+1754  Paige Engels              =  -0.31      156  |   -0.19 1722 |   -0.12 1712 |   -6.22 1973 |  Cornell
+1755  Lili Harrison             =  -0.31      117  |   -1.12 2532 |   +0.81  791 |   -3.03 1725 |  Wichita St.
+1756  Mia Galbraith             =  -0.31      181  |   +0.00 1533 |   -0.31 1931 |   -9.13 2193 |  Northern Colo.
+1757  Jayla McClinton           =  -0.31      174  |   +0.60 1042 |   -0.91 2467 |   -8.27 2131 |  SIUE
+1758  Sam Wills                 =  -0.31      110  |   +0.05 1483 |   -0.36 1986 |   -4.68 1857 |  Harvard
+1759  Carolina Williams         =  -0.31      248  |   -0.49 2029 |   +0.18 1384 |   +4.03 1154 |  New Hampshire
+1760  Halle Dolliver            =  -0.31      296  |   +0.73  941 |   -1.04 2581 |   -7.32 2061 |  Omaha
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1761  Madison Hurta             =  -0.32       87  |   +1.02  748 |   -1.33 2770 |  -10.55 2284 |  Houston Christian
+1762  Kendall Barnes            =  -0.32      110  |   -0.30 1834 |   -0.01 1598 |   -5.49 1913 |  Milwaukee
+1763  Gabby Wilke               =  -0.32      158  |   -0.57 2096 |   +0.25 1294 |   -7.31 2060 |  Loyola Chicago
+1764  Quinn Eubank              =  -0.32      289  |   -0.28 1804 |   -0.04 1630 |   -9.53 2222 |  Belmont
+1765  Olivia Shaughnessy        =  -0.32      143  |   -1.71 2884 |   +1.39  422 |   -0.58 1543 |  Loyola Maryland
+1766  Makayla Johnson           =  -0.32      249  |   -1.20 2596 |   +0.88  738 |   +1.29 1385 |  George Mason
+1767  Sofia Vitucci             =  -0.32      252  |   +1.10  700 |   -1.42 2814 |   -4.54 1845 |  Canisius
+1768  Mary Gibbons              =  -0.33      243  |   -0.58 2108 |   +0.25 1290 |   -5.86 1945 |  Navy
+1769  Malia Tharpe              =  -0.33      159  |   +0.81  886 |   -1.14 2651 |   -0.43 1537 |  FIU
+1770  Izzy Adams                =  -0.33      257  |   -0.35 1891 |   +0.02 1556 |   +3.93 1165 |  Bryant
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1771  Kendal Brueggen           =  -0.33      176  |   -0.31 1847 |   -0.02 1601 |   +1.73 1348 |  Missouri St.
+1772  Johlana Tatum             =  -0.33      143  |   -0.94 2404 |   +0.61  959 |  -13.14 2445 |  Grambling
+1773  Rezia Castillo            =  -0.33      232  |   -0.32 1853 |   -0.01 1599 |   -4.52 1842 |  East Texas A&M
+1774  Trinity Massenberg        =  -0.34      190  |   +0.00 1530 |   -0.34 1963 |   +0.05 1503 |  George Mason
+1775  Aidan Langley             =  -0.34      201  |   -0.27 1797 |   -0.07 1656 |   -1.49 1616 |  Loyola Maryland
+1776  Arynn Finley              =  -0.34      188  |   -1.53 2807 |   +1.19  527 |   -1.92 1652 |  Arizona
+1777  Lorena Awou               =  -0.34      116  |   +0.09 1453 |   -0.42 2046 |  +21.73  309 |  Baylor
+1778  Addison Rhodes            =  -0.34      176  |   -0.53 2066 |   +0.19 1364 |   +2.44 1285 |  Fairfield
+1779  Kimora Hughes             =  -0.34      175  |   -1.58 2834 |   +1.24  499 |   -7.92 2103 |  Troy
+1780  Tegan Young               =  -0.35      122  |   -0.09 1625 |   -0.26 1879 |   -3.63 1772 |  UC Davis
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1781  Sydney Mobley             =  -0.35      150  |   -0.11 1652 |   -0.24 1851 |  +13.21  582 |  Ohio St.
+1782  Rosa Smith                =  -0.35      176  |   -0.87 2357 |   +0.53 1036 |   +0.68 1441 |  UC San Diego
+1783  Grace Carstensen          =  -0.35      122  |   -1.23 2619 |   +0.87  746 |   -8.03 2115 |  Fla. Atlantic
+1784  Claudia Xaudaro           =  -0.36       87  |   +0.37 1205 |   -0.73 2325 |   -1.40 1605 |  Monmouth
+1785  Aliyah Duval              =  -0.36      160  |   -0.01 1542 |   -0.35 1975 |  -16.45 2622 |  Oral Roberts
+1786  Amiyah Buchanan           =  -0.36      160  |   +0.28 1280 |   -0.63 2245 |  -14.29 2496 |  Southern Ind.
+1787  Alyvia McCorkle           =  -0.36      248  |   +0.61 1026 |   -0.97 2527 |   +8.41  820 |  Houston
+1788  Shanaii Gamble            =  -0.36      248  |   -0.48 2017 |   +0.12 1454 |  -16.16 2608 |  Coppin St.
+1789  Cristina Osazuwa          =  -0.36      168  |   -0.30 1824 |   -0.06 1651 |   +6.99  918 |  Kansas St.
+1790  Aniyah Ruddock            =  -0.36      194  |   +0.09 1445 |   -0.45 2067 |   -6.97 2026 |  Arkansas St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1791  Khloe Lemon               =  -0.36      194  |   -0.50 2037 |   +0.14 1444 |   +4.93 1076 |  High Point
+1792  Lydia Cajuste             =  -0.37      160  |   -0.16 1691 |   -0.21 1825 |   -7.29 2059 |  SFA
+1793  Jing Xuan Zheng           =  -0.37      310  |   -0.80 2302 |   +0.43 1137 |  -11.16 2315 |  Tennessee St.
+1794  Keyarah Rainey            =  -0.37       88  |   +0.62 1021 |   -0.99 2544 |   -3.68 1775 |  Towson
+1795  Charlotte Tuhy            =  -0.38      117  |   +0.12 1421 |   -0.50 2111 |   -5.65 1927 |  Stanford
+1796  Malvina Haziri            =  -0.38      152  |   +0.25 1304 |   -0.63 2238 |   -9.16 2197 |  Washington St.
+1797  Doyinsola Modesayor Lijir =  -0.38      219  |   +1.75  402 |   -2.12 3049 |   +3.35 1211 |  DePaul
+1798  Katelyn Field             =  -0.38       90  |   +0.20 1341 |   -0.58 2198 |   +2.20 1308 |  Oregon St.
+1799  Sophia Loden              =  -0.39      194  |   +0.23 1319 |   -0.62 2228 |  -15.29 2567 |  Southern Ind.
+1800  Audreonia Benson          =  -0.39      180  |   -1.42 2741 |   +1.03  635 |   -7.63 2082 |  Arkansas St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1801  Milagros Morell           =  -0.39      176  |   +0.35 1223 |   -0.74 2335 |   -7.06 2034 |  Oakland
+1802  AISSATOU.KEITA            =  -0.39       87  |   -0.69 2211 |   +0.30 1259 |   +2.62 1270 |  New Mexico St.
+1803  Aoibhe Gormley            =  -0.39      146  |   +0.09 1447 |   -0.48 2095 |   -4.20 1823 |  Boston U.
+1804  Drew Jordon               =  -0.39      144  |   -1.40 2729 |   +1.00  648 |   -7.18 2045 |  New Mexico
+1805  Denver Carlton            =  -0.39      174  |   -0.20 1733 |   -0.19 1793 |   +1.25 1389 |  William & Mary
+1806  Stacy Chovino             =  -0.39      235  |   -0.47 2000 |   +0.08 1509 |   +4.10 1150 |  New Mexico St.
+1807  Carla Ramirez             =  -0.40      339  |   -1.06 2489 |   +0.67  911 |   -6.83 2020 |  New Haven
+1808  Yaiza Paredes Diaz        =  -0.40      138  |   -0.55 2081 |   +0.15 1419 |   +4.82 1085 |  Southern Ill.
+1809  Logan Luebbers Palmer     =  -0.40      167  |   -0.03 1569 |   -0.36 1994 |   -5.07 1880 |  Radford
+1810  Mikayla Johnson           =  -0.40      127  |   +0.17 1370 |   -0.57 2187 |   +9.14  780 |  UCF
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1811  Emma Najjuma              =  -0.40      133  |   -0.34 1882 |   -0.05 1641 |   +1.15 1397 |  Santa Clara
+1812  Mallory McQuietor         =  -0.40      222  |   -0.22 1747 |   -0.19 1787 |  -12.72 2420 |  Denver
+1813  Emory Klatt               =  -0.40      218  |   +0.72  944 |   -1.13 2643 |  -11.49 2344 |  Kent St.
+1814  Destinee Salgado          =  -0.41      119  |   +0.25 1299 |   -0.66 2258 |   -3.39 1753 |  Charlotte
+1815  Erica Finney              =  -0.41      178  |   +1.03  743 |   -1.43 2819 |   +0.48 1463 |  LMU (CA)
+1816  Aurelie Vanderstraeten    =  -0.41      151  |   -0.63 2154 |   +0.22 1328 |   -2.24 1673 |  Bowling Green
+1817  Fernanda Ovalle           =  -0.41      271  |   -0.23 1759 |   -0.18 1782 |  -13.45 2463 |  Eastern Mich.
+1818  Briana Rivera             =  -0.41      262  |   -0.61 2131 |   +0.19 1358 |  -10.36 2269 |  Samford
+1819  Angela Carroll            =  -0.41      196  |   +0.06 1474 |   -0.47 2088 |   -6.66 2004 |  Arkansas St.
+1820  Joi Williams              =  -0.41      316  |   +0.36 1217 |   -0.77 2365 |   -3.15 1731 |  App State
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1821  Kiara Croskey             =  -0.41      189  |   -1.56 2827 |   +1.15  557 |   +5.73 1006 |  Austin Peay
+1822  Nina Horvath              =  -0.42      109  |   -0.82 2313 |   +0.41 1159 |   -4.70 1859 |  East Texas A&M
+1823  D'Asia Thomas-Harris      =  -0.42      221  |   -0.23 1760 |   -0.19 1788 |   +8.78  804 |  Arkansas
+1824  Jessie Joaquim            =  -0.42      251  |   -1.05 2478 |   +0.63  937 |   -9.60 2225 |  Akron
+1825  Aisha Dabo                =  -0.42      133  |   -0.51 2050 |   +0.09 1493 |   -1.45 1612 |  Drexel
+1826  Olivia Vick               =  -0.42      106  |   +1.17  659 |   -1.59 2896 |  -12.05 2374 |  Merrimack
+1827  Karsen Marshall           =  -0.42      200  |   -0.89 2370 |   +0.47 1096 |   +0.40 1472 |  Indiana St.
+1828  Claudia Fiel              =  -0.42      252  |   -0.81 2306 |   +0.39 1178 |   +1.39 1377 |  Iona
+1829  Elizabeth Abiara          =  -0.42      172  |   +0.42 1169 |   -0.85 2419 |   +3.35 1212 |  Sacramento St.
+1830  Morgan Matthews           =  -0.43      243  |   -0.62 2142 |   +0.19 1363 |   -1.48 1614 |  Northeastern
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1831  Aniya Palmer              =  -0.43      127  |   -1.43 2748 |   +1.00  647 |   -9.45 2214 |  Alabama A&M
+1832  Jaida Mcdonald            =  -0.43      137  |   -1.07 2491 |   +0.64  935 |   -8.27 2130 |  Old Dominion
+1833  Bailey Barnhard           =  -0.44      309  |   -0.18 1717 |   -0.25 1866 |   +0.58 1453 |  San Diego St.
+1834  Malaya Jones              =  -0.44      315  |   -1.14 2539 |   +0.70  882 |   -1.12 1590 |  Louisiana
+1835  Amaya Williams            =  -0.44      128  |   +0.28 1278 |   -0.72 2313 |   +0.03 1504 |  UT Arlington
+1836  Karis Finley              =  -0.44      159  |   -0.76 2259 |   +0.32 1240 |   -5.51 1916 |  Drake
+1837  Carsyn Swaney             =  -0.44      170  |   -0.38 1923 |   -0.06 1643 |   -3.45 1758 |  Middle Tenn.
+1838  Akilah Shelton            =  -0.44      203  |   -1.31 2673 |   +0.86  748 |   -0.29 1526 |  Bethune-Cookman
+1839  Jada Kennedy              =  -0.45      117  |   +0.95  786 |   -1.40 2805 |   +6.17  978 |  Portland
+1840  Camri Hobbs               =  -0.45      160  |   +0.41 1175 |   -0.86 2431 |   +5.43 1029 |  Western Caro.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1841  Kaleigh Thompson          =  -0.45      167  |   +0.25 1305 |   -0.69 2293 |   +7.49  882 |  Louisiana Tech
+1842  Grace Foster              =  -0.45      220  |   -0.08 1620 |   -0.37 1997 |   +0.75 1431 |  Boise St.
+1843  Liz Freihofer             =  -0.45      316  |   -0.66 2178 |   +0.21 1343 |   -0.66 1548 |  Eastern Ky.
+1844  Mya Nicholson             =  -0.45      198  |   -0.94 2402 |   +0.49 1084 |  -15.56 2578 |  UNI
+1845  Anika Hyland              =  -0.46      128  |   -0.63 2157 |   +0.18 1385 |   -9.84 2239 |  SFA
+1846  Sanai Tyler               =  -0.46      115  |   -0.70 2217 |   +0.24 1308 |   +0.70 1438 |  Monmouth
+1847  Caylee Simpson            =  -0.46      139  |   -1.07 2494 |   +0.61  961 |  -13.50 2466 |  Alabama St.
+1848  Mackenzie Chatfield       =  -0.46      359  |   +0.49 1119 |   -0.95 2502 |   -7.13 2041 |  Washington St.
+1849  Kodee Williams-Sefo       =  -0.47      148  |   -0.56 2092 |   +0.09 1491 |   +2.12 1318 |  Xavier
+1850  Tyana Walker              =  -0.47      233  |   -0.22 1746 |   -0.25 1863 |   +1.28 1386 |  Elon
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1851  Hildur Gunnsteinsdóttir   =  -0.47      230  |   -0.30 1828 |   -0.18 1766 |   -5.32 1904 |  Boston U.
+1852  Addison Godby             =  -0.48      211  |   -1.44 2757 |   +0.96  676 |  -12.44 2403 |  Stetson
+1853  Kiyoko Proctor            =  -0.48      311  |   -0.78 2285 |   +0.31 1255 |   -7.10 2037 |  SIUE
+1854  Olivia Moore              =  -0.48      171  |   +0.40 1182 |   -0.88 2449 |  -16.86 2645 |  Northern Ariz.
+1855  Chloe Escanillas          =  -0.48      189  |   +0.18 1360 |   -0.66 2268 |   -4.68 1858 |  Marist
+1856  Abigail Holtman           =  -0.48      244  |   -0.56 2093 |   +0.08 1502 |   +1.18 1396 |  Mercer
+1857  Elyse MacDonough          =  -0.48      268  |   -0.79 2286 |   +0.31 1254 |   +1.12 1400 |  St. Bonaventure
+1858  Vanessa Sepulveda         =  -0.48      149  |   -0.65 2171 |   +0.17 1394 |   -6.97 2025 |  Old Dominion
+1859  Julia Karpell             =  -0.48      147  |   +0.07 1464 |   -0.55 2169 |   -4.86 1870 |  Rider
+1860  Maria Mejia               =  -0.48      101  |   -0.51 2045 |   +0.02 1559 |  -12.95 2430 |  UC Riverside
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1861  Lexi Carlsen              =  -0.48      193  |   +0.69  968 |   -1.17 2673 |   -8.22 2127 |  Drake
+1862  Laura Silva               =  -0.48      228  |   -1.22 2612 |   +0.74  854 |   -5.68 1929 |  Winthrop
+1863  Esther Kursite            =  -0.49      171  |   -0.65 2168 |   +0.16 1404 |   -8.65 2153 |  South Alabama
+1864  Sophia LeGoullon          =  -0.49       84  |   -0.63 2150 |   +0.14 1436 |   -2.41 1688 |  William & Mary
+1865  Nalyce Dudley             =  -0.49      253  |   -1.16 2566 |   +0.67  909 |   -9.04 2186 |  Sacred Heart
+1866  Denver Anderson           =  -0.49      223  |   -1.26 2641 |   +0.76  827 |   -3.58 1768 |  Southern Utah
+1867  Olivia Stephens           =  -0.49      118  |   -0.15 1681 |   -0.34 1969 |   -3.78 1784 |  Utah Valley
+1868  Da’Nae Jefferson          =  -0.50       93  |   -0.40 1939 |   -0.10 1688 |   -9.07 2189 |  Northern Colo.
+1869  Ofek Talker               =  -0.50      129  |   +0.17 1372 |   -0.67 2276 |   +5.64 1011 |  DePaul
+1870  Vivian Onugha             =  -0.50      175  |   -0.62 2144 |   +0.12 1457 |   -7.11 2038 |  Fla. Atlantic
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1871  Maeve McErlane            =  -0.50       97  |   -0.45 1977 |   -0.06 1642 |   +6.17  979 |  Colorado
+1872  Abbie Boutilier           =  -0.50      204  |   -1.87 2955 |   +1.37  435 |  -14.75 2533 |  Eastern Ill.
+1873  Amy Kurkowski             =  -0.50      235  |   -0.77 2271 |   +0.26 1282 |   -6.95 2023 |  North Ala.
+1874  Jacei Denley              =  -0.50      227  |   -0.65 2172 |   +0.15 1423 |   -7.88 2101 |  Lamar University
+1875  Deborah Orianegbena       =  -0.50      258  |   +0.62 1013 |   -1.13 2645 |   -9.06 2187 |  South Alabama
+1876  Maya Chocano              =  -0.50      145  |   -0.67 2190 |   +0.17 1403 |   -6.98 2028 |  Arkansas St.
+1877  Chanel Ndi                =  -0.51      107  |   -0.21 1737 |   -0.30 1915 |   -7.98 2110 |  Col. of Charleston
+1878  Asa Wolfram               =  -0.51      147  |   -0.37 1905 |   -0.14 1735 |   +1.48 1370 |  Idaho St.
+1879  Kirsten Lewis-Williams    =  -0.51      272  |   -0.36 1899 |   -0.16 1746 |   -1.00 1580 |  Eastern Ky.
+1880  Alex Pirog                =  -0.51      158  |   -0.48 2013 |   -0.03 1617 |  -10.54 2283 |  Northern Colo.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1881  Elyse Mitchell            =  -0.52      168  |   -0.71 2225 |   +0.19 1366 |  -14.59 2523 |  CSU Bakersfield
+1882  Indya Davis               =  -0.52      247  |   -1.03 2468 |   +0.51 1049 |  -19.32 2744 |  Central Mich.
+1883  Charish Thompson          =  -0.52      190  |   -0.57 2098 |   +0.05 1534 |   -3.40 1754 |  Charlotte
+1884  Dagny Slomack             =  -0.52      167  |   +0.01 1522 |   -0.53 2141 |   +6.81  931 |  UMBC
+1885  Allyson Ferguson          =  -0.52      148  |   -1.16 2563 |   +0.64  932 |   -7.94 2106 |  Arkansas St.
+1886  Tyja Beans                =  -0.52      125  |   +0.32 1245 |   -0.84 2414 |   -7.74 2088 |  Col. of Charleston
+1887  Savannah McGowan          =  -0.52      107  |   -0.29 1819 |   -0.23 1842 |   -4.37 1832 |  St. Thomas (MN)
+1888  Hannah Griffin            =  -0.52      280  |   +0.80  895 |   -1.32 2764 |   -6.71 2008 |  Holy Cross
+1889  KK Brodie                 =  -0.52      207  |   -0.80 2303 |   +0.28 1269 |  -11.44 2337 |  Belmont
+1890  Zeynep Ozel               =  -0.52      290  |   -0.45 1982 |   -0.07 1662 |   +1.69 1351 |  Dartmouth
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1891  Linda Amaning             =  -0.53      144  |   -0.56 2086 |   +0.03 1546 |   -6.11 1968 |  Central Ark.
+1892  Amiyah Ferguson           =  -0.53      164  |   -1.85 2948 |   +1.32  454 |   +3.89 1168 |  Bethune-Cookman
+1893  Jada Leonard              =  -0.53      142  |   -0.42 1952 |   -0.11 1705 |   -1.15 1592 |  Youngstown St.
+1894  Jada Graves               =  -0.53      141  |   -1.30 2669 |   +0.77  819 |  -11.44 2336 |  Lamar University
+1895  Elise Horne               =  -0.53       97  |   +0.06 1477 |   -0.59 2202 |  -13.98 2485 |  UTRGV
+1896  Noelle Anthon             =  -0.54       82  |   -0.62 2138 |   +0.08 1505 |   +0.43 1468 |  Marquette
+1897  Jadeah Marshall           =  -0.54      115  |   -0.36 1893 |   -0.18 1777 |   -7.52 2077 |  Buffalo
+1898  Elle Blatchford           =  -0.54      187  |   +0.33 1236 |   -0.87 2441 |   -3.95 1802 |  North Florida
+1899  Yves Cox                  =  -0.54      145  |   -0.04 1578 |   -0.50 2114 |   -9.16 2198 |  N.C. A&T
+1900  Josie Agnew               =  -0.54      294  |   -1.11 2521 |   +0.56 1011 |   +0.88 1420 |  California Baptist
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1901  Helena Danielewicz        =  -0.55      181  |   -0.07 1604 |   -0.48 2099 |   +4.49 1117 |  Wake Forest
+1902  Elizabeth Archer          =  -0.55      163  |   +0.53 1082 |   -1.08 2612 |   -9.87 2242 |  American
+1903  Laila Abdurraqib          =  -0.55      190  |   +0.49 1121 |   -1.04 2579 |   -7.66 2083 |  New Mexico
+1904  Alex Newson               =  -0.55      230  |   +0.05 1480 |   -0.60 2214 |   +3.04 1238 |  Rhode Island
+1905  Kaiya Rain Tucker         =  -0.55      325  |   -0.71 2226 |   +0.16 1413 |   +1.31 1382 |  Siena
+1906  Erin Sellers              =  -0.55      145  |   -0.16 1696 |   -0.39 2019 |   -4.81 1867 |  Seattle U
+1907  Casey Vyverman            =  -0.55      172  |   -0.98 2440 |   +0.43 1145 |   -3.10 1730 |  Western Mich.
+1908  Britiya Curtis            =  -0.56      296  |   -0.57 2103 |   +0.02 1565 |   -2.77 1707 |  Nicholls
+1909  Emilie Brzoňová           =  -0.56      126  |   -0.28 1805 |   -0.28 1900 |   -1.53 1620 |  Virginia
+1910  Eunicia Salgado           =  -0.56      323  |   +0.04 1501 |   -0.60 2212 |   +1.76 1346 |  Boston College
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1911  Kamryn Kitchen            =  -0.57      247  |   +0.53 1093 |   -1.09 2617 |   -1.81 1641 |  Coastal Carolina
+1912  Colleen Phiri             =  -0.57      253  |   -0.77 2268 |   +0.19 1359 |   -6.44 1993 |  Holy Cross
+1913  Aniya Hubbard             =  -0.57      270  |   -0.05 1583 |   -0.53 2137 |   -9.71 2232 |  Troy
+1914  Kate Holmquist            =  -0.57       86  |   -0.78 2276 |   +0.21 1346 |   -8.46 2142 |  Montana
+1915  Meghan Murray             =  -0.57      214  |   +0.87  846 |   -1.44 2824 |   +0.40 1471 |  Robert Morris
+1916  Gabby Scott               =  -0.57      101  |   +0.77  914 |   -1.34 2777 |   +1.10 1406 |  UMBC
+1917  Erin Rodgers              =  -0.58      178  |   -0.54 2069 |   -0.04 1622 |   -6.39 1987 |  Fla. Atlantic
+1918  Nuria Mucongo             =  -0.58       96  |   -0.96 2414 |   +0.38 1187 |  -11.69 2350 |  ULM
+1919  Karsyn Norman             =  -0.58      334  |   +0.60 1039 |   -1.18 2676 |   -8.77 2162 |  Ball St.
+1920  Alanna Tatum              =  -0.58      115  |   -1.38 2719 |   +0.80  798 |   -4.36 1831 |  ETSU
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1921  Alexandra Eldredge        =  -0.58      148  |   -1.77 2905 |   +1.19  530 |   +0.37 1474 |  Dartmouth
+1922  Maddie Rice               =  -0.58      252  |   +0.39 1193 |   -0.97 2532 |   +3.44 1205 |  UMass Lowell
+1923  Lexi Sepulveda            =  -0.58      166  |   -0.38 1919 |   -0.20 1810 |  -14.55 2519 |  Southern Ind.
+1924  Kinley Paterson           =  -0.58      146  |   +0.02 1518 |   -0.60 2211 |   -1.59 1624 |  USC Upstate
+1925  Peyton Hill               =  -0.58      316  |   +0.54 1074 |   -1.13 2644 |  -13.38 2457 |  Eastern Mich.
+1926  Tessa Towers              =  -0.59      251  |   +0.52 1103 |   -1.10 2623 |   -7.12 2039 |  Ball St.
+1927  Bolanle Yussuf            =  -0.59      108  |   -0.84 2328 |   +0.25 1291 |  +11.15  667 |  BYU
+1928  Myka Perry                =  -0.59      236  |   -0.42 1955 |   -0.17 1763 |   -8.75 2160 |  SFA
+1929  Aina Grane Torres         =  -0.59      195  |   -1.10 2514 |   +0.51 1056 |   -6.59 1998 |  Boston U.
+1930  Dylan Philip              =  -0.59      111  |   -0.73 2243 |   +0.14 1439 |  -10.14 2259 |  Montana St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1931  SAMIAH.PUCKETT            =  -0.60      100  |   -0.37 1913 |   -0.23 1844 |  -10.68 2290 |  South Carolina St.
+1932  Tyler Edwards             =  -0.60      172  |   -0.35 1886 |   -0.25 1862 |   -2.44 1691 |  Loyola Maryland
+1933  Tkiyah Nelson             =  -0.60      301  |   +0.24 1310 |   -0.84 2415 |   +4.17 1144 |  Southern Ill.
+1934  Kennedy Herrig            =  -0.60      117  |   +0.05 1484 |   -0.65 2255 |   -7.54 2078 |  Western Ill.
+1935  Deena Holmes              =  -0.60       84  |   -0.10 1642 |   -0.51 2118 |  -23.79 2902 |  Southeastern La.
+1936  Nora Arozena              =  -0.60       94  |   -0.92 2392 |   +0.32 1241 |   -1.64 1627 |  Boston College
+1937  Mia Gaines                =  -0.61      116  |   -0.64 2161 |   +0.04 1545 |   -0.11 1513 |  Southern Ill.
+1938  Tayla Barros              =  -0.61      191  |   -1.06 2488 |   +0.46 1113 |   -9.41 2210 |  Troy
+1939  Mylie Wilkison            =  -0.61       86  |   +0.47 1128 |   -1.08 2611 |   -5.96 1952 |  IU Indy
+1940  Evelyn Martyn             =  -0.61      106  |   +0.35 1224 |   -0.95 2509 |   -4.09 1813 |  Pepperdine
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1941  Janie Bachmann            =  -0.61      247  |   -0.73 2240 |   +0.12 1463 |   -7.34 2063 |  Holy Cross
+1942  Caitlyn Jones             =  -0.62      434  |   +0.57 1058 |   -1.19 2681 |   +6.61  946 |  UCF
+1943  Mackenzie Blackford       =  -0.62      260  |   -0.42 1956 |   -0.20 1804 |   -1.53 1619 |  Robert Morris
+1944  Jasmine Nivar             =  -0.62      156  |   -0.69 2208 |   +0.07 1515 |   +3.83 1174 |  Florida St.
+1945  Terryauna Griffin         =  -0.62       86  |   -0.48 2006 |   -0.14 1737 |   -4.50 1840 |  UAB
+1946  Trinity Jones             =  -0.62      125  |   +0.33 1239 |   -0.95 2505 |   +0.13 1498 |  Cornell
+1947  Rachel Kaus               =  -0.62      264  |   -0.15 1685 |   -0.47 2082 |   -5.56 1919 |  Cornell
+1948  Jaidyn Elam               =  -0.62       91  |   -1.04 2475 |   +0.42 1152 |   -8.98 2181 |  Arkansas St.
+1949  Katie Fox                 =  -0.62      138  |   -0.83 2318 |   +0.21 1345 |   -8.79 2164 |  SFA
+1950  Justine Mouyokolo         =  -0.62      102  |   +0.21 1337 |   -0.83 2406 |   +3.25 1218 |  New Mexico St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1951  Grace Koepke              =  -0.63      149  |   -0.97 2433 |   +0.35 1217 |  -11.57 2346 |  American
+1952  Promise Njoku             =  -0.63      103  |   -1.79 2918 |   +1.17  548 |   +2.71 1260 |  UNCW
+1953  Cora Olsen                =  -0.63      167  |   -1.16 2560 |   +0.53 1033 |   -7.50 2073 |  Omaha
+1954  Kyaija Stewart            =  -0.63      113  |   -0.57 2095 |   -0.06 1652 |  -14.27 2494 |  Presbyterian
+1955  Keke Butler               =  -0.63      184  |   -0.80 2297 |   +0.16 1407 |   -7.28 2058 |  Fla. Atlantic
+1956  Avery Cooper              =  -0.63       91  |   -0.10 1646 |   -0.53 2144 |   -4.07 1811 |  Creighton
+1957  Dylan Mogel               =  -0.64       83  |   -0.15 1679 |   -0.49 2107 |   -0.90 1571 |  Seattle U
+1958  Kyara Champagne           =  -0.64      141  |   +0.11 1428 |   -0.75 2350 |  -23.76 2899 |  Chicago St.
+1959  Madison Ruff              =  -0.64      212  |   -0.89 2369 |   +0.26 1286 |   -6.60 1999 |  Winthrop
+1960  Mia Moore                 =  -0.64      158  |   -2.15 3042 |   +1.52  360 |   -9.86 2241 |  Queens (NC)
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1961  T'yana Todd               =  -0.64      278  |   +0.28 1277 |   -0.92 2476 |   +1.62 1361 |  Grand Canyon
+1962  Nia Coleman               =  -0.64      254  |   +0.27 1281 |   -0.92 2475 |  -11.87 2364 |  West Florida
+1963  Amy Jakpa                 =  -0.64      140  |   -1.03 2464 |   +0.39 1181 |   -8.27 2129 |  UNC Greensboro
+1964  Channing Williams         =  -0.64      187  |   -0.91 2384 |   +0.27 1278 |  -17.17 2655 |  Delaware St.
+1965  Brooklyn Hall             =  -0.64      250  |   -0.09 1636 |   -0.55 2161 |   -2.55 1695 |  Marquette
+1966  Maia Rhay                 =  -0.65      122  |   -0.50 2038 |   -0.15 1740 |   -8.17 2125 |  Utah Tech
+1967  Lea Vukic                 =  -0.65      232  |   -1.38 2715 |   +0.74  856 |   +2.81 1250 |  Yale
+1968  London Harvey             =  -0.65      163  |   -1.47 2777 |   +0.82  785 |   -6.98 2029 |  Longwood
+1969  Alexica Murphy            =  -0.65      201  |   +0.48 1127 |   -1.13 2648 |   -9.61 2226 |  South Carolina St.
+1970  Aaryn Battle              =  -0.65      214  |   -1.46 2767 |   +0.80  797 |   -9.07 2188 |  Hampton
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1971  Savanna Jones             =  -0.66      150  |   -0.31 1837 |   -0.35 1981 |   -0.34 1531 |  Seton Hall
+1972  Alisha Murray             =  -0.66      156  |   -1.12 2534 |   +0.46 1110 |  -13.40 2458 |  Alabama A&M
+1973  Ineivi Plata              =  -0.67      209  |   -0.47 2005 |   -0.19 1795 |  -17.71 2673 |  Saint Peter's
+1974  Cha Gardner               =  -0.67      152  |   -0.80 2300 |   +0.13 1450 |   -9.84 2240 |  SFA
+1975  Shaine Parker             =  -0.67      151  |   -1.52 2799 |   +0.85  759 |  -22.78 2872 |  Southeastern La.
+1976  Nuria Ausaverri           =  -0.67      107  |   +0.09 1449 |   -0.76 2356 |   +1.94 1332 |  Boston College
+1977  Justus Fitzgerald         =  -0.67      111  |   -0.79 2292 |   +0.12 1459 |   -7.81 2095 |  Hampton
+1978  Drew Alexander            =  -0.67       91  |   -0.39 1927 |   -0.28 1904 |  -15.81 2588 |  N.C. A&T
+1979  Melissa Odom              =  -0.67      125  |   -0.33 1867 |   -0.34 1961 |   +5.35 1037 |  Florida St.
+1980  Skyla Tuthill             =  -0.67      273  |   -0.12 1663 |   -0.55 2159 |   -6.83 2019 |  Fla. Atlantic
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1981  Kayden Clark              =  -0.67      188  |   +0.23 1314 |   -0.90 2463 |  -12.40 2396 |  Le Moyne
+1982  Isa Grant                 =  -0.67      113  |   +0.64 1002 |   -1.31 2763 |   -8.51 2144 |  Navy
+1983  Meghan Gentile            =  -0.67      232  |   +0.45 1146 |   -1.12 2640 |   +1.43 1376 |  West Ga.
+1984  Arionna Patterson         =  -0.67      141  |   -0.29 1809 |   -0.39 2013 |   -3.59 1769 |  Louisiana
+1985  Ella Kreuzer              =  -0.67      210  |   +0.06 1471 |   -0.74 2338 |   -3.78 1783 |  Bucknell
+1986  Rachael Chilicki          =  -0.67      157  |   +0.21 1339 |   -0.88 2448 |  -17.40 2659 |  Mount St. Mary's
+1987  Ava Locklear              =  -0.67      293  |   -1.28 2657 |   +0.61  966 |   +2.37 1293 |  NJIT
+1988  Sophi Hutchison           =  -0.68      115  |   -1.05 2481 |   +0.38 1192 |   -8.59 2149 |  La Salle
+1989  Liv Yergensen             =  -0.68      154  |   -1.46 2769 |   +0.78  815 |   -7.87 2099 |  Pacific
+1990  Lianna Baxter             =  -0.68      164  |   -1.06 2484 |   +0.37 1193 |   -4.02 1808 |  Oakland
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1991  Madison Ohm               =  -0.68      310  |   +0.02 1513 |   -0.70 2301 |   -5.37 1906 |  Marist
+1992  Amelia Hobson             =  -0.68      242  |   +0.88  839 |   -1.56 2881 |   -5.44 1910 |  FGCU
+1993  McKenna Johnson           =  -0.69      102  |   -1.03 2471 |   +0.34 1221 |   -6.61 2000 |  North Dakota St.
+1994  Grace O'Gara              =  -0.69      309  |   +0.46 1138 |   -1.15 2657 |   +2.16 1312 |  West Ga.
+1995  Stephie Salumu            =  -0.69      216  |   -1.30 2665 |   +0.60  967 |  -16.32 2615 |  Northwestern St.
+1996  Jelena Savic              =  -0.70      213  |   -0.92 2394 |   +0.23 1322 |   +3.08 1234 |  Sacramento St.
+1997  Anaya Harris              =  -0.70      153  |   -0.06 1597 |   -0.63 2244 |   -4.98 1875 |  Marshall
+1998  Sophia Dignadice          =  -0.70       91  |   +0.41 1179 |   -1.11 2629 |  -12.28 2393 |  CSUN
+1999  Shakirah Edwards          =  -0.70      237  |   -1.36 2705 |   +0.66  921 |  -10.03 2254 |  Troy
+2000  Mearah Whitehead          =  -0.70      311  |   +0.34 1226 |   -1.05 2584 |  -11.32 2330 |  Wofford
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2001  Carly Sweazie             =  -0.71      112  |   -0.56 2094 |   -0.15 1739 |   -2.01 1660 |  NJIT
+2002  Isabella Ragone           =  -0.71       91  |   -0.07 1606 |   -0.64 2251 |  +13.68  568 |  Notre Dame
+2003  Cam Ward                  =  -0.71      171  |   +0.62 1016 |   -1.33 2768 |  -10.03 2251 |  Jacksonville St.
+2004  Jasmine Jordan            =  -0.71       89  |   -0.12 1657 |   -0.60 2208 |  -12.07 2378 |  Arkansas St.
+2005  Michaela Hodge            =  -0.71       96  |   -0.26 1793 |   -0.45 2059 |   -6.27 1977 |  Hofstra
+2006  Cheyanne Kemp             =  -0.72      139  |   -0.41 1947 |   -0.31 1926 |   -5.15 1885 |  Central Ark.
+2007  Breah Franks              =  -0.72       97  |   -0.96 2421 |   +0.24 1302 |  -11.98 2371 |  Queens (NC)
+2008  Sira Diarra               =  -0.72       92  |   -0.95 2408 |   +0.23 1325 |   -2.82 1711 |  Robert Morris
+2009  Samari Bankhead           =  -0.72      227  |   +1.39  549 |   -2.10 3045 |   -5.85 1944 |  Seton Hall
+2010  Izzy Pugh                 =  -0.72      228  |   +0.13 1413 |   -0.85 2421 |   -7.41 2067 |  Milwaukee
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2011  Alexis Riggs              =  -0.72      136  |   -0.59 2118 |   -0.13 1729 |   -2.58 1697 |  VCU
+2012  Aubrey Cook               =  -0.72       92  |   -1.16 2562 |   +0.44 1130 |  -14.42 2510 |  Utah Tech
+2013  Alli Carlson              =  -0.72      208  |   -1.83 2939 |   +1.10  583 |   -3.89 1795 |  Western Mich.
+2014  Diamond Hunter            =  -0.73      114  |   -1.30 2663 |   +0.57 1004 |  -31.58 3070 |  Southern U.
+2015  Alanna Neale              =  -0.73      291  |   -0.01 1546 |   -0.72 2317 |   -2.38 1685 |  Seattle U
+2016  Lucia Moreno              =  -0.74       96  |   -0.87 2355 |   +0.13 1446 |  -15.89 2591 |  UC Riverside
+2017  Zaniah Zellous            =  -0.74      116  |   -0.36 1903 |   -0.37 1998 |   -5.92 1950 |  East Carolina
+2018  Kimora Smith              =  -0.74      110  |   -0.82 2309 |   +0.08 1506 |  -11.71 2352 |  South Carolina St.
+2019  Joi Johnson               =  -0.74      112  |   -0.36 1894 |   -0.39 2012 |  -13.61 2470 |  Jackson St.
+2020  Christa Ramos             =  -0.74       89  |   -0.36 1901 |   -0.39 2011 |  -14.40 2508 |  Central Conn. St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2021  Nicole Melious            =  -0.75      382  |   +0.93  801 |   -1.68 2929 |   +2.02 1327 |  Siena
+2022  Jaida Redwine             =  -0.75      240  |   -1.23 2622 |   +0.49 1083 |   -9.54 2223 |  South Alabama
+2023  Cristina Sánchez Cerqueir =  -0.75      224  |   -1.51 2794 |   +0.76  833 |  -11.20 2319 |  San Jose St.
+2024  Elizaveta Filchagina      =  -0.75       99  |   +0.20 1344 |   -0.95 2506 |  -12.23 2392 |  Washington St.
+2025  Jarahle Daniels           =  -0.75      221  |   -1.30 2666 |   +0.55 1020 |   +2.09 1320 |  Bethune-Cookman
+2026  Molly O'Riordan           =  -0.75      251  |   -0.91 2380 |   +0.15 1422 |   -2.64 1702 |  Dayton
+2027  Chloe Parker              =  -0.75      127  |   -0.33 1869 |   -0.42 2045 |   -1.03 1582 |  Air Force
+2028  Olivia Tredrea            =  -0.76      133  |   -0.31 1841 |   -0.45 2057 |   -6.81 2016 |  North Ala.
+2029  Danielle Bennett          =  -0.76      127  |   -0.49 2024 |   -0.27 1886 |   -4.21 1824 |  Nicholls
+2030  Jayla Williams            =  -0.76      133  |   -1.48 2784 |   +0.72  869 |   -4.83 1869 |  Creighton
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2031  Justine Henry             =  -0.76      343  |   +0.60 1041 |   -1.36 2786 |   -5.79 1936 |  Marist
+2032  Kadidia Toure             =  -0.76       93  |   +0.45 1145 |   -1.21 2699 |   +2.13 1317 |  Wisconsin
+2033  Gabriella Morales         =  -0.76      114  |   -0.49 2027 |   -0.27 1890 |  -10.81 2297 |  Jacksonville St.
+2034  Zoey Rixter               =  -0.76      165  |   -1.26 2640 |   +0.49 1076 |  -10.31 2267 |  Hampton
+2035  Rylie Whitehair           =  -0.77      133  |   +0.29 1265 |   -1.06 2598 |  -14.45 2517 |  UTRGV
+2036  Leah Crosby               =  -0.77      326  |   -0.76 2266 |   -0.00 1592 |  -11.41 2334 |  FDU
+2037  Viktoria Ranisavljevic    =  -0.77      189  |   -0.75 2254 |   -0.02 1604 |   -5.52 1917 |  UAB
+2038  A'Maya Holton             =  -0.77      199  |   -0.52 2058 |   -0.25 1858 |   -9.75 2235 |  UIW
+2039  Preslee Hartsock          =  -0.77      237  |   +0.25 1300 |   -1.02 2561 |  -15.34 2572 |  Oral Roberts
+2040  Sophia Pearl              =  -0.77      329  |   +0.39 1194 |   -1.16 2661 |   +6.81  930 |  Furman
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2041  LaReesha Cawthorn         =  -0.77      198  |   +0.30 1257 |   -1.07 2605 |   -8.89 2172 |  Tennessee Tech
+2042  Giselle Grant             =  -0.77      156  |   -1.59 2840 |   +0.82  786 |   -4.67 1855 |  Iona
+2043  Camille Wiley             =  -0.78      118  |   -1.11 2520 |   +0.33 1232 |  -24.19 2919 |  LIU
+2044  Zaviyana Madison          =  -0.78      174  |   -0.95 2412 |   +0.18 1389 |   -8.79 2165 |  UIW
+2045  Nora Ezike                =  -0.78      278  |   +0.19 1358 |   -0.97 2522 |   -6.64 2002 |  Stanford
+2046  Mame Kane                 =  -0.78      135  |   -0.88 2361 |   +0.10 1484 |  -30.33 3053 |  Texas Southern
+2047  Shyla Montgomery          =  -0.79      332  |   -1.22 2611 |   +0.44 1133 |   +0.41 1470 |  UAlbany
+2048  Brooklyn Fely             =  -0.79      270  |   -0.26 1792 |   -0.52 2134 |   -3.89 1794 |  Southern Utah
+2049  Taylor Derkack            =  -0.79      128  |   +0.15 1389 |   -0.94 2491 |   -6.50 1995 |  Massachusetts
+2050  Maria Anais Rodriguez     =  -0.79      197  |   -0.68 2198 |   -0.11 1704 |   -0.39 1535 |  Xavier
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2051  Millie Perry              =  -0.79      139  |   +0.02 1511 |   -0.82 2394 |   -6.41 1989 |  Rider
+2052  Amelia Raidaveta          =  -0.79       91  |   -0.25 1776 |   -0.55 2155 |   -8.76 2161 |  Nevada
+2053  Aysia Hinton              =  -0.80      219  |   -0.67 2186 |   -0.13 1725 |  -24.25 2921 |  N.C. Central
+2054  Mia Gestosani             =  -0.80      310  |   -1.35 2694 |   +0.55 1021 |   +2.71 1261 |  NJIT
+2055  Clara Koulibaly           =  -0.80      139  |   -0.60 2128 |   -0.21 1814 |   -3.49 1763 |  Wichita St.
+2056  Eva DeChent               =  -0.81      300  |   -0.48 2015 |   -0.32 1942 |   +0.11 1499 |  San Diego St.
+2057  Mirembe Twehamye Montanan =  -0.81      257  |   +0.53 1092 |   -1.33 2773 |  -15.08 2554 |  Utah St.
+2058  Marley Long               =  -0.81      134  |   -0.30 1832 |   -0.51 2120 |   -3.02 1723 |  William & Mary
+2059  Jade Crook                =  -0.81      194  |   -0.45 1981 |   -0.36 1991 |   +6.80  932 |  Colorado
+2060  Rita Gomes                =  -0.81      106  |   -0.09 1628 |   -0.73 2327 |  -10.85 2300 |  Milwaukee
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2061  Amiyah Donaldson          =  -0.81      114  |   -1.46 2772 |   +0.65  926 |   -8.88 2170 |  Hampton
+2062  Angelina Pelayo           =  -0.81      148  |   -0.48 2007 |   -0.34 1957 |  -14.52 2518 |  Wofford
+2063  Jana Falsdottir           =  -0.82      218  |   -0.07 1611 |   -0.75 2351 |   -6.42 1991 |  Cal St. Fullerton
+2064  CJ Wilson                 =  -0.82      305  |   -0.84 2330 |   +0.03 1553 |   -8.98 2182 |  South Alabama
+2065  Maraja Pass               =  -0.82      167  |   -0.16 1692 |   -0.66 2265 |  -11.86 2362 |  N.C. A&T
+2066  Taylor Smith              =  -0.82      303  |   -0.05 1589 |   -0.77 2369 |   -0.70 1555 |  Gonzaga
+2067  Kali Fortson              =  -0.82       89  |   -2.12 3030 |   +1.30  462 |   -7.16 2044 |  Bradley
+2068  Osadebamwen Igbinedion Om =  -0.83      197  |   -0.92 2388 |   +0.09 1499 |  -11.24 2323 |  Valparaiso
+2069  Karris Allen              =  -0.83      318  |   +0.27 1282 |   -1.10 2621 |  -14.77 2534 |  Southeast Mo. St.
+2070  Aiyanna Culver            =  -0.83      114  |   +0.04 1497 |   -0.87 2437 |   -8.36 2134 |  ULM
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2071  Takeira Ramey             =  -0.84      143  |   -1.21 2599 |   +0.37 1198 |   -5.81 1938 |  Loyola Maryland
+2072  Jasmine Mckay             =  -0.84      248  |   -0.96 2418 |   +0.12 1460 |   -9.96 2247 |  New Haven
+2073  Laura Molnárová           =  -0.84      119  |   +0.11 1430 |   -0.95 2496 |  -18.94 2728 |  LIU
+2074  Jada Cook                 =  -0.84      171  |   +0.16 1383 |   -1.00 2547 |   -2.89 1715 |  Stony Brook
+2075  Catherine Gilwee          =  -0.84      287  |   +1.31  586 |   -2.16 3059 |   -2.38 1686 |  Vermont
+2076  Emerald Parker            =  -0.84      237  |   -0.77 2273 |   -0.07 1659 |   +5.76 1004 |  Texas A&M
+2077  Destiny Robinson          =  -0.85      159  |   -0.47 2002 |   -0.38 2001 |   -4.21 1825 |  Toledo
+2078  Danielle Cameron          =  -0.85      250  |   -0.26 1791 |   -0.59 2201 |   -1.04 1585 |  Youngstown St.
+2079  Otaifo Esenabhalu         =  -0.85      184  |   -0.86 2348 |   +0.01 1571 |   +1.60 1364 |  North Texas
+2080  Kali Barrett              =  -0.86       94  |   -1.26 2639 |   +0.40 1168 |   -1.04 1586 |  Cincinnati
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2081  Reagan Sipla              =  -0.86      292  |   -0.47 1998 |   -0.39 2017 |   -6.18 1971 |  IU Indy
+2082  Zamyra Goode              =  -0.86       96  |   -0.34 1874 |   -0.52 2133 |   -8.08 2120 |  North Ala.
+2083  Ema Karim                 =  -0.86      240  |   -0.30 1825 |   -0.56 2180 |   -2.76 1706 |  Hofstra
+2084  Maeva Fotsa               =  -0.87       99  |   -0.04 1581 |   -0.82 2399 |   -7.28 2055 |  Robert Morris
+2085  Ny'Keria Flowers          =  -0.87      103  |   +0.10 1439 |   -0.97 2521 |  -14.87 2541 |  Alabama St.
+2086  Kylie Marshall            =  -0.87      169  |   -1.43 2749 |   +0.56 1008 |   +5.27 1045 |  Southern Miss.
+2087  Christina Liggio          =  -0.87      153  |   -1.00 2448 |   +0.13 1447 |   -6.40 1988 |  Navy
+2088  Arly Zapata               =  -0.87      130  |   -0.54 2072 |   -0.33 1948 |  -18.73 2714 |  Coppin St.
+2089  Enjulina Gonzalez         =  -0.88      299  |   +0.82  874 |   -1.70 2934 |  -15.09 2555 |  Penn St.
+2090  Lucy Aherne               =  -0.88      133  |   -0.55 2079 |   -0.33 1946 |  -14.38 2505 |  Saint Mary's (CA)
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2091  Nika Lokica               =  -0.88      331  |   +0.61 1030 |   -1.49 2843 |   -2.40 1687 |  Purdue Fort Wayne
+2092  Jailah Pelly              =  -0.88      247  |   +0.13 1410 |   -1.01 2554 |  -17.40 2662 |  Ark.-Pine Bluff
+2093  Kelian Cedano             =  -0.88      235  |   -0.25 1777 |   -0.63 2241 |   -4.62 1851 |  Hofstra
+2094  Naomi Benson              =  -0.88      104  |   -0.86 2344 |   -0.02 1609 |   +1.64 1358 |  Cincinnati
+2095  Parris Parham             =  -0.88      272  |   -0.86 2339 |   -0.02 1612 |   +1.83 1340 |  West Ga.
+2096  MELONEY.THAMES            =  -0.89      226  |   -0.05 1586 |   -0.84 2411 |   +4.11 1149 |  Southern Miss.
+2097  Mariah Sain               =  -0.89      259  |   -0.48 2014 |   -0.41 2030 |   -3.48 1762 |  Charlotte
+2098  JoJo Nworie               =  -0.89      178  |   -0.58 2109 |   -0.31 1922 |  -12.70 2418 |  Pacific
+2099  Ava Marr                  =  -0.89      214  |   -0.34 1875 |   -0.55 2166 |   +4.98 1073 |  Fresno St.
+2100  Jadyn Fife                =  -0.89      172  |   -0.58 2106 |   -0.31 1930 |   -6.14 1969 |  East Texas A&M
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2101  Lexi Blue                 =  -0.89      231  |   -0.00 1539 |   -0.89 2456 |   +0.35 1478 |  Northwestern
+2102  Skylar Durley             =  -0.89      194  |   -0.37 1908 |   -0.52 2135 |  -14.45 2516 |  Penn St.
+2103  Mia Nicastro              =  -0.90      302  |   +0.01 1527 |   -0.90 2461 |   -5.21 1892 |  Western Ill.
+2104  Avery Gordon              =  -0.90      163  |   -0.44 1973 |   -0.46 2074 |   +1.48 1371 |  Purdue
+2105  Ayianna Johnson           =  -0.90      148  |   -0.20 1729 |   -0.70 2299 |   +5.82 1000 |  Arkansas
+2106  Breasia Coit              =  -0.90       86  |   -0.06 1592 |   -0.85 2417 |  -18.12 2692 |  Florida A&M
+2107  Shaena Brew               =  -0.90      297  |   +0.32 1244 |   -1.22 2703 |  -12.48 2404 |  Akron
+2108  Alex Covill               =  -0.90      206  |   -0.49 2032 |   -0.41 2032 |   -9.14 2195 |  Washington St.
+2109  Keshia Vitalicio          =  -0.90      113  |   -0.39 1934 |   -0.51 2124 |   -7.21 2050 |  Lehigh
+2110  Ali'a Matavao             =  -0.91      116  |   -1.42 2743 |   +0.52 1046 |   -3.33 1742 |  LMU (CA)
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2111  Inieye Oruh               =  -0.91      141  |   -1.33 2685 |   +0.42 1151 |   -6.08 1965 |  Seton Hall
+2112  Teriyah McFadden          =  -0.91      287  |   -1.87 2953 |   +0.96  681 |  -12.06 2377 |  LIU
+2113  Cece McNair               =  -0.91      167  |   -0.19 1721 |   -0.73 2328 |   -8.62 2150 |  Milwaukee
+2114  Colleen Besachio          =  -0.91      152  |   -0.71 2229 |   -0.20 1807 |   -7.20 2048 |  Rider
+2115  Victoria Rivera           =  -0.91      209  |   -1.08 2499 |   +0.17 1401 |  -11.25 2325 |  Pacific
+2116  Ari Turla                 =  -0.91       98  |   +0.01 1526 |   -0.92 2481 |  -10.60 2289 |  FGCU
+2117  Genevive Wedemeyer        =  -0.92      212  |   -0.42 1962 |   -0.49 2110 |   +1.13 1399 |  Bryant
+2118  Kayanna Cox               =  -0.92      198  |   -0.30 1822 |   -0.62 2234 |   -8.25 2128 |  UIW
+2119  Sa'lah Hemingway          =  -0.92      212  |   -0.32 1859 |   -0.60 2213 |   -3.42 1755 |  Howard
+2120  Teyahna Bond              =  -0.93      155  |   +0.03 1504 |   -0.96 2512 |  -12.43 2402 |  Hawaii
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2121  Amina Gray                =  -0.93      344  |   -0.93 2398 |   +0.01 1576 |   -6.99 2032 |  Arkansas St.
+2122  Ava Markowski             =  -0.93      231  |   -0.43 1969 |   -0.49 2109 |   -9.00 2184 |  Omaha
+2123  Achol Agok                =  -0.93      299  |   -1.53 2803 |   +0.60  970 |   +0.33 1480 |  UMass Lowell
+2124  Alena Cofield             =  -0.93      139  |   -0.26 1785 |   -0.67 2274 |   -7.28 2056 |  Rider
+2125  Madison Ayers             =  -0.93      266  |   -0.23 1762 |   -0.70 2296 |  -15.00 2548 |  Southeast Mo. St.
+2126  Leyocha Marigney          =  -0.93      137  |   -1.33 2683 |   +0.40 1171 |   -6.94 2022 |  Marshall
+2127  Madison Carlton           =  -0.93      186  |   +0.01 1524 |   -0.94 2490 |   +6.25  972 |  Houston
+2128  Ella Mahaffey             =  -0.93      221  |   -0.06 1599 |   -0.87 2435 |  -10.00 2249 |  Colgate
+2129  Emma Bryant               =  -0.93      118  |   -2.06 3016 |   +1.12  569 |   -4.58 1849 |  Idaho St.
+2130  Kira-May Filemu           =  -0.94      217  |   -0.56 2091 |   -0.38 2002 |   -6.70 2006 |  CSUN
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2131  Brianna Hill              =  -0.94      125  |   -1.30 2667 |   +0.36 1207 |  -24.60 2935 |  Chicago St.
+2132  Rory Conboy               =  -0.94      112  |   -0.66 2183 |   -0.27 1897 |  -12.94 2428 |  SIUE
+2133  Hayden Kaut               =  -0.94      101  |   +0.25 1301 |   -1.19 2686 |   -9.09 2191 |  Montana
+2134  Ellery Minch              =  -0.94       89  |   -0.22 1744 |   -0.73 2330 |   -8.54 2146 |  Western Ky.
+2135  Taylor Barner             =  -0.95      200  |   -0.33 1866 |   -0.61 2227 |   -6.42 1992 |  Providence
+2136  Zy Thompson               =  -0.95      128  |   -0.07 1610 |   -0.88 2442 |   -5.82 1939 |  McNeese
+2137  Maxine Sutisna            =  -0.95       91  |   +0.08 1456 |   -1.02 2567 |   -8.37 2137 |  Cal St. Fullerton
+2138  MORGAN.COCHRAN            =  -0.95      155  |   -1.94 2974 |   +0.99  658 |  -12.08 2380 |  South Carolina St.
+2139  Cameron McNamara          =  -0.95      251  |   -0.44 1974 |   -0.51 2123 |   +2.30 1297 |  Bryant
+2140  Anilys Rolon              =  -0.95      202  |   -0.89 2364 |   -0.07 1653 |   -6.01 1958 |  Col. of Charleston
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2141  Jasmine Matthews          =  -0.95      187  |   +0.06 1476 |   -1.01 2557 |   -4.43 1836 |  Nicholls
+2142  Lucia Navarro             =  -0.95      111  |   -0.91 2381 |   -0.05 1635 |  -15.65 2583 |  Tarleton St.
+2143  Tiarna Chambers-Desmond   =  -0.96      142  |   -1.07 2490 |   +0.11 1477 |   -6.29 1980 |  UNC Greensboro
+2144  Tracey Bershers           =  -0.96      179  |   +0.10 1433 |   -1.06 2600 |  -10.69 2291 |  Kennesaw St.
+2145  Ashlynn Chlarson          =  -0.96      146  |   -0.68 2201 |   -0.28 1901 |   -0.78 1564 |  Grand Canyon
+2146  Cici Hernandez            =  -0.96      267  |   +0.18 1364 |   -1.14 2652 |   -4.67 1856 |  Mercyhurst
+2147  Zyriah Price              =  -0.96      137  |   -0.43 1964 |   -0.54 2147 |   -8.81 2167 |  Hawaii
+2148  Nadia Bernard             =  -0.97      155  |   -0.79 2289 |   -0.18 1768 |   -7.75 2089 |  CSUN
+2149  Anaya Karriem             =  -0.97      153  |   -1.01 2455 |   +0.04 1539 |  -13.00 2435 |  N.C. A&T
+2150  Eve Blagrove              =  -0.97      205  |   -0.28 1806 |   -0.69 2290 |  -12.74 2421 |  San Jose St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2151  Ari Mercado               =  -0.97       96  |   -1.31 2671 |   +0.33 1233 |   -5.19 1888 |  William & Mary
+2152  Kailah Correa             =  -0.98      131  |   -0.75 2252 |   -0.23 1841 |   -1.50 1618 |  Monmouth
+2153  Jessica Wangolo           =  -0.98      119  |   -0.37 1907 |   -0.61 2219 |  -15.20 2561 |  Le Moyne
+2154  Bailey Tabeling           =  -0.98      187  |   -0.40 1940 |   -0.58 2191 |   -6.75 2013 |  Ohio
+2155  My'Asia Young             =  -0.98      188  |   -0.39 1929 |   -0.59 2204 |   +4.02 1156 |  Western Caro.
+2156  Bria Watkins              =  -0.98      248  |   -0.56 2090 |   -0.42 2044 |   -0.65 1546 |  Drexel
+2157  Azalia Hoover             =  -0.98       89  |   -0.62 2146 |   -0.36 1984 |  -21.60 2827 |  Grambling
+2158  Zanai Barnett-Gay         =  -0.98      333  |   -0.13 1671 |   -0.85 2426 |   -5.96 1953 |  Navy
+2159  Siena Guttadauro          =  -0.99      187  |   +1.09  701 |   -2.08 3038 |   -2.56 1696 |  Weber St.
+2160  Ally Pape                 =  -0.99      156  |   -1.14 2542 |   +0.15 1421 |   -8.46 2141 |  Cornell
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2161  Mya Skoff                 =  -0.99      323  |   +0.20 1342 |   -1.19 2688 |   -6.83 2018 |  Omaha
+2162  Clarke Jackson            =  -0.99      269  |   -0.42 1960 |   -0.57 2186 |   -6.02 1959 |  Cornell
+2163  Ada Anamekwe              =  -0.99      229  |   -0.96 2423 |   -0.03 1615 |   -0.52 1541 |  Mercer
+2164  Lauren Wright             =  -0.99      184  |   -0.79 2290 |   -0.20 1806 |   -9.66 2229 |  American
+2165  Camille Nesmith           =  -0.99      127  |   -0.94 2407 |   -0.05 1633 |   +2.21 1307 |  SMU
+2166  Stephany Goncalves        =  -0.99      161  |   -0.93 2395 |   -0.07 1657 |  -12.88 2427 |  Tarleton St.
+2167  April Edwards             =  -0.99      208  |   -0.31 1843 |   -0.68 2281 |   -4.51 1841 |  Howard
+2168  Ruth Banjoko              =  -0.99      171  |   +0.11 1423 |   -1.11 2626 |  -20.39 2786 |  Ark.-Pine Bluff
+2169  Mia Davis                 =  -0.99      243  |   -0.21 1741 |   -0.78 2372 |   -6.73 2010 |  Old Dominion
+2170  Emilie Beggs              =  -1.00      100  |   +0.35 1221 |   -1.35 2779 |   +0.41 1469 |  San Francisco
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2171  Maya Layton               =  -1.00      183  |   -1.52 2798 |   +0.52 1042 |  -24.21 2920 |  Northern Ky.
+2172  Dekyra Mitchell           =  -1.00       98  |   -0.20 1736 |   -0.80 2379 |  -24.86 2947 |  Alcorn
+2173  Morane Dossou             =  -1.00      198  |   +0.24 1308 |   -1.25 2720 |   -2.79 1709 |  UT Arlington
+2174  Lilly Thomas              =  -1.01      211  |   +0.78  909 |   -1.78 2968 |  -10.36 2270 |  Quinnipiac
+2175  Gwendlyn McGrew           =  -1.01      228  |   -0.30 1831 |   -0.71 2305 |   -8.89 2171 |  UIW
+2176  Rose Azmoudeh             =  -1.01      275  |   -0.30 1827 |   -0.71 2310 |   -7.14 2042 |  Boston U.
+2177  Hannah Coons              =  -1.01      163  |   +0.50 1109 |   -1.52 2862 |  -18.19 2695 |  Oral Roberts
+2178  Nal'La Bennett            =  -1.01      226  |   -1.79 2912 |   +0.77  818 |   -8.02 2114 |  Longwood
+2179  Sidni Middleton           =  -1.02      229  |   -0.76 2263 |   -0.26 1869 |  -10.76 2296 |  UT Martin
+2180  Mimi Moon                 =  -1.02       91  |   -0.55 2077 |   -0.47 2081 |  -10.48 2276 |  Cal St. Fullerton
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2181  Jade Clack                =  -1.02      220  |   -0.50 2041 |   -0.52 2131 |   +9.61  754 |  Tulsa
+2182  Madison Hall              =  -1.03       90  |   +0.09 1448 |   -1.12 2635 |   -9.29 2203 |  Vermont
+2183  Peyton Hoblock            =  -1.03      154  |   -1.09 2510 |   +0.07 1520 |   -0.89 1570 |  Dartmouth
+2184  Mya Jones                 =  -1.03      171  |   +0.31 1250 |   -1.34 2776 |   -0.71 1557 |  West Ga.
+2185  Milly Sharp               =  -1.03      135  |   -0.22 1755 |   -0.81 2392 |   -1.78 1638 |  Boise St.
+2186  Jada Mills                =  -1.03      137  |   -0.94 2403 |   -0.09 1683 |  -19.28 2740 |  Saint Peter's
+2187  Alyssa Bartlett           =  -1.04      162  |   -1.13 2537 |   +0.10 1486 |   -3.30 1740 |  South Dakota
+2188  Sravya Janapati           =  -1.04      154  |   -0.37 1911 |   -0.67 2270 |   -7.35 2064 |  Brown
+2189  Micaela Carter            =  -1.04      359  |   +0.29 1266 |   -1.33 2771 |  -12.58 2413 |  Kansas City
+2190  Sara Barhoum              =  -1.04      207  |   -0.33 1863 |   -0.71 2307 |  -15.31 2568 |  Portland St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2191  Kam'Ren Rhodes            =  -1.05      104  |   +0.01 1521 |   -1.06 2594 |  -18.01 2687 |  Akron
+2192  Khloe Miller              =  -1.05      143  |   -0.66 2179 |   -0.39 2016 |   -2.32 1680 |  Temple
+2193  Unique Horton             =  -1.05      209  |   -1.02 2458 |   -0.03 1618 |   -3.36 1748 |  Ga. Southern
+2194  Tatum Brown               =  -1.05      192  |   +0.12 1418 |   -1.17 2674 |   -7.51 2074 |  Jacksonville
+2195  Jasmine Fearne            =  -1.05      136  |   +0.65  993 |   -1.70 2935 |  -11.47 2342 |  Wright St.
+2196  Kamryn Corporan           =  -1.05      205  |   -0.17 1707 |   -0.88 2453 |   -9.19 2200 |  Jacksonville St.
+2197  Ava Gugliuzza             =  -1.06      305  |   -0.18 1715 |   -0.88 2445 |   -8.08 2121 |  SIUE
+2198  Fabiana Poindujour        =  -1.06      268  |   -0.52 2056 |   -0.54 2148 |   -8.32 2132 |  LIU
+2199  Helena Keane              =  -1.06      142  |   -1.06 2483 |   -0.01 1593 |   -0.20 1520 |  Yale
+2200  Anna McCarn               =  -1.07      129  |   -1.23 2620 |   +0.16 1406 |  -16.31 2614 |  Lindenwood
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2201  Tea Cleante               =  -1.07      187  |   -1.58 2835 |   +0.51 1050 |   +6.88  927 |  Kansas St.
+2202  Audrey Shields            =  -1.07      146  |   -0.58 2112 |   -0.49 2105 |   -8.07 2119 |  Providence
+2203  Rissi Smith               =  -1.07       97  |   -0.12 1662 |   -0.95 2504 |  -19.49 2752 |  Stonehill
+2204  Va'Nyah Otey              =  -1.08      181  |   -0.48 2010 |   -0.60 2210 |  -12.31 2394 |  Central Conn. St.
+2205  Naomi Wilson              =  -1.08       95  |   -2.05 3014 |   +0.97  669 |  -25.86 2974 |  Merrimack
+2206  Karis Thomas              =  -1.08      234  |   -0.24 1767 |   -0.84 2413 |   -3.22 1734 |  Purdue Fort Wayne
+2207  Madison Williams          =  -1.08      147  |   -0.01 1549 |   -1.07 2602 |  -10.52 2281 |  UIW
+2208  Paula Pique               =  -1.08      332  |   -0.40 1936 |   -0.69 2287 |   -0.95 1577 |  Cleveland St.
+2209  Bailey Hape               =  -1.08      110  |   -1.19 2587 |   +0.11 1476 |  -18.06 2689 |  Samford
+2210  Mackenzie Mori            =  -1.08       87  |   -0.83 2319 |   -0.25 1865 |  -16.97 2648 |  Maine
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2211  Dani Guedet               =  -1.08      227  |   -0.29 1814 |   -0.80 2378 |  -11.10 2312 |  Valparaiso
+2212  Kendall Scott             =  -1.09      136  |   -0.52 2055 |   -0.57 2189 |  -15.69 2584 |  Delaware
+2213  NiYonna Asbelle           =  -1.09      321  |   -0.91 2387 |   -0.17 1765 |  -13.00 2433 |  UNC Asheville
+2214  Jamiria Jones             =  -1.09      232  |   -1.26 2645 |   +0.17 1400 |   -1.67 1631 |  Ga. Southern
+2215  Kaylen Reed               =  -1.09      326  |   -0.02 1556 |   -1.07 2606 |   -5.68 1928 |  Western Ill.
+2216  Jizelle James             =  -1.10      122  |   -1.71 2885 |   +0.62  948 |  -11.45 2339 |  Norfolk St.
+2217  Deborah Ogayemi           =  -1.10      200  |   -1.34 2688 |   +0.24 1313 |   -7.75 2091 |  Sam Houston
+2218  Lena Walz                 =  -1.10      263  |   -1.14 2546 |   +0.04 1540 |   -4.91 1872 |  Mercyhurst
+2219  Skyler Walker             =  -1.10      131  |   -1.48 2780 |   +0.37 1196 |  -16.83 2643 |  Stonehill
+2220  Nikola Zdenkova           =  -1.11      111  |   -0.31 1844 |   -0.80 2381 |  -19.36 2748 |  Saint Peter's
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2221  Nevaeh Wingate            =  -1.11      155  |   -2.31 3086 |   +1.20  523 |   -9.50 2220 |  NIU
+2222  Zahra King                =  -1.11      268  |   -0.66 2173 |   -0.45 2063 |   +0.93 1416 |  SMU
+2223  Jayda Holiman             =  -1.11       95  |   -0.67 2195 |   -0.44 2055 |  -14.43 2513 |  East Carolina
+2224  Savannah Robinson-Holmes  =  -1.11      184  |   -1.37 2709 |   +0.26 1288 |   -6.04 1961 |  UNC Greensboro
+2225  Klea Kaci                 =  -1.11      126  |   -0.93 2396 |   -0.18 1779 |   -4.62 1853 |  Wichita St.
+2226  Maddison Krug             =  -1.12      116  |   -1.49 2787 |   +0.37 1199 |  -10.54 2282 |  Lafayette
+2227  Makiah Asidanya           =  -1.12      128  |   -1.21 2600 |   +0.09 1498 |   -3.28 1738 |  UC Irvine
+2228  Kennedy Younkin           =  -1.12      159  |   -1.82 2936 |   +0.70  886 |  -22.46 2866 |  Northern Ky.
+2229  Anica Skrivan             =  -1.12       91  |   -0.59 2117 |   -0.53 2143 |  -29.11 3035 |  Charleston So.
+2230  Molly Mescall             =  -1.12      127  |   -1.59 2838 |   +0.47 1104 |   -8.83 2168 |  Canisius
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2231  Angela Le Faou            =  -1.12      174  |   -0.45 1983 |   -0.67 2273 |  -11.97 2370 |  Loyola Chicago
+2232  Reese Downey              =  -1.13      362  |   -1.53 2810 |   +0.41 1158 |  -11.34 2331 |  FDU
+2233  Sofia Wilson              =  -1.13      237  |   -0.82 2312 |   -0.31 1919 |   -6.07 1964 |  Mercyhurst
+2234  Trinity Vance             =  -1.13      271  |   +0.34 1230 |   -1.46 2835 |   -6.33 1981 |  Old Dominion
+2235  Aikaterini Sotiria Yfanto =  -1.13      108  |   -0.95 2410 |   -0.18 1772 |  -24.78 2943 |  Georgia St.
+2236  Olivia Owens              =  -1.13      219  |   +0.27 1290 |   -1.40 2808 |   -1.65 1629 |  San Diego
+2237  Tiana Thompson            =  -1.13      263  |   -0.45 1984 |   -0.68 2280 |   -9.51 2221 |  La Salle
+2238  Lilah Turnbull            =  -1.13      208  |   -1.99 2995 |   +0.86  756 |  -22.12 2842 |  Central Mich.
+2239  Kamryn Wilson             =  -1.13      251  |   -0.78 2284 |   -0.35 1979 |   -9.15 2196 |  Lamar University
+2240  Ryann Jennings            =  -1.13      307  |   +0.10 1440 |   -1.23 2711 |   -7.28 2057 |  Lehigh
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2241  Wesleigh Fergsuon         =  -1.13      141  |   +0.04 1491 |   -1.18 2675 |  -18.12 2691 |  Mount St. Mary's
+2242  Jayda Queeley             =  -1.14      102  |   -0.75 2257 |   -0.39 2010 |   -1.91 1651 |  San Francisco
+2243  Kelyn Johnson             =  -1.14      115  |   -0.22 1749 |   -0.92 2480 |  -18.77 2718 |  Evansville
+2244  Juliana Aragon            =  -1.14      232  |   +1.14  670 |   -2.29 3081 |   -6.37 1985 |  Cal St. Fullerton
+2245  Ify Nwaobi                =  -1.14      201  |   -0.99 2445 |   -0.15 1744 |   -7.25 2052 |  Liberty
+2246  Lara Langermann           =  -1.14      358  |   -0.68 2204 |   -0.46 2075 |   -1.03 1584 |  UAlbany
+2247  Ella Corry                =  -1.14      306  |   +0.22 1331 |   -1.36 2787 |   -8.93 2176 |  Buffalo
+2248  Ashley Garner             =  -1.15      185  |   -1.34 2692 |   +0.20 1353 |   -6.58 1997 |  UAB
+2249  Brooklyn Vaughn           =  -1.15      258  |   +0.13 1408 |   -1.28 2742 |   -9.47 2216 |  Loyola Chicago
+2250  Finley van Bree           =  -1.15      132  |   -0.59 2115 |   -0.56 2173 |   +0.53 1458 |  Western Caro.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2251  Asianae Nicholson         =  -1.15      160  |   -0.57 2097 |   -0.58 2193 |  -22.89 2877 |  Alabama A&M
+2252  Sierra Carson             =  -1.15      170  |   -1.45 2764 |   +0.30 1257 |   -1.37 1603 |  Dartmouth
+2253  Lisa Thompson             =  -1.15      212  |   -0.28 1803 |   -0.87 2440 |  -16.53 2629 |  Utah St.
+2254  Maddie Fitzpatrick        =  -1.15      361  |   -0.75 2255 |   -0.40 2025 |   -7.81 2094 |  Maine
+2255  Taylor Ross               =  -1.15      157  |   +0.60 1043 |   -1.75 2956 |   -9.37 2208 |  UTSA
+2256  Jameela James             =  -1.15      119  |   -0.72 2232 |   -0.44 2054 |   -4.76 1864 |  Saint Louis
+2257  Amany Lopez               =  -1.16      157  |   -1.68 2873 |   +0.52 1040 |  -13.69 2474 |  UNC Asheville
+2258  Tess Wiczek               =  -1.16      185  |   +0.38 1199 |   -1.54 2870 |  -14.72 2531 |  Lipscomb
+2259  Anya George               =  -1.16      255  |   -1.37 2708 |   +0.21 1342 |  -17.93 2683 |  Coppin St.
+2260  Mya Hamilton              =  -1.16      167  |   -0.67 2185 |   -0.50 2112 |   -7.85 2098 |  Winthrop
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2261  Lucy Hood                 =  -1.17      131  |   -0.16 1693 |   -1.01 2552 |   -4.33 1830 |  ETSU
+2262  Tia Bryant                =  -1.17      100  |   -0.45 1986 |   -0.71 2311 |  -22.70 2871 |  Gardner-Webb
+2263  Elauni Bennett            =  -1.17      285  |   -0.05 1591 |   -1.11 2634 |  -13.60 2469 |  Kansas City
+2264  Sa'Mahn Johnson           =  -1.17      236  |   +0.21 1335 |   -1.39 2797 |   -6.82 2017 |  NIU
+2265  Nya Burns                 =  -1.17      214  |   -0.99 2444 |   -0.19 1786 |   -5.59 1920 |  UAB
+2266  Keileen Thompson-Edwards  =  -1.18      105  |   -1.39 2720 |   +0.21 1344 |  -33.73 3087 |  N.C. Central
+2267  Carys Roy                 =  -1.18      179  |   -0.33 1865 |   -0.85 2423 |  -17.15 2653 |  Saint Peter's
+2268  Jermesha Frierson         =  -1.19      284  |   -1.36 2700 |   +0.17 1399 |   -8.06 2117 |  Arkansas St.
+2269  MADDIE.LEACH              =  -1.19      149  |   -0.63 2147 |   -0.56 2177 |   +1.70 1349 |  James Madison
+2270  Mariyah Brown             =  -1.19       86  |   -0.06 1595 |   -1.13 2646 |  -19.12 2732 |  Jacksonville
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2271  Alma Rashelbach           =  -1.20      129  |   -1.81 2928 |   +0.61  951 |  -24.52 2932 |  Northern Ky.
+2272  Amaya Robinson            =  -1.20      133  |   +0.95  787 |   -2.14 3055 |   -3.89 1796 |  Duquesne
+2273  Erin Edmonds              =  -1.20      246  |   -0.90 2371 |   -0.30 1914 |   +2.19 1309 |  New Hampshire
+2274  Maya Robinson             =  -1.20       97  |   -0.82 2311 |   -0.38 2009 |  -12.41 2400 |  Winthrop
+2275  Delaney Arredondo         =  -1.20      141  |   -1.24 2629 |   +0.04 1541 |  -10.59 2288 |  Nevada
+2276  Sydne Tolbert             =  -1.21      275  |   -0.26 1784 |   -0.95 2498 |   +0.60 1450 |  West Ga.
+2277  Kasey Bretones            =  -1.21      280  |   -0.04 1573 |   -1.17 2672 |   -6.38 1986 |  Marist
+2278  Angel Wilkinson           =  -1.22      225  |   -1.99 2993 |   +0.77  824 |  -13.20 2447 |  Grambling
+2279  Jasmine Davis             =  -1.22      239  |   -0.60 2127 |   -0.63 2239 |  -19.71 2766 |  Ark.-Pine Bluff
+2280  Molly Driscoll            =  -1.23      258  |   -0.26 1782 |   -0.97 2524 |  -10.44 2272 |  American
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2281  Faith McCallop            =  -1.23      131  |   -1.03 2465 |   -0.20 1802 |  -11.25 2324 |  Central Ark.
+2282  Destiny Macharia          =  -1.23      109  |   -0.51 2048 |   -0.72 2319 |   +7.60  873 |  Butler
+2283  Tylissa Henderson         =  -1.23      220  |   -0.09 1629 |   -1.14 2655 |  -16.39 2620 |  Grambling
+2284  Susan Fahnbulleh          =  -1.23      186  |   -0.80 2296 |   -0.44 2053 |  -24.79 2946 |  Southeastern La.
+2285  Meioshe Mason             =  -1.24      181  |   -0.24 1764 |   -1.00 2548 |  -15.33 2569 |  Eastern Ill.
+2286  Ugne Sirtautaite          =  -1.24      231  |   -1.26 2643 |   +0.02 1558 |   -3.26 1735 |  Fordham
+2287  KP Parr                   =  -1.24       99  |   -0.50 2040 |   -0.74 2337 |  -31.35 3065 |  Northwestern St.
+2288  Chloe Chard Peloquin      =  -1.24      142  |   -0.76 2260 |   -0.48 2097 |  -19.85 2770 |  UT Martin
+2289  Callie Levin              =  -1.24      294  |   +0.84  861 |   -2.08 3040 |  -16.75 2637 |  UNI
+2290  Maddie Moody              =  -1.24      192  |   +0.03 1503 |   -1.27 2739 |   -5.63 1923 |  Marshall
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2291  Breaunna Ward             =  -1.25      131  |   -1.43 2745 |   +0.18 1379 |   -8.42 2140 |  FIU
+2292  Kiyah Lewis               =  -1.25      104  |   -0.78 2278 |   -0.47 2084 |   -3.53 1766 |  Ga. Southern
+2293  Maddie Heiss              =  -1.25      314  |   -0.09 1627 |   -1.16 2663 |  -13.11 2441 |  Wofford
+2294  Faith Acker               =  -1.25      145  |   -0.38 1918 |   -0.87 2439 |  -12.20 2390 |  SFA
+2295  Ryiah Wilson              =  -1.26      136  |   -1.39 2723 |   +0.13 1448 |  -10.96 2302 |  Winthrop
+2296  NyAsia McKelvey           =  -1.26      205  |   -1.96 2979 |   +0.70  883 |  -11.66 2349 |  Central Conn. St.
+2297  Jalyn Brown               =  -1.26      253  |   +0.34 1229 |   -1.60 2900 |   -2.60 1700 |  UT Arlington
+2298  Laila Tull                =  -1.26      177  |   -1.15 2555 |   -0.11 1693 |  -17.36 2658 |  Gardner-Webb
+2299  Amijah Price              =  -1.26      209  |   -0.19 1719 |   -1.07 2603 |   -3.37 1749 |  Louisiana
+2300  Kensley Feltner           =  -1.27      343  |   -0.02 1557 |   -1.25 2718 |  -12.78 2423 |  Morehead St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2301  Mikaylah Manley           =  -1.27      111  |   -0.59 2113 |   -0.69 2284 |   -8.34 2133 |  Louisiana
+2302  Caydence Hadley           =  -1.27      326  |   +0.48 1126 |   -1.76 2961 |   +0.48 1461 |  Siena
+2303  Kendall Eddy              =  -1.27      279  |   -0.50 2043 |   -0.77 2366 |   -8.01 2112 |  Holy Cross
+2304  Alejandra Rioja           =  -1.28      146  |   +0.30 1259 |   -1.58 2888 |  -22.83 2874 |  Niagara
+2305  Taryn Bond                =  -1.28      149  |   -1.24 2623 |   -0.04 1629 |  -12.38 2395 |  Hawaii
+2306  Keandra Koorits           =  -1.28      185  |   -0.26 1781 |   -1.02 2566 |   -1.99 1658 |  Pepperdine
+2307  Bojana Radnjic            =  -1.28      221  |   -1.74 2894 |   +0.46 1114 |   -1.11 1589 |  Idaho St.
+2308  Abby Duchscherer          =  -1.29      102  |   -0.40 1946 |   -0.88 2450 |  -19.84 2769 |  North Dakota
+2309  Mahaila Harrison          =  -1.29      302  |   -0.06 1600 |   -1.22 2706 |   -8.93 2177 |  Nevada
+2310  Allie Roden               =  -1.30       92  |   -0.26 1788 |   -1.04 2580 |   +0.78 1427 |  Colorado St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2311  Jenna Hopp                =  -1.30      149  |   -1.09 2504 |   -0.22 1827 |   -3.08 1728 |  South Dakota
+2312  Ari Mason                 =  -1.31      118  |   -0.39 1933 |   -0.91 2472 |  -22.01 2837 |  LSU New Orleans
+2313  Cire Worley               =  -1.31      210  |   -1.27 2651 |   -0.04 1623 |  -14.32 2501 |  Norfolk St.
+2314  Faith Walker              =  -1.31      174  |   -0.22 1754 |   -1.08 2614 |   -9.90 2245 |  Ball St.
+2315  Amanda Ajobiewe           =  -1.31      238  |   -0.75 2251 |   -0.56 2179 |   +0.66 1444 |  Georgetown
+2316  Violet McNece             =  -1.31      249  |   -1.77 2907 |   +0.46 1107 |  -12.41 2401 |  Lindenwood
+2317  Kitali Youmans            =  -1.31      133  |   -1.21 2605 |   -0.10 1684 |  -18.43 2701 |  Chicago St.
+2318  Laryn Scott               =  -1.31      220  |   -0.81 2307 |   -0.50 2113 |   -4.12 1817 |  Nicholls
+2319  Liz Murphy                =  -1.31       88  |   -0.20 1734 |   -1.11 2631 |   -7.59 2081 |  UT Arlington
+2320  Maci Rhoades              =  -1.31      172  |   -0.59 2120 |   -0.72 2323 |  -15.33 2570 |  Valparaiso
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2321  Bailey Breen              =  -1.32      127  |   -1.19 2590 |   -0.12 1719 |  -17.96 2686 |  Maine
+2322  Taylor Spencer            =  -1.32       90  |   -0.03 1568 |   -1.28 2746 |  -13.22 2448 |  Sam Houston
+2323  Rania Curry               =  -1.32      146  |   -0.52 2059 |   -0.80 2380 |  -13.76 2479 |  N.C. A&T
+2324  Samiya Jones              =  -1.32      133  |   -0.32 1851 |   -1.00 2549 |  -12.09 2383 |  Belmont
+2325  Katarina Knezevic         =  -1.32       93  |   -0.76 2261 |   -0.57 2185 |   +0.57 1455 |  VCU
+2326  Giselle Eke               =  -1.33      102  |   +0.38 1200 |   -1.70 2937 |  -18.79 2721 |  West Florida
+2327  Sanyiah Littlejohn        =  -1.33      128  |   +0.12 1419 |   -1.45 2829 |  -12.52 2409 |  Delaware
+2328  Kristian Hieskill         =  -1.33      116  |   -0.22 1756 |   -1.10 2625 |  -17.77 2676 |  Tarleton St.
+2329  Aminata Sowe              =  -1.33      269  |   -0.72 2235 |   -0.61 2223 |   -3.38 1751 |  Louisiana
+2330  Tiauna King               =  -1.34      188  |   -1.18 2575 |   -0.16 1753 |  -11.45 2338 |  Troy
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2331  Lexi Carnegie             =  -1.34      166  |   -0.73 2239 |   -0.61 2222 |   -1.70 1633 |  Monmouth
+2332  Nina Klep                 =  -1.34       98  |   -0.70 2219 |   -0.64 2253 |  -16.76 2639 |  Saint Mary's (CA)
+2333  Payton Rechlicz           =  -1.35      346  |   -0.49 2025 |   -0.86 2430 |   -7.89 2102 |  Milwaukee
+2334  Joya Crawford             =  -1.35      232  |   -0.14 1676 |   -1.21 2696 |   +0.16 1494 |  Cincinnati
+2335  Ellie Taylor              =  -1.35      148  |   -0.20 1726 |   -1.16 2658 |  -13.80 2481 |  Utah Tech
+2336  Ongolea Afu               =  -1.35      151  |   +0.01 1520 |   -1.37 2790 |   -1.25 1596 |  West Ga.
+2337  Alahnna Simpson           =  -1.36      182  |   -0.17 1705 |   -1.19 2683 |  -17.23 2656 |  Eastern Ill.
+2338  Milee Smith               =  -1.36      132  |   -1.10 2512 |   -0.26 1874 |   -4.03 1809 |  Dayton
+2339  Laia Izquierdo Altimira   =  -1.36      177  |   -1.53 2808 |   +0.18 1392 |   -7.87 2100 |  Manhattan
+2340  Emma Heaney               =  -1.36      129  |   -1.41 2736 |   +0.05 1533 |  -10.17 2260 |  Lafayette
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2341  Elana Weisman             =  -1.36      267  |   -0.59 2122 |   -0.77 2364 |   -4.07 1810 |  Bucknell
+2342  Tatiana Collazo           =  -1.37      155  |   -1.56 2824 |   +0.19 1365 |   -7.74 2087 |  UTEP
+2343  Mylee Stiefel             =  -1.37      147  |   -0.80 2301 |   -0.57 2184 |  -11.09 2310 |  Western Ill.
+2344  Matilde Motta             =  -1.37      185  |   -1.46 2774 |   +0.10 1488 |  -16.10 2603 |  McNeese
+2345  Noa Lopez Tallon          =  -1.37      217  |   -0.69 2207 |   -0.69 2283 |   -5.23 1896 |  UAlbany
+2346  Naiya Carney              =  -1.37      152  |   -1.52 2797 |   +0.15 1431 |  -17.06 2649 |  A&M-Corpus Christi
+2347  Zhen Verburgt             =  -1.38      226  |   -0.98 2437 |   -0.40 2026 |  -10.72 2294 |  Ball St.
+2348  Jordanna Schrecker        =  -1.38      217  |   -1.95 2976 |   +0.56 1010 |  -11.73 2354 |  Sacred Heart
+2349  Payton Dulin              =  -1.38      173  |   -0.13 1672 |   -1.25 2722 |  -12.40 2398 |  Quinnipiac
+2350  Allison Schwertner        =  -1.38      244  |   -0.65 2167 |   -0.73 2332 |   -7.82 2097 |  Boston U.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2351  Olivia Flynn              =  -1.39      215  |   -0.16 1689 |   -1.23 2709 |   -7.42 2068 |  IU Indy
+2352  Laura Frances Willis      =  -1.39      161  |   -1.31 2672 |   -0.08 1671 |  -15.20 2562 |  A&M-Corpus Christi
+2353  Averie Harding            =  -1.39      152  |   -0.12 1660 |   -1.27 2736 |   -2.43 1690 |  New Hampshire
+2354  Teaira Kelley             =  -1.39      327  |   -0.43 1966 |   -0.96 2511 |  -10.72 2293 |  New Haven
+2355  Mylee Guinn               =  -1.39      132  |   -1.60 2842 |   +0.21 1340 |   +6.41  961 |  Rice
+2356  Sarah Baker               =  -1.39      160  |   -0.92 2390 |   -0.47 2085 |   -4.53 1844 |  Youngstown St.
+2357  Juju Leroux               =  -1.39      238  |   -1.21 2603 |   -0.18 1774 |   -8.92 2175 |  Fla. Atlantic
+2358  Ella Averill              =  -1.40      174  |   -1.38 2718 |   -0.02 1602 |   -3.83 1788 |  Fordham
+2359  MD Ntambue                =  -1.40      306  |   -1.24 2628 |   -0.16 1748 |  -10.49 2278 |  Loyola Chicago
+2360  Finley Kennedy            =  -1.40      243  |   -0.40 1944 |   -1.00 2550 |  -14.38 2504 |  West Florida
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2361  Maliyah Lofton            =  -1.40      171  |   -1.56 2823 |   +0.15 1418 |   -0.89 1569 |  Mercer
+2362  Emily Monson              =  -1.41      194  |   -0.48 2009 |   -0.93 2485 |  -10.55 2286 |  Jacksonville St.
+2363  Janette Aarnio            =  -1.41      325  |   +0.36 1212 |   -1.77 2965 |  -14.28 2495 |  UTRGV
+2364  Jordan Meulemans          =  -1.41      301  |   -0.07 1612 |   -1.34 2775 |   -5.31 1903 |  Marquette
+2365  Kaila Francis             =  -1.41      135  |   -1.65 2859 |   +0.23 1319 |  -13.46 2464 |  Colgate
+2366  Kaylee Ward               =  -1.42      163  |   +0.09 1452 |   -1.50 2855 |  -20.83 2798 |  Oral Roberts
+2367  Da'Naya Ross              =  -1.42      314  |   +0.62 1022 |   -2.03 3024 |  -17.45 2663 |  Grambling
+2368  Rhianna Battles           =  -1.42      142  |   -1.16 2564 |   -0.26 1878 |  -15.64 2580 |  Jackson St.
+2369  Alex Brown                =  -1.42      121  |   -1.23 2621 |   -0.19 1796 |   -5.24 1897 |  Stony Brook
+2370  Kenaya Klintman           =  -1.43      290  |   -0.90 2378 |   -0.53 2140 |  -16.00 2595 |  Georgia St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2371  Tabi Clark                =  -1.43      150  |   -1.86 2952 |   +0.43 1138 |   -8.14 2124 |  Utah Valley
+2372  Gloria Tony               =  -1.43      216  |   -1.17 2569 |   -0.26 1882 |   -6.89 2021 |  UNC Greensboro
+2373  Erika Mace                =  -1.43      331  |   -0.82 2308 |   -0.62 2230 |  -11.00 2304 |  San Jose St.
+2374  Raven Sims                =  -1.43      232  |   +0.95  789 |   -2.38 3098 |  -13.43 2462 |  UT Martin
+2375  McKenna Hoyt              =  -1.43       86  |   -0.46 1997 |   -0.97 2526 |  -16.17 2611 |  Longwood
+2376  Kaylyn Lelie              =  -1.43       97  |   -1.18 2572 |   -0.26 1875 |  -31.70 3071 |  Bellarmine
+2377  Chania Price              =  -1.44      214  |   -0.45 1985 |   -0.98 2536 |   +0.02 1505 |  North Texas
+2378  Tali Fa'i                 =  -1.44      132  |   -1.36 2701 |   -0.08 1666 |   -2.79 1708 |  Sacramento St.
+2379  Amina Traore              =  -1.44      268  |   -0.17 1709 |   -1.27 2735 |   -4.88 1871 |  Marquette
+2380  Riley Stack               =  -1.44      262  |   +0.87  842 |   -2.32 3089 |   -8.40 2138 |  Old Dominion
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2381  Norah Moo                 =  -1.44      228  |   -0.69 2209 |   -0.76 2355 |   -8.91 2173 |  UNLV
+2382  Riley Smith               =  -1.45       96  |   -1.66 2867 |   +0.22 1333 |  -27.20 2996 |  Central Mich.
+2383  Ni'Rah Clark              =  -1.45      148  |   -0.51 2044 |   -0.94 2494 |  -14.79 2535 |  Eastern Mich.
+2384  Anna Lassan               =  -1.45      127  |   -0.63 2152 |   -0.82 2397 |  -10.14 2258 |  Detroit Mercy
+2385  Addison Klosterbuer       =  -1.45      160  |   -0.79 2291 |   -0.66 2267 |  -15.20 2564 |  North Dakota
+2386  Aeris Macon               =  -1.45      174  |   -1.14 2549 |   -0.31 1923 |  -17.54 2668 |  Grambling
+2387  Malohni Warren            =  -1.46      167  |   -1.08 2500 |   -0.38 2005 |  -17.16 2654 |  CSU Bakersfield
+2388  Meg Lucas                 =  -1.46      347  |   -0.50 2039 |   -0.96 2517 |   -9.25 2201 |  Buffalo
+2389  Jolie Mantz               =  -1.46      174  |   -1.38 2717 |   -0.08 1669 |  -12.40 2399 |  South Alabama
+2390  Leyla Minor               =  -1.46      216  |   -1.19 2584 |   -0.27 1892 |   -6.66 2003 |  UNC Greensboro
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2391  Jalei Pillow              =  -1.46      230  |   +0.17 1369 |   -1.64 2914 |   -9.43 2211 |  FGCU
+2392  Liana Salamone            =  -1.47      287  |   -1.01 2454 |   -0.45 2069 |  -10.72 2292 |  Central Conn. St.
+2393  Jazlyn Powell             =  -1.47       88  |   -0.61 2137 |   -0.85 2424 |  -21.41 2824 |  Lindenwood
+2394  Tamia King                =  -1.47       83  |   -0.22 1752 |   -1.25 2719 |   +2.87 1248 |  Houston
+2395  Summer Faleafa            =  -1.47      226  |   -1.49 2786 |   +0.02 1566 |  -10.08 2256 |  ULM
+2396  Chelsea Dike              =  -1.47       93  |   -1.14 2541 |   -0.33 1950 |  -15.65 2581 |  East Carolina
+2397  Maleyni Tolliver          =  -1.47      180  |   -0.49 2021 |   -0.99 2539 |  -15.82 2589 |  San Jose St.
+2398  Shariah Baynes            =  -1.48      199  |   -0.92 2393 |   -0.55 2167 |   +0.68 1442 |  UMBC
+2399  Sophia Rampulla           =  -1.48      113  |   -0.38 1920 |   -1.10 2618 |  -14.31 2500 |  Milwaukee
+2400  Zia-Daye Anderson         =  -1.48      279  |   +0.11 1426 |   -1.59 2894 |   -3.27 1737 |  Boise St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2401  Evelyn Freeman            =  -1.48      176  |   -0.43 1967 |   -1.05 2587 |  -10.75 2295 |  Tennessee Tech
+2402  Carley Hamilton           =  -1.48      132  |   -0.12 1658 |   -1.36 2789 |  -21.52 2826 |  McNeese
+2403  Kendall Lacoste           =  -1.48      117  |   -0.92 2391 |   -0.56 2178 |  -17.87 2681 |  West Florida
+2404  Savannah Stoker           =  -1.49      253  |   +1.06  721 |   -2.55 3112 |  -12.02 2373 |  Utah Tech
+2405  Tasha Chudy               =  -1.49      164  |   +0.26 1294 |   -1.75 2954 |  -14.05 2487 |  Lafayette
+2406  Autumn Simon              =  -1.49      132  |   -1.67 2869 |   +0.18 1376 |  -24.27 2924 |  Delaware St.
+2407  Macy Wike                 =  -1.49      113  |   +0.04 1490 |   -1.53 2867 |   -7.23 2051 |  USC Upstate
+2408  Alli Harness              =  -1.49      104  |   -1.16 2561 |   -0.34 1955 |  -11.15 2314 |  Western Mich.
+2409  Graecyn Parahi            =  -1.50      205  |   -1.19 2579 |   -0.31 1928 |  -14.91 2542 |  UC Riverside
+2410  Kourtney Grossman         =  -1.50      217  |   -0.54 2067 |   -0.96 2519 |   -1.24 1595 |  Eastern Wash.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2411  Kamrah Banks              =  -1.50      118  |   -1.53 2802 |   +0.03 1554 |  -21.34 2822 |  Penn St.
+2412  Emma Kirby                =  -1.50      226  |   -1.11 2524 |   -0.39 2014 |  -10.94 2301 |  Sacred Heart
+2413  Makayla Minshall          =  -1.50      162  |   -0.55 2083 |   -0.95 2501 |  -18.20 2696 |  Queens (NC)
+2414  Katie Duncan              =  -1.50      184  |   -0.65 2166 |   -0.86 2429 |  -11.12 2313 |  New Mexico
+2415  Allison Clarke            =  -1.50      253  |   +0.63 1011 |   -2.13 3052 |   -1.12 1591 |  LMU (CA)
+2416  Mya Zaccagnini            =  -1.50      148  |   +0.21 1336 |   -1.71 2943 |  -12.14 2386 |  Iona
+2417  Emmanuelle Kaldjob        =  -1.51      147  |   -0.88 2362 |   -0.62 2233 |  -24.46 2931 |  Chicago St.
+2418  Evangelia Paulk           =  -1.51      104  |   -0.21 1739 |   -1.29 2750 |   -0.01 1506 |  Iowa St.
+2419  Noelia Mourino            =  -1.51      145  |   -0.96 2415 |   -0.55 2165 |   -1.84 1645 |  San Francisco
+2420  Anyra Wilson              =  -1.51      286  |   -1.08 2501 |   -0.43 2050 |   -4.82 1868 |  Nicholls
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2421  Nevaeh Williams           =  -1.51      190  |   -1.53 2809 |   +0.02 1557 |  -20.91 2804 |  Central Mich.
+2422  Hannah Moss               =  -1.52      163  |   -0.14 1678 |   -1.37 2792 |   +0.26 1486 |  Western Caro.
+2423  Tyra Robinson             =  -1.52      151  |   -1.30 2670 |   -0.21 1821 |  -11.48 2343 |  SIUE
+2424  Sydnie Rodriguez          =  -1.52      255  |   -0.77 2274 |   -0.74 2348 |  -11.61 2348 |  San Jose St.
+2425  Kaylani Polk              =  -1.52      195  |   -0.61 2133 |   -0.91 2468 |  -15.99 2594 |  UC Riverside
+2426  Monica Williams           =  -1.52      160  |   -2.40 3097 |   +0.88  739 |   -8.97 2180 |  Ohio
+2427  Madison Davis             =  -1.52      282  |   -0.35 1890 |   -1.17 2667 |   -5.88 1948 |  Western Ill.
+2428  Mya Cotto                 =  -1.53      280  |   -1.63 2852 |   +0.11 1478 |  -13.00 2434 |  Little Rock
+2429  Catalina Roco             =  -1.53       87  |   -1.44 2760 |   -0.08 1672 |  -21.89 2832 |  Utah St.
+2430  Brenae Jones-Grant        =  -1.53      176  |   -1.55 2815 |   +0.02 1561 |  -14.45 2514 |  Queens (NC)
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2431  Jovana Spasovski          =  -1.53      119  |   -1.53 2804 |   +0.00 1587 |  -19.57 2758 |  Tarleton St.
+2432  Genesis Harris            =  -1.53      173  |   -1.68 2872 |   +0.15 1425 |  -16.14 2605 |  Tennessee St.
+2433  Kennedi Alexander         =  -1.53      205  |   -0.27 1796 |   -1.27 2733 |  -12.78 2424 |  Lamar University
+2434  Mecca Alexander           =  -1.53      121  |   -0.97 2427 |   -0.56 2183 |  -23.80 2903 |  Cal Poly
+2435  Peyton Bradley            =  -1.54      186  |   -0.48 2018 |   -1.05 2589 |   -8.02 2113 |  UAB
+2436  Laniah Davis              =  -1.54      134  |   -1.13 2536 |   -0.41 2031 |  -11.42 2335 |  NIU
+2437  Stella Sgro               =  -1.54      104  |   -1.32 2679 |   -0.22 1833 |  -28.45 3023 |  Wagner
+2438  Ashari Cassell            =  -1.54      148  |   -0.46 1995 |   -1.08 2608 |  -11.02 2307 |  Cal St. Fullerton
+2439  Breayah Jefferson         =  -1.55      118  |   -0.49 2022 |   -1.06 2597 |  -24.01 2913 |  Morehead St.
+2440  Mya Alston                =  -1.55      128  |   -0.56 2088 |   -0.99 2543 |  -13.14 2444 |  Quinnipiac
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2441  Jenna Twedt               =  -1.55      209  |   +0.26 1298 |   -1.80 2973 |  -21.21 2816 |  UNI
+2442  Yolanda Floyd             =  -1.55      204  |   -0.62 2139 |   -0.94 2488 |  -16.54 2632 |  Presbyterian
+2443  Ana Zesati                =  -1.55      178  |   -0.54 2070 |   -1.01 2558 |  -10.18 2261 |  Manhattan
+2444  Kristina Rakotobe         =  -1.55      202  |   -0.97 2425 |   -0.58 2197 |   -7.37 2065 |  UNC Greensboro
+2445  Kiera Neal                =  -1.55      122  |   -1.35 2698 |   -0.20 1803 |   -4.48 1838 |  Bethune-Cookman
+2446  Grecia Ferrer Leal        =  -1.55      311  |   -2.54 3109 |   +0.99  660 |   -4.60 1850 |  FIU
+2447  Haya Abdel Aal            =  -1.56      120  |   -1.33 2686 |   -0.23 1839 |  -28.06 3019 |  Bellarmine
+2448  Audrey Chen               =  -1.56      196  |   -0.61 2136 |   -0.95 2495 |   -9.98 2248 |  Cornell
+2449  Olivia Austin             =  -1.56      213  |   -2.28 3080 |   +0.72  868 |   -1.77 1637 |  Dartmouth
+2450  Valerie Norwood           =  -1.56      114  |   -1.29 2660 |   -0.28 1899 |  -13.41 2459 |  New Mexico
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2451  LAKIARA ALEXANDER         =  -1.57      254  |   -0.89 2368 |   -0.67 2278 |  -13.37 2456 |  Tennessee St.
+2452  Stephanie Utomi           =  -1.57      276  |   -1.38 2716 |   -0.19 1791 |   -4.54 1847 |  Detroit Mercy
+2453  Talia Kemp                =  -1.57      262  |   -0.83 2322 |   -0.74 2343 |  -13.73 2475 |  Little Rock
+2454  Elise Hill                =  -1.58      183  |   -2.07 3018 |   +0.49 1080 |   -3.57 1767 |  SMU
+2455  Evelini Smith             =  -1.58      145  |   +0.46 1139 |   -2.03 3025 |   -6.34 1982 |  Oregon St.
+2456  Molly Joyce               =  -1.58      296  |   -1.22 2607 |   -0.36 1993 |   +0.51 1460 |  South Dakota
+2457  Paris Bass                =  -1.58      112  |   -1.74 2896 |   +0.17 1402 |  -20.73 2795 |  Chicago St.
+2458  Mani Piljevic             =  -1.58      223  |   -0.86 2347 |   -0.72 2316 |   -9.00 2183 |  Fla. Atlantic
+2459  Presly Samz               =  -1.58      138  |   -1.28 2654 |   -0.31 1921 |  -18.82 2724 |  Lipscomb
+2460  Carlotta Cocuzza          =  -1.58      164  |   -0.62 2140 |   -0.97 2520 |   -9.76 2237 |  CSUN
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2461  Laynee Torres-Kahapea     =  -1.59      299  |   -0.86 2346 |   -0.73 2326 |  -15.76 2587 |  Portland St.
+2462  Ashley Buragas            =  -1.59      224  |   -0.64 2160 |   -0.95 2503 |  -15.20 2563 |  Le Moyne
+2463  Riley Milausnic           =  -1.59      113  |   -1.57 2831 |   -0.02 1605 |  -18.15 2694 |  UNC Asheville
+2464  Jenna Van Schaik          =  -1.59       82  |   -0.80 2304 |   -0.79 2374 |   -1.90 1650 |  Illinois St.
+2465  Kayla Stidham             =  -1.59      119  |   -0.90 2376 |   -0.69 2288 |   -5.64 1924 |  Bowling Green
+2466  Liv Blomkvist             =  -1.59      192  |   -1.11 2522 |   -0.49 2104 |  -14.81 2537 |  Wyoming
+2467  Braylee Winfrey           =  -1.60      232  |   -0.58 2105 |   -1.02 2565 |  -11.72 2353 |  SFA
+2468  Desi Taylor               =  -1.60      205  |   -1.02 2461 |   -0.58 2190 |  -20.41 2787 |  UMES
+2469  Lexi Primus               =  -1.60      225  |   -0.34 1881 |   -1.25 2729 |  -16.04 2597 |  Lipscomb
+2470  Fantasia James            =  -1.60      178  |   -1.51 2795 |   -0.09 1676 |  -10.26 2265 |  FIU
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2471  Ryan Oldaker              =  -1.60      218  |   -1.38 2713 |   -0.22 1832 |   -8.51 2145 |  Marist
+2472  Inés Monteagudo           =  -1.60      133  |   +0.04 1489 |   -1.64 2918 |  -12.61 2414 |  Boston U.
+2473  MG Talle                  =  -1.60      243  |   -1.53 2806 |   -0.07 1661 |   -4.48 1839 |  Dayton
+2474  Dakota Alston             =  -1.60       96  |   -1.14 2545 |   -0.46 2076 |  -29.49 3043 |  Morgan St.
+2475  Emilie Sorensen           =  -1.60      285  |   -1.06 2486 |   -0.55 2154 |   -6.09 1966 |  NIU
+2476  Shaneka Campbell          =  -1.61       91  |   -0.10 1650 |   -1.50 2854 |   -5.64 1926 |  Richmond
+2477  Keira Hudson              =  -1.61      206  |   -1.44 2753 |   -0.17 1759 |   -5.70 1932 |  USC Upstate
+2478  Carley Voce               =  -1.61       95  |   -1.39 2728 |   -0.21 1824 |  -17.82 2679 |  Lafayette
+2479  Audrey Bhesania           =  -1.61      186  |   -1.26 2642 |   -0.35 1978 |  -14.84 2538 |  Saint Mary's (CA)
+2480  Jesstynie Scott           =  -1.61      215  |   -1.16 2568 |   -0.45 2058 |   -9.13 2194 |  Longwood
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2481  Kimora Berry              =  -1.61      122  |   -0.59 2124 |   -1.02 2564 |  -20.88 2802 |  Niagara
+2482  Constanza Aravena         =  -1.62      162  |   -1.07 2493 |   -0.55 2152 |  -13.69 2473 |  Valparaiso
+2483  Kailey Starks             =  -1.62      200  |   -0.42 1958 |   -1.20 2692 |   -7.72 2085 |  Western Mich.
+2484  Anna Campanelli           =  -1.63      176  |   -2.11 3025 |   +0.48 1093 |  -18.77 2717 |  Kent St.
+2485  Kayla Solomon             =  -1.63      299  |   -1.20 2594 |   -0.43 2051 |   -1.58 1622 |  UMass Lowell
+2486  Anise Geiger              =  -1.63      133  |   +0.66  982 |   -2.29 3083 |  -30.43 3054 |  Delaware St.
+2487  Na-kyah Williams          =  -1.63      188  |   -1.97 2989 |   +0.34 1226 |  -13.08 2438 |  Central Conn. St.
+2488  Madison Bob               =  -1.63      212  |   -0.25 1779 |   -1.38 2793 |   -3.68 1776 |  George Mason
+2489  Devyn Quigley             =  -1.64      333  |   +0.11 1424 |   -1.75 2960 |  -16.82 2642 |  Penn St.
+2490  Gentry Baldwin            =  -1.64      351  |   -0.10 1648 |   -1.54 2869 |  -17.82 2680 |  Oral Roberts
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2491  Ava Miller                =  -1.65      104  |   -2.15 3040 |   +0.51 1059 |   -7.20 2047 |  South Dakota
+2492  Taylor Johnson            =  -1.65      134  |   -1.02 2460 |   -0.63 2243 |  -23.78 2900 |  Central Mich.
+2493  Sini Luukkonen            =  -1.66      277  |   -0.36 1895 |   -1.30 2755 |  -15.01 2550 |  Kent St.
+2494  Nandinkhusel Nyamjav      =  -1.66      280  |   +0.04 1500 |   -1.70 2936 |  -15.14 2558 |  Tennessee St.
+2495  Nyaluak Dak               =  -1.66      146  |   -0.72 2234 |   -0.94 2493 |  -14.81 2536 |  Omaha
+2496  Cassidy Gladney           =  -1.66      189  |   -0.48 2016 |   -1.18 2679 |  -15.07 2553 |  Jackson St.
+2497  Alanah Pooler             =  -1.66      161  |   -0.97 2429 |   -0.69 2291 |  -17.64 2670 |  Alabama St.
+2498  Cristina Jones            =  -1.66      322  |   -0.26 1790 |   -1.40 2810 |   -3.51 1765 |  Seattle U
+2499  Caroline Thiel            =  -1.66       83  |   -0.73 2242 |   -0.93 2486 |  -15.02 2552 |  Charlotte
+2500  Eva Love                  =  -1.67      152  |   -1.19 2578 |   -0.48 2098 |   -4.39 1833 |  Air Force
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2501  Hailee Brennen            =  -1.67       99  |   -0.86 2340 |   -0.81 2391 |  -13.11 2439 |  IU Indy
+2502  Lilly Amor                =  -1.68      257  |   +1.10  697 |   -2.77 3129 |   -2.32 1679 |  San Diego
+2503  Taliah Martin             =  -1.68       95  |   -1.15 2551 |   -0.53 2145 |  -21.68 2830 |  Troy
+2504  Lily Espelet              =  -1.68      248  |   -0.58 2110 |   -1.10 2620 |  -13.42 2460 |  UT Martin
+2505  Charlotte Abraham         =  -1.68      289  |   -1.01 2456 |   -0.67 2271 |  -10.29 2266 |  Washington St.
+2506  Zoie Lofton               =  -1.68       91  |   -1.10 2513 |   -0.58 2195 |  -27.51 3009 |  Stetson
+2507  Denika Lightbourne        =  -1.69      256  |   -0.66 2176 |   -1.03 2572 |   -8.19 2126 |  FGCU
+2508  N'Kiyah Burge             =  -1.69      108  |   -0.98 2438 |   -0.71 2308 |  -18.05 2688 |  UIW
+2509  Olivia Smith              =  -1.69      308  |   -1.28 2656 |   -0.41 2035 |   -8.09 2122 |  IU Indy
+2510  Meegan Fahy               =  -1.69      266  |   -0.74 2244 |   -0.96 2510 |   -3.91 1799 |  Purdue Fort Wayne
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2511  Jana Nogues               =  -1.69      308  |   -1.35 2695 |   -0.34 1967 |  -11.75 2355 |  Valparaiso
+2512  Jessica Borders           =  -1.70       98  |   -0.86 2345 |   -0.84 2410 |  -22.36 2858 |  UTRGV
+2513  Olivia Grgicevich Lassey  =  -1.70      257  |   -1.15 2554 |   -0.55 2164 |   -8.71 2157 |  Manhattan
+2514  Aina Perez Mesquida       =  -1.71      198  |   -1.31 2675 |   -0.40 2023 |   -8.06 2118 |  Rider
+2515  Chazlyn Dettor            =  -1.71      158  |   -1.02 2463 |   -0.69 2286 |  -16.54 2631 |  UTRGV
+2516  Julia Hall                =  -1.71      270  |   -0.46 1992 |   -1.25 2724 |   -8.62 2151 |  IU Indy
+2517  Leila Nunez               =  -1.72      342  |   -1.18 2574 |   -0.54 2150 |  -11.90 2366 |  LIU
+2518  Karson Martin             =  -1.72      349  |   -0.39 1931 |   -1.33 2766 |   -7.47 2072 |  Tennessee Tech
+2519  Zoe Richardson            =  -1.72      113  |   -1.73 2892 |   +0.01 1568 |  -12.48 2405 |  USC Upstate
+2520  Dylan Swindle             =  -1.72      239  |   +0.24 1307 |   -1.97 3013 |   -8.03 2116 |  Cal St. Fullerton
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2521  Ava Lamonica              =  -1.73      378  |   -1.41 2737 |   -0.31 1932 |   -9.73 2234 |  Buffalo
+2522  Senoj Jones               =  -1.73      280  |   -1.79 2914 |   +0.06 1528 |  -12.52 2411 |  Little Rock
+2523  Jayci Allen               =  -1.73      271  |   -0.31 1836 |   -1.42 2816 |   -3.33 1741 |  Indiana St.
+2524  Paulina Reichenauer       =  -1.73       95  |   -1.12 2529 |   -0.61 2221 |  -19.21 2735 |  Queens (NC)
+2525  Mildred Dibua             =  -1.74      262  |   -0.90 2379 |   -0.83 2405 |   -6.75 2014 |  East Carolina
+2526  Brooke Murrell            =  -1.74      233  |   -1.02 2462 |   -0.72 2314 |  -17.40 2660 |  Denver
+2527  Aaliyah Gayles            =  -1.74      278  |   -0.36 1897 |   -1.38 2795 |  -19.26 2738 |  Utah St.
+2528  Mariah Reed-Jones         =  -1.74      159  |   -1.32 2677 |   -0.43 2047 |  -20.88 2801 |  Mississippi Val.
+2529  Kate McGinnis             =  -1.75      155  |   +0.14 1396 |   -1.89 2995 |  -14.14 2491 |  Belmont
+2530  Diana Szakolczi           =  -1.75      210  |   -0.84 2327 |   -0.91 2466 |  -24.32 2926 |  Southeastern La.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2531  Yasmine Djibril           =  -1.75      224  |   -1.87 2954 |   +0.12 1467 |   -9.03 2185 |  Canisius
+2532  Amber Furch               =  -1.76      124  |   -0.71 2231 |   -1.04 2582 |  -24.10 2916 |  Long Beach St.
+2533  Jolie Bonderer            =  -1.76      203  |   -1.91 2967 |   +0.16 1415 |  -20.55 2792 |  Southeast Mo. St.
+2534  Makylah Moore             =  -1.77      289  |   -0.40 1937 |   -1.37 2791 |  -18.85 2725 |  UMES
+2535  Madeline Gibbs            =  -1.77      148  |   +0.02 1515 |   -1.79 2971 |   -5.12 1884 |  Eastern Wash.
+2536  MADDIE.PENNEY             =  -1.77      231  |   -0.67 2192 |   -1.10 2619 |  -14.40 2507 |  UT Martin
+2537  Mason Borcherding         =  -1.78      127  |   -1.02 2457 |   -0.76 2362 |   -8.73 2158 |  Boise St.
+2538  Paula Acin                =  -1.78      144  |   -2.20 3061 |   +0.41 1154 |  -10.05 2255 |  FIU
+2539  Mathis Dritz              =  -1.78       89  |   -0.93 2397 |   -0.85 2422 |  -12.52 2410 |  Columbia
+2540  Kennedy Horton            =  -1.79      137  |   -0.53 2065 |   -1.26 2732 |  -20.10 2776 |  UT Martin
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2541  Trista Whitney            =  -1.80       96  |   -0.29 1810 |   -1.51 2859 |  -23.29 2889 |  UMES
+2542  Lana Korićanac            =  -1.80      113  |   -1.14 2548 |   -0.66 2257 |  -17.79 2678 |  Eastern Ill.
+2543  Taler Thornton            =  -1.80      201  |   -1.15 2557 |   -0.65 2256 |  -15.00 2549 |  Jackson St.
+2544  Jayden Terry              =  -1.80      252  |   +0.50 1111 |   -2.30 3086 |  -16.03 2596 |  Wright St.
+2545  Zoe Mesuch                =  -1.81      358  |   +0.17 1371 |   -1.98 3014 |   -7.26 2053 |  Navy
+2546  Karly Fischer             =  -1.81      213  |   -1.47 2778 |   -0.33 1952 |   -9.88 2243 |  Marist
+2547  Liem Bastekar             =  -1.81       88  |   -1.19 2581 |   -0.62 2232 |  -29.75 3046 |  Niagara
+2548  Keiryn McGuff             =  -1.81       93  |   -1.00 2450 |   -0.80 2384 |   -6.28 1979 |  San Francisco
+2549  Hailey Jackson            =  -1.81      229  |   -0.64 2162 |   -1.17 2669 |   -6.41 1990 |  UAB
+2550  Rylie Beers               =  -1.81      116  |   -1.62 2848 |   -0.19 1789 |  -19.32 2743 |  Belmont
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2551  Missy Nuku                =  -1.81      197  |   -2.25 3069 |   +0.43 1136 |  -13.64 2471 |  Sacred Heart
+2552  Rebecca Moors             =  -1.82      231  |   -0.36 1904 |   -1.45 2831 |  -11.23 2322 |  Hawaii
+2553  Katie Criswell            =  -1.82      218  |   -1.07 2497 |   -0.75 2352 |  -12.99 2432 |  Belmont
+2554  Dru Carlton               =  -1.82      265  |   +1.03  737 |   -2.86 3134 |  -23.07 2880 |  Morgan St.
+2555  Pearson McVay             =  -1.83      114  |   -1.75 2898 |   -0.08 1668 |  -22.22 2851 |  Little Rock
+2556  Kayla Lorenz              =  -1.83      221  |   -0.85 2336 |   -0.97 2530 |  -13.14 2443 |  San Jose St.
+2557  Chrishawn Coleman         =  -1.83      295  |   -0.43 1968 |   -1.40 2804 |  -15.75 2586 |  Kansas City
+2558  Charlotte Adams-Lopez     =  -1.83      323  |   -0.34 1877 |   -1.49 2846 |   -6.35 1983 |  Brown
+2559  Rachel Griffin            =  -1.83      111  |   -1.47 2776 |   -0.36 1989 |  -23.61 2896 |  Alabama St.
+2560  Saniah Tyler              =  -1.84      225  |   -1.73 2891 |   -0.10 1689 |  -14.42 2511 |  Lindenwood
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2561  Nykira Arrington          =  -1.84      115  |   -1.44 2750 |   -0.40 2027 |  -18.76 2716 |  Queens (NC)
+2562  Lexi Castator             =  -1.84      210  |   -0.38 1915 |   -1.46 2836 |   -5.62 1922 |  USC Upstate
+2563  Monet Witherspoon         =  -1.84       87  |   -1.10 2515 |   -0.74 2341 |  -14.67 2527 |  Brown
+2564  Page Greenburg            =  -1.84      148  |   -0.65 2164 |   -1.20 2689 |   -7.16 2043 |  Robert Morris
+2565  Petra Bozan               =  -1.84      301  |   -0.03 1564 |   -1.81 2978 |  -16.46 2624 |  Penn St.
+2566  Riley Rismiller           =  -1.84      202  |   -0.72 2233 |   -1.12 2641 |  -18.80 2723 |  Kent St.
+2567  Leah Middleton            =  -1.84      342  |   -0.34 1872 |   -1.51 2858 |   -6.63 2001 |  NIU
+2568  Eszter Turi               =  -1.85      127  |   -0.88 2360 |   -0.97 2523 |  -28.94 3032 |  Saint Peter's
+2569  Marckalia Celestine       =  -1.85      145  |   -1.71 2886 |   -0.14 1730 |   -7.98 2111 |  North Ala.
+2570  Angie Smith               =  -1.86      205  |   -1.45 2766 |   -0.40 2029 |  -13.88 2482 |  Oakland
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2571  Rosalie Mercille          =  -1.86      288  |   -0.11 1651 |   -1.75 2959 |  -12.07 2379 |  Loyola Chicago
+2572  Kateri Poole              =  -1.86      151  |   -1.32 2676 |   -0.54 2151 |   +2.96 1242 |  Arkansas
+2573  Kamryn Grant              =  -1.86      205  |   -1.34 2690 |   -0.52 2130 |  -16.83 2644 |  Florida A&M
+2574  Riley Stoker              =  -1.86      106  |   -0.31 1839 |   -1.55 2876 |  -12.14 2387 |  App State
+2575  Cece Bonner               =  -1.86      228  |   -0.48 2012 |   -1.38 2794 |  -12.12 2384 |  Oakland
+2576  Ciona Wells               =  -1.86      179  |   -1.89 2963 |   +0.03 1548 |  -16.08 2600 |  North Dakota
+2577  Carla Baguda              =  -1.87      113  |   -1.81 2933 |   -0.05 1637 |  -22.43 2864 |  Samford
+2578  Mya Crawford              =  -1.87      236  |   -0.98 2442 |   -0.88 2452 |  -12.99 2431 |  Drake
+2579  Olivia Young              =  -1.87      376  |   -1.59 2841 |   -0.27 1895 |   -5.69 1930 |  Brown
+2580  Feryal Defne Atli         =  -1.87      223  |   +0.18 1359 |   -2.05 3029 |   -9.46 2215 |  App State
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2581  Layke Fields              =  -1.87      139  |   -2.27 3074 |   +0.40 1172 |   -9.44 2212 |  Mercyhurst
+2582  Alondra Lizama            =  -1.87       90  |   -0.30 1823 |   -1.58 2890 |  -29.29 3040 |  Northern Ariz.
+2583  Kaylin Jackson            =  -1.88      168  |   -1.75 2900 |   -0.12 1721 |   -4.12 1816 |  SMU
+2584  Kennedy Moore             =  -1.89       96  |   -0.94 2401 |   -0.95 2499 |  -22.27 2853 |  Montana
+2585  Jessica Woods             =  -1.89      297  |   -0.66 2181 |   -1.23 2708 |  -14.01 2486 |  Campbell
+2586  Maya Zilbershlag          =  -1.89      139  |   -1.30 2664 |   -0.59 2205 |   -4.16 1821 |  Purdue
+2587  Alexis Davis              =  -1.89      149  |   -2.14 3037 |   +0.25 1293 |  -17.54 2667 |  Norfolk St.
+2588  Emily VanTimmeren         =  -1.89      136  |   -1.04 2474 |   -0.85 2427 |  -12.00 2372 |  Western Mich.
+2589  Hana Predojevic           =  -1.90      250  |   +0.39 1195 |   -2.28 3079 |  -15.69 2585 |  Campbell
+2590  Danijela Kujovic          =  -1.90      158  |   -0.46 1996 |   -1.44 2820 |  -22.32 2855 |  Long Beach St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2591  Avery Knapp               =  -1.90      126  |   -0.87 2354 |   -1.03 2575 |  -25.00 2949 |  Cal Poly
+2592  Brenna Rucker             =  -1.90      260  |   -1.73 2889 |   -0.18 1767 |  -14.33 2502 |  Lindenwood
+2593  Kayla Hopson              =  -1.90      234  |   -0.89 2367 |   -1.01 2555 |  -11.78 2358 |  Quinnipiac
+2594  Claudia Crespo Sanchez    =  -1.91      161  |   -1.16 2565 |   -0.74 2347 |  -25.46 2964 |  Merrimack
+2595  Amaya Harris              =  -1.91      227  |   -0.97 2434 |   -0.93 2487 |  -24.36 2928 |  N.C. Central
+2596  Anna Becker               =  -1.91      252  |   -1.30 2668 |   -0.60 2215 |  -10.44 2273 |  Drake
+2597  Mariah Jones              =  -1.91       96  |   -1.39 2722 |   -0.52 2132 |  -25.94 2976 |  Delaware St.
+2598  Makayla Roberson          =  -1.91      238  |   -1.25 2632 |   -0.67 2269 |  -14.34 2503 |  Samford
+2599  London Gamble             =  -1.91      194  |   -1.27 2653 |   -0.64 2247 |  -16.76 2638 |  UC Riverside
+2600  Ophir Weintraub           =  -1.91      145  |   -1.84 2942 |   -0.07 1664 |  -25.04 2953 |  FDU
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2601  Kailani Merrell           =  -1.91      120  |   -1.74 2895 |   -0.17 1764 |   -8.92 2174 |  George Mason
+2602  Avani Tella               =  -1.91      138  |   -2.50 3107 |   +0.58  993 |   -6.22 1974 |  Mercer
+2603  Mikayla Parks             =  -1.92      268  |   -0.04 1574 |   -1.88 2994 |   +4.50 1114 |  Kansas St.
+2604  Megan Campbell            =  -1.92      115  |   +0.10 1438 |   -2.02 3019 |  -16.39 2618 |  Wright St.
+2605  Hannah Richardson         =  -1.92      110  |   -0.42 1954 |   -1.50 2853 |  -23.83 2906 |  Lipscomb
+2606  Kayla Lee                 =  -1.92      105  |   -0.87 2352 |   -1.06 2591 |  -11.10 2311 |  Bethune-Cookman
+2607  Lexi Salazar              =  -1.93      221  |   -0.35 1889 |   -1.57 2887 |  -11.45 2340 |  American
+2608  Arlisha Boston            =  -1.93       99  |   -1.19 2588 |   -0.74 2336 |  -18.33 2700 |  Hampton
+2609  Niylia Wilkins            =  -1.93       96  |   -1.05 2482 |   -0.88 2446 |  -25.10 2956 |  Norfolk St.
+2610  Ashanti Dias              =  -1.93      173  |   -0.97 2431 |   -0.96 2516 |  -22.53 2869 |  Long Beach St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2611  Kelsey Langston           =  -1.94      230  |   -2.18 3055 |   +0.24 1303 |  -11.69 2351 |  Cornell
+2612  Brooklin Dailey           =  -1.94      231  |   -1.44 2755 |   -0.51 2119 |  -10.41 2271 |  Drake
+2613  Ebba Zalamans             =  -1.95      162  |   -0.77 2270 |   -1.18 2677 |  -18.60 2707 |  West Florida
+2614  Isis Johnson-Musah        =  -1.95      175  |   -1.11 2523 |   -0.84 2409 |   -9.89 2244 |  Charlotte
+2615  Ndeye Sokhna Konteye      =  -1.95       87  |   -1.34 2691 |   -0.61 2218 |  -16.16 2610 |  Bethune-Cookman
+2616  Paige Lofing              =  -1.95      166  |   -0.60 2126 |   -1.36 2784 |  -13.76 2477 |  Montana
+2617  Atreonia Garner           =  -1.96      110  |   -1.64 2855 |   -0.32 1938 |  -22.14 2845 |  Little Rock
+2618  Shayla Cordis             =  -1.96      124  |   -1.11 2525 |   -0.84 2416 |  -24.97 2948 |  Northern Ariz.
+2619  Sara Menendez             =  -1.96      103  |   -0.66 2180 |   -1.30 2756 |  -22.79 2873 |  Gardner-Webb
+2620  Jesslynn Jalomo           =  -1.96      165  |   -0.90 2377 |   -1.06 2596 |  -14.84 2539 |  UTRGV
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2621  Tuana Coskun              =  -1.96      266  |   -1.55 2814 |   -0.42 2039 |   -8.40 2139 |  East Carolina
+2622  Raimi McCrary             =  -1.96       84  |   +0.16 1377 |   -2.13 3050 |   -9.48 2217 |  Abilene Christian
+2623  Rayne Durant              =  -1.97      249  |   -1.40 2732 |   -0.56 2181 |   -7.09 2036 |  Howard
+2624  Chloe Donnell             =  -1.97      200  |   -0.51 2054 |   -1.45 2830 |  -23.96 2911 |  Northwestern St.
+2625  Zoe Guice                 =  -1.97      240  |   -0.67 2196 |   -1.30 2752 |  -18.44 2702 |  Eastern Mich.
+2626  Kylie Morris              =  -1.97      162  |   -0.75 2253 |   -1.22 2704 |  -16.52 2628 |  LIU
+2627  Dalanna Carter            =  -1.97      290  |   -0.46 1990 |   -1.51 2861 |   -8.64 2152 |  Old Dominion
+2628  Kailani Lindsey           =  -1.98      174  |   -1.10 2517 |   -0.87 2438 |   -7.19 2046 |  Eastern Ky.
+2629  Dylande Innocent          =  -1.98      106  |   -0.17 1706 |   -1.81 2976 |  -23.80 2904 |  Presbyterian
+2630  Jaela Smith               =  -1.98      133  |   -0.94 2406 |   -1.03 2576 |  -29.52 3044 |  Alcorn
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2631  Savannah Rowland          =  -1.98      159  |   -1.58 2832 |   -0.40 2024 |  -31.41 3067 |  Bellarmine
+2632  Samaria Taylor            =  -1.98       94  |   -1.50 2792 |   -0.48 2101 |  -29.26 3038 |  Morehead St.
+2633  Shaila Forman             =  -1.98      221  |   -0.84 2326 |   -1.14 2654 |  -16.08 2601 |  Lamar University
+2634  Londyn Walker             =  -1.99      186  |   -1.33 2681 |   -0.66 2263 |  -18.91 2726 |  Alabama St.
+2635  Maya Anderson             =  -1.99      236  |   -1.29 2662 |   -0.69 2295 |   -8.57 2148 |  Detroit Mercy
+2636  Yonta Vaughn              =  -1.99      280  |   -0.51 2051 |   -1.48 2838 |  -29.05 3033 |  Morgan St.
+2637  Terren Coffil             =  -1.99      283  |   -0.41 1950 |   -1.58 2891 |  -13.26 2453 |  South Alabama
+2638  Sol Depetris              =  -2.00      138  |   -0.18 1718 |   -1.81 2977 |   -9.27 2202 |  Bowling Green
+2639  Acacia Hayes              =  -2.00      218  |   -1.52 2801 |   -0.48 2093 |  -22.48 2868 |  Utah St.
+2640  Ta'Niyah Davis            =  -2.01       98  |   -0.52 2057 |   -1.49 2844 |  -23.79 2901 |  Arkansas St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2641  Comari Mitchell           =  -2.01      149  |   -2.37 3094 |   +0.36 1205 |   -9.39 2209 |  Hofstra
+2642  Kyra Taylor               =  -2.02       98  |   -1.93 2972 |   -0.09 1681 |  -16.55 2633 |  Winthrop
+2643  Azjah Reeves              =  -2.02      175  |   -0.90 2375 |   -1.12 2638 |  -19.83 2768 |  Presbyterian
+2644  Laura Di Stefano          =  -2.02      141  |   -2.03 3007 |   +0.01 1574 |   +3.68 1187 |  Tulsa
+2645  Ashley Childers           =  -2.02      175  |   -0.97 2435 |   -1.05 2586 |  -11.07 2308 |  Cornell
+2646  Fleur Gamal               =  -2.03      195  |   -1.47 2779 |   -0.55 2162 |  -15.02 2551 |  Colgate
+2647  Nyah Hardy                =  -2.03      145  |   -1.77 2906 |   -0.26 1868 |  -21.12 2812 |  Eastern Ill.
+2648  Yasmeen Brightwell        =  -2.03      119  |   -1.01 2452 |   -1.02 2562 |  -24.05 2914 |  Presbyterian
+2649  Nalah Smith               =  -2.03      189  |   -1.76 2904 |   -0.27 1884 |  -12.06 2376 |  Brown
+2650  Audia Young               =  -2.03       86  |   -0.49 2030 |   -1.54 2871 |  -19.14 2734 |  Charlotte
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2651  Kamryn McLaurin           =  -2.03      201  |   -1.73 2890 |   -0.30 1918 |  -19.23 2737 |  UTRGV
+2652  Reneyia Pickering         =  -2.04      223  |   -0.60 2125 |   -1.44 2821 |  -11.20 2318 |  Lafayette
+2653  Jawelle Daquin            =  -2.04      155  |   -1.83 2940 |   -0.20 1808 |  -27.37 3002 |  Central Mich.
+2654  Lily Esparza              =  -2.04      101  |   -1.23 2615 |   -0.81 2387 |  -27.86 3015 |  Denver
+2655  Sidney Smith              =  -2.04      128  |   -0.26 1783 |   -1.78 2970 |  -16.13 2604 |  Elon
+2656  Kimora Fagan              =  -2.04      101  |   -0.40 1945 |   -1.64 2917 |  -21.39 2823 |  Kansas City
+2657  Tove Caesar               =  -2.04      259  |   -0.47 2003 |   -1.57 2886 |  -20.58 2793 |  Houston Christian
+2658  Jarius Powers             =  -2.05      211  |   -1.93 2971 |   -0.12 1717 |  -14.59 2522 |  Lindenwood
+2659  Lanae Riley               =  -2.05      269  |   -0.31 1845 |   -1.74 2950 |  -15.95 2592 |  Morehead St.
+2660  Hayley Johnson            =  -2.05       88  |   -1.66 2861 |   -0.39 2018 |  -22.48 2867 |  Wyoming
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2661  Kaitlyn Adams             =  -2.05      239  |   -1.36 2703 |   -0.69 2289 |  -34.86 3101 |  Texas Southern
+2662  Riley Talbert             =  -2.06      249  |   -0.59 2123 |   -1.46 2834 |  -14.68 2528 |  Kennesaw St.
+2663  Hannah Wallace            =  -2.06      127  |   -1.44 2758 |   -0.62 2231 |  -16.66 2636 |  Sam Houston
+2664  Lila Posthuma             =  -2.06      205  |   -0.78 2280 |   -1.28 2741 |   -7.43 2070 |  Bradley
+2665  Elliott Jessup            =  -2.06      131  |   -1.36 2704 |   -0.70 2298 |  -20.36 2785 |  Alabama St.
+2666  Regan Juenemann           =  -2.06       86  |   -1.25 2631 |   -0.82 2398 |  -22.39 2862 |  Omaha
+2667  Gia Powell                =  -2.06      284  |   -1.33 2682 |   -0.74 2339 |   -7.72 2084 |  Brown
+2668  Skyla Mastronardi         =  -2.06      127  |   -1.22 2610 |   -0.85 2420 |  -10.02 2250 |  William & Mary
+2669  Janavia Gage              =  -2.07      119  |   -2.00 2997 |   -0.07 1655 |  -14.17 2492 |  Charlotte
+2670  Ava Stoller               =  -2.07      349  |   -0.87 2353 |   -1.20 2690 |  -16.49 2626 |  Eastern Ill.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2671  Avril Smith               =  -2.07      255  |   -0.36 1892 |   -1.71 2944 |  -12.55 2412 |  Omaha
+2672  Adriana Blazquez          =  -2.07      271  |   -0.83 2316 |   -1.25 2717 |  -10.55 2285 |  SIUE
+2673  Kenedie Haruna            =  -2.07      196  |   -1.42 2739 |   -0.66 2264 |  -19.72 2767 |  Niagara
+2674  Jayden Sonnenberg         =  -2.08       90  |   -1.01 2451 |   -1.07 2604 |  -24.76 2942 |  North Dakota
+2675  Alia Cordone              =  -2.08       99  |   -1.96 2985 |   -0.12 1711 |   -9.63 2227 |  New Hampshire
+2676  Brooke Paquette           =  -2.09      247  |   -1.10 2518 |   -0.98 2535 |  -18.56 2706 |  Stonehill
+2677  Julia Webster             =  -2.09      178  |   -1.27 2648 |   -0.82 2396 |  -20.28 2781 |  Stonehill
+2678  Jasmine Perry             =  -2.09      187  |   -0.22 1748 |   -1.87 2993 |  -15.21 2565 |  Loyola Chicago
+2679  Ashantay Noble            =  -2.09      193  |   -2.18 3052 |   +0.09 1496 |  -17.47 2664 |  Queens (NC)
+2680  Olivia Poulivaati         =  -2.09      265  |   -0.53 2063 |   -1.56 2882 |  -13.25 2451 |  Nevada
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2681  Kyra Webb                 =  -2.09      152  |   -1.82 2934 |   -0.28 1898 |  -12.40 2397 |  Hawaii
+2682  Amerie Flowers            =  -2.10      170  |   -0.91 2383 |   -1.19 2682 |   -8.71 2156 |  Indiana St.
+2683  Abby Eller                =  -2.10      119  |   -1.64 2858 |   -0.45 2062 |  -21.44 2825 |  Wofford
+2684  Shun'teria Anumele        =  -2.10      117  |   -1.34 2689 |   -0.76 2357 |  -24.60 2934 |  Alabama A&M
+2685  Shiloh Kalenga            =  -2.10      240  |   -0.29 1817 |   -1.81 2975 |  -18.31 2699 |  Kansas City
+2686  Kyera Thornsbury          =  -2.10      201  |   -0.52 2060 |   -1.57 2885 |  -12.75 2422 |  Jacksonville St.
+2687  Elise Jaeger              =  -2.10      268  |   -0.51 2052 |   -1.59 2892 |  -19.61 2759 |  UNI
+2688  Saoirse Smart             =  -2.10       99  |   -1.40 2733 |   -0.70 2297 |  -25.34 2962 |  Presbyterian
+2689  Charlese McClendon        =  -2.10      167  |   -1.34 2693 |   -0.76 2358 |  -19.62 2761 |  Alabama St.
+2690  Arene Iyekekpolor         =  -2.11      110  |   -1.09 2506 |   -1.02 2559 |  -30.74 3058 |  Alcorn
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2691  Kristen Johnson           =  -2.11      183  |   -0.88 2358 |   -1.24 2713 |  -18.77 2719 |  Florida A&M
+2692  Maddie Kiper              =  -2.12      105  |   -2.23 3068 |   +0.12 1465 |  -24.26 2923 |  Kent St.
+2693  Kellyn Hunter             =  -2.12       92  |   -1.29 2661 |   -0.83 2403 |  -35.47 3104 |  Bellarmine
+2694  Olivia Smith              =  -2.12      333  |   -0.50 2034 |   -1.63 2910 |  -14.59 2521 |  UT Martin
+2695  Aaliyah Grant             =  -2.12      241  |   -1.79 2915 |   -0.33 1953 |  -26.63 2988 |  N.C. Central
+2696  Madisyn Moore-Nicholson   =  -2.13      158  |   -1.24 2630 |   -0.88 2451 |  -15.10 2557 |  American
+2697  Ava Black                 =  -2.13      294  |   -1.00 2449 |   -1.13 2642 |  -16.35 2616 |  Penn St.
+2698  Karen Nimo                =  -2.13      281  |   -1.21 2604 |   -0.92 2478 |  -19.94 2772 |  Coppin St.
+2699  Nevaeh Dickman            =  -2.14      377  |   -0.79 2293 |   -1.34 2778 |  -16.22 2612 |  Eastern Ill.
+2700  Gianna Nichols            =  -2.14      254  |   -0.32 1855 |   -1.82 2979 |  -16.37 2617 |  Le Moyne
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2701  Olivia Johnson            =  -2.14      148  |   -2.19 3060 |   +0.06 1531 |  -18.49 2705 |  UNC Asheville
+2702  Draya Wacker              =  -2.14      111  |   -0.44 1972 |   -1.70 2939 |  -11.57 2347 |  Weber St.
+2703  Lakresha Edwards          =  -2.14      357  |   -1.33 2684 |   -0.81 2393 |   -1.59 1623 |  Fordham
+2704  London Harris             =  -2.14      146  |   -1.23 2618 |   -0.92 2474 |  -17.95 2684 |  North Dakota
+2705  Ava Sollenne              =  -2.14      103  |   -1.22 2609 |   -0.93 2484 |  -17.49 2665 |  Quinnipiac
+2706  Gemma Wichmann            =  -2.15      208  |   -1.60 2843 |   -0.54 2149 |  -14.71 2529 |  Loyola Chicago
+2707  Madison Watts             =  -2.15      195  |   -1.54 2811 |   -0.61 2220 |  -24.33 2927 |  Northern Ariz.
+2708  Mydrea Moore              =  -2.15      228  |   -1.84 2941 |   -0.31 1933 |  -19.56 2755 |  CSU Bakersfield
+2709  Kaliya Perry              =  -2.16      266  |   -0.91 2386 |   -1.24 2716 |  -20.93 2805 |  UMES
+2710  Adlee Blacklock           =  -2.16      321  |   -0.71 2230 |   -1.45 2827 |  -12.63 2415 |  San Jose St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2711  Lina Fimbo                =  -2.17      222  |   -1.18 2577 |   -0.98 2537 |  -19.39 2749 |  UTRGV
+2712  Lauren Gerken             =  -2.17      275  |   -0.75 2256 |   -1.42 2815 |   -3.38 1752 |  Bowling Green
+2713  Nyodie Guerard            =  -2.17      262  |   -2.13 3035 |   -0.04 1627 |  -22.38 2861 |  Mount St. Mary's
+2714  Jayleen Jones             =  -2.17      225  |   -0.31 1838 |   -1.87 2991 |  -20.43 2788 |  Coppin St.
+2715  Corniya Clay              =  -2.18      184  |   -1.19 2580 |   -0.99 2541 |  -11.22 2321 |  Canisius
+2716  Braelynn Barnett          =  -2.18      119  |   -1.27 2650 |   -0.91 2469 |   -9.34 2206 |  San Diego
+2717  Jordyn Coleman            =  -2.18      113  |   -1.44 2756 |   -0.74 2349 |  -18.78 2720 |  Delaware
+2718  Emma Dasovich             =  -2.19      193  |   -1.24 2625 |   -0.95 2497 |  -25.02 2951 |  Northern Ariz.
+2719  Asiah Baxter              =  -2.19      160  |   -1.28 2658 |   -0.91 2465 |  -12.64 2416 |  Ohio
+2720  Meja Jägerskog            =  -2.19      101  |   +0.02 1517 |   -2.21 3068 |  -12.80 2425 |  Vermont
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2721  Carla Subirats            =  -2.19      226  |   -2.22 3066 |   +0.03 1551 |   -7.07 2035 |  UMass Lowell
+2722  Kamora Morgan             =  -2.19      223  |   -1.14 2543 |   -1.05 2588 |  -17.75 2675 |  Morehead St.
+2723  Ne'vaeh Buntley           =  -2.20      204  |   -0.49 2023 |   -1.71 2941 |  -15.98 2593 |  Jackson St.
+2724  Cadence Dykstra           =  -2.20      277  |   -2.16 3043 |   -0.05 1632 |  -14.56 2520 |  Lindenwood
+2725  McKayla Miller            =  -2.21      252  |   -1.20 2595 |   -1.01 2553 |  -17.67 2671 |  Lipscomb
+2726  Mia Jordan                =  -2.21      167  |   -1.78 2910 |   -0.43 2049 |  -13.15 2446 |  Fla. Atlantic
+2727  Sumayah McIntosh          =  -2.21      117  |   -2.04 3011 |   -0.17 1762 |  -23.97 2912 |  Alabama A&M
+2728  Summer Henderson          =  -2.21       96  |   -1.70 2882 |   -0.51 2125 |  -20.85 2799 |  Winthrop
+2729  Ana Oliveira Dias         =  -2.22      204  |   -0.67 2194 |   -1.54 2874 |  -20.14 2777 |  Georgia St.
+2730  Chasity Wilson            =  -2.22      191  |   -1.40 2730 |   -0.82 2401 |  -25.14 2958 |  UMES
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2731  Persais Williams          =  -2.22      182  |   -1.46 2771 |   -0.76 2360 |  -20.46 2790 |  Florida A&M
+2732  Teresa Kiewiet            =  -2.22      170  |   -1.66 2866 |   -0.56 2176 |  -15.18 2560 |  Lafayette
+2733  Ane Valle                 =  -2.22      284  |   -1.81 2932 |   -0.41 2033 |  -12.08 2381 |  FDU
+2734  Laura Vera Ramirez        =  -2.22      321  |   -1.56 2820 |   -0.67 2272 |   -9.69 2231 |  New Haven
+2735  Mariah Hardy              =  -2.22      154  |   -1.55 2817 |   -0.68 2279 |  -10.83 2298 |  Bucknell
+2736  Kiara Williams            =  -2.23      215  |   -1.25 2637 |   -0.97 2531 |  -14.09 2489 |  La Salle
+2737  Favour Anyaele            =  -2.24      207  |   -2.15 3039 |   -0.09 1678 |  -18.80 2722 |  Stetson
+2738  Kyori Lloyd               =  -2.24      113  |   -1.48 2782 |   -0.76 2359 |  -23.22 2887 |  UC Riverside
+2739  Tyla Heard                =  -2.24      284  |   -1.48 2785 |   -0.75 2353 |  -15.43 2575 |  Akron
+2740  Venla Ulander             =  -2.24      186  |   -1.62 2847 |   -0.62 2236 |  -15.10 2556 |  North Ala.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2741  Ava Thomas                =  -2.25      200  |   -0.59 2116 |   -1.66 2925 |  -13.47 2465 |  Quinnipiac
+2742  Sophie Alexander          =  -2.25       91  |   -1.85 2949 |   -0.40 2021 |  -13.23 2449 |  Bowling Green
+2743  Hillary Offing            =  -2.25      152  |   -0.73 2241 |   -1.52 2863 |  -16.81 2641 |  Valparaiso
+2744  Arissa Jenkins            =  -2.25       97  |   -1.03 2470 |   -1.22 2702 |  -22.14 2846 |  Kennesaw St.
+2745  Imani Warren              =  -2.26      238  |   -1.81 2925 |   -0.45 2064 |   -4.78 1865 |  UTEP
+2746  Kailey Kalet              =  -2.26      172  |   -0.95 2411 |   -1.31 2758 |   -8.74 2159 |  Loyola Maryland
+2747  Avery Simmons             =  -2.26      105  |   -0.74 2246 |   -1.52 2866 |  -14.31 2498 |  Loyola Maryland
+2748  Josefine Enander          =  -2.26      197  |   -0.87 2349 |   -1.40 2806 |  -13.26 2452 |  McNeese
+2749  Kristen Kelly             =  -2.26      312  |   -1.61 2845 |   -0.66 2261 |  -19.30 2741 |  Merrimack
+2750  Ryan Davis                =  -2.27      164  |   -0.97 2426 |   -1.30 2751 |  -19.35 2746 |  Queens (NC)
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2751  Sophie Chard Peloquin     =  -2.27       93  |   -0.21 1743 |   -2.06 3030 |  -26.32 2984 |  UT Martin
+2752  Jayda Maves               =  -2.27      228  |   -1.79 2911 |   -0.48 2102 |  -16.26 2613 |  North Dakota
+2753  Miracle Akpotayobo        =  -2.27       87  |   -1.72 2888 |   -0.55 2157 |  -31.17 3064 |  Alabama A&M
+2754  Jakyra Jackson            =  -2.27      209  |   -0.83 2323 |   -1.44 2823 |  -24.14 2918 |  Ark.-Pine Bluff
+2755  Alexa Washington          =  -2.27      213  |   -1.28 2655 |   -0.99 2545 |   -7.96 2109 |  North Florida
+2756  Molly Corcoran            =  -2.27      105  |   -0.55 2076 |   -1.73 2947 |  -20.04 2774 |  Colgate
+2757  Maya Summerville          =  -2.27      128  |   -1.76 2901 |   -0.51 2127 |  -13.43 2461 |  Northeastern
+2758  Voldie Basana             =  -2.28      143  |   -1.95 2977 |   -0.33 1947 |  -15.50 2576 |  Providence
+2759  Alyssa Bowen              =  -2.28      143  |   -0.90 2374 |   -1.39 2796 |  -19.57 2757 |  Utah Tech
+2760  Dezuray McGill            =  -2.28      157  |   -1.66 2865 |   -0.62 2237 |  -12.20 2391 |  North Florida
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2761  Taniya Lawson             =  -2.29      188  |   -2.10 3023 |   -0.18 1780 |  -33.94 3090 |  Southern U.
+2762  Jada Bates                =  -2.29      238  |   -1.12 2526 |   -1.17 2670 |  -14.14 2490 |  N.C. A&T
+2763  Alexa Hocevar             =  -2.29      270  |   -0.69 2210 |   -1.60 2902 |   -4.73 1860 |  Cleveland St.
+2764  Dianna Blake              =  -2.29      169  |   -1.76 2902 |   -0.53 2139 |  -34.95 3102 |  N.C. Central
+2765  Simran Williams           =  -2.29      108  |   -1.76 2903 |   -0.52 2136 |  -37.43 3114 |  Morgan St.
+2766  Mariah Knight             =  -2.29      152  |   -1.39 2725 |   -0.90 2459 |  -27.35 3001 |  Georgia St.
+2767  Kyleigh Brown             =  -2.30      327  |   -0.39 1930 |   -1.91 2999 |  -17.14 2652 |  Portland St.
+2768  Jaida Cameron             =  -2.30      181  |   -1.04 2476 |   -1.25 2726 |  -22.63 2870 |  UMES
+2769  Madison Johnson           =  -2.30      197  |   -2.05 3013 |   -0.26 1871 |  -23.92 2909 |  CSU Bakersfield
+2770  Kylani Rookstool          =  -2.31      370  |   -0.27 1795 |   -2.04 3028 |  -16.96 2647 |  Utah St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2771  Sophie Buzzard            =  -2.31      237  |   -1.19 2585 |   -1.12 2637 |   -5.22 1895 |  Seattle U
+2772  Danyelle London           =  -2.31       89  |   -1.29 2659 |   -1.02 2568 |   -9.32 2204 |  UIC
+2773  ALEX.CROUSE               =  -2.31      202  |   -0.83 2317 |   -1.48 2840 |  -14.40 2509 |  SFA
+2774  Kendall Dykstra           =  -2.31      190  |   -0.77 2272 |   -1.54 2872 |  -16.04 2598 |  Utah Tech
+2775  Kendall Sneed             =  -2.31      248  |   -1.20 2593 |   -1.12 2636 |   -9.60 2224 |  East Carolina
+2776  Jaida Helm                =  -2.31      193  |   -1.20 2598 |   -1.11 2628 |  -24.62 2937 |  Delaware St.
+2777  Sille-Liis Mölder         =  -2.33      152  |   -1.56 2822 |   -0.77 2368 |  -17.89 2682 |  A&M-Corpus Christi
+2778  Dariasia Pitts            =  -2.34      212  |   -2.03 3006 |   -0.31 1924 |  -17.40 2661 |  UNC Asheville
+2779  Madison Butcher           =  -2.34      116  |   -1.38 2714 |   -0.96 2515 |  -29.80 3048 |  Cal Poly
+2780  Stella Allison            =  -2.34      257  |   -2.20 3063 |   -0.14 1731 |  -21.95 2834 |  Northwestern St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2781  Ana Conde                 =  -2.35      133  |   -0.74 2248 |   -1.60 2905 |  -25.13 2957 |  Denver
+2782  Kate Donovan              =  -2.35      204  |   -1.44 2754 |   -0.91 2470 |   -4.64 1854 |  NJIT
+2783  Claire Gregwer            =  -2.35      358  |   -0.85 2332 |   -1.51 2857 |   -4.92 1873 |  Purdue Fort Wayne
+2784  Amarah Streiff            =  -2.35      225  |   -0.85 2334 |   -1.50 2856 |  -14.31 2499 |  Colgate
+2785  Tanavia Turpin            =  -2.36      303  |   -2.02 3003 |   -0.34 1960 |  -11.78 2357 |  New Haven
+2786  Anistan Leu               =  -2.36      171  |   -1.40 2734 |   -0.95 2508 |  -16.09 2602 |  Omaha
+2787  Simone Lewis              =  -2.36      118  |   -1.05 2477 |   -1.31 2762 |  -19.12 2733 |  Holy Cross
+2788  Sumer Lee                 =  -2.36      199  |   -1.16 2559 |   -1.20 2691 |  -22.18 2850 |  Cal Poly
+2789  Natiah Nelson             =  -2.36      233  |   -1.53 2805 |   -0.83 2404 |   -7.95 2107 |  Toledo
+2790  Irene Asensio Mañosa      =  -2.36      116  |   -1.46 2768 |   -0.91 2464 |  -17.56 2669 |  Ohio
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2791  Sana'a Garrett            =  -2.37      183  |   -1.35 2697 |   -1.01 2556 |  -19.91 2771 |  Norfolk St.
+2792  Lily Deng Lual            =  -2.37      104  |   -1.91 2965 |   -0.46 2072 |  -36.57 3110 |  Niagara
+2793  Hailey Smith              =  -2.37      218  |   -1.50 2793 |   -0.87 2436 |  -13.76 2478 |  IU Indy
+2794  Peyton Wohlford           =  -2.37      140  |   -1.45 2763 |   -0.92 2477 |  -19.26 2739 |  Wyoming
+2795  Caroline Eaglin           =  -2.37      175  |   -1.68 2871 |   -0.69 2294 |  -25.56 2967 |  Northern Ky.
+2796  Elle Snyder               =  -2.37      253  |   -2.29 3082 |   -0.08 1665 |  -12.19 2389 |  Quinnipiac
+2797  Liz Udeze                 =  -2.37      138  |   -0.11 1654 |   -2.26 3075 |  -17.34 2657 |  Hawaii
+2798  Heidi Smith               =  -2.37      317  |   -1.56 2825 |   -0.81 2389 |  -15.38 2574 |  Morehead St.
+2799  Eryn McKinzie             =  -2.38      204  |   -1.09 2511 |   -1.28 2745 |  -29.18 3037 |  Southeastern La.
+2800  Haley Poser               =  -2.38      251  |   -1.25 2634 |   -1.13 2647 |  -12.09 2382 |  Lafayette
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2801  Ysabella Von Seipler      =  -2.38      148  |   -0.84 2325 |   -1.55 2875 |  -28.65 3028 |  Cal Poly
+2802  Kailee Beaudion-Foliaki   =  -2.38      201  |   -0.31 1840 |   -2.08 3036 |   -8.10 2123 |  Northeastern
+2803  Lily Ba                   =  -2.39       84  |   -1.56 2821 |   -0.83 2407 |  -23.49 2892 |  Wichita St.
+2804  Haylie Adamski            =  -2.39      272  |   -1.80 2922 |   -0.59 2203 |  -11.96 2369 |  Lafayette
+2805  Bella Edwards             =  -2.39       91  |   -0.89 2366 |   -1.50 2851 |  -25.01 2950 |  Kansas City
+2806  Kambili Nelson            =  -2.39      122  |   -1.09 2505 |   -1.30 2757 |  -25.77 2970 |  Mississippi Val.
+2807  Amaris Timmons            =  -2.39      107  |   -1.47 2775 |   -0.92 2482 |  -15.54 2577 |  Purdue Fort Wayne
+2808  Kyla Hayes                =  -2.40      230  |   -0.36 1898 |   -2.04 3027 |   -5.22 1894 |  St. Bonaventure
+2809  Iriona Gravley            =  -2.40      157  |   -0.94 2405 |   -1.46 2833 |  -24.68 2938 |  FDU
+2810  Kiyla Fowler              =  -2.40      189  |   -1.07 2492 |   -1.33 2769 |  -22.40 2863 |  Mount St. Mary's
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2811  Sydney Piekny             =  -2.40      199  |   -0.87 2350 |   -1.54 2868 |  -18.64 2709 |  North Dakota
+2812  Naima Diawara             =  -2.40      255  |   -1.20 2591 |   -1.21 2694 |   -7.34 2062 |  Detroit Mercy
+2813  Sydney Pettis             =  -2.41      106  |   -1.63 2851 |   -0.78 2371 |  -43.15 3144 |  Texas Southern
+2814  Dresha Moore              =  -2.41      256  |   -1.19 2586 |   -1.22 2701 |  -20.31 2783 |  CSU Bakersfield
+2815  Taylor Swanson            =  -2.41      174  |   -1.75 2899 |   -0.66 2266 |  -19.69 2764 |  UC Riverside
+2816  Oliwia Pelka              =  -2.41      237  |   -0.63 2151 |   -1.78 2969 |  -18.73 2713 |  Eastern Mich.
+2817  Delora Pricop             =  -2.42      102  |   -0.73 2238 |   -1.69 2931 |  -35.57 3105 |  Northwestern St.
+2818  Addison Melton            =  -2.43      282  |   -0.08 1622 |   -2.35 3093 |  -15.65 2582 |  Tennessee St.
+2819  Isys Dunphy               =  -2.43      114  |   -1.41 2735 |   -1.02 2563 |  -22.94 2878 |  Central Conn. St.
+2820  Celina Vilcinskas         =  -2.44      172  |   -2.49 3104 |   +0.05 1535 |  -26.10 2980 |  Charleston So.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2821  Carlota Rey Martinez      =  -2.44      103  |   -1.91 2966 |   -0.53 2142 |  -14.42 2512 |  Bradley
+2822  Savannah Davis            =  -2.44      305  |   +0.16 1382 |   -2.60 3116 |  -10.48 2277 |  Tennessee Tech
+2823  Kailee Bransford          =  -2.44      169  |   -1.58 2833 |   -0.86 2433 |  -19.31 2742 |  Akron
+2824  Yazmin Edwards            =  -2.45      148  |   -2.46 3103 |   +0.01 1572 |  -10.99 2303 |  UMass Lowell
+2825  Erica Hall                =  -2.45      234  |   -0.45 1978 |   -2.01 3018 |  -11.93 2367 |  Mercyhurst
+2826  Taylor Donaldson          =  -2.47      241  |   -1.18 2576 |   -1.29 2747 |  -16.63 2635 |  Wyoming
+2827  Gracie Kelsey             =  -2.47      204  |   -0.07 1609 |   -2.40 3100 |  -12.95 2429 |  New Mexico
+2828  Raegan Starks             =  -2.48      228  |   -0.89 2363 |   -1.59 2897 |  -16.39 2619 |  Tennessee St.
+2829  Aretha Linger             =  -2.48      226  |   -1.00 2446 |   -1.48 2839 |  -20.04 2775 |  Presbyterian
+2830  Ana Milanovic             =  -2.48      122  |   -1.89 2962 |   -0.59 2206 |  -13.59 2468 |  LMU (CA)
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2831  Somah Kamara              =  -2.48      340  |   -0.62 2145 |   -1.86 2987 |  -16.53 2630 |  Tennessee St.
+2832  Dalayja Hurt-Floyd        =  -2.49      160  |   -1.94 2975 |   -0.55 2163 |  -38.82 3123 |  Southern U.
+2833  Emmanuelle Broude         =  -2.50      153  |   -1.39 2727 |   -1.10 2624 |  -21.09 2810 |  Wofford
+2834  Candela Garcia-Escribano  =  -2.50      301  |   -2.74 3121 |   +0.23 1317 |  -17.72 2674 |  Stetson
+2835  Jade Brown                =  -2.50      201  |   -2.35 3093 |   -0.15 1745 |  -14.87 2540 |  Omaha
+2836  Giselle Dogan             =  -2.51      132  |   -1.03 2466 |   -1.48 2841 |  -19.34 2745 |  SIUE
+2837  Teniesha Clarke           =  -2.51      182  |   -1.03 2467 |   -1.48 2842 |  -19.01 2730 |  Akron
+2838  Jailyn Williams           =  -2.52      260  |   -2.07 3017 |   -0.45 2060 |   -5.21 1891 |  Ga. Southern
+2839  Payton Dunbar             =  -2.53      214  |   -0.67 2193 |   -1.86 2984 |  -11.87 2363 |  Providence
+2840  Teagan Colvin             =  -2.53      319  |   -1.31 2674 |   -1.22 2705 |  -18.08 2690 |  Portland St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2841  Tre'Miyah Berry           =  -2.54      152  |   -1.88 2959 |   -0.66 2262 |  -19.52 2754 |  UNC Asheville
+2842  Tyler Jones               =  -2.54      175  |   -1.02 2459 |   -1.52 2865 |  -24.25 2922 |  UT Martin
+2843  Remy Hearn                =  -2.54      195  |   -1.70 2881 |   -0.85 2418 |  -26.74 2989 |  Houston Christian
+2844  Hana Abdel Aal            =  -2.55      149  |   -1.19 2582 |   -1.36 2785 |  -33.83 3089 |  Bellarmine
+2845  Myla Benton               =  -2.56      125  |   -0.96 2416 |   -1.60 2903 |  -10.52 2280 |  Temple
+2846  Simone Pugh-Greaves       =  -2.56      100  |   -2.33 3091 |   -0.22 1835 |  -24.61 2936 |  New Haven
+2847  Tyra Taylor               =  -2.56      223  |   -1.42 2740 |   -1.14 2653 |  -23.34 2890 |  Ark.-Pine Bluff
+2848  Natalia Williams          =  -2.57      158  |   -0.29 1813 |   -2.28 3078 |  -12.13 2385 |  Indiana St.
+2849  Aitana Rosello Lopez      =  -2.57       91  |   -1.42 2744 |   -1.15 2656 |  -30.11 3052 |  Utah St.
+2850  Frode Flos van der Schans =  -2.58      116  |   -2.19 3058 |   -0.39 2015 |  -19.61 2760 |  FIU
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2851  Hannah Fields             =  -2.58      262  |   -1.64 2857 |   -0.94 2489 |  -22.97 2879 |  Houston Christian
+2852  Mireia Mustaros           =  -2.59      263  |   -1.19 2583 |   -1.40 2803 |  -19.50 2753 |  Evansville
+2853  Nisaa Muhammad            =  -2.59      119  |   -1.54 2813 |   -1.05 2583 |  -13.03 2436 |  UT Arlington
+2854  Tahjae Hawes              =  -2.60      141  |   -0.86 2342 |   -1.74 2952 |  -13.24 2450 |  Bethune-Cookman
+2855  CC Quigley                =  -2.61       99  |   -2.15 3041 |   -0.46 2073 |  -26.00 2978 |  Lipscomb
+2856  Chloe Gannon              =  -2.61      163  |   -0.96 2422 |   -1.65 2923 |  -23.70 2897 |  Southern Ind.
+2857  Peyton Olufson            =  -2.62      116  |   -0.69 2213 |   -1.93 3006 |  -10.35 2268 |  Saint Louis
+2858  Kendal Moxey              =  -2.63      215  |   -0.77 2269 |   -1.86 2985 |  -19.41 2750 |  Le Moyne
+2859  Niveya Henley             =  -2.63      202  |   -0.31 1846 |   -2.32 3088 |  -19.63 2762 |  Saint Mary's (CA)
+2860  Kylah Silver              =  -2.63      222  |   -2.03 3005 |   -0.61 2216 |   -9.96 2246 |  Providence
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2861  Aliyah Collins            =  -2.64      270  |   -0.80 2299 |   -1.84 2983 |  -25.77 2971 |  Southeastern La.
+2862  Amber Howard              =  -2.64      212  |   -1.07 2496 |   -1.56 2883 |  -21.20 2815 |  Coppin St.
+2863  Lauren Walker             =  -2.64      134  |   -1.13 2538 |   -1.50 2852 |  -25.16 2959 |  UNI
+2864  Aaliyah Broadus           =  -2.64      160  |   -1.56 2828 |   -1.08 2610 |  -11.19 2317 |  Wichita St.
+2865  Praise Matthews           =  -2.65      120  |   -2.27 3073 |   -0.38 2003 |  -25.52 2965 |  Le Moyne
+2866  Jayla Koser               =  -2.65      227  |   -1.55 2816 |   -1.10 2622 |  -25.44 2963 |  Mount St. Mary's
+2867  Mya Mayberry              =  -2.66      110  |   -1.22 2608 |   -1.44 2826 |  -19.42 2751 |  North Florida
+2868  Hannah Smith              =  -2.66      253  |   -0.42 1957 |   -2.24 3071 |  -16.52 2627 |  Troy
+2869  Kayten Donley             =  -2.66      375  |   -0.67 2187 |   -2.00 3016 |  -19.07 2731 |  Oral Roberts
+2870  Amira Ofunniyin           =  -2.66      154  |   -2.14 3036 |   -0.53 2138 |  -21.32 2821 |  Gardner-Webb
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2871  Johari Hall               =  -2.67      127  |   -0.97 2428 |   -1.69 2932 |  -20.60 2794 |  Lafayette
+2872  Kayla Martin              =  -2.67      205  |   -2.16 3045 |   -0.51 2121 |  -20.34 2784 |  Gardner-Webb
+2873  Maddie Vejsicky           =  -2.68      217  |   -1.44 2752 |   -1.24 2715 |  -16.80 2640 |  Valparaiso
+2874  Nicole Willardson         =  -2.68      206  |   -0.91 2382 |   -1.77 2966 |   -6.72 2009 |  Weber St.
+2875  Victoria Baker            =  -2.68      306  |   -0.86 2343 |   -1.82 2981 |  -18.14 2693 |  Denver
+2876  Iva Medugorac             =  -2.68      302  |   -1.66 2864 |   -1.03 2569 |  -21.27 2819 |  Charleston So.
+2877  Mireia Jurado             =  -2.69      208  |   -0.98 2441 |   -1.71 2940 |  -14.98 2547 |  Loyola Chicago
+2878  Safiyah Sugapong          =  -2.69       96  |   -1.84 2943 |   -0.86 2428 |  -28.79 3031 |  Denver
+2879  Summer Davis              =  -2.70      289  |   -1.80 2921 |   -0.90 2460 |  -23.80 2905 |  Central Mich.
+2880  Kendal Robinson           =  -2.70      168  |   -1.21 2606 |   -1.49 2845 |   -9.64 2228 |  Wichita St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2881  Paris Locke               =  -2.72      235  |   -1.55 2818 |   -1.17 2666 |  -14.96 2545 |  N.C. A&T
+2882  Keanna Coburn             =  -2.73      154  |   -1.54 2812 |   -1.19 2685 |  -26.60 2987 |  Mississippi Val.
+2883  Selenay Tanik             =  -2.73      299  |   -0.61 2132 |   -2.12 3048 |  -21.09 2809 |  Charleston So.
+2884  Aaliyah Smith             =  -2.73      219  |   -0.66 2174 |   -2.07 3033 |  -24.32 2925 |  Northern Ariz.
+2885  Konstantina Mantziori     =  -2.74      189  |   -1.44 2759 |   -1.30 2753 |  -18.48 2704 |  Lindenwood
+2886  Anna Hamilton             =  -2.74      221  |   -1.49 2788 |   -1.25 2723 |  -26.56 2985 |  Northern Ky.
+2887  Katarina Veljovic         =  -2.74      216  |   -1.46 2770 |   -1.28 2743 |  -27.39 3003 |  Niagara
+2888  Cristen Carter            =  -2.74      208  |   -2.27 3076 |   -0.47 2086 |  -22.07 2838 |  Penn St.
+2889  Aloni Oliver              =  -2.75      137  |   -0.57 2100 |   -2.19 3066 |  -27.25 2998 |  CSU Bakersfield
+2890  Ebony Taylor-Smith        =  -2.76      192  |   -0.68 2202 |   -2.08 3034 |  -24.13 2917 |  Long Beach St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2891  Rylan Buschell            =  -2.76      224  |   -2.42 3099 |   -0.34 1958 |  -27.43 3005 |  Central Mich.
+2892  Zala Srot                 =  -2.76      223  |   -1.37 2707 |   -1.39 2800 |   -9.49 2219 |  Fordham
+2893  Dallas Pierce             =  -2.76       98  |   -1.55 2819 |   -1.21 2693 |  -30.81 3060 |  Delaware St.
+2894  Avary Brewer              =  -2.77       92  |   -1.81 2927 |   -0.96 2513 |  -30.97 3063 |  Samford
+2895  Jamaria Freeman           =  -2.77      298  |   -1.99 2994 |   -0.78 2370 |  -15.88 2590 |  UNC Asheville
+2896  Anna Rodgers              =  -2.77      207  |   -1.66 2863 |   -1.11 2633 |  -29.35 3041 |  Bellarmine
+2897  Claudia Marina Gonzalez   =  -2.77      230  |   -1.17 2570 |   -1.60 2906 |  -22.16 2848 |  Merrimack
+2898  Ava Smith                 =  -2.77      235  |   -1.18 2573 |   -1.60 2901 |  -15.35 2573 |  Utah Tech
+2899  Kaelyn Flowers            =  -2.78      254  |   -0.70 2218 |   -2.08 3037 |  -14.94 2543 |  Kennesaw St.
+2900  Merit Innocent            =  -2.78      266  |   -0.31 1835 |   -2.47 3104 |  -25.87 2975 |  Morgan St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2901  Laura Martinez            =  -2.78      206  |   -0.44 1971 |   -2.34 3092 |  -22.15 2847 |  McNeese
+2902  Madison Bush-Lewis        =  -2.79      246  |   -2.65 3118 |   -0.14 1732 |  -11.47 2341 |  Winthrop
+2903  Olivia Alvarez            =  -2.80      358  |   -1.64 2853 |   -1.17 2665 |  -11.55 2345 |  Maine
+2904  Kayla Sullivan            =  -2.82      120  |   -0.90 2373 |   -1.92 3004 |  -23.93 2910 |  Kennesaw St.
+2905  Avery Blue                =  -2.82      113  |   -2.08 3021 |   -0.74 2342 |  -36.19 3107 |  Wagner
+2906  Eli Clark                 =  -2.82      259  |   -1.09 2509 |   -1.73 2948 |  -17.95 2685 |  Le Moyne
+2907  Anja Bukvic               =  -2.82      154  |   -1.00 2447 |   -1.82 2982 |  -12.49 2406 |  Northeastern
+2908  Chloe Sisco               =  -2.83      165  |   -1.88 2958 |   -0.95 2507 |  -27.57 3011 |  Chicago St.
+2909  Jasmine Felton            =  -2.83      335  |   -0.74 2249 |   -2.09 3041 |  -15.15 2559 |  Campbell
+2910  Keelie Kronberger         =  -2.84      248  |   -0.94 2400 |   -1.91 2997 |  -21.03 2808 |  Oral Roberts
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2911  Ebere Egbirika            =  -2.84      165  |   -1.25 2635 |   -1.59 2899 |  -27.61 3012 |  Saint Peter's
+2912  Emerson Thompson          =  -2.85      216  |   -0.99 2443 |   -1.86 2988 |  -18.65 2710 |  Campbell
+2913  Evelyn Tounkara           =  -2.85      333  |   -1.26 2644 |   -1.59 2898 |  -16.40 2621 |  Saint Mary's (CA)
+2914  Maren McKenna             =  -2.85      107  |   -1.82 2937 |   -1.03 2573 |  -20.97 2806 |  Utah Valley
+2915  Mikayla Taborn            =  -2.85      130  |   -1.87 2956 |   -0.98 2534 |  -22.86 2875 |  Campbell
+2916  Alexis Swillis            =  -2.86      282  |   -1.83 2938 |   -1.03 2577 |  -14.31 2497 |  Nevada
+2917  Sydney Postell            =  -2.87       93  |   -1.23 2617 |   -1.64 2916 |  -34.09 3093 |  Le Moyne
+2918  Princess Anderson         =  -2.87      291  |   -1.85 2947 |   -1.02 2560 |  -22.12 2841 |  Grambling
+2919  LeAire Nicks              =  -2.87      125  |   -2.14 3038 |   -0.73 2329 |  -25.67 2968 |  Norfolk St.
+2920  Yasmyn Palmer             =  -2.87      221  |   -1.36 2702 |   -1.51 2860 |  -24.41 2930 |  Ark.-Pine Bluff
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2921  Demya Porter              =  -2.87      168  |   -1.81 2924 |   -1.07 2601 |  -34.21 3094 |  Southern U.
+2922  Morgan Boyd               =  -2.88      152  |   -0.36 1896 |   -2.52 3106 |  -24.79 2945 |  McNeese
+2923  Lauren Nelson             =  -2.88      125  |   -1.25 2633 |   -1.63 2911 |  -35.40 3103 |  Alcorn
+2924  Maria Kealy               =  -2.88      170  |   -0.59 2114 |   -2.29 3082 |  -16.46 2623 |  Quinnipiac
+2925  Olivia Borsutzki          =  -2.88      252  |   -2.38 3095 |   -0.50 2116 |  -23.14 2885 |  Merrimack
+2926  Payton Miller             =  -2.89      261  |   -1.78 2908 |   -1.11 2632 |  -21.67 2829 |  Northwestern St.
+2927  Lea Nadolny               =  -2.89      227  |   -2.61 3115 |   -0.28 1903 |  -16.16 2609 |  ULM
+2928  Dasia Hyams               =  -2.90      315  |   -1.23 2616 |   -1.67 2926 |  -21.64 2828 |  Houston Christian
+2929  Samari Taylor             =  -2.90      291  |   -1.15 2552 |   -1.75 2955 |  -23.11 2883 |  Coppin St.
+2930  Abby Price                =  -2.91      200  |   -2.01 3000 |   -0.89 2458 |  -18.62 2708 |  Maine
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2931  Deniya Thornton           =  -2.91      188  |   -2.20 3064 |   -0.70 2300 |  -36.78 3112 |  Southern U.
+2932  Anaja Hall                =  -2.92      117  |   -2.11 3027 |   -0.81 2386 |  -47.36 3155 |  Southern U.
+2933  Ella Meabon               =  -2.92      273  |   -2.12 3029 |   -0.80 2383 |  -14.67 2526 |  Colgate
+2934  Noemi Arvai               =  -2.93      257  |   -1.73 2893 |   -1.19 2687 |  -23.44 2891 |  Long Beach St.
+2935  Laia Monclova             =  -2.93      321  |   -1.37 2710 |   -1.55 2877 |  -18.24 2698 |  Denver
+2936  Kalise Hill               =  -2.94      255  |   -0.47 1999 |   -2.47 3103 |  -23.55 2893 |  UMES
+2937  Janiya Murphy             =  -2.94      132  |   -1.91 2964 |   -1.03 2571 |  -33.77 3088 |  Prairie View
+2938  Solene Jackson            =  -2.94      119  |   -2.30 3083 |   -0.64 2248 |  -22.18 2849 |  Jacksonville St.
+2939  Allia von Schlegell       =  -2.96      313  |   -1.24 2627 |   -1.72 2946 |  -13.80 2480 |  Valparaiso
+2940  Mercy Lasu                =  -2.96      110  |   -2.02 3004 |   -0.94 2492 |  -38.29 3119 |  Morgan St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2941  Grace Okih                =  -2.96      122  |   -0.96 2413 |   -2.01 3017 |  -29.08 3034 |  Wright St.
+2942  Hailey Buckman            =  -2.97      344  |   -0.83 2320 |   -2.14 3053 |  -21.18 2814 |  Southeast Mo. St.
+2943  Tacko Sy                  =  -2.98      114  |   -1.69 2878 |   -1.28 2744 |  -39.87 3129 |  Bellarmine
+2944  Elena Bertrand            =  -2.99      153  |   -2.13 3034 |   -0.86 2434 |  -21.22 2818 |  Lipscomb
+2945  Camryn Golston            =  -3.00      231  |   +0.05 1482 |   -3.04 3145 |  -16.63 2634 |  South Alabama
+2946  Erin Maguire              =  -3.00      149  |   -1.51 2796 |   -1.49 2847 |  -25.80 2972 |  UTRGV
+2947  Maddy Tauro               =  -3.02       86  |   -1.96 2984 |   -1.06 2599 |  -45.49 3150 |  Cal Poly
+2948  Sydney Huskey             =  -3.03       83  |   -1.37 2711 |   -1.65 2921 |  -41.29 3135 |  LIU
+2949  Jade Campbell             =  -3.04      131  |   -1.61 2846 |   -1.43 2817 |  -36.62 3111 |  Niagara
+2950  Sara Basaran              =  -3.06      247  |   -1.15 2556 |   -1.91 2998 |  -27.31 3000 |  Northern Ky.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2951  Nahia Esnaola             =  -3.06      152  |   -1.39 2721 |   -1.67 2927 |  -33.31 3085 |  Wagner
+2952  Daniella Matus            =  -3.07      130  |   -1.12 2528 |   -1.95 3009 |  -20.49 2791 |  Delaware
+2953  Leekaya Burke Perryman    =  -3.07      103  |   -1.37 2706 |   -1.70 2938 |  -30.65 3057 |  Omaha
+2954  Leah Bullard              =  -3.08      127  |   -2.09 3022 |   -0.99 2540 |  -30.83 3061 |  Northern Ariz.
+2955  Kati Ollilainen           =  -3.08      301  |   -2.76 3123 |   -0.32 1940 |  -15.62 2579 |  Wyoming
+2956  Jailynn Clayton           =  -3.08      265  |   -2.26 3071 |   -0.82 2400 |  -23.19 2886 |  UMES
+2957  Molly Masingale           =  -3.09      287  |   -1.94 2973 |   -1.16 2659 |  -14.09 2488 |  Wofford
+2958  Alecia Doyle              =  -3.10      245  |   -1.97 2987 |   -1.13 2649 |  -11.30 2328 |  NIU
+2959  Corynne Hauser            =  -3.10      156  |   -0.96 2419 |   -2.14 3056 |  -18.65 2711 |  Kent St.
+2960  Lenora Nkangwen           =  -3.11      155  |   -1.80 2920 |   -1.31 2759 |  -31.58 3069 |  Mount St. Mary's
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2961  Ella Wedin                =  -3.11      190  |   -1.49 2790 |   -1.61 2908 |  -22.29 2854 |  Saint Mary's (CA)
+2962  Phoena Dadson             =  -3.11      111  |   -1.82 2935 |   -1.29 2749 |  -35.66 3106 |  Stonehill
+2963  Talia Zurinskas           =  -3.11       93  |   -1.39 2726 |   -1.72 2945 |  -26.57 2986 |  Lafayette
+2964  Ruzgar Christina Boyle    =  -3.11      113  |   -1.86 2951 |   -1.25 2728 |  -20.89 2803 |  Manhattan
+2965  Valentina Vrcan           =  -3.11      245  |   -1.25 2638 |   -1.86 2986 |  -14.67 2525 |  Central Conn. St.
+2966  Aaliyah Youngblood        =  -3.12      310  |   -0.60 2129 |   -2.52 3107 |   -4.47 1837 |  Indiana St.
+2967  Kenadi Banks              =  -3.13      137  |   -1.21 2602 |   -1.92 3002 |  -41.99 3142 |  N.C. Central
+2968  Janessa Williams          =  -3.13      321  |   -1.68 2874 |   -1.45 2828 |  -14.94 2544 |  LIU
+2969  Tocarra Johnson           =  -3.13      105  |   -2.03 3008 |   -1.09 2616 |  -22.23 2852 |  Winthrop
+2970  Ella Pelletier            =  -3.13      268  |   -0.89 2365 |   -2.24 3072 |  -21.02 2807 |  Stonehill
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2971  Amaya Shaw                =  -3.13      218  |   -1.81 2929 |   -1.32 2765 |  -20.03 2773 |  UNC Asheville
+2972  Sophia Priestley          =  -3.13      155  |   -2.08 3020 |   -1.06 2592 |  -31.85 3076 |  Wagner
+2973  Aliza Murray              =  -3.14      152  |   -2.55 3110 |   -0.59 2199 |  -29.90 3049 |  UMES
+2974  ADENA.WEBSTER             =  -3.14      415  |   -1.79 2916 |   -1.35 2781 |  -13.31 2454 |  South Carolina St.
+2975  Sophia Georgiades         =  -3.14      315  |   -1.81 2931 |   -1.33 2767 |  -10.56 2287 |  Boston U.
+2976  Dejah Morris              =  -3.15      165  |   -1.63 2850 |   -1.52 2864 |  -41.78 3139 |  Texas Southern
+2977  Jade Hamilton-Gill        =  -3.15      143  |   -1.48 2783 |   -1.68 2928 |  -34.80 3100 |  Chicago St.
+2978  Megan Sias                =  -3.16      185  |   -0.62 2143 |   -2.55 3110 |  -27.24 2997 |  Stonehill
+2979  Avery Kelley              =  -3.18      319  |   -1.26 2646 |   -1.92 3001 |  -19.65 2763 |  Evansville
+2980  Asha Walker               =  -3.18      101  |   -2.12 3031 |   -1.05 2590 |  -30.81 3059 |  A&M-Corpus Christi
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2981  Amy Pateman               =  -3.18       98  |   -1.59 2839 |   -1.59 2893 |  -30.44 3055 |  UC Riverside
+2982  Annika Corcoran           =  -3.19      164  |   -1.89 2961 |   -1.30 2754 |  -13.14 2442 |  Cleveland St.
+2983  Nikki Stanic              =  -3.19      184  |   -1.42 2742 |   -1.77 2963 |  -23.59 2895 |  Houston Christian
+2984  Marley Jeffers            =  -3.19      216  |   -2.83 3129 |   -0.36 1992 |  -28.67 3029 |  UMES
+2985  Kara Bartels              =  -3.19      215  |   -2.52 3108 |   -0.67 2275 |  -28.20 3021 |  Central Mich.
+2986  Hedda Hakanson            =  -3.19      121  |   -2.07 3019 |   -1.12 2639 |  -14.63 2524 |  UMass Lowell
+2987  Grace Lanier              =  -3.20      340  |   -1.22 2614 |   -1.98 3015 |  -20.46 2789 |  Georgia St.
+2988  Shania Nichols            =  -3.22      182  |   -1.44 2751 |   -1.78 2967 |  -18.67 2712 |  Kennesaw St.
+2989  Reese Roggenburk          =  -3.22      202  |   -2.04 3009 |   -1.19 2684 |  -24.71 2941 |  Stonehill
+2990  Michaela Bogans           =  -3.24      264  |   -2.92 3134 |   -0.32 1935 |  -37.46 3115 |  Texas Southern
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2991  Mariam Alowonle           =  -3.24      124  |   -2.11 3024 |   -1.14 2650 |  -38.13 3118 |  Grambling
+2992  Aaliyah Baldwin           =  -3.25      278  |   -2.04 3010 |   -1.21 2695 |  -22.36 2859 |  Georgia St.
+2993  Nseije Ortiz              =  -3.26      219  |   -1.80 2923 |   -1.45 2832 |  -22.08 2839 |  CSU Bakersfield
+2994  Gianna Ericksen           =  -3.27      219  |   -1.92 2970 |   -1.35 2782 |  -33.32 3086 |  LSU New Orleans
+2995  Yar Manyiel               =  -3.27      164  |   -2.57 3113 |   -0.70 2302 |  -25.04 2954 |  Southeast Mo. St.
+2996  Mahogany Cottingham       =  -3.28      178  |   -3.76 3155 |   +0.48 1091 |  -27.81 3014 |  Delaware St.
+2997  Sophie Locatelli          =  -3.28      323  |   -2.82 3128 |   -0.46 2077 |  -17.78 2677 |  Stetson
+2998  Lucia Chico Fernandez     =  -3.31      102  |   -1.39 2724 |   -1.92 3005 |  -39.31 3127 |  Long Beach St.
+2999  Raven LeXander            =  -3.31      162  |   -2.35 3092 |   -0.96 2518 |  -23.85 2907 |  Stetson
+3000  Bray'ana Miles            =  -3.32      399  |   -2.00 2998 |   -1.31 2761 |  -21.11 2811 |  Coppin St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3001  Sophia Zufelt             =  -3.32      226  |   -1.14 2547 |   -2.17 3065 |  -17.71 2672 |  Utah Tech
+3002  Annarose Tyre             =  -3.33      290  |   -0.57 2099 |   -2.76 3127 |  -17.53 2666 |  West Florida
+3003  Katie Leonard             =  -3.33      223  |   -1.58 2837 |   -1.75 2957 |  -14.19 2493 |  Cornell
+3004  Armanda Sindalawa         =  -3.34      228  |   -2.17 3048 |   -1.17 2671 |  -11.07 2309 |  UTEP
+3005  Janae Tyler               =  -3.34      136  |   -1.84 2946 |   -1.49 2848 |  -30.57 3056 |  Kent St.
+3006  Kate Allard               =  -3.34      346  |   -0.48 2011 |   -2.86 3136 |  -10.19 2262 |  Boston U.
+3007  Shaniyah McCarthy         =  -3.35      152  |   -0.86 2338 |   -2.49 3105 |  -27.67 3013 |  Florida A&M
+3008  Julieta Ceja              =  -3.35      319  |   -2.94 3135 |   -0.42 2037 |  -14.74 2532 |  South Alabama
+3009  Diamond Fields            =  -3.37      158  |   -1.81 2930 |   -1.55 2878 |  -12.83 2426 |  St. Bonaventure
+3010  Avari Berry               =  -3.37      356  |   -1.08 2502 |   -2.29 3080 |  -16.15 2607 |  McNeese
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3011  Marianah Achol            =  -3.37      226  |   -2.21 3065 |   -1.17 2664 |  -40.10 3131 |  Texas Southern
+3012  Krystal Haddock           =  -3.38      227  |   -2.17 3047 |   -1.21 2698 |  -22.34 2856 |  Presbyterian
+3013  Olivia Hilliard           =  -3.39      172  |   -1.63 2849 |   -1.76 2962 |  -15.33 2571 |  East Carolina
+3014  Neta Mayshar              =  -3.40      111  |   -1.66 2862 |   -1.74 2953 |  -18.75 2715 |  Vermont
+3015  Jah'Nae Stevens           =  -3.40      107  |   -1.09 2508 |   -2.31 3087 |  -27.99 3018 |  Central Conn. St.
+3016  Taziya Harris             =  -3.40      140  |   -1.15 2558 |   -2.25 3073 |  -28.59 3027 |  Alabama A&M
+3017  Jamie Kent                =  -3.41      316  |   -1.05 2480 |   -2.36 3095 |  -21.30 2820 |  Merrimack
+3018  Triniti Ralston           =  -3.42      184  |   -2.25 3070 |   -1.17 2668 |  -34.59 3098 |  Bellarmine
+3019  Maya McCorkle             =  -3.43      265  |   -3.00 3138 |   -0.43 2048 |  -24.55 2933 |  Delaware St.
+3020  Mia Brockmeyer            =  -3.44       94  |   -1.57 2830 |   -1.86 2989 |  -31.72 3072 |  Colgate
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3021  Layla Mapp                =  -3.44      102  |   -1.49 2789 |   -1.95 3011 |  -40.34 3132 |  Wagner
+3022  Marina Artero             =  -3.45      336  |   -2.23 3067 |   -1.22 2700 |  -19.70 2765 |  Evansville
+3023  Laila Hankerson           =  -3.45      214  |   -1.95 2978 |   -1.50 2850 |  -18.97 2729 |  Colgate
+3024  Lihi Azouri               =  -3.46      193  |   -1.11 2519 |   -2.36 3094 |  -21.99 2835 |  Saint Mary's (CA)
+3025  Karmen McDuffie           =  -3.47       92  |   -1.65 2860 |   -1.82 2980 |  -41.52 3137 |  Mount St. Mary's
+3026  Breana Delaney            =  -3.47      215  |   -1.72 2887 |   -1.75 2958 |  -24.78 2944 |  Stonehill
+3027  Vanessa Wimberly          =  -3.48      223  |   -1.75 2897 |   -1.73 2949 |  -22.38 2860 |  Alabama A&M
+3028  Asia Wilson               =  -3.49      305  |   -1.32 2678 |   -2.17 3062 |  -13.32 2455 |  Buffalo
+3029  Joy Osigwe                =  -3.49      136  |   -1.26 2647 |   -2.23 3070 |  -21.22 2817 |  Fordham
+3030  Zoe Newland               =  -3.49      308  |   -1.69 2877 |   -1.80 2972 |  -22.34 2857 |  Southeast Mo. St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3031  Dessirae Ulmer            =  -3.52      119  |   -1.78 2909 |   -1.74 2951 |  -36.40 3109 |  Cal Poly
+3032  Telynn Lee-Rose           =  -3.53      295  |   -2.30 3085 |   -1.23 2710 |  -24.39 2929 |  Mississippi Val.
+3033  Makayla Legette           =  -3.54      249  |   -1.96 2983 |   -1.58 2889 |  -21.13 2813 |  Gardner-Webb
+3034  Lillian Merow             =  -3.54      103  |   -0.67 2191 |   -2.87 3137 |  -46.23 3152 |  Southeastern La.
+3035  Erin Henry                =  -3.55      232  |   -2.20 3062 |   -1.35 2780 |  -18.45 2703 |  ULM
+3036  Asia Keels                =  -3.55      172  |   -2.28 3079 |   -1.28 2740 |  -23.91 2908 |  Norfolk St.
+3037  Cadence Johnson           =  -3.56      154  |   -2.16 3044 |   -1.41 2812 |  -20.74 2796 |  UAlbany
+3038  Gabrielle Edo             =  -3.57      209  |   -2.27 3078 |   -1.29 2748 |  -34.47 3095 |  LSU New Orleans
+3039  Kennedy Coles             =  -3.57      188  |   -1.87 2957 |   -1.70 2933 |  -28.42 3022 |  Niagara
+3040  Kaylynn Janes             =  -3.58      160  |   -2.95 3136 |   -0.63 2240 |  -27.46 3007 |  UNI
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3041  Jordan Brooks             =  -3.59      158  |   -1.98 2992 |   -1.61 2907 |  -25.97 2977 |  Gardner-Webb
+3042  Briana Young              =  -3.60      181  |   -2.17 3046 |   -1.43 2818 |  -18.20 2697 |  Buffalo
+3043  Clara Glad                =  -3.61      357  |   -1.96 2981 |   -1.65 2922 |  -19.57 2756 |  Eastern Ill.
+3044  CHASE.THOMAS              =  -3.62      419  |   -2.01 3002 |   -1.60 2904 |  -13.11 2440 |  South Carolina St.
+3045  Danaeja Romero- Ah Sam    =  -3.63      258  |   -1.68 2875 |   -1.94 3008 |  -26.87 2992 |  Georgia St.
+3046  Nicora Patrick            =  -3.63      135  |   -1.97 2986 |   -1.66 2924 |  -23.12 2884 |  Central Conn. St.
+3047  Sophia Ross               =  -3.64      125  |   -2.80 3126 |   -0.84 2412 |  -26.87 2991 |  UNC Asheville
+3048  Taryn Thompson            =  -3.64      143  |   -2.33 3089 |   -1.31 2760 |  -27.47 3008 |  Gardner-Webb
+3049  Natalie Huff              =  -3.64      244  |   -0.95 2409 |   -2.69 3126 |  -28.54 3026 |  Southeastern La.
+3050  Faye Williams             =  -3.65      235  |   -2.60 3114 |   -1.05 2585 |  -26.78 2990 |  Southeast Mo. St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3051  Kailyn Berry              =  -3.65      214  |   -1.57 2829 |   -2.08 3035 |  -27.13 2995 |  Long Beach St.
+3052  Alana Shields             =  -3.66      120  |   -0.98 2439 |   -2.68 3124 |  -41.77 3138 |  Prairie View
+3053  Delaney Cooper            =  -3.68      168  |   -1.96 2982 |   -1.71 2942 |  -29.28 3039 |  Coppin St.
+3054  Jadaya Branch             =  -3.73      280  |   -1.48 2781 |   -2.26 3074 |  -29.78 3047 |  LSU New Orleans
+3055  Indiya Bowen              =  -3.74      281  |   -1.64 2854 |   -2.11 3047 |  -24.69 2940 |  Ark.-Pine Bluff
+3056  Blessing Teamer           =  -3.75      131  |   -2.31 3088 |   -1.44 2825 |  -29.35 3042 |  Little Rock
+3057  Sidney Skrobot            =  -3.76      134  |   -3.21 3146 |   -0.55 2158 |  -25.25 2960 |  Western Ill.
+3058  Rosie Akot                =  -3.78      138  |   -3.06 3140 |   -0.72 2320 |  -34.59 3099 |  Long Beach St.
+3059  Jada Landers              =  -3.79      187  |   -2.63 3116 |   -1.16 2662 |  -38.55 3121 |  Texas Southern
+3060  Izabella Asp              =  -3.79      150  |   -1.24 2626 |   -2.55 3111 |  -16.15 2606 |  UMass Lowell
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3061  Maja Dilen                =  -3.79      172  |   -1.69 2879 |   -2.10 3043 |  -26.10 2981 |  Wright St.
+3062  Tajenae Gooden            =  -3.81      271  |   -0.91 2385 |   -2.90 3138 |  -34.52 3096 |  LSU New Orleans
+3063  Bailey Burns              =  -3.81      190  |   -2.56 3112 |   -1.25 2721 |  -43.77 3145 |  Texas Southern
+3064  TRINITY.BUTLER            =  -3.83      231  |   -2.18 3051 |   -1.65 2919 |  -17.10 2650 |  South Carolina St.
+3065  Mackenzie Joseph          =  -3.83      123  |   -2.44 3100 |   -1.39 2799 |  -41.93 3141 |  LSU New Orleans
+3066  Mia Smith                 =  -3.84      136  |   -1.49 2791 |   -2.34 3091 |  -32.27 3080 |  Lipscomb
+3067  Laura Ring                =  -3.84      198  |   -1.27 2649 |   -2.57 3114 |  -16.05 2599 |  Manhattan
+3068  Jazlyn Johnson            =  -3.85       84  |   -1.69 2876 |   -2.16 3060 |  -50.00 3158 |  Alcorn
+3069  Niah Rhodes               =  -3.87      243  |   -0.34 1883 |   -3.52 3158 |  -22.01 2836 |  Florida A&M
+3070  Leigha Acoff              =  -3.87      158  |   -2.01 2999 |   -1.86 2990 |  -38.46 3120 |  Bellarmine
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3071  Sarah Hurley              =  -3.88      204  |   -0.92 2389 |   -2.96 3142 |  -14.72 2530 |  Cleveland St.
+3072  Madison Holden            =  -3.89      287  |   -1.12 2530 |   -2.77 3128 |  -22.13 2844 |  Grambling
+3073  Jordan Jackson            =  -3.92      310  |   -0.75 2258 |   -3.17 3150 |  -23.26 2888 |  Houston Christian
+3074  Chrishunti Walker         =  -3.92       89  |   -2.05 3015 |   -1.87 2992 |  -49.15 3157 |  Alcorn
+3075  Payton Futch              =  -3.93      188  |   -2.29 3081 |   -1.63 2913 |  -23.59 2894 |  Little Rock
+3076  Talia Harris              =  -3.93      248  |   -1.97 2990 |   -1.95 3012 |  -23.09 2881 |  Kent St.
+3077  Nina Višnjevac            =  -3.93      181  |   -0.58 2111 |   -3.35 3154 |  -22.11 2840 |  American
+3078  Kayla Lindsey             =  -3.95      214  |   -2.71 3120 |   -1.23 2712 |  -20.14 2778 |  ULM
+3079  Noelle Hubert             =  -3.95      278  |   -2.18 3054 |   -1.77 2964 |  -28.69 3030 |  Northern Ky.
+3080  Alana Powell              =  -3.95      289  |   -1.88 2960 |   -2.07 3032 |  -25.04 2952 |  Mount St. Mary's
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3081  Mihjae Hayes              =  -3.96      354  |   -1.64 2856 |   -2.32 3090 |  -27.40 3004 |  Morgan St.
+3082  Gaia Castelli             =  -3.96      245  |   -1.80 2919 |   -2.17 3061 |  -29.63 3045 |  Northern Ky.
+3083  LaNicia Parker            =  -3.96      290  |   -2.31 3087 |   -1.65 2920 |  -19.35 2747 |  UNC Asheville
+3084  Eva Andrews               =  -3.98      249  |   -1.84 2945 |   -2.14 3054 |  -26.19 2983 |  Mount St. Mary's
+3085  Nihoa Dunn                =  -3.99      268  |   -1.04 2473 |   -2.96 3141 |  -21.92 2833 |  Portland St.
+3086  Ahmani Klabunde           =  -4.01      200  |   -1.33 2680 |   -2.68 3125 |  -21.73 2831 |  Queens (NC)
+3087  Rylee Sagester            =  -4.02      251  |   -0.85 2333 |   -3.17 3151 |  -22.13 2843 |  Wright St.
+3088  Lamaria Estridge          =  -4.03      213  |   -1.21 2601 |   -2.82 3132 |  -26.10 2982 |  Saint Peter's
+3089  Natalie Barnes            =  -4.05      197  |   -1.97 2988 |   -2.08 3039 |  -24.08 2915 |  Samford
+3090  Janai Jordan              =  -4.07      217  |   -2.26 3072 |   -1.80 2974 |  -22.45 2865 |  West Florida
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3091  Jayden Scott              =  -4.07      349  |   -1.43 2747 |   -2.64 3118 |  -20.24 2779 |  Evansville
+3092  DeAvion Wilson            =  -4.09      304  |   -1.44 2761 |   -2.64 3119 |  -36.35 3108 |  Texas Southern
+3093  Aunyai' Deere             =  -4.10      248  |   -2.00 2996 |   -2.11 3046 |  -27.30 2999 |  Chicago St.
+3094  Chloe Crawford            =  -4.13      164  |   -1.98 2991 |   -2.15 3058 |  -41.20 3134 |  N.C. Central
+3095  Dacarra Ward              =  -4.13      270  |   -1.96 2980 |   -2.17 3064 |  -24.68 2939 |  Southeast Mo. St.
+3096  Lena Most                 =  -4.18      105  |   -1.15 2553 |   -3.03 3143 |  -40.09 3130 |  Cal Poly
+3097  Amanda Baumgarte          =  -4.18      269  |   -2.27 3075 |   -1.91 3000 |  -13.89 2483 |  Manhattan
+3098  Genesis Schneeberg        =  -4.19      215  |   -2.01 3001 |   -2.17 3063 |  -23.10 2882 |  Campbell
+3099  Jacque Giron              =  -4.20      119  |   -2.56 3111 |   -1.64 2915 |  -45.30 3149 |  Prairie View
+3100  Zaria Hurston             =  -4.23      214  |   -3.02 3139 |   -1.21 2697 |  -41.31 3136 |  Southern U.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3101  Skye Pepp                 =  -4.23      289  |   -2.89 3132 |   -1.33 2774 |  -25.80 2973 |  Delaware St.
+3102  Jada Johnson              =  -4.25       93  |   -0.62 2141 |   -3.63 3159 |  -47.01 3154 |  Wagner
+3103  Ja'la Douglas             =  -4.28      258  |   -2.19 3056 |   -2.09 3042 |  -28.12 3020 |  Mississippi Val.
+3104  Zara Sestan               =  -4.28      342  |   -3.45 3150 |   -0.83 2402 |  -25.29 2961 |  Charleston So.
+3105  Dzenifera Rieksta         =  -4.32      216  |   -2.17 3050 |   -2.15 3057 |  -33.26 3084 |  Northern Ky.
+3106  Zainab Olalekan           =  -4.33      168  |   -1.67 2868 |   -2.66 3122 |  -20.30 2782 |  UTEP
+3107  Gabby Sweeney             =  -4.33      184  |   -2.84 3131 |   -1.50 2849 |  -18.92 2727 |  Rider
+3108  Sierra Chambers           =  -4.34      314  |   -2.39 3096 |   -1.95 3010 |  -14.39 2506 |  Nevada
+3109  Janna Dauer               =  -4.36      115  |   -2.33 3090 |   -2.03 3021 |  -44.54 3147 |  Wagner
+3110  Jailenn Green             =  -4.36      216  |   -1.79 2917 |   -2.57 3113 |  -31.88 3077 |  Central Mich.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3111  Jahzara Leamon            =  -4.39      112  |   -2.17 3049 |   -2.23 3069 |  -48.23 3156 |  Morgan St.
+3112  Keona McGee               =  -4.42      280  |   -1.58 2836 |   -2.84 3133 |  -28.47 3025 |  Chicago St.
+3113  Courtney Swider           =  -4.43      176  |   -2.13 3033 |   -2.30 3084 |  -25.73 2969 |  Wofford
+3114  Becca Milon               =  -4.43      225  |   -2.30 3084 |   -2.13 3051 |  -27.97 3017 |  Northwestern St.
+3115  Violeta Rojas             =  -4.43      227  |   -2.81 3127 |   -1.62 2909 |  -31.50 3068 |  Niagara
+3116  Mazzy O'Brien             =  -4.47      189  |   -3.08 3141 |   -1.39 2802 |  -31.38 3066 |  Chicago St.
+3117  Kaylie Carr               =  -4.48      154  |   -2.45 3101 |   -2.03 3022 |  -38.97 3125 |  Prairie View
+3118  Alivia Landy              =  -4.49      216  |   -3.87 3157 |   -0.61 2225 |  -32.78 3083 |  Wagner
+3119  JADORE.HAYES.HAYES        =  -4.50      243  |   -2.04 3012 |   -2.45 3102 |  -20.27 2780 |  South Carolina St.
+3120  Sydnei Marshall           =  -4.51      313  |   -1.92 2969 |   -2.59 3115 |  -27.00 2994 |  Mississippi Val.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3121  Micah Cooper              =  -4.52      240  |   -1.25 2636 |   -3.26 3152 |  -32.74 3082 |  Southeastern La.
+3122  Abigail Shoff             =  -4.52      307  |   -2.50 3106 |   -2.02 3020 |  -20.77 2797 |  Saint Mary's (CA)
+3123  Jayla Cornelius           =  -4.54      258  |   -2.18 3053 |   -2.36 3096 |  -41.93 3140 |  Texas Southern
+3124  Coumba Keita              =  -4.56      153  |   -3.16 3144 |   -1.39 2801 |  -42.42 3143 |  Bellarmine
+3125  Jillian Dingler           =  -4.62      342  |   -3.20 3145 |   -1.42 2813 |  -16.94 2646 |  Central Conn. St.
+3126  Shiriah Harris            =  -4.63      157  |   -2.74 3122 |   -1.89 2996 |  -29.96 3051 |  Gardner-Webb
+3127  Iva Cholakoska            =  -4.64      226  |   -2.27 3077 |   -2.37 3097 |  -32.24 3079 |  Charleston So.
+3128  Rhian Comery              =  -4.65      308  |   -1.14 2540 |   -3.51 3157 |  -31.76 3073 |  LSU New Orleans
+3129  Taylor Crawford           =  -4.69      120  |   -1.92 2968 |   -2.77 3130 |  -38.66 3122 |  Mississippi Val.
+3130  Kayce Hyman               =  -4.70      204  |   -2.77 3124 |   -1.93 3007 |  -37.51 3116 |  Bellarmine
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3131  Ixana Winters             =  -4.72      357  |   -2.45 3102 |   -2.27 3077 |  -25.10 2955 |  Mississippi Val.
+3132  Jada Morgan               =  -4.73      117  |   -2.63 3117 |   -2.10 3044 |  -45.94 3151 |  Alcorn
+3133  Lauren Cummings           =  -4.77      215  |   -2.12 3028 |   -2.64 3121 |  -33.95 3091 |  Charleston So.
+3134  Kaiden Kreinhagen         =  -4.77      363  |   -2.12 3032 |   -2.64 3120 |  -20.86 2800 |  Evansville
+3135  Destinie Gordon           =  -4.82      314  |   -1.79 2913 |   -3.04 3144 |  -31.81 3074 |  LSU New Orleans
+3136  Alyssa Febres             =  -4.83      218  |   -2.19 3057 |   -2.64 3117 |  -26.92 2993 |  Presbyterian
+3137  Shrouq Amer               =  -4.88      332  |   -2.49 3105 |   -2.39 3099 |  -34.07 3092 |  N.C. Central
+3138  Alisha Nunley             =  -4.88      197  |   -3.52 3151 |   -1.36 2788 |  -43.90 3146 |  Southern U.
+3139  Skylah Kemp               =  -4.89      223  |   -1.81 2926 |   -3.08 3147 |  -32.03 3078 |  Delaware St.
+3140  Jalyn Moore               =  -4.94      301  |   -2.41 3098 |   -2.53 3109 |  -27.57 3010 |  Niagara
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3141  Agatha Agba               =  -4.99      171  |   -2.19 3059 |   -2.80 3131 |  -38.84 3124 |  Wagner
+3142  Valentina Saric           =  -5.01      258  |   -3.60 3152 |   -1.40 2811 |  -29.17 3036 |  Mount St. Mary's
+3143  Sophia Edwin              =  -5.01      340  |   -2.70 3119 |   -2.30 3085 |  -30.89 3062 |  LSU New Orleans
+3144  Saray White               =  -5.21      153  |   -2.11 3026 |   -3.10 3148 |  -27.90 3016 |  CSUN
+3145  Sami Mancini              =  -5.21      225  |   -1.71 2883 |   -3.50 3156 |  -31.84 3075 |  Utah St.
+3146  Joi Williams              =  -5.26      288  |   -3.70 3154 |   -1.56 2879 |  -26.01 2979 |  Merrimack
+3147  Kenya Ramsey              =  -5.31      114  |   -3.11 3142 |   -2.20 3067 |  -55.68 3159 |  Morgan St.
+3148  Sierra Patricio           =  -5.49      253  |   -2.83 3130 |   -2.66 3123 |  -29.96 3050 |  Saint Peter's
+3149  Bryana Block              =  -5.50      353  |   -3.44 3149 |   -2.07 3031 |  -27.44 3006 |  Mississippi Val.
+3150  Mia Carter                =  -5.70      235  |   -3.43 3148 |   -2.27 3076 |  -32.35 3081 |  Chicago St.
+
+
+2026-27 Women's D-I (WINVAL-style replica)    through games of 2026 December 12
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3151  Sofia Ekh                 =  -5.93      359  |   -2.99 3137 |   -2.94 3139 |  -28.46 3024 |  Charleston So.
+3152  Jisca Bila                =  -5.96      193  |   -2.91 3133 |   -3.05 3146 |  -40.57 3133 |  Niagara
+3153  Chardae Rumph             =  -6.07      161  |   -3.12 3143 |   -2.95 3140 |  -46.96 3153 |  Morgan St.
+3154  Victoria Morris           =  -6.08      396  |   -3.23 3147 |   -2.86 3135 |  -34.57 3097 |  N.C. Central
+3155  Joyce Mulumba             =  -6.11      205  |   -2.78 3125 |   -3.33 3153 |  -37.94 3117 |  Mississippi Val.
+3156  Grace Strickland          =  -6.35      248  |   -3.83 3156 |   -2.53 3108 |  -45.30 3148 |  Texas Southern
+3157  Eboni Clay                =  -6.53      314  |   -4.49 3159 |   -2.04 3026 |  -39.04 3126 |  N.C. Central
+3158  Marisa Gant               =  -7.07      251  |   -3.68 3153 |   -3.38 3155 |  -37.33 3113 |  Chicago St.
+3159  Lana Beslic               =  -7.17      237  |   -4.04 3158 |   -3.13 3149 |  -39.86 3128 |  Wagner
 ```
