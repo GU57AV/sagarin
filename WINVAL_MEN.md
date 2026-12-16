@@ -2,7 +2,7 @@
 
 Adjusted plus-minus in the spirit of WINVAL, the system Wayne Winston and Jeff Sagarin built for the Dallas Mavericks. **Not their system and not affiliated with them**; its formula was never published, and it only ever rated NBA players. [How it works and how well it predicts](docs/WINVAL.md) · Other tables: [NBA](WINVAL.md) · [Women's D-I](WINVAL_WOMEN.md) · [College team ratings](README.md)
 
-Through 2026-12-14. Regenerate with `python -m winval page --league mens --markdown > WINVAL_MEN.md`.
+Through 2026-12-15. Regenerate with `python -m winval page --league mens --markdown > WINVAL_MEN.md`.
 
 ```
 WINVAL-STYLE MEN'S COLLEGE BASKETBALL PLAYER RATINGS 2026-27 - an independent replica
@@ -12,4575 +12,4489 @@ WINVAL was the player-rating system Wayne Winston and Jeff Sagarin built for the
 is NOT their system or affiliated with them. Method and tests: docs/WINVAL.md
 WINVAL itself was NBA-only; this applies the same method to college lineups (NCAA play-by-play).
 
-Through games of 2026 December 14 Monday, 1857 games between Division I teams.
+Through games of 2026 December 15 Tuesday, 1892 games between Division I teams.
 
 Every possession is explained by the ten players on the floor. A player's WINVAL is how many points per
 40 minutes his team is better with him on the floor than with an average player, after allowing for every
 teammate and opponent he shared the floor with and for home court. OFFENSE and DEFENSE split it into points
 added at each end (they sum to WINVAL). RAW is plain on-court plus-minus per 40, for comparison.
 
-Players with 82+ minutes (estimated from possessions). Ratings are pulled toward average by 1000 possessions' worth of
-evidence (ridge regression), so short-minute players sit near zero. Home court = +3.6 points
+Players with 89+ minutes (estimated from possessions). Ratings are pulled toward average by 1000 possessions' worth of
+evidence (ridge regression), so short-minute players sit near zero. Home court = +3.7 points
 per 40 minutes; pace = 69.9 possessions per team per game.
 
 ________________________________________________________________________________________________________________________
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-   1  Tyler Tanner              =  +6.63      349  |   +3.02   39 |   +3.61    5 |  +31.32   14 |  Vanderbilt
-   2  Motiejus Krivas           =  +6.42      328  |   +4.00    7 |   +2.42   53 |  +24.02   78 |  Arizona
-   3  Quentin Coleman           =  +6.29      302  |   +4.75    2 |   +1.55  277 |  +31.29   16 |  Illinois
-   4  Quinn Ellis               =  +6.26      409  |   +3.33   24 |   +2.93   20 |  +21.51  137 |  St. John's (NY)
-   5  Dedan Thomas Jr.          =  +5.82      365  |   +3.36   21 |   +2.46   50 |  +23.63   87 |  Houston
-   6  Austin Goosby             =  +5.78      312  |   +2.06  199 |   +3.71    4 |  +28.81   29 |  Texas
-   7  Pryce Sandfort            =  +5.67      355  |   +4.45    3 |   +1.21  447 |  +21.51  138 |  Nebraska
-   8  Dallin Hall               =  +5.66      365  |   +4.14    6 |   +1.53  287 |  +28.89   27 |  Utah St.
-   9  Mason Falslev             =  +5.59      353  |   +4.15    5 |   +1.44  334 |  +29.31   25 |  Utah St.
-  10  Andrej Stojakovic         =  +5.57      304  |   +4.98    1 |   +0.59  965 |  +30.64   19 |  Illinois
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  11  Brady Koehler             =  +5.46      379  |   +4.22    4 |   +1.24  436 |  +17.68  256 |  Notre Dame
-  12  Caleb Holt                =  +5.36      362  |   +3.36   20 |   +2.01  117 |  +20.13  176 |  Arizona
-  13  Tounde Yessoufou          =  +5.35      312  |   +1.83  277 |   +3.52    6 |  +23.69   84 |  St. John's (NY)
-  14  Donovan Dent              =  +5.20      386  |   +2.35  123 |   +2.86   22 |  +22.14  117 |  LSU
-  15  Tomislav Ivisic           =  +5.18      266  |   +3.67   11 |   +1.52  289 |  +33.16    9 |  Illinois
-  16  Jaeden Mustaf             =  +5.11      317  |   +2.39  120 |   +2.72   29 |  +25.70   51 |  Indiana
-  17  Sebastian Williams-Adams  =  +5.06      266  |   +2.84   50 |   +2.22   80 |  +32.52   10 |  Vanderbilt
-  18  Zavier Zens               =  +5.04      264  |   +3.46   18 |   +1.59  261 |  +31.08   17 |  Illinois
-  19  Cayden Boozer             =  +4.99      233  |   +1.91  243 |   +3.08   15 |  +23.38   91 |  Duke
-  20  Peter Bandelj             =  +4.96      262  |   +1.84  271 |   +3.12   14 |  +21.08  151 |  Nevada
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  21  Brayden Shorter           =  +4.92      271  |   +2.34  124 |   +2.57   41 |  +28.32   31 |  Murray St.
-  22  Urban Klavzar             =  +4.91      261  |   +2.97   41 |   +1.94  127 |  +21.56  134 |  Florida
-  23  Johann Grünloh            =  +4.90      355  |   +1.77  297 |   +3.13   13 |  +23.61   88 |  Virginia
-  24  Darren Harris             =  +4.85      326  |   +3.77   10 |   +1.08  546 |  +24.73   64 |  Indiana
-  25  Ethan Brown               =  +4.82      319  |   +3.02   38 |   +1.80  169 |  +29.35   24 |  Illinois
-  26  Michael Ruzic             =  +4.77      260  |   +2.54   97 |   +2.23   76 |  +27.24   36 |  LSU
-  27  Tre Singleton             =  +4.76      318  |   +1.43  429 |   +3.33   10 |  +22.28  116 |  Iowa St.
-  28  Simon Majok               =  +4.76      180  |   +1.60  360 |   +3.16   12 |  +26.85   39 |  Nevada
-  29  Dovydas Butka             =  +4.73      329  |   +2.44  114 |   +2.29   70 |  +16.75  295 |  Boise St.
-  30  Royce Parham              =  +4.72      335  |   +2.70   68 |   +2.02  115 |  +21.56  133 |  Marquette
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  31  Shelton Henderson         =  +4.71      369  |   +0.88  806 |   +3.84    2 |  +22.68  104 |  Miami (FL)
-  32  Joseph Tugler             =  +4.71      312  |   +2.88   45 |   +1.83  157 |  +22.12  119 |  Houston
-  33  Jeremy Dent-Smith         =  +4.69      337  |   +3.80    9 |   +0.88  680 |  +14.00  434 |  Saint Mary's (CA)
-  34  Ace Glass III             =  +4.68      266  |   +2.44  113 |   +2.23   77 |  +31.61   12 |  Vanderbilt
-  35  Brandon Williams          =  +4.62      188  |   +2.74   64 |   +1.88  138 |  +33.78    6 |  UCLA
-  36  Tre White                 =  +4.61      328  |   +2.27  142 |   +2.34   64 |  +18.58  232 |  Kansas
-  37  Tamin Lipsey              =  +4.59      327  |   +0.11 1568 |   +4.49    1 |  +22.54  110 |  Iowa St.
-  38  Tyran Stokes              =  +4.58      257  |   +2.02  216 |   +2.56   42 |  +20.94  154 |  Kansas
-  39  Thijs De Ridder           =  +4.56      323  |   +2.74   65 |   +1.82  161 |  +24.35   71 |  Virginia
-  40  Asim Djulovic             =  +4.52      307  |   +3.58   15 |   +0.94  645 |  +15.26  366 |  Butler
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  41  Lincoln Williams          =  +4.46      179  |   +3.34   23 |   +1.11  514 |  +33.72    7 |  Illinois
-  42  Ryan Prather Jr.          =  +4.45      325  |   +2.12  178 |   +2.33   66 |  +22.03  121 |  Iowa St.
-  43  Jaylen Petty              =  +4.44      311  |   +2.56   94 |   +1.88  137 |  +22.36  114 |  UCLA
-  44  J.P. Estrella             =  +4.42      337  |   +3.54   16 |   +0.87  688 |  +11.87  567 |  Michigan
-  45  David Punch               =  +4.38      318  |   +2.74   63 |   +1.64  237 |  +24.51   67 |  Texas
-  46  Narcisse Ngoy             =  +4.37      159  |   +0.91  788 |   +3.46    8 |  +31.29   15 |  Auburn
-  47  Adrien Stevens            =  +4.37      305  |   +2.58   88 |   +1.79  172 |  +21.54  135 |  Marquette
-  48  Eric Dailey Jr.           =  +4.36      309  |   +1.91  250 |   +2.45   51 |  +22.64  105 |  UCLA
-  49  Brent Bland               =  +4.36      184  |   +2.56   93 |   +1.79  170 |  +30.95   18 |  Miami (FL)
-  50  Jeremy Fears Jr.          =  +4.35      321  |   +1.82  281 |   +2.53   45 |  +18.36  236 |  Michigan St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  51  Amari Allen               =  +4.35      348  |   +2.70   69 |   +1.65  231 |   +9.49  733 |  Alabama
-  52  Jason Rivera-Torres       =  +4.33      251  |   +1.43  434 |   +2.90   21 |  +21.80  128 |  High Point
-  53  Adam Clark                =  +4.32      324  |   +2.22  152 |   +2.11   97 |  +21.22  148 |  Ole Miss
-  54  JJ Andrews                =  +4.32      213  |   +2.40  119 |   +1.93  129 |  +24.83   63 |  Arkansas
-  55  Caleb Gaskins             =  +4.31      247  |   +1.54  378 |   +2.77   28 |  +30.07   21 |  Miami (FL)
-  56  Alijah Arenas             =  +4.29      400  |   +2.13  174 |   +2.16   87 |  +16.38  308 |  Southern California
-  57  Stefan Vaaks              =  +4.28      284  |   +3.23   29 |   +1.05  565 |  +28.99   26 |  Illinois
-  58  Sam Lewis                 =  +4.26      332  |   +1.92  242 |   +2.35   62 |  +23.26   94 |  Virginia
-  59  Sananda Fru               =  +4.25      273  |   +0.74  916 |   +3.50    7 |  +23.63   86 |  Marquette
-  60  Cale Jacobsen             =  +4.23      303  |   +1.22  557 |   +3.01   17 |  +19.34  201 |  Nebraska
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  61  Jacob Walker              =  +4.23      310  |   +2.72   66 |   +1.51  293 |  +18.97  219 |  Oklahoma St.
-  62  Matas Vokietaitis         =  +4.22      294  |   +1.56  370 |   +2.66   34 |  +25.95   47 |  Texas
-  63  Toni Bryant               =  +4.21      289  |   +1.99  220 |   +2.23   79 |  +23.16   95 |  Missouri
-  64  Cruz Davis                =  +4.20      344  |   +0.75  908 |   +3.45    9 |  +19.67  188 |  Texas Tech
-  65  Ben Hammond               =  +4.20      331  |   +2.42  115 |   +1.77  173 |  +19.00  216 |  Virginia Tech
-  66  Luka Bogavac              =  +4.19      170  |   +2.48  106 |   +1.72  200 |  +26.20   43 |  Oklahoma St.
-  67  Martin Somerville         =  +4.17      218  |   +2.60   85 |   +1.57  265 |  +25.60   52 |  West Virginia
-  68  Amadou Seini              =  +4.15      152  |   +1.52  388 |   +2.62   35 |  +31.52   13 |  West Virginia
-  69  Adonis Ratliff            =  +4.13      226  |   +2.48  105 |   +1.65  230 |  +23.85   82 |  Southern California
-  70  Isaac Asuma               =  +4.12      324  |   +2.08  190 |   +2.04  111 |  +14.72  395 |  Minnesota
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  71  Layden Blocker            =  +4.12      310  |   +1.35  485 |   +2.77   27 |  +18.06  243 |  DePaul
-  72  Josh Clark                =  +4.12      165  |   +2.64   78 |   +1.47  309 |  +29.75   22 |  Marquette
-  73  Kael Combs                =  +4.10      203  |   +2.64   79 |   +1.46  323 |  +22.87   99 |  Iowa
-  74  Ben Henshall              =  +4.09      243  |   +2.08  195 |   +2.01  116 |  +24.14   75 |  Ole Miss
-  75  Jermaine O'Neal Jr.       =  +4.08      143  |   +2.34  125 |   +1.73  188 |  +35.79    4 |  SMU
-  76  Tae Simmons               =  +4.05      224  |   +3.30   26 |   +0.75  799 |  +20.86  156 |  San Diego St.
-  77  Moustapha Thiam           =  +4.04      229  |   +2.61   84 |   +1.43  346 |  +15.19  375 |  Michigan
-  78  Kevair Kennedy            =  +4.02      360  |   +2.87   48 |   +1.16  494 |  +17.20  275 |  Wake Forest
-  79  Thomas Haugh              =  +3.98      350  |   +3.16   31 |   +0.83  733 |  +14.79  390 |  Florida
-  80  Elijah Perryman           =  +3.98      192  |   +2.62   83 |   +1.36  379 |  +26.14   45 |  Cincinnati
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  81  Chandler Bing             =  +3.97      280  |   +2.90   44 |   +1.07  560 |  +28.86   28 |  Vanderbilt
-  82  Jordan Scott              =  +3.96      266  |   +1.67  332 |   +2.29   71 |  +17.57  263 |  Michigan St.
-  83  Paul Djobet               =  +3.95      353  |   +2.29  137 |   +1.66  223 |  +20.45  168 |  Texas St.
-  84  Blake Barkley             =  +3.95      233  |   +2.19  158 |   +1.76  178 |  +19.91  181 |  Grand Canyon
-  85  Braden Huff               =  +3.93      314  |   +2.18  161 |   +1.74  182 |  +12.83  504 |  Gonzaga
-  86  Ivan Kharchenkov          =  +3.92      351  |   +2.44  112 |   +1.48  307 |  +16.22  321 |  Arizona
-  87  Trevin Jirak              =  +3.91      198  |   +3.07   36 |   +0.84  721 |  +24.29   72 |  Iowa
-  88  Santiago Trouet           =  +3.90      210  |   +1.54  379 |   +2.36   61 |  +26.15   44 |  Ole Miss
-  89  Miles Sadler              =  +3.89      296  |   +2.77   57 |   +1.11  515 |  +20.13  175 |  West Virginia
-  90  Chase Foster              =  +3.86      311  |   +2.57   90 |   +1.29  419 |  +16.07  330 |  Pittsburgh
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  91  Thomas Dowd               =  +3.86      250  |   +0.58 1077 |   +3.28   11 |  +21.46  139 |  Auburn
-  92  Braylon Mullins           =  +3.83      274  |   +2.66   74 |   +1.17  481 |  +16.96  288 |  UConn
-  93  Lucas Morillo             =  +3.83       88  |   +2.21  154 |   +1.62  245 |  +48.25    1 |  Illinois
-  94  Nojus Indrusaitis         =  +3.83      294  |   +3.08   35 |   +0.74  804 |  +14.45  409 |  California
-  95  Jalen Shelley             =  +3.82      280  |   +2.77   58 |   +1.05  569 |  +19.59  194 |  Texas A&M
-  96  Mihailo Petrovic          =  +3.80      213  |   +1.01  681 |   +2.79   25 |  +18.23  239 |  Seton Hall
-  97  Tyler Tejada              =  +3.80      284  |   +2.41  117 |   +1.39  360 |  +20.44  170 |  Cincinnati
-  98  Isaiah Johnson            =  +3.80      324  |   +1.85  268 |   +1.94  125 |  +21.65  131 |  Texas
-  99  Abdi Bashir Jr.           =  +3.79      266  |   +2.68   72 |   +1.12  513 |  +25.03   60 |  LSU
- 100  Bryce Lindsay             =  +3.79      286  |   +2.87   47 |   +0.92  651 |  +22.38  113 |  Indiana
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 101  Kashie Natt               =  +3.79      311  |   +2.58   89 |   +1.21  454 |  +17.74  253 |  Oklahoma St.
- 102  Leroy Blyden Jr.          =  +3.78      320  |   +1.19  579 |   +2.59   38 |  +17.59  261 |  Kansas
- 103  Mason Williams            =  +3.78      241  |   +1.93  234 |   +1.84  152 |  +18.61  230 |  Seattle U
- 104  Jake Hall                 =  +3.77      293  |   +1.91  246 |   +1.86  146 |  +14.09  424 |  New Mexico
- 105  Sadiq White Jr.           =  +3.76      248  |   +1.90  252 |   +1.86  145 |  +18.67  229 |  Syracuse
- 106  Jalil Bethea              =  +3.76      206  |   +2.05  206 |   +1.71  202 |  +19.65  189 |  Pittsburgh
- 107  Robert Wright III         =  +3.76      225  |   +3.16   30 |   +0.59  956 |  +20.82  160 |  BYU
- 108  Patrick Ngongba           =  +3.75      275  |   +1.56  372 |   +2.20   85 |  +18.02  244 |  Duke
- 109  John Mobley Jr.           =  +3.75      355  |   +2.81   53 |   +0.94  639 |  +11.25  615 |  Ohio St.
- 110  Zak Smrekar               =  +3.72      367  |   +2.37  122 |   +1.35  387 |  +15.40  357 |  Boston College
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 111  Jackson Shelstad          =  +3.71      359  |   +1.58  367 |   +2.14   94 |   +9.90  710 |  Louisville
- 112  Robert Fields             =  +3.70      292  |   +2.30  133 |   +1.40  356 |  +21.54  136 |  Texas St.
- 113  Keanu Dawes               =  +3.70      234  |   +1.97  224 |   +1.73  191 |  +20.84  158 |  Kansas
- 114  Chance Gladden            =  +3.69      271  |   +3.99    8 |   -0.29 1990 |  +17.04  282 |  San Diego St.
- 115  Leon Bond III             =  +3.69      175  |   +1.21  563 |   +2.48   49 |  +25.23   57 |  Iowa St.
- 116  Adam Olsen                =  +3.68      233  |   +1.75  305 |   +1.93  128 |  +21.38  142 |  Auburn
- 117  Brandon Benjamin          =  +3.67      238  |   +1.62  351 |   +2.05  110 |  +21.23  147 |  Boston College
- 118  Joe Philon III            =  +3.66      222  |   +2.45  111 |   +1.21  448 |  +25.71   50 |  UCLA
- 119  Cooper Koch               =  +3.65      276  |   +2.28  138 |   +1.37  376 |  +18.79  226 |  Iowa
- 120  Jayden Ross               =  +3.64      289  |   +1.83  278 |   +1.82  164 |  +16.64  301 |  UConn
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 121  Vincent Iwuchukwu         =  +3.63      272  |   +3.50   17 |   +0.13 1495 |  +17.66  258 |  Georgetown
- 122  Daniel Freitag            =  +3.63      322  |   +3.24   28 |   +0.39 1179 |  +19.13  210 |  Oregon St.
- 123  Collin Chandler           =  +3.62      268  |   +3.60   13 |   +0.01 1622 |  +19.34  202 |  BYU
- 124  Damarion Dennis           =  +3.61      204  |   +0.95  743 |   +2.67   33 |  +24.83   62 |  Texas Tech
- 125  Coen Carr                 =  +3.61      237  |   +1.72  314 |   +1.89  133 |  +19.65  191 |  Michigan St.
- 126  Leonardo Marangon         =  +3.61      190  |   +1.31  505 |   +2.30   69 |  +18.97  217 |  Providence
- 127  Semaj Stampley            =  +3.60      210  |   +3.58   14 |   +0.02 1619 |  +16.33  312 |  South Dakota St.
- 128  Davi Remagen              =  +3.58      287  |   +2.25  145 |   +1.33  399 |  +11.12  626 |  UT Martin
- 129  Nikola Kusturica          =  +3.58      320  |   +1.71  320 |   +1.87  141 |  +19.84  183 |  UCLA
- 130  Trey Kaufman-Renn         =  +3.57      289  |   +0.96  733 |   +2.61   37 |  +18.11  241 |  Kansas
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 131  Hampton Sanders           =  +3.57      244  |   +2.75   62 |   +0.82  738 |  +15.78  340 |  Columbia
- 132  Sam Alexis                =  +3.55      201  |   +2.63   80 |   +0.92  653 |  +25.23   58 |  Indiana
- 133  Juke Harris               =  +3.53      279  |   +1.18  581 |   +2.34   63 |  +12.77  510 |  Tennessee
- 134  Nikos Chitikoudis         =  +3.51      192  |   +0.95  736 |   +2.56   43 |  +22.04  120 |  Xavier
- 135  Kur Teng                  =  +3.51      172  |   +2.64   77 |   +0.86  696 |  +24.11   77 |  Michigan St.
- 136  Berke Buyuktuncel         =  +3.50      272  |   +2.50  102 |   +0.99  605 |  +27.10   37 |  Vanderbilt
- 137  Tim Ibukunoluwa           =  +3.50      438  |   +2.66   75 |   +0.84  725 |  +10.33  682 |  Siena
- 138  JJ Mandaquit              =  +3.49      353  |   +1.83  276 |   +1.66  222 |  +16.20  322 |  Arizona
- 139  Gavin Hightower           =  +3.49      225  |   -0.33 2016 |   +3.82    3 |  +18.49  234 |  Providence
- 140  BJ Davis                  =  +3.49      336  |   +1.13  607 |   +2.36   60 |  +10.18  692 |  Creighton
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 141  Jacob Cofie               =  +3.48      262  |   +0.66  998 |   +2.82   24 |  +19.11  211 |  Southern California
- 142  Rodney Rice               =  +3.48      379  |   +1.75  306 |   +1.73  190 |  +15.97  334 |  Southern California
- 143  Xavion Staton             =  +3.47      288  |   +3.11   32 |   +0.36 1217 |  +21.26  146 |  Oregon St.
- 144  Quentin Jones             =  +3.47      355  |   +2.62   82 |   +0.84  718 |  +12.63  521 |  Saint Louis
- 145  Baba Oladotun             =  +3.46      192  |   +1.37  464 |   +2.09  103 |  +14.78  391 |  Maryland
- 146  Damarius Owens            =  +3.45      183  |   +1.30  511 |   +2.15   91 |  +26.39   41 |  Marquette
- 147  Preston Edmead            =  +3.45      327  |   +3.66   12 |   -0.21 1901 |  +18.84  225 |  NC State
- 148  Kingston Tosi             =  +3.44      294  |   +2.32  130 |   +1.13  505 |  +25.97   46 |  Utah St.
- 149  Jayden Leverett           =  +3.44      101  |   +1.46  417 |   +1.98  123 |  +39.05    2 |  Vanderbilt
- 150  Mercy Miller              =  +3.44      337  |   +2.67   73 |   +0.76  789 |  +20.09  177 |  Houston
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 151  Omari Witherspoon         =  +3.43      268  |   +0.48 1181 |   +2.94   18 |  +22.81  101 |  George Washington
- 152  Tyshawn Archie            =  +3.43      137  |   +1.25  534 |   +2.18   86 |  +34.15    5 |  Texas A&M
- 153  Sonny Wilson              =  +3.42      397  |   +3.10   34 |   +0.32 1279 |  +12.78  508 |  South Fla.
- 154  Kellen Pickett            =  +3.42      283  |   +2.30  134 |   +1.12  510 |  +14.66  398 |  Wright St.
- 155  Jamichael Stillwell       =  +3.42      213  |   +1.11  622 |   +2.31   68 |  +20.26  174 |  Texas Tech
- 156  Dame Sarr                 =  +3.41      274  |   +1.31  506 |   +2.11   98 |  +17.40  268 |  Duke
- 157  Flory Bidunga             =  +3.41      310  |   +2.76   61 |   +0.66  902 |   +9.83  718 |  Louisville
- 158  Alex Condon               =  +3.41      313  |   +1.96  228 |   +1.45  326 |  +14.89  387 |  Florida
- 159  Baye Ndongo               =  +3.40      326  |   +1.76  302 |   +1.64  235 |  +14.34  416 |  Pittsburgh
- 160  Seth Trimble              =  +3.40      246  |   +1.93  235 |   +1.47  316 |  +11.21  619 |  Louisville
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 161  Javan Buchanan            =  +3.40      203  |   +1.66  340 |   +1.74  184 |  +23.53   89 |  West Virginia
- 162  Will Hornseth             =  +3.38      288  |   +2.49  104 |   +0.90  668 |  +27.65   33 |  Utah St.
- 163  Damon Wilkinson           =  +3.38      194  |   +1.64  344 |   +1.74  183 |  +22.49  111 |  Nebraska
- 164  Braedan Lue               =  +3.37      165  |   +1.43  427 |   +1.94  126 |  +18.36  235 |  Tennessee
- 165  Rodney Brown Jr.          =  +3.37      198  |   +0.93  768 |   +2.44   52 |  +17.96  245 |  Seton Hall
- 166  David Iweze               =  +3.36      114  |   +2.18  163 |   +1.18  472 |  +32.19   11 |  Cincinnati
- 167  Seydou Traore             =  +3.34      204  |   +2.19  159 |   +1.15  496 |  +22.59  108 |  West Virginia
- 168  Armelo Boone              =  +3.33      255  |   +0.74  913 |   +2.59   40 |   +8.28  833 |  Western Ky.
- 169  Lovro Urbiha              =  +3.33      276  |   +1.88  258 |   +1.45  330 |  +21.59  132 |  George Washington
- 170  Miles Heide               =  +3.32      198  |   +1.11  621 |   +2.20   84 |  +21.74  130 |  Virginia Tech
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 171  Brandon Bass Jr.          =  +3.31      196  |   +2.54   98 |   +0.77  778 |  +21.16  149 |  Florida St.
- 172  Jonathan Powell           =  +3.30      393  |   +1.21  564 |   +2.09  101 |  +13.15  483 |  Pittsburgh
- 173  Keyshawn Hall             =  +3.29      384  |   +2.47  107 |   +0.82  739 |  +17.62  260 |  St. John's (NY)
- 174  Brooks Bahr               =  +3.29      171  |   +1.66  337 |   +1.63  242 |  +21.08  150 |  BYU
- 175  Ahmad Nowell              =  +3.28      213  |   +2.81   55 |   +0.47 1092 |  +17.78  252 |  VCU
- 176  Mo Dioubate               =  +3.25      270  |   +1.86  267 |   +1.40  359 |  +21.37  143 |  LSU
- 177  Solomon Callaghan         =  +3.25      302  |   +2.08  194 |   +1.18  476 |  +25.55   53 |  Utah St.
- 178  Chauncey Wiggins          =  +3.23      154  |   +2.30  136 |   +0.93  648 |  +16.42  305 |  Gonzaga
- 179  Corey Hadnot II           =  +3.23      209  |   +1.37  465 |   +1.86  148 |  +23.99   80 |  Houston
- 180  Jackson McAndrew          =  +3.22      227  |   +2.76   59 |   +0.45 1112 |  +14.00  433 |  Creighton
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 181  Jaylen Crocker-Johnson    =  +3.22      309  |   +2.95   42 |   +0.27 1333 |  +12.20  548 |  Minnesota
- 182  Abass Bodija              =  +3.22      262  |   +0.84  841 |   +2.38   56 |  +13.87  446 |  Fordham
- 183  Andrija Jelavic           =  +3.22      264  |   +1.87  261 |   +1.34  392 |  +13.11  485 |  Ohio St.
- 184  William Berg              =  +3.21      270  |   +1.82  279 |   +1.39  362 |  +14.97  384 |  Wichita St.
- 185  MJ Collins                =  +3.20      298  |   +1.68  331 |   +1.52  288 |  +18.67  228 |  Cincinnati
- 186  Trent Pierce              =  +3.18      270  |   +1.82  282 |   +1.36  380 |  +19.51  195 |  Missouri
- 187  DJ Hall                   =  +3.18      335  |   +2.54   96 |   +0.64  923 |  +18.89  221 |  Texas St.
- 188  Samet Yigitoglu           =  +3.18      235  |   +1.38  455 |   +1.79  171 |  +24.24   73 |  Indiana
- 189  Benjamin Bill             =  +3.16      302  |   +2.25  144 |   +0.91  662 |  +13.19  481 |  St. Bonaventure
- 190  Ben Roseborough           =  +3.16      275  |   +2.13  176 |   +1.03  580 |  +12.94  493 |  Towson
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 191  RJ Keene                  =  +3.16      113  |   +1.92  241 |   +1.24  439 |  +29.57   23 |  NC State
- 192  Na'jai Hines              =  +3.15      234  |   +2.59   86 |   +0.56  998 |  +17.65  259 |  UConn
- 193  Ryan Moesch               =  +3.15      282  |   +1.80  289 |   +1.36  382 |  +17.03  283 |  Syracuse
- 194  Somto Cyril               =  +3.15      249  |   +1.05  653 |   +2.10  100 |  +24.11   76 |  Miami (FL)
- 195  Elijah Williams           =  +3.15      206  |   +2.32  129 |   +0.83  735 |  +20.46  167 |  Baylor
- 196  Chase McCarty             =  +3.14      198  |   +0.83  855 |   +2.32   67 |  +21.42  140 |  Houston
- 197  Jamichael Davis           =  +3.14      199  |   +2.53   99 |   +0.61  947 |  +15.07  379 |  Rutgers
- 198  Luke Almodovar            =  +3.14      254  |   +2.46  109 |   +0.68  875 |   +8.00  854 |  Memphis
- 199  Justin Ray                =  +3.13      291  |   +3.40   19 |   -0.27 1954 |  +17.05  280 |  Wake Forest
- 200  Nick Dorn                 =  +3.13      240  |   +1.44  425 |   +1.69  211 |  +22.46  112 |  Miami (FL)
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 201  Chance Westry             =  +3.12      228  |   +1.51  390 |   +1.62  247 |  +19.67  187 |  Xavier
- 202  Derek Dixon               =  +3.12      360  |   +1.74  311 |   +1.39  364 |  +15.51  352 |  Arizona
- 203  Michael Gray Jr.          =  +3.11      192  |   +1.00  697 |   +2.12   96 |  +15.94  335 |  Wichita St.
- 204  Ryder Frost               =  +3.11      172  |   +1.52  389 |   +1.59  258 |  +26.48   40 |  George Washington
- 205  Dante Allen               =  +3.10      345  |   +1.61  353 |   +1.49  302 |  +19.74  184 |  Miami (FL)
- 206  Dra Gibbs-Lawhorn         =  +3.10      274  |   +1.25  535 |   +1.85  150 |  +19.01  215 |  Texas Tech
- 207  Silas Demary Jr.          =  +3.10      306  |   +2.05  207 |   +1.05  567 |  +13.88  444 |  UConn
- 208  Ilias Kamardine           =  +3.09      280  |   +0.48 1190 |   +2.62   36 |  +20.26  173 |  Ole Miss
- 209  Mason Williams            =  +3.09      201  |   +2.15  169 |   +0.94  640 |  +15.33  361 |  Kentucky
- 210  Connor May                =  +3.09      161  |   +0.68  980 |   +2.41   55 |   +9.67  724 |  Yale
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 211  Brock Harding             =  +3.08      372  |   +2.32  128 |   +0.76  793 |  +14.71  397 |  TCU
- 212  Joel Foxwell              =  +3.08      375  |   +1.36  474 |   +1.72  198 |  +13.72  453 |  Arizona St.
- 213  Gavin Walsh               =  +3.08      313  |   +2.84   51 |   +0.24 1371 |  +11.77  574 |  UNCW
- 214  Isaac Garrett             =  +3.07      277  |   +2.28  139 |   +0.79  763 |  +19.02  214 |  High Point
- 215  Tyler Boston              =  +3.07      294  |   +0.05 1637 |   +3.02   16 |  +15.50  353 |  Seattle U
- 216  Dior Johnson              =  +3.06      362  |   +2.21  155 |   +0.86  701 |   +8.65  805 |  UCF
- 217  Jalen Stokes              =  +3.06      285  |   +1.38  453 |   +1.68  215 |  +11.27  611 |  UC Davis
- 218  Jordan Butler             =  +3.06      157  |   +1.68  330 |   +1.38  367 |  +18.59  231 |  Furman
- 219  Vangelis Zougris          =  +3.05      346  |   +2.88   46 |   +0.18 1447 |  +11.50  594 |  Saint Mary's (CA)
- 220  Josh Hubbard              =  +3.05      358  |   +1.62  350 |   +1.43  342 |   +9.54  730 |  Mississippi St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 221  KJ Lewis                  =  +3.05      303  |   +1.29  518 |   +1.76  177 |  +17.40  267 |  Southern California
- 222  Christian Collins         =  +3.04      191  |   +1.32  498 |   +1.72  196 |  +18.84  224 |  Southern California
- 223  Juan Fernández            =  +3.04      261  |   +1.36  475 |   +1.68  213 |  +15.93  336 |  South Carolina
- 224  Kyler Theophile           =  +3.04      247  |   +1.85  270 |   +1.19  466 |  +12.02  557 |  Kennesaw St.
- 225  Jesse McCulloch           =  +3.03       90  |   +1.76  301 |   +1.27  426 |  +28.64   30 |  Michigan St.
- 226  Efrem Johnson             =  +3.02      211  |   +2.13  177 |   +0.90  670 |  +18.89  222 |  Virginia Tech
- 227  Isiah Harwell             =  +3.02      285  |   +2.45  110 |   +0.57  978 |  +12.24  542 |  Gonzaga
- 228  Warren Keel               =  +3.02      257  |   +1.92  239 |   +1.09  535 |   +2.66 1341 |  Radford
- 229  Dylan Mingo               =  +3.01      248  |   +1.36  477 |   +1.65  227 |  +17.88  250 |  Baylor
- 230  Anthony Robinson II       =  +3.00      230  |   +1.76  304 |   +1.25  435 |  +20.36  171 |  Florida St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 231  London Jemison            =  +3.00      184  |   +2.94   43 |   +0.05 1583 |  +16.33  315 |  Alabama
- 232  Jalen Reece               =  +2.98      159  |   +1.23  549 |   +1.75  181 |  +26.25   42 |  Texas A&M
- 233  Thierry Darlan            =  +2.97      241  |   +3.33   25 |   -0.36 2066 |  +11.14  622 |  Santa Clara
- 234  Arafan Diane              =  +2.96      177  |   +1.13  608 |   +1.83  156 |  +25.20   59 |  Houston
- 235  Brenen Lorient            =  +2.95      254  |   +2.15  168 |   +0.80  752 |  +19.63  193 |  West Virginia
- 236  Karson Templin            =  +2.95      251  |   +2.58   87 |   +0.36 1212 |  +25.90   48 |  Utah St.
- 237  Chance Mallory            =  +2.94      314  |   +2.71   67 |   +0.24 1375 |  +20.35  172 |  Virginia
- 238  Nasir Meyer               =  +2.94      336  |   +1.38  454 |   +1.55  269 |  +14.25  421 |  Wyoming
- 239  Armoni Zeigler            =  +2.94      376  |   +1.29  519 |   +1.65  232 |  +13.52  462 |  Boston College
- 240  Gustav Winther            =  +2.93      189  |   +2.08  191 |   +0.85  705 |  +10.50  671 |  Evansville
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 241  Trevan Leonhardt          =  +2.92      190  |   +2.08  196 |   +0.84  717 |  +23.85   81 |  Nebraska
- 242  Luke Ertel                =  +2.91      223  |   +2.26  143 |   +0.66  895 |  +11.25  614 |  Purdue
- 243  Churchill Abass           =  +2.91      162  |   +2.25  148 |   +0.66  893 |  +14.06  426 |  UCF
- 244  Donovan Atwell            =  +2.91      240  |   +0.08 1599 |   +2.83   23 |  +17.66  257 |  Texas Tech
- 245  Nolan Adekunle            =  +2.90      268  |   +1.87  264 |   +1.03  579 |  +22.62  106 |  Virginia
- 246  Aidan Mahaney             =  +2.88      217  |   +1.87  259 |   +1.01  595 |  +17.37  269 |  UC Santa Barbara
- 247  Delrecco Gillespie        =  +2.87      267  |   +1.12  618 |   +1.75  180 |  +18.96  220 |  Houston
- 248  Mike McNair, Jr.          =  +2.86      284  |   +2.33  127 |   +0.54 1022 |   +8.31  829 |  Maryland
- 249  Caden Hinker              =  +2.86      255  |   +2.86   49 |   +0.00 1639 |  +12.83  503 |  Lamar University
- 250  Jack Stanton              =  +2.84      268  |   +2.09  185 |   +0.75  802 |   +7.39  908 |  Princeton
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 251  Kenny Noland              =  +2.84      145  |   +0.77  893 |   +2.07  108 |  +17.72  255 |  Michigan
- 252  Braden Hausen             =  +2.83      295  |   +1.03  667 |   +1.80  168 |  +17.00  286 |  High Point
- 253  DJ Thomas                 =  +2.83      269  |   +0.24 1432 |   +2.59   39 |  +17.30  273 |  TCU
- 254  Garrett Sundra            =  +2.83      260  |   +1.52  387 |   +1.31  413 |  +11.58  586 |  James Madison
- 255  Taj DeGourville           =  +2.83      191  |   +1.41  440 |   +1.41  352 |  +19.48  199 |  Nebraska
- 256  Rowan Brumbaugh           =  +2.82      244  |   +1.38  459 |   +1.45  329 |  +15.20  372 |  SMU
- 257  Latrell Allmond           =  +2.82      165  |   +1.15  600 |   +1.67  218 |  +22.72  103 |  Oklahoma St.
- 258  Damari Wheeler-Thomas     =  +2.82      329  |   +2.50  103 |   +0.32 1271 |  +12.63  520 |  Boise St.
- 259  Malik Presley             =  +2.82      143  |   +1.43  430 |   +1.39  363 |  +23.77   83 |  George Mason
- 260  Christian Bliss           =  +2.81      235  |   +1.15  598 |   +1.66  225 |  +15.19  374 |  Stanford
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 261  Riley Allenspach          =  +2.81      140  |   +2.65   76 |   +0.16 1464 |  +25.38   56 |  Cincinnati
- 262  Isaiah Denis              =  +2.81      113  |   +1.45  422 |   +1.36  383 |  +21.27  145 |  North Carolina
- 263  Aiden Sherrell            =  +2.80      322  |   +1.80  287 |   +1.00  603 |  +21.91  124 |  Indiana
- 264  Paul McNeil, Jr.          =  +2.80      347  |   +2.09  187 |   +0.71  851 |  +16.63  302 |  NC State
- 265  Nick Janowski             =  +2.79      368  |   +1.43  432 |   +1.36  381 |  +14.55  403 |  Davidson
- 266  Brayden Fagbemi           =  +2.79      121  |   +0.27 1392 |   +2.52   46 |  +22.12  118 |  UC Davis
- 267  Jakai Newton              =  +2.79      330  |   +0.57 1087 |   +2.21   82 |   +6.17 1006 |  UMass Lowell
- 268  Jason Schofield           =  +2.78      214  |   +2.14  173 |   +0.65  911 |  +12.55  528 |  Loyola Chicago
- 269  Jasper Johnson            =  +2.78      159  |   +0.93  760 |   +1.85  149 |  +15.72  342 |  Oregon
- 270  Rylan Griffen             =  +2.78      267  |   +0.00 1679 |   +2.78   26 |  +14.99  383 |  Texas A&M
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 271  Billy Richmond III        =  +2.78      344  |   +1.74  309 |   +1.04  576 |  +14.54  404 |  Arkansas
- 272  Ismaila Diagne            =  +2.77      230  |   +0.78  884 |   +1.99  120 |  +11.13  623 |  San Francisco
- 273  Kimani Hamilton           =  +2.76      263  |   +1.47  413 |   +1.30  416 |  +11.59  585 |  Mississippi St.
- 274  Kellen Thames             =  +2.76      258  |   +1.12  617 |   +1.64  234 |  +15.29  363 |  Saint Louis
- 275  John Blackwell            =  +2.76      284  |   +0.72  936 |   +2.04  112 |  +15.05  381 |  Duke
- 276  Jeremiah Wilkinson        =  +2.76      212  |   +0.92  777 |   +1.84  153 |  +20.85  157 |  Arkansas
- 277  Dimp Pernell              =  +2.75      284  |   +0.59 1067 |   +2.15   88 |  +21.28  144 |  Texas St.
- 278  Tomislav Buljan           =  +2.74      233  |   +2.14  172 |   +0.61  948 |  +10.55  669 |  Maryland
- 279  Kahmare Holmes            =  +2.74      190  |   +2.07  197 |   +0.67  888 |  +20.62  165 |  DePaul
- 280  Carmelo Pacheco           =  +2.72      215  |   +3.11   33 |   -0.38 2091 |  +10.68  658 |  UCF
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 281  Tristan Reed              =  +2.71      206  |   +1.48  404 |   +1.23  444 |  +12.10  552 |  Mississippi St.
- 282  Felix Kossaras            =  +2.70      240  |   +0.98  706 |   +1.73  193 |  +23.00   97 |  George Washington
- 283  Isaiah West               =  +2.70      230  |   +0.02 1667 |   +2.68   31 |   +9.37  741 |  Belmont
- 284  Junior County             =  +2.70      166  |   +1.91  248 |   +0.79  762 |  +17.91  247 |  UConn
- 285  Luigi Suigo               =  +2.69      259  |   +0.74  919 |   +1.95  124 |  +11.73  577 |  Villanova
- 286  Jonah Butler              =  +2.69      120  |   +1.23  546 |   +1.46  317 |  +22.73  102 |  Stony Brook
- 287  Trent Perry               =  +2.68      308  |   +0.65 1006 |   +2.03  113 |  +19.65  192 |  UCLA
- 288  Oziyah Sellers            =  +2.68      365  |   +1.00  693 |   +1.68  214 |  +13.09  488 |  SMU
- 289  Marcus Scurry             =  +2.67      199  |   +1.94  232 |   +0.73  824 |  +11.57  587 |  SFA
- 290  Xaivian Lee               =  +2.66      251  |   -0.28 1969 |   +2.94   19 |  +12.58  526 |  Gonzaga
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 291  Isaac Carr                =  +2.66      257  |   +1.23  542 |   +1.43  345 |  +16.10  325 |  Wake Forest
- 292  Brian Carter Jr.          =  +2.66      256  |   +1.23  541 |   +1.43  347 |   +4.83 1130 |  William & Mary
- 293  Kolby King                =  +2.66      183  |   +1.56  374 |   +1.10  527 |  +19.50  197 |  Auburn
- 294  Sebastian Wilkins         =  +2.66      174  |   +0.95  742 |   +1.71  205 |  +18.16  240 |  Duke
- 295  Isaac Williams            =  +2.66      236  |   +0.93  758 |   +1.72  197 |  +17.82  251 |  Baylor
- 296  Divine Ugochukwu          =  +2.65      236  |   +0.65 1004 |   +2.00  118 |  +21.95  122 |  LSU
- 297  Blake Harper              =  +2.65      291  |   +2.03  214 |   +0.62  939 |  +11.89  563 |  VCU
- 298  Darin Smith, Jr.          =  +2.65      193  |   +2.46  108 |   +0.19 1436 |  +15.11  378 |  Rutgers
- 299  Alex Samodurov            =  +2.64      123  |   +0.98  708 |   +1.67  219 |  +19.18  208 |  North Carolina
- 300  Zymicah Wilkins           =  +2.64      163  |   +3.28   27 |   -0.65 2360 |  +23.32   92 |  NC State
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 301  Wes Enis                  =  +2.64      360  |   +2.19  157 |   +0.44 1124 |   +8.14  844 |  Creighton
- 302  Amari Evans               =  +2.62      198  |   +2.08  193 |   +0.55 1011 |  +26.99   38 |  Texas
- 303  Kam Williams              =  +2.62      159  |   +0.25 1411 |   +2.37   58 |  +12.89  498 |  Kentucky
- 304  Acaden Lewis              =  +2.62      394  |   +1.38  456 |   +1.24  438 |  +19.65  190 |  Miami (FL)
- 305  Christian Brown           =  +2.62       88  |   +1.07  644 |   +1.55  270 |  +33.66    8 |  Ole Miss
- 306  Pavle Nikolic             =  +2.62      152  |   +0.72  943 |   +1.90  132 |  +24.53   66 |  Murray St.
- 307  Jordan Ross               =  +2.62      283  |   +2.08  189 |   +0.53 1028 |  +11.36  608 |  California
- 308  Josiah Lake II            =  +2.60      359  |   +2.28  140 |   +0.32 1270 |  +17.20  277 |  Oregon St.
- 309  Taylen Kinney             =  +2.60      299  |   +1.66  338 |   +0.94  637 |  +15.52  351 |  Kansas
- 310  Jordan Pope               =  +2.60      305  |   +1.91  245 |   +0.69  867 |  +16.20  323 |  Texas A&M
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 311  Myles Colvin              =  +2.58      201  |   +1.56  371 |   +1.02  584 |  +19.20  206 |  Cincinnati
- 312  Mackenzie Mgbako          =  +2.58      309  |   +0.97  718 |   +1.61  250 |  +16.79  294 |  Texas A&M
- 313  Talis Soulhac             =  +2.58      255  |   +0.68  979 |   +1.89  134 |  +21.92  123 |  Murray St.
- 314  Dillon Battie             =  +2.57      260  |   +2.13  175 |   +0.44 1125 |  +12.66  517 |  Wichita St.
- 315  Jerrell Colbert           =  +2.57      153  |   +1.02  673 |   +1.55  275 |  +16.80  292 |  McNeese
- 316  Kayden Mingo              =  +2.56      287  |   +1.60  358 |   +0.96  620 |  +13.95  436 |  Baylor
- 317  Fredrick King             =  +2.56      151  |   +2.06  201 |   +0.50 1063 |  +13.25  475 |  Creighton
- 318  Robert Miller III         =  +2.56      198  |   +1.57  369 |   +0.99  608 |  +22.85  100 |  Miami (FL)
- 319  Kristian Payne            =  +2.55      123  |   +0.86  826 |   +1.70  208 |  +14.29  418 |  CSU Bakersfield
- 320  Blake Ellwein             =  +2.55       88  |   +0.95  746 |   +1.61  252 |  +23.42   90 |  South Dakota St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 321  Trey Parker               =  +2.55      234  |   +0.72  947 |   +1.84  154 |  +13.84  448 |  Seton Hall
- 322  Tyler Betsey              =  +2.55      309  |   +1.79  290 |   +0.76  792 |  +14.24  422 |  BYU
- 323  Jayden Reid               =  +2.54      386  |   +1.37  461 |   +1.17  485 |   +5.69 1046 |  Memphis
- 324  Gavin Ward                =  +2.54      234  |   +1.79  293 |   +0.75  800 |   +4.98 1119 |  William & Mary
- 325  Daniel Culberson          =  +2.54      132  |   +0.93  766 |   +1.61  249 |  +12.69  513 |  CSUN
- 326  Eemeli Yalaho             =  +2.53      165  |   +2.42  116 |   +0.11 1519 |  +20.88  155 |  NC State
- 327  Arden Conyers             =  +2.52      164  |   +1.36  472 |   +1.16  488 |  +17.73  254 |  Charlotte
- 328  Kamrin Oriol              =  +2.52      140  |   +1.67  334 |   +0.86  703 |  +17.07  279 |  Akron
- 329  Jakub Nečas               =  +2.52      250  |   +1.43  435 |   +1.09  536 |  +17.20  276 |  South Carolina
- 330  Bruce Branch III          =  +2.52      324  |   +0.11 1574 |   +2.42   54 |  +14.49  408 |  BYU
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 331  Elijah Crawford           =  +2.51      325  |   +1.38  457 |   +1.13  500 |  +11.04  632 |  Villanova
- 332  Jaylen Lawal              =  +2.51      249  |   +0.74  915 |   +1.77  174 |  +14.09  425 |  Tulsa
- 333  Malique Ewin              =  +2.51      225  |   +2.25  147 |   +0.26 1349 |   +9.85  717 |  Oregon
- 334  Keitenn Bristow           =  +2.50      147  |   +1.06  651 |   +1.45  327 |  +16.91  291 |  Alabama
- 335  Gabriel Pozzato           =  +2.50      204  |   +1.75  307 |   +0.76  794 |  +19.16  209 |  Xavier
- 336  Ethan Roberts             =  +2.50      310  |   +0.96  721 |   +1.54  280 |  +14.76  393 |  Notre Dame
- 337  Darrion Williams          =  +2.50      254  |   +1.47  411 |   +1.03  582 |  +16.39  306 |  Texas Tech
- 338  Blue Cain                 =  +2.50      340  |   +1.34  487 |   +1.16  490 |  +10.57  665 |  Georgia
- 339  Michael Cooper            =  +2.50      293  |   +1.92  240 |   +0.58  975 |   +9.83  719 |  California
- 340  George Kimble III         =  +2.50      181  |   +1.09  633 |   +1.40  357 |  +19.09  212 |  Auburn
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 341  Sebastian Rancik          =  +2.48      349  |   +2.79   56 |   -0.31 2007 |  +15.07  380 |  Florida St.
- 342  Antwone Woolfolk          =  +2.48      203  |   +0.48 1192 |   +2.00  119 |  +11.43  602 |  Miami (OH)
- 343  Parker Gerrits            =  +2.48      281  |   +0.88  802 |   +1.60  253 |  +15.00  382 |  Wyoming
- 344  Jared Turner              =  +2.47      260  |   +1.59  364 |   +0.88  684 |   +9.04  768 |  Old Dominion
- 345  Colin Porter              =  +2.47      137  |   +1.37  468 |   +1.10  530 |  +21.78  129 |  Marquette
- 346  Tru Washington            =  +2.46      342  |   +0.91  783 |   +1.55  274 |  +13.21  479 |  Xavier
- 347  Khadim Mboup              =  +2.46      195  |   +0.65 1012 |   +1.81  166 |  +16.93  290 |  BYU
- 348  Latrell Davis             =  +2.43      289  |   +2.10  182 |   +0.33 1251 |  +13.23  477 |  San Diego St.
- 349  Tom Koppens               =  +2.43      210  |   +2.22  151 |   +0.22 1397 |   +8.70  799 |  CSU Bakersfield
- 350  Kyan Evans                =  +2.43      336  |   +1.65  341 |   +0.77  773 |  +10.29  684 |  Minnesota
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 351  Andrija Grbovic           =  +2.42      133  |   +1.01  683 |   +1.42  350 |  +21.06  152 |  Oklahoma St.
- 352  Jacob Bannarbie           =  +2.42      244  |   +0.89  792 |   +1.53  284 |  +12.62  523 |  Providence
- 353  Jacobe Coleman            =  +2.42      274  |   +0.59 1070 |   +1.83  155 |   -0.05 1591 |  Sam Houston
- 354  Rakim Chaney              =  +2.42      306  |   +0.87  816 |   +1.55  276 |   +7.53  889 |  Valparaiso
- 355  Elijah Fisher             =  +2.41      289  |   +1.23  545 |   +1.18  467 |  +12.18  549 |  Seton Hall
- 356  Jaylon Dean-Vines         =  +2.41      204  |   +1.49  398 |   +0.92  655 |  +12.49  530 |  McNeese
- 357  François Wibaut           =  +2.40      193  |   +1.32  499 |   +1.09  542 |  +11.00  638 |  Penn St.
- 358  Ege Demir                 =  +2.40      188  |   +1.45  421 |   +0.95  633 |  +15.66  343 |  Duquesne
- 359  Lateef Patrick Jr         =  +2.40      306  |   +3.03   37 |   -0.63 2348 |  +11.30  610 |  Fordham
- 360  Jacob Patrick             =  +2.39       97  |   +1.38  458 |   +1.01  591 |  +24.42   68 |  SMU
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 361  Joson Sanon               =  +2.38      210  |   +1.97  222 |   +0.41 1157 |  +20.63  164 |  West Virginia
- 362  Landen Joseph             =  +2.36      273  |   +0.92  780 |   +1.44  331 |   +8.92  780 |  Dayton
- 363  Enel St. Bernard          =  +2.35      237  |   +1.20  574 |   +1.16  493 |   +1.08 1472 |  Sam Houston
- 364  Rubén Prey                =  +2.35      317  |   +0.82  865 |   +1.54  283 |  +16.29  318 |  St. John's (NY)
- 365  Ben Kopetzki              =  +2.35      308  |   +1.27  525 |   +1.08  548 |   +5.20 1094 |  App State
- 366  Jake Fiegen               =  +2.35      347  |   +0.21 1465 |   +2.14   93 |  +10.60  662 |  Villanova
- 367  Caleb Williams            =  +2.35      240  |   +1.95  230 |   +0.40 1164 |  +15.38  358 |  Georgetown
- 368  Baraka Okojie             =  +2.35      302  |   +0.43 1232 |   +1.91  130 |  +15.49  354 |  George Mason
- 369  ROBBIE.AVILA              =  +2.34      132  |   +1.50  392 |   +0.84  713 |  +16.11  324 |  TCU
- 370  DeShawn Harris-Smith      =  +2.34      298  |   +0.93  765 |   +1.41  351 |   +7.65  873 |  Delaware
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 371  Matt Able                 =  +2.34      283  |   +1.85  269 |   +0.49 1079 |   +9.43  734 |  North Carolina
- 372  Braden East               =  +2.34      132  |   +1.13  612 |   +1.21  450 |  +25.45   55 |  Houston
- 373  Jaden Toombs              =  +2.33      302  |   +1.88  257 |   +0.45 1115 |  +14.62  400 |  SMU
- 374  Benjamin Ahmed            =  +2.33      128  |   +0.84  837 |   +1.49  303 |  +23.99   79 |  Oklahoma St.
- 375  Alex Mack                 =  +2.33      181  |   +0.61 1047 |   +1.72  199 |   -0.21 1602 |  Canisius
- 376  Jan Vide                  =  +2.33      116  |   +0.51 1144 |   +1.82  162 |  +25.54   54 |  Virginia
- 377  Jake Ensminger            =  +2.33      348  |   +0.69  969 |   +1.64  239 |   +8.70  798 |  Santa Clara
- 378  Drew Cooper               =  +2.33      154  |   +1.13  611 |   +1.20  458 |   +2.31 1370 |  Southeast Mo. St.
- 379  Jordan Burks              =  +2.32      268  |   +2.34  126 |   -0.02 1674 |  +15.54  349 |  Oklahoma St.
- 380  Kanon Catchings           =  +2.32      307  |   +0.98  707 |   +1.34  397 |  +10.02  704 |  Georgia
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 381  Drew Fielder              =  +2.31      247  |   +2.25  149 |   +0.06 1569 |   +7.60  881 |  Alabama
- 382  Matas Deniusas            =  +2.31      241  |   +1.21  568 |   +1.11  523 |  +16.24  320 |  Rhode Island
- 383  Alvaro Folgueiras         =  +2.31      271  |   +2.05  202 |   +0.26 1355 |   +9.09  762 |  Louisville
- 384  Tyler Johnson             =  +2.31      242  |   +0.72  945 |   +1.59  259 |  +15.88  338 |  Virginia Tech
- 385  Dominick Stewart          =  +2.31      320  |   +1.48  405 |   +0.82  736 |   +8.30  831 |  Richmond
- 386  Patton Pinkins            =  +2.31      262  |   +0.75  907 |   +1.55  268 |  +19.85  182 |  Ole Miss
- 387  Martin Carrere            =  +2.30      119  |   +1.28  522 |   +1.02  586 |  +28.19   32 |  Virginia
- 388  Jason Jakstys             =  +2.30       84  |   +1.74  312 |   +0.57  993 |  +37.87    3 |  Illinois
- 389  Dylan Grant               =  +2.30      192  |   +0.67  985 |   +1.63  243 |  +15.25  368 |  Charlotte
- 390  Rihards Vavers            =  +2.30      330  |   +1.54  380 |   +0.76  788 |   +5.89 1031 |  Memphis
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 391  Xzayvier Brown            =  +2.30      274  |   +0.69  971 |   +1.61  251 |   +8.88  785 |  Oklahoma
- 392  Jean Aranguren            =  +2.29      265  |   +1.71  319 |   +0.57  981 |  +19.99  179 |  George Washington
- 393  Mantas Juzenas            =  +2.29      418  |   +2.10  184 |   +0.19 1433 |   +9.00  774 |  Saint Mary's (CA)
- 394  Cam Hutson                =  +2.28      187  |   +2.09  186 |   +0.19 1434 |  +17.49  264 |  Saint Louis
- 395  Azavier Robinson          =  +2.28      193  |   +2.52  101 |   -0.24 1926 |  +21.85  126 |  UCLA
- 396  Derin Saran               =  +2.28      341  |   +2.70   70 |   -0.42 2121 |   +8.08  849 |  Richmond
- 397  Trent Lincoln             =  +2.28      145  |   +0.21 1464 |   +2.07  107 |  +22.56  109 |  TCU
- 398  Jalen Haynes              =  +2.28      325  |   +2.07  198 |   +0.21 1410 |   +8.78  791 |  Southern Ill.
- 399  Alex Steen                =  +2.26      193  |   +2.39  121 |   -0.13 1798 |  +17.90  249 |  Florida St.
- 400  Miro Little               =  +2.26      196  |   +0.67  984 |   +1.58  262 |  +16.62  303 |  UC Santa Barbara
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 401  Aaron Bradshaw            =  +2.25      193  |   +0.83  852 |   +1.42  348 |   +5.80 1036 |  Tennessee St.
- 402  Antwane Daniels           =  +2.25      148  |   +0.16 1522 |   +2.09  102 |  +13.22  478 |  Kennesaw St.
- 403  Jaden Matingou            =  +2.24      190  |   +0.38 1289 |   +1.87  142 |  +10.76  651 |  Hawaii
- 404  Jalen Cox                 =  +2.24      137  |   +0.43 1237 |   +1.82  163 |  +24.23   74 |  Southern California
- 405  Kalu Anya                 =  +2.24      160  |   +0.60 1059 |   +1.64  233 |  +22.31  115 |  Virginia
- 406  Jarin Stevenson           =  +2.24      261  |   +0.91  785 |   +1.33  400 |   +9.95  708 |  North Carolina
- 407  Bryson Tiller             =  +2.24      294  |   +1.10  631 |   +1.14  499 |  +16.62  304 |  Missouri
- 408  Davion Thompson           =  +2.23      299  |   +2.11  180 |   +0.12 1504 |  +14.94  385 |  Arkansas
- 409  Lefteris Liotopoulos      =  +2.23      192  |   +1.00  692 |   +1.23  441 |  +18.34  237 |  St. John's (NY)
- 410  Khaden Bennett            =  +2.23      320  |   +1.81  286 |   +0.43 1140 |  +13.11  486 |  Wyoming
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 411  Evan Ipsaro               =  +2.23      241  |   +1.39  449 |   +0.84  722 |   +9.35  742 |  Miami (OH)
- 412  Keyshuan Tillery          =  +2.23      324  |   +1.87  262 |   +0.36 1221 |   +9.54  729 |  Charlotte
- 413  James Scott               =  +2.22      289  |   +1.49  401 |   +0.73  821 |  +10.95  641 |  Georgia
- 414  Emmanuel Manyuon          =  +2.22      280  |   +0.13 1548 |   +2.09  104 |   +9.42  736 |  Marshall
- 415  Zacch Wiggins             =  +2.21      312  |   +1.35  483 |   +0.86  700 |   +7.40  904 |  Old Dominion
- 416  Christian Gurdak          =  +2.21      228  |   +2.04  211 |   +0.17 1458 |  +10.68  659 |  Rutgers
- 417  Tahaad Pettiford          =  +2.20      233  |   +1.91  249 |   +0.30 1304 |  +16.08  328 |  Auburn
- 418  Tahj Staveskie            =  +2.20      215  |   +0.34 1325 |   +1.86  144 |  +11.72  580 |  Akron
- 419  Bol Agu                   =  +2.20      207  |   +1.02  675 |   +1.18  473 |   +2.69 1336 |  FDU
- 420  Cade Phillips             =  +2.18      125  |   +0.50 1162 |   +1.69  209 |  +30.43   20 |  Texas A&M
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 421  Shaun Arnold              =  +2.18      206  |   +1.00  696 |   +1.18  468 |  +10.26  685 |  Tennessee Tech
- 422  Blake Buchanan            =  +2.18      214  |   +0.10 1580 |   +2.08  105 |  +20.75  161 |  Iowa St.
- 423  Jahari Williamson         =  +2.18      303  |   +0.30 1362 |   +1.88  139 |   +7.76  868 |  Pepperdine
- 424  Mading Kuany              =  +2.17      112  |   +1.01  684 |   +1.17  484 |  +19.44  200 |  Georgia
- 425  Aaron McGee               =  +2.17      271  |   +1.18  583 |   +0.99  609 |  +10.25  686 |  Arkansas St.
- 426  Fedor Zugic               =  +2.17      235  |   +0.62 1042 |   +1.55  272 |  +11.25  616 |  Santa Clara
- 427  Jahnathan Lamothe         =  +2.17      240  |   +0.49 1170 |   +1.68  217 |  +10.18  693 |  UNCW
- 428  Franck Kepnang            =  +2.16       98  |   -0.07 1748 |   +2.23   78 |  +17.91  248 |  Kentucky
- 429  Kalek House               =  +2.15      227  |   +0.66 1001 |   +1.50  297 |  +13.60  457 |  Xavier
- 430  Micah Robinson            =  +2.14      365  |   +1.97  223 |   +0.17 1455 |  +13.00  490 |  TCU
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 431  Tavari Johnson            =  +2.14      300  |   +1.77  299 |   +0.38 1194 |   +5.15 1098 |  Col. of Charleston
- 432  Kaspar Sepp               =  +2.14      221  |   +1.31  500 |   +0.83  734 |   +8.86  786 |  Cornell
- 433  Nikola Dzepina            =  +2.13      328  |   +1.39  450 |   +0.74  806 |   +6.62  960 |  Washington
- 434  Logan Carey               =  +2.13      167  |   +1.14  603 |   +0.99  607 |  +12.30  538 |  Saint Joseph's
- 435  Luke Wilson               =  +2.13      213  |   +1.36  476 |   +0.77  784 |  +15.27  365 |  Syracuse
- 436  Markus Burton             =  +2.12      310  |   +1.82  280 |   +0.30 1292 |  +19.29  203 |  Indiana
- 437  Tyler Perkins             =  +2.12      355  |   +0.06 1618 |   +2.06  109 |   +9.25  749 |  Villanova
- 438  Shon Abaev                =  +2.12      191  |   +0.87  812 |   +1.25  433 |  +21.86  125 |  Florida St.
- 439  Ted Neal                  =  +2.12      178  |   +0.92  770 |   +1.20  457 |   +9.26  747 |  App State
- 440  Brady Dunlap              =  +2.12      185  |   +0.42 1241 |   +1.70  207 |  +14.50  407 |  Georgia
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 441  CJ Brown                  =  +2.12      284  |   +1.10  625 |   +1.02  589 |  +16.37  309 |  High Point
- 442  Jahari Long               =  +2.12      291  |   +0.48 1188 |   +1.64  236 |  +11.86  568 |  Wichita St.
- 443  Austin Herro              =  +2.12      226  |   +1.74  308 |   +0.38 1196 |   +7.88  860 |  St. Thomas (MN)
- 444  Tajh Ariza                =  +2.12      167  |   +0.83  847 |   +1.29  422 |   +9.25  750 |  Oregon
- 445  Joah Chappelle            =  +2.11      200  |   +0.80  866 |   +1.31  414 |   +7.64  874 |  Tulane
- 446  Roko Prkačin              =  +2.10      275  |   +1.99  221 |   +0.12 1511 |   +7.51  890 |  Penn St.
- 447  Gallagher Placide         =  +2.10      225  |   +0.91  790 |   +1.19  463 |  +17.35  270 |  Wake Forest
- 448  Fawaz "Tacko" Ifaola      =  +2.10      177  |   +1.99  219 |   +0.11 1517 |  +10.21  689 |  Fla. Atlantic
- 449  Garwey Dual               =  +2.10      157  |   +1.44  423 |   +0.66  899 |  +11.86  569 |  Syracuse
- 450  Jalen Jackson             =  +2.10      336  |   +1.23  544 |   +0.87  695 |  +10.10  700 |  Butler
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 451  Dillan Shaw               =  +2.09      380  |   +1.41  442 |   +0.69  868 |  +12.00  558 |  Arizona St.
- 452  Arminas Vilkas            =  +2.09      227  |   +1.25  533 |   +0.84  726 |   +9.03  771 |  UT Martin
- 453  Christian Hammond         =  +2.09      258  |   +1.68  329 |   +0.40 1160 |  +17.05  281 |  NC State
- 454  Jordan Smith Jr           =  +2.09      303  |   +2.30  131 |   -0.22 1907 |  +12.63  522 |  Arkansas
- 455  Jason Crowe Jr            =  +2.08      344  |   +1.35  484 |   +0.74  815 |  +15.82  339 |  Missouri
- 456  Jaden Henley              =  +2.08      320  |   -0.26 1951 |   +2.34   65 |  +11.72  579 |  Grand Canyon
- 457  Cole Franklin             =  +2.08      231  |   +1.05  655 |   +1.03  583 |   +7.47  897 |  North Texas
- 458  Jaxon Kohler              =  +2.08      266  |   +1.92  238 |   +0.16 1466 |  +14.37  411 |  BYU
- 459  Evan Sterck               =  +2.08      202  |   +1.35  480 |   +0.73  827 |   -3.76 1953 |  Jacksonville
- 460  Dez White                 =  +2.08      162  |   +1.74  310 |   +0.34 1241 |   +7.46  898 |  Temple
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 461  Petar Majstorovic         =  +2.07      299  |   +1.54  383 |   +0.54 1021 |   +7.88  859 |  Pepperdine
- 462  Fred Payne                =  +2.07      279  |   +2.81   52 |   -0.74 2450 |   +7.49  892 |  Oregon
- 463  Denzel Aberdeen           =  +2.07      302  |   +2.03  212 |   +0.04 1603 |  +12.14  550 |  Florida
- 464  Anthony Brown Jr          =  +2.07      182  |   +0.67  991 |   +1.40  358 |  +24.35   70 |  Vanderbilt
- 465  Gabe Oldham               =  +2.07      199  |   +0.60 1065 |   +1.47  311 |   +6.21  999 |  Drake
- 466  Tylik Weeks               =  +2.06      336  |   +0.87  814 |   +1.20  462 |   +5.49 1067 |  Memphis
- 467  Jacob Lanier              =  +2.05      101  |   +1.09  636 |   +0.97  619 |  +27.46   35 |  Nebraska
- 468  Josiah Moseley            =  +2.04      154  |   -0.66 2363 |   +2.70   30 |  +22.62  107 |  Texas Tech
- 469  Austin Rapp               =  +2.04      223  |   +1.26  529 |   +0.78  769 |   +9.03  770 |  Wisconsin
- 470  Andrea Holden             =  +2.04      241  |   +1.09  637 |   +0.95  627 |  +12.68  514 |  Wright St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 471  Mason Bendinger           =  +2.04      177  |   +1.91  244 |   +0.12 1505 |  +11.76  575 |  Western Mich.
- 472  Avantae Parker            =  +2.04      307  |   +0.88  803 |   +1.16  489 |   +0.37 1551 |  Queens (NC)
- 473  Jojo McIver               =  +2.03      252  |   +0.77  888 |   +1.26  427 |   +6.66  957 |  Colorado St.
- 474  Ayden Evans               =  +2.03      251  |   +0.32 1342 |   +1.71  203 |   +1.10 1469 |  Maine
- 475  Jonah Hinton              =  +2.03      300  |   +1.71  321 |   +0.32 1267 |  +13.94  437 |  Rhode Island
- 476  Rueben Chinyelu           =  +2.03      259  |   +2.57   91 |   -0.54 2254 |  +13.89  442 |  Florida
- 477  Gavin Placide             =  +2.03      327  |   +0.95  740 |   +1.08  550 |  +14.06  428 |  Wake Forest
- 478  Alex Zakheim              =  +2.02      163  |   +1.21  562 |   +0.80  749 |  +11.37  606 |  Boston U.
- 479  Eric Dibami               =  +2.01      163  |   +0.78  883 |   +1.23  442 |  +17.16  278 |  UC Santa Barbara
- 480  Zvonimir Ivisic           =  +2.01      126  |   +0.47 1193 |   +1.53  285 |  +27.50   34 |  Illinois
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 481  Aleksas Bieliauskas       =  +2.01      243  |   +0.37 1293 |   +1.63  240 |  +13.57  459 |  South Carolina
- 482  T.O. Barrett              =  +2.00      146  |   -0.15 1842 |   +2.15   90 |  +25.82   49 |  Vanderbilt
- 483  Zayden High               =  +2.00      289  |   +0.57 1088 |   +1.43  344 |  +13.93  440 |  South Fla.
- 484  David Douglas Jr.         =  +2.00      311  |   +2.05  205 |   -0.05 1702 |   +5.98 1023 |  NIU
- 485  Chris Tadjo               =  +2.00      213  |   +0.66  997 |   +1.33  398 |  +12.21  545 |  Santa Clara
- 486  Hudson Greer              =  +1.99      212  |   +0.26 1406 |   +1.73  189 |   +9.39  739 |  Creighton
- 487  Jovan Milicevic           =  +1.99      314  |   +0.71  949 |   +1.28  425 |  +13.61  456 |  Xavier
- 488  Aleks Alston              =  +1.99      205  |   +0.94  751 |   +1.05  570 |   +6.81  947 |  UAB
- 489  Isaia Howard              =  +1.98      243  |   +1.65  342 |   +0.34 1245 |  +14.31  417 |  Iowa
- 490  Kamai Samuels             =  +1.98      251  |   +2.30  135 |   -0.32 2017 |   +8.74  793 |  Tennessee Tech
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 491  Nolan Minessale           =  +1.98      209  |   +0.27 1391 |   +1.71  204 |  +19.29  204 |  Marquette
- 492  Ousmane Ndiaye            =  +1.98      170  |   +1.79  292 |   +0.19 1438 |  +11.22  618 |  Kentucky
- 493  Mike Nwoko                =  +1.98      278  |   +0.56 1096 |   +1.42  349 |  +13.77  451 |  Xavier
- 494  Eduardo Klafke            =  +1.98      336  |   +2.63   81 |   -0.65 2370 |   +9.30  745 |  Butler
- 495  Noah Taitz                =  +1.97      153  |   +0.85  831 |   +1.12  509 |   +3.14 1294 |  Lindenwood
- 496  Quel'Ron House            =  +1.97      235  |   +1.63  349 |   +0.34 1238 |  +16.32  316 |  Texas St.
- 497  Brett Decker Jr.          =  +1.96      232  |   +1.69  326 |   +0.27 1335 |  +17.00  285 |  Baylor
- 498  Peyton Law                =  +1.96      195  |   +0.46 1211 |   +1.51  292 |   +9.22  752 |  South Alabama
- 499  Tate Sage                 =  +1.96      218  |   +1.22  556 |   +0.74  813 |  +16.37  310 |  Iowa
- 500  Sharron Young             =  +1.96      291  |   +0.53 1133 |   +1.43  338 |   +3.40 1271 |  Western Ky.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 501  C.J. Cox                  =  +1.96      297  |   +2.30  132 |   -0.34 2039 |   +8.16  842 |  Purdue
- 502  Tre Holloman              =  +1.96      293  |   +1.02  677 |   +0.94  642 |  +10.14  695 |  Grand Canyon
- 503  Tristan Beckford          =  +1.95      235  |   +1.63  346 |   +0.32 1274 |   +7.48  896 |  Bowling Green
- 504  Torey Alston              =  +1.95      235  |   +2.99   40 |   -1.04 2738 |  +12.95  491 |  VCU
- 505  Dusty Stromer             =  +1.95      348  |   +1.58  366 |   +0.37 1205 |   +9.07  765 |  San Diego
- 506  Andrew Phillips           =  +1.95      181  |   +1.93  236 |   +0.02 1617 |  +20.98  153 |  George Washington
- 507  Caleb Embeya              =  +1.95      195  |   +1.37  463 |   +0.57  979 |  +11.56  590 |  Towson
- 508  Brayden Gross             =  +1.95      210  |   +2.17  166 |   -0.22 1914 |   +6.39  979 |  NIU
- 509  Jevon Hill                =  +1.94      229  |   +2.01  217 |   -0.07 1720 |  +11.88  566 |  San Diego
- 510  Will Heimbrodt            =  +1.94      303  |   +0.13 1545 |   +1.81  167 |  +13.34  470 |  Seattle U
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 511  Terry Copeland Jr.        =  +1.94      154  |   +0.08 1603 |   +1.87  143 |  +15.35  359 |  Seton Hall
- 512  Brandon Lee               =  +1.94      268  |   +2.04  209 |   -0.10 1772 |   +8.91  781 |  James Madison
- 513  ZZ Clark                  =  +1.93      204  |   +1.13  610 |   +0.81  747 |   +4.39 1174 |  William & Mary
- 514  Decarl Payne              =  +1.93      113  |   +0.97  709 |   +0.96  624 |  +14.54  405 |  ETSU
- 515  Colben Landrew            =  +1.93      294  |   +0.95  734 |   +0.97  617 |  +10.88  647 |  UConn
- 516  Roman Siulepa             =  +1.92      138  |   +0.16 1518 |   +1.76  176 |  +21.41  141 |  Ole Miss
- 517  Daniel Jacobsen           =  +1.92      315  |   +1.77  300 |   +0.15 1470 |   +7.98  855 |  Purdue
- 518  Joe Sterling              =  +1.92      144  |   +1.27  524 |   +0.65  914 |  +24.66   65 |  Texas
- 519  Elyjah Freeman            =  +1.92      269  |   +1.07  642 |   +0.84  712 |  +20.84  159 |  Texas
- 520  Curtis Givens III         =  +1.91      128  |   +0.47 1197 |   +1.44  332 |  +13.87  445 |  Ohio St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 521  Anthony Felesi            =  +1.91      290  |   -0.23 1924 |   +2.14   92 |  +14.36  414 |  Oklahoma St.
- 522  Trey Green                =  +1.91      319  |   +2.25  146 |   -0.34 2037 |   +9.61  726 |  Saint Louis
- 523  Andrew Meadow             =  +1.91      262  |   +1.93  237 |   -0.02 1667 |   +6.88  944 |  Oregon
- 524  Brigham Rogers            =  +1.91      297  |   +0.14 1537 |   +1.77  175 |  +19.68  186 |  Murray St.
- 525  Teodor Simic              =  +1.90      185  |   +1.33  491 |   +0.57  989 |   +4.44 1165 |  UT Arlington
- 526  Reed Bailey               =  +1.90      140  |   +0.82  863 |   +1.08  549 |  +19.48  198 |  St. John's (NY)
- 527  Jax Kerr                  =  +1.89      175  |   +1.91  247 |   -0.02 1665 |  +16.70  297 |  Saint Louis
- 528  Skyy Clark                =  +1.89      356  |   +1.86  266 |   +0.03 1607 |  +16.72  296 |  LSU
- 529  Patrick Wessler           =  +1.89      320  |   +1.63  348 |   +0.26 1353 |   +9.25  748 |  UNCW
- 530  Jackson Fields            =  +1.89      260  |   +1.71  318 |   +0.17 1454 |   +9.67  723 |  Georgia Tech
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 531  Dylan Ducommun            =  +1.89      225  |   +0.97  717 |   +0.92  654 |   +2.09 1388 |  Buffalo
- 532  Xavier Edmonds            =  +1.88      270  |   +0.99  701 |   +0.90  669 |  +14.71  396 |  TCU
- 533  Aziz Olajuwon             =  +1.88      280  |   +1.60  355 |   +0.28 1321 |  +10.43  673 |  Stanford
- 534  Preston Squire            =  +1.88      226  |   +0.28 1376 |   +1.60  254 |   +7.77  867 |  Bowling Green
- 535  Chris Davis Jr            =  +1.88      346  |   +1.45  420 |   +0.43 1138 |  +10.89  646 |  South Fla.
- 536  Luca Vincini              =  +1.88      133  |   +0.83  844 |   +1.04  572 |  +17.33  271 |  San Diego St.
- 537  Spencer Mahoney           =  +1.87      130  |   +0.98  705 |   +0.89  673 |   +4.66 1148 |  Denver
- 538  Efe Demirel               =  +1.87      264  |   +0.49 1175 |   +1.38  365 |  +11.79  573 |  Grand Canyon
- 539  Chris Loofe               =  +1.87      209  |   +0.78  880 |   +1.08  544 |  +13.77  452 |  Tulsa
- 540  Chase Thompson            =  +1.86      294  |   +0.24 1429 |   +1.62  244 |   +5.88 1032 |  Clemson
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 541  Mekhi Wallace             =  +1.86       95  |   +1.25  532 |   +0.61  946 |   +3.37 1273 |  A&M-Corpus Christi
- 542  Grant Randall             =  +1.86      317  |   +1.32  495 |   +0.54 1023 |   +7.39  907 |  Dayton
- 543  Jaden Brown               =  +1.85      135  |   +0.19 1485 |   +1.66  224 |  +12.72  511 |  Fairfield
- 544  Bangot Dak                =  +1.85      167  |   +1.01  682 |   +0.84  719 |  +24.42   69 |  Vanderbilt
- 545  Chris Howell              =  +1.85      166  |   +1.21  567 |   +0.64  919 |  +13.44  467 |  New Mexico
- 546  Justin Pippen             =  +1.84      313  |   +2.15  170 |   -0.31 2001 |   +7.83  864 |  Ohio St.
- 547  Kendyl Sanders            =  +1.84      114  |   +1.19  575 |   +0.65  912 |  +16.38  307 |  Mississippi St.
- 548  Brogan Madson             =  +1.84      213  |   +1.13  606 |   +0.71  847 |   +8.46  821 |  St. Thomas (MN)
- 549  DeWayne Brown II          =  +1.84      299  |   +0.16 1519 |   +1.68  216 |   +6.99  937 |  Tennessee
- 550  CJ Worsham                =  +1.83      171  |   +1.38  460 |   +0.46 1105 |   +2.31 1369 |  A&M-Corpus Christi
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 551  Iyran Francis Jr.         =  +1.83      210  |   +0.99  700 |   +0.85  710 |   +8.93  778 |  Louisiana Tech
- 552  Mekhi Lowery              =  +1.83      249  |   +0.96  729 |   +0.88  686 |   +9.20  755 |  UIC
- 553  Matthew Willenborg        =  +1.83      257  |   +1.31  504 |   +0.52 1032 |   +5.31 1085 |  Cal St. Fullerton
- 554  Ari Fulton                =  +1.83      291  |   +0.96  732 |   +0.87  687 |  +11.49  595 |  St. Bonaventure
- 555  Sekou Konneh              =  +1.83      212  |   +1.78  294 |   +0.05 1590 |  +12.95  492 |  San Diego
- 556  Elias Rapieque            =  +1.83      165  |   -0.70 2401 |   +2.53   44 |   +8.81  789 |  Loyola Chicago
- 557  Acen Jimenez              =  +1.83      138  |   +1.33  494 |   +0.50 1060 |   +9.97  707 |  Dartmouth
- 558  Boden Kapke               =  +1.83      221  |   +1.46  419 |   +0.37 1202 |  +16.08  329 |  Nebraska
- 559  Caleb Williams            =  +1.83      176  |   +1.47  407 |   +0.35 1225 |  +15.30  362 |  Auburn
- 560  Mark Morano               =  +1.82      190  |   +0.69  970 |   +1.13  501 |  +19.72  185 |  Syracuse
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 561  Trent Perry               =  +1.82      128  |   +2.15  171 |   -0.33 2023 |  +17.58  262 |  Kansas
- 562  Jaden Bailes              =  +1.82      172  |   +0.75  909 |   +1.07  554 |  +15.35  360 |  Seattle U
- 563  Elzie Harrington          =  +1.82      284  |   +1.16  594 |   +0.65  906 |  +12.26  540 |  San Diego St.
- 564  Ilija Milijasevic         =  +1.82      252  |   +1.23  543 |   +0.58  968 |  +11.57  588 |  Wright St.
- 565  Imanuel Zorgvol           =  +1.82      201  |   +0.57 1092 |   +1.25  434 |   +1.43 1442 |  Hofstra
- 566  Jack Benter               =  +1.81      270  |   +1.32  497 |   +0.49 1068 |   +9.01  773 |  Purdue
- 567  Austin Maurer             =  +1.81      251  |   -0.86 2533 |   +2.68   32 |   +9.20  756 |  Stanford
- 568  Morris Ugusuk             =  +1.81      236  |   +1.54  382 |   +0.28 1324 |  +11.01  636 |  Stony Brook
- 569  Isaiah Elohim             =  +1.81      259  |   +1.15  599 |   +0.66  894 |  +15.17  377 |  Virginia Tech
- 570  Ofri Naveh                =  +1.81      253  |   +0.92  771 |   +0.89  675 |   +3.69 1243 |  Middle Tenn.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 571  Legend Smiley             =  +1.80      316  |   +2.52  100 |   -0.72 2434 |  +16.10  326 |  Oregon St.
- 572  Bobby Durkin              =  +1.80      266  |   +1.39  448 |   +0.40 1162 |  +11.08  628 |  Minnesota
- 573  Aden Holloway             =  +1.80      280  |   +1.59  362 |   +0.20 1417 |   +3.71 1242 |  Alabama
- 574  Jonathan Barton           =  +1.79      181  |   -0.47 2171 |   +2.26   73 |  +10.93  642 |  Towson
- 575  Sader Servilus            =  +1.79      118  |   +0.50 1154 |   +1.29  418 |  +12.81  505 |  Valparaiso
- 576  Nordin Kapic              =  +1.79      295  |   +1.49  403 |   +0.30 1296 |   +2.23 1375 |  Campbell
- 577  Martin Kalu               =  +1.79      236  |   +1.27  527 |   +0.52 1031 |   +4.60 1152 |  Col. of Charleston
- 578  Kevin Overton             =  +1.78      209  |   -0.20 1891 |   +1.98  122 |  +16.70  298 |  Auburn
- 579  Braeden Shrewsberry       =  +1.77      373  |   +2.40  118 |   -0.63 2349 |  +10.69  656 |  Notre Dame
- 580  Kash Polk                 =  +1.77      181  |   +1.10  630 |   +0.67  887 |   +4.60 1154 |  Jacksonville St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 581  Jeremiah Anderson         =  +1.76      227  |   +0.80  868 |   +0.96  621 |   +1.28 1457 |  Merrimack
- 582  Andrew Alekseyenko        =  +1.76      234  |   +0.48 1185 |   +1.28  423 |   +1.22 1460 |  Colgate
- 583  Styles Phipps             =  +1.75      284  |   +0.45 1218 |   +1.30  415 |  +12.24  541 |  Nevada
- 584  Braden Pierce             =  +1.75      201  |   +0.37 1291 |   +1.38  370 |   +7.19  918 |  Col. of Charleston
- 585  Josh Scovens              =  +1.75      385  |   +1.02  672 |   +0.73  823 |  +12.66  516 |  Davidson
- 586  Brad Longcor III          =  +1.75      313  |   +1.83  272 |   -0.08 1742 |   +8.24  837 |  Santa Clara
- 587  Aaron McBride             =  +1.75      275  |   +0.47 1202 |   +1.28  424 |   +5.62 1053 |  LMU (CA)
- 588  Maper Maker               =  +1.75      100  |   +2.03  215 |   -0.28 1974 |  +21.82  127 |  Arkansas
- 589  Cooper Bowser             =  +1.74      290  |   +0.28 1381 |   +1.47  314 |  +14.06  427 |  Arkansas
- 590  Trey McKenney             =  +1.74      401  |   +2.18  162 |   -0.44 2144 |   +6.23  997 |  Michigan
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 591  Amani Hansberry           =  +1.74      316  |   +1.70  322 |   +0.04 1599 |  +13.89  443 |  Virginia Tech
- 592  Jakub Szumert             =  +1.74      254  |   +0.30 1361 |   +1.44  337 |  +15.46  355 |  SMU
- 593  KJ Younger                =  +1.74      182  |   +0.80  870 |   +0.93  646 |  +16.67  299 |  Texas St.
- 594  Marcus Spears Jr.         =  +1.73      240  |   +0.24 1424 |   +1.49  299 |  +20.06  178 |  Texas
- 595  Logan Imes                =  +1.73      250  |   +0.73  924 |   +1.00  597 |  +10.72  654 |  Notre Dame
- 596  CJ Shaw                   =  +1.73      219  |   +0.27 1390 |   +1.46  320 |  +14.77  392 |  UC Santa Barbara
- 597  Niccolo Moretti           =  +1.73      291  |   +1.34  489 |   +0.39 1178 |  +10.59  663 |  Lamar University
- 598  Jace Whiting              =  +1.72      218  |   +1.44  426 |   +0.29 1315 |  +10.34  681 |  UTEP
- 599  Arne Osojnik              =  +1.72      109  |   -0.02 1703 |   +1.74  186 |   +4.80 1134 |  Northwestern St.
- 600  Joshua Dent               =  +1.72      412  |   +1.80  288 |   -0.08 1741 |   +8.08  850 |  Saint Mary's (CA)
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 601  Derwin Hodge              =  +1.72      160  |   +0.54 1114 |   +1.18  474 |   +4.31 1186 |  South Carolina St.
- 602  Jaxon Johnson             =  +1.71      147  |   +1.01  680 |   +0.70  858 |   +9.38  740 |  Utah
- 603  Kaden Gumbs               =  +1.71      226  |   +0.96  730 |   +0.75  797 |  +19.51  196 |  Texas St.
- 604  Marcus Millender          =  +1.71      302  |   +1.31  503 |   +0.40 1165 |   +9.88  713 |  Georgia
- 605  Dorian Finister           =  +1.71      204  |   -0.02 1706 |   +1.73  195 |  +10.18  691 |  Charlotte
- 606  Efeosa Oliogu-Elabor      =  +1.71      242  |   +0.83  853 |   +0.88  683 |  +15.56  347 |  George Mason
- 607  Max Weisbrod              =  +1.70      340  |   +3.35   22 |   -1.65 3071 |   +4.97 1120 |  NIU
- 608  Qayden Samuels            =  +1.70      232  |   +1.82  284 |   -0.12 1792 |   +6.01 1021 |  Alabama
- 609  DeMarcus Surratt          =  +1.70      201  |   +0.96  727 |   +0.74  816 |   +0.01 1580 |  Bellarmine
- 610  Braydon Hawthorne         =  +1.69      161  |   +1.04  662 |   +0.65  910 |  +11.65  584 |  Kentucky
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 611  Anthony Ponga             =  +1.69      250  |   +1.30  512 |   +0.39 1174 |   +4.35 1181 |  Cal St. Fullerton
- 612  Jayden Tyler              =  +1.69      140  |   +0.54 1110 |   +1.15  495 |   +4.28 1187 |  Youngstown St.
- 613  Garret Dutro              =  +1.68      131  |   +0.92  776 |   +0.77  786 |   +2.07 1390 |  Montana
- 614  Martin Kheil              =  +1.68      166  |   -0.30 1993 |   +1.99  121 |   +9.80  720 |  Iona
- 615  Brooklyn Hicks            =  +1.68      302  |   +0.58 1079 |   +1.10  525 |   +2.39 1360 |  CSUN
- 616  Eric Michaels             =  +1.68      237  |   +0.40 1270 |   +1.29  421 |   +4.40 1172 |  American
- 617  Tyler Bike                =  +1.68      367  |   +0.33 1338 |   +1.35  385 |   +0.11 1574 |  New Hampshire
- 618  Barrington Hargress       =  +1.68      326  |   +0.96  731 |   +0.72  833 |   +5.92 1030 |  Colorado
- 619  Koren Johnson             =  +1.68      144  |   +0.18 1499 |   +1.49  300 |   +9.93  709 |  Portland St.
- 620  Tristan Vukotic           =  +1.68      106  |   +1.20  573 |   +0.48 1082 |  +13.53  461 |  Rice
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 621  Cord Stansberry           =  +1.67       96  |   +1.05  658 |   +0.63  930 |  +19.18  207 |  Missouri
- 622  Finley Bizjack            =  +1.67      249  |   +0.58 1081 |   +1.10  534 |  +15.53  350 |  West Virginia
- 623  Chaz Watson               =  +1.67      244  |   +1.40  445 |   +0.27 1339 |   +7.73  869 |  Arkansas St.
- 624  Kyle Jorgensen            =  +1.67      321  |   +0.60 1060 |   +1.07  555 |   +5.61 1055 |  Colorado St.
- 625  Justin Neely              =  +1.67      183  |   +2.08  192 |   -0.41 2117 |   +9.03  769 |  Colorado
- 626  Samis Calderon            =  +1.66      242  |   +0.13 1553 |   +1.54  281 |   +9.60  727 |  Butler
- 627  Max Vanlaningham          =  +1.66      112  |   +0.16 1517 |   +1.50  296 |   +3.94 1224 |  Long Beach St.
- 628  Connor Igoe               =  +1.66      326  |   -0.10 1796 |   +1.76  179 |   +7.25  914 |  Columbia
- 629  Layne Taylor              =  +1.65      383  |   +0.98  703 |   +0.67  883 |   +5.20 1095 |  Arkansas St.
- 630  Filip Petkovski           =  +1.65      250  |   +0.72  946 |   +0.94  644 |   +7.36  909 |  UT Martin
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 631  Michael Phillips II       =  +1.65      134  |   +0.69  972 |   +0.96  622 |  +23.11   96 |  Marquette
- 632  Jimmy Oladokun Jr.        =  +1.65      245  |   +0.14 1541 |   +1.51  290 |   +7.54  888 |  Rice
- 633  Kobi Pearson              =  +1.65      136  |   +0.52 1137 |   +1.13  508 |  +10.84  649 |  SFA
- 634  Mekhi Mason               =  +1.65      364  |   +1.19  576 |   +0.45 1111 |   +8.11  847 |  San Jose St.
- 635  Rikus Schulte             =  +1.64      178  |   +1.09  635 |   +0.55 1005 |  +12.93  494 |  Fordham
- 636  Myles Rigsby              =  +1.64      247  |   -0.24 1935 |   +1.88  135 |  +11.48  598 |  Tulsa
- 637  Owen Freeman              =  +1.64      142  |   +2.22  150 |   -0.58 2294 |  +16.80  293 |  Auburn
- 638  Jackson Keith             =  +1.64      226  |   +0.92  781 |   +0.72  834 |  +13.45  466 |  Davidson
- 639  Zach Bleshoy              =  +1.63      223  |   +1.67  335 |   -0.03 1681 |   +7.54  887 |  Chattanooga
- 640  Magoon Gwath              =  +1.63      217  |   -0.04 1715 |   +1.67  221 |  +14.21  423 |  DePaul
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 641  Juslin Bodo Bodo          =  +1.63      150  |   +1.15  601 |   +0.48 1081 |  +18.09  242 |  Baylor
- 642  Emmanuel Kanga            =  +1.63      189  |   +0.25 1413 |   +1.38  369 |  +16.33  314 |  George Mason
- 643  Denton Forsythe           =  +1.63      137  |   +0.67  992 |   +0.96  625 |  +16.97  287 |  Tulsa
- 644  Jaland Lowe               =  +1.63      384  |   +1.83  273 |   -0.21 1898 |  +10.38  680 |  Georgetown
- 645  Kyran Tilley              =  +1.62      288  |   +0.21 1460 |   +1.41  353 |   +6.40  975 |  Louisiana Tech
- 646  Courterius Scott          =  +1.62      116  |   -0.53 2230 |   +2.15   89 |  +11.90  562 |  SFA
- 647  Eric Mahaffey             =  +1.62      176  |   +0.56 1097 |   +1.06  563 |  +14.88  388 |  Cincinnati
- 648  Elisee Assui              =  +1.62      239  |   +1.12  616 |   +0.50 1067 |  +13.51  463 |  Florida St.
- 649  Terrence Hill Jr.         =  +1.61      284  |   +0.04 1650 |   +1.57  264 |   +7.61  878 |  Tennessee
- 650  Josh Pascarelli           =  +1.61      365  |   +0.32 1349 |   +1.30  417 |   +3.58 1251 |  Colorado St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 651  Aiden Argabright          =  +1.61      327  |   +0.87  807 |   +0.73  818 |   +7.29  910 |  Richmond
- 652  Jordan Frison             =  +1.61      254  |   +1.69  328 |   -0.08 1743 |  +10.67  660 |  Wichita St.
- 653  Brewer Carruth            =  +1.60      111  |   -0.10 1797 |   +1.71  206 |   +4.34 1183 |  Southern Miss.
- 654  Tariq Francis             =  +1.60      272  |   +1.42  437 |   +0.18 1448 |   +8.44  824 |  Rutgers
- 655  Harry Bates               =  +1.60      219  |   +0.29 1369 |   +1.31  410 |   +0.45 1539 |  Denver
- 656  Isaiah Sy                 =  +1.60      203  |   -0.14 1836 |   +1.74  185 |  +12.64  519 |  San Diego St.
- 657  TJ Nadeau                 =  +1.59      294  |   +1.06  647 |   +0.53 1026 |   +3.79 1236 |  Tulane
- 658  Noah Barnett              =  +1.59      303  |   +2.57   92 |   -0.97 2681 |   +0.78 1498 |  Vermont
- 659  Will Felton               =  +1.59      211  |   +0.41 1256 |   +1.18  469 |   +7.56  885 |  N.C. A&T
- 660  Money Williams            =  +1.59      291  |   +1.20  570 |   +0.38 1182 |   +9.85  714 |  Boston College
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 661  Jayden Thomas             =  +1.59      159  |   +0.65 1008 |   +0.94  643 |   +3.19 1290 |  North Dakota
- 662  Sam Hughes                =  +1.58      324  |   +0.51 1146 |   +1.07  551 |   +4.25 1190 |  Boston U.
- 663  Matas Buteliauskas        =  +1.58       91  |   -0.29 1986 |   +1.87  140 |  +10.11  699 |  Buffalo
- 664  Justin Nordin             =  +1.58      126  |   +0.11 1565 |   +1.47  315 |   +0.96 1478 |  Navy
- 665  Darrel Yepdo              =  +1.58      163  |   +1.09  632 |   +0.49 1078 |   +4.10 1203 |  Vermont
- 666  Jaquay Randolph           =  +1.58      321  |   +1.22  561 |   +0.36 1216 |   +0.49 1533 |  Portland St.
- 667  Jake Wilkins              =  +1.57      259  |   +1.19  577 |   +0.38 1187 |   +9.32  743 |  California
- 668  Amare Bynum               =  +1.57      351  |   +1.88  256 |   -0.31 2008 |   +7.26  912 |  Ohio St.
- 669  Panagiotis Pagonis        =  +1.57      223  |   +0.71  953 |   +0.86  699 |   +3.80 1234 |  Drexel
- 670  Paulius Murauskas         =  +1.57      391  |   +0.98  704 |   +0.59  961 |  +11.45  600 |  Arizona St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 671  Riccardo Greppi           =  +1.57      169  |   -0.16 1862 |   +1.73  187 |   +0.44 1542 |  Sam Houston
- 672  Jamari McDowell           =  +1.57      251  |   +2.17  167 |   -0.60 2321 |  +12.78  509 |  Wake Forest
- 673  Dorian Grosber            =  +1.57      420  |   +0.91  784 |   +0.65  903 |   +0.38 1549 |  Northeastern
- 674  Jaxson Thompson           =  +1.56      292  |   +1.47  410 |   +0.09 1536 |   +6.17 1005 |  Rice
- 675  Rashad King               =  +1.56      418  |   +0.67  994 |   +0.90  671 |   +0.35 1554 |  Northeastern
- 676  Zaide Lowery              =  +1.56      198  |   -0.15 1846 |   +1.72  201 |   +8.68  803 |  Dayton
- 677  Ian Jackson               =  +1.56      314  |   +0.61 1052 |   +0.95  631 |  +15.20  369 |  St. John's (NY)
- 678  Yanis Bamba               =  +1.56      169  |   -0.72 2413 |   +2.28   72 |   -0.34 1608 |  Maine
- 679  AJ Levine                 =  +1.55      127  |   +0.42 1238 |   +1.13  503 |   +8.94  777 |  Penn
- 680  Jimmie Williams           =  +1.55      202  |   +0.94  755 |   +0.61  944 |   +9.98  706 |  Ohio St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 681  Malachi Richmond          =  +1.55      195  |   +1.02  676 |   +0.53 1025 |   -2.74 1848 |  Eastern Wash.
- 682  Gavin Sykes               =  +1.55      253  |   +0.21 1469 |   +1.35  389 |  +12.45  533 |  TCU
- 683  Davion Hill               =  +1.54      241  |   +2.05  203 |   -0.51 2229 |  +10.74  653 |  San Diego
- 684  Renars Sondors            =  +1.54      179  |   +2.10  183 |   -0.56 2272 |  +12.22  544 |  Wyoming
- 685  RJ Smith                  =  +1.53      183  |   -0.13 1821 |   +1.67  220 |  +14.27  419 |  UC Santa Barbara
- 686  BJ Plummer                =  +1.53      208  |   -0.02 1705 |   +1.55  273 |   -0.39 1611 |  North Florida
- 687  Josh Gatete               =  +1.53      189  |   +0.95  737 |   +0.58  970 |   +5.65 1048 |  Air Force
- 688  Chase Walker              =  +1.53      191  |   +2.76   60 |   -1.23 2846 |   +8.63  807 |  Illinois St.
- 689  Riley Kugel               =  +1.53      261  |   +1.78  295 |   -0.25 1933 |   +7.39  905 |  UCF
- 690  Brayden O'Connor          =  +1.53      324  |   -0.08 1773 |   +1.62  248 |  +13.35  469 |  George Mason
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 691  Makaih Williams           =  +1.53      173  |   +1.13  609 |   +0.40 1169 |  +15.90  337 |  Grand Canyon
- 692  Bruno Alocen              =  +1.52      163  |   +0.31 1351 |   +1.21  455 |   +9.00  775 |  Valparaiso
- 693  Adrian Myers              =  +1.52      257  |   +0.43 1230 |   +1.09  541 |   +7.98  856 |  James Madison
- 694  Christian Jeffrey         =  +1.52      209  |   -0.70 2393 |   +2.22   81 |   +8.88  784 |  Loyola Chicago
- 695  Isaiah Brown              =  +1.52      138  |   +0.95  735 |   +0.56  995 |  +14.00  432 |  Florida
- 696  Corey Stephenson          =  +1.52      264  |   +0.19 1486 |   +1.33  401 |  +16.96  289 |  Ole Miss
- 697  Jordy Barnes              =  +1.52      287  |   +0.47 1198 |   +1.05  571 |   +3.99 1215 |  Utah Valley
- 698  Jelani Hamilton           =  +1.52      229  |   +2.11  181 |   -0.59 2315 |   +5.29 1087 |  Fla. Atlantic
- 699  Grayson Grove             =  +1.51      207  |   +1.67  333 |   -0.16 1834 |  +11.46  599 |  Minnesota
- 700  Parker Robinson           =  +1.51      123  |   +1.24  539 |   +0.27 1330 |  +20.73  162 |  Oklahoma St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 701  Mark Mitchell             =  +1.51      242  |   +1.55  377 |   -0.04 1685 |  +16.33  313 |  Missouri
- 702  Jayden Jones              =  +1.51      187  |   -0.15 1841 |   +1.66  226 |   +1.94 1405 |  Tennessee St.
- 703  Davion Hannah             =  +1.51      130  |   -0.22 1914 |   +1.73  194 |  +19.24  205 |  South Carolina
- 704  Amarri Monroe             =  +1.50      211  |   +1.76  303 |   -0.26 1950 |  +14.06  429 |  Syracuse
- 705  Koree Cotton              =  +1.50      263  |   +0.01 1674 |   +1.48  305 |  +13.87  447 |  DePaul
- 706  Michael Zanoni            =  +1.49      368  |   +1.49  399 |   +0.00 1635 |   +3.90 1229 |  Penn
- 707  Ahmere Carson             =  +1.49      259  |   +1.03  670 |   +0.47 1096 |   -0.09 1595 |  Green Bay
- 708  Kennard Davis Jr.         =  +1.49      294  |   +0.44 1229 |   +1.05  566 |  +13.39  468 |  Missouri
- 709  Eli Herbert               =  +1.49      228  |   +1.50  393 |   -0.01 1654 |   +4.53 1158 |  Liberty
- 710  Mason Klabo               =  +1.49      251  |   +2.28  141 |   -0.79 2496 |   +7.43  901 |  Illinois St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 711  Trent Egbiremolen         =  +1.49      431  |   +1.49  395 |   -0.01 1649 |   +7.23  916 |  Siena
- 712  Edwin Suarez Jr.          =  +1.49       96  |   +1.60  361 |   -0.11 1777 |   +6.18 1003 |  Temple
- 713  Bubz Alvarez              =  +1.48      187  |   +0.76  904 |   +0.73  830 |   +7.45  899 |  Houston Christian
- 714  Lamine Niang              =  +1.48       88  |   +0.24 1428 |   +1.24  440 |  +10.84  648 |  CSUN
- 715  Teagan Moore              =  +1.47      279  |   +0.49 1169 |   +0.98  611 |   +3.31 1277 |  Western Ky.
- 716  Chuck Bailey III          =  +1.47      240  |   +1.05  654 |   +0.42 1148 |   +9.13  760 |  Delaware
- 717  Eli Shetlar               =  +1.47      200  |   +0.26 1404 |   +1.21  456 |   +6.14 1008 |  Drake
- 718  Maxim Klitschko           =  +1.47      159  |   +0.83  850 |   +0.64  920 |   +6.35  984 |  East Carolina
- 719  M.J. Wardlow              =  +1.47      171  |   +1.55  376 |   -0.08 1740 |   +9.12  761 |  Lamar University
- 720  Kajus Kublickas           =  +1.47      268  |   +0.54 1117 |   +0.93  650 |   +1.09 1471 |  South Dakota
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 721  Tanner Toolson            =  +1.47      294  |   +1.94  233 |   -0.47 2182 |  +13.58  458 |  TCU
- 722  Kory Mincy                =  +1.46      286  |   +0.34 1324 |   +1.12  511 |  +12.21  547 |  South Carolina
- 723  Malachi Moreno            =  +1.46      281  |   +2.19  156 |   -0.73 2446 |   +6.65  958 |  Kentucky
- 724  PJ Haggerty               =  +1.46      323  |   +0.15 1532 |   +1.31  408 |  +10.98  639 |  Texas A&M
- 725  David Tubek               =  +1.46      246  |   +0.62 1036 |   +0.83  728 |   -1.97 1777 |  USC Upstate
- 726  Kaleb Banks               =  +1.46      153  |   +0.48 1184 |   +0.97  616 |  +12.60  524 |  Tulsa
- 727  CJ O'Hara                 =  +1.45      267  |   +0.76  905 |   +0.70  861 |  +10.42  674 |  Wright St.
- 728  Chadlyn Traylor           =  +1.45      226  |   +0.96  725 |   +0.49 1076 |  +12.47  531 |  Wright St.
- 729  Elijah Price              =  +1.45      299  |   +1.12  620 |   +0.33 1255 |  +10.56  667 |  Nevada
- 730  Jadis Jones               =  +1.44      175  |   -0.21 1908 |   +1.65  228 |  +12.08  555 |  Southern California
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 731  Todd Brogna               =  +1.44      252  |   -0.01 1698 |   +1.45  328 |   -0.97 1666 |  Merrimack
- 732  Elliot Cadeau             =  +1.44      383  |   +0.34 1329 |   +1.10  533 |   +6.57  963 |  Michigan
- 733  Lino Mark                 =  +1.44      275  |   +1.35  479 |   +0.08 1553 |   +8.24  836 |  Rutgers
- 734  Elijah Moore              =  +1.43      296  |   +1.31  502 |   +0.12 1502 |   +7.60  879 |  McNeese
- 735  Davante Hackett           =  +1.43      193  |   +1.22  552 |   +0.21 1411 |   +7.49  895 |  Tennessee Tech
- 736  Josiah Sanders            =  +1.43       99  |   +1.33  493 |   +0.10 1527 |   -0.00 1587 |  Montana
- 737  RJ Johnson                =  +1.43      277  |   +0.06 1615 |   +1.36  377 |   +7.21  917 |  Mississippi St.
- 738  Fynn Lastring             =  +1.43      166  |   +0.64 1021 |   +0.79  759 |   +8.58  808 |  New Mexico
- 739  Diego Trejo-Delgado       =  +1.43      163  |   +0.97  711 |   +0.45 1114 |   +2.09 1387 |  Idaho
- 740  Michael Mora              =  +1.42      218  |   +0.59 1071 |   +0.83  727 |  +12.80  506 |  Wyoming
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 741  Jermaine Washington       =  +1.42      260  |   +0.65 1007 |   +0.77  775 |   -2.35 1821 |  New Mexico St.
- 742  Alex Dickeson             =  +1.42      284  |   +0.88  800 |   +0.54 1013 |   +6.89  943 |  Colorado
- 743  Dominic Eason             =  +1.42      219  |   +1.07  639 |   +0.34 1239 |   +8.18  840 |  Lamar University
- 744  Pop Isaacs                =  +1.41      297  |   +0.71  954 |   +0.71  852 |   +8.71  796 |  Oklahoma
- 745  Roor Akhuar               =  +1.41      199  |   +0.31 1350 |   +1.10  529 |  +11.25  613 |  Fordham
- 746  Rob Lee Jr.               =  +1.41      225  |   +1.05  656 |   +0.36 1215 |   +7.63  876 |  Western Mich.
- 747  Aleksa Milenkovic         =  +1.41      127  |   +0.50 1156 |   +0.91  661 |   +3.44 1269 |  California Baptist
- 748  Rolyns Aligbe             =  +1.41      174  |   -0.21 1900 |   +1.62  246 |  +15.66  344 |  Xavier
- 749  Derrion Reid              =  +1.41      299  |   +0.17 1512 |   +1.24  437 |   +8.93  779 |  Oklahoma
- 750  Shane Pendergrass         =  +1.40      153  |   +0.64 1017 |   +0.76  790 |  +17.01  284 |  George Mason
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 751  Joey Chammaa              =  +1.40      366  |   +0.77  892 |   +0.63  925 |   +6.93  942 |  San Jose St.
- 752  Kai Shinholster           =  +1.40      151  |   +0.48 1183 |   +0.92  656 |   +6.13 1009 |  Minnesota
- 753  Louie Semona              =  +1.40      151  |   +1.17  591 |   +0.23 1385 |  +10.38  679 |  Illinois St.
- 754  Brant Byers               =  +1.40      232  |   +0.02 1666 |   +1.38  371 |   +6.96  939 |  Penn St.
- 755  Rob Dockery               =  +1.40      236  |   +0.23 1448 |   +1.17  483 |   +4.39 1173 |  La Salle
- 756  Bubu Benjamin             =  +1.40      260  |   +0.30 1366 |   +1.10  528 |   +6.50  971 |  Old Dominion
- 757  Corneilous Williams       =  +1.40      183  |   +2.19  160 |   -0.79 2500 |   +5.32 1081 |  Memphis
- 758  Derek Rollins             =  +1.40      127  |   +0.61 1045 |   +0.78  765 |   +1.26 1458 |  Lindenwood
- 759  Dellquan Warren           =  +1.40      266  |   +1.18  580 |   +0.21 1406 |   +8.49  817 |  McNeese
- 760  Tyler Jackson             =  +1.40      130  |   +0.95  744 |   +0.45 1119 |   -1.23 1688 |  Hampton
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 761  Garrett Johnson           =  +1.39      292  |   +1.72  317 |   -0.33 2024 |  +10.40  677 |  South Fla.
- 762  Taj Manning               =  +1.39      151  |   +0.39 1279 |   +1.00  598 |  +20.69  163 |  Iowa St.
- 763  Quan Lax                  =  +1.39      142  |   +1.41  444 |   -0.02 1668 |   -1.80 1757 |  North Ala.
- 764  Kachi Nzeh                =  +1.39      252  |   +0.39 1281 |   +1.00  602 |   +6.50  969 |  Delaware
- 765  Jurian Dixon              =  +1.38       96  |   +0.92  779 |   +0.47 1097 |  +23.66   85 |  Virginia
- 766  Augustinas Kiudulas       =  +1.38      221  |   -0.09 1786 |   +1.48  308 |   +8.52  813 |  Western Mich.
- 767  Jalen Pitre               =  +1.38      141  |   +0.92  773 |   +0.46 1102 |   +3.04 1307 |  Buffalo
- 768  Dominik Robinson          =  +1.37      132  |   +1.29  520 |   +0.09 1548 |   +4.35 1182 |  Washington St.
- 769  Jeremiah Jackson          =  +1.37      319  |   +1.89  253 |   -0.53 2243 |   +6.68  956 |  Southern Ill.
- 770  Kavien Jones              =  +1.37      138  |   +0.37 1299 |   +1.00  600 |   +6.09 1015 |  Tennessee St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 771  Joaquim Boumtje Boumtje   =  +1.36      231  |   +0.24 1437 |   +1.13  507 |  +11.90  561 |  Duke
- 772  Marcus Kell               =  +1.36      265  |   +1.72  316 |   -0.35 2057 |   +8.45  823 |  Furman
- 773  Donovan Criss             =  +1.36      145  |   +0.37 1297 |   +0.99  606 |  +13.78  450 |  UTEP
- 774  Neiko Mundey              =  +1.36       86  |   +0.72  937 |   +0.64  922 |  +24.92   61 |  Texas A&M
- 775  Frankquon Sherman         =  +1.36      199  |   +0.25 1412 |   +1.11  521 |  +14.50  406 |  High Point
- 776  AJ Bates                  =  +1.36      133  |   +0.07 1610 |   +1.29  420 |  +22.87   98 |  Utah St.
- 777  Halvine Dzellat           =  +1.36      257  |   +0.10 1583 |   +1.26  431 |  +12.59  525 |  Seattle U
- 778  Christian Reeves          =  +1.36      109  |   +1.30  510 |   +0.05 1582 |  +16.65  300 |  Kansas
- 779  Taj Au-Duke               =  +1.36      331  |   +0.30 1358 |   +1.05  568 |   +9.14  759 |  St. Bonaventure
- 780  Ade Popoola               =  +1.36      272  |   +0.85  829 |   +0.51 1052 |  +11.49  597 |  DePaul
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 781  Jake Wahlin               =  +1.36      247  |   +0.40 1262 |   +0.95  628 |  +12.46  532 |  BYU
- 782  Caleb Foster              =  +1.35      211  |   +0.57 1084 |   +0.78  767 |  +11.55  591 |  Duke
- 783  Robert Vaihola            =  +1.35      292  |   +0.39 1273 |   +0.96  623 |   +9.07  766 |  San Jose St.
- 784  Alex Lloyd                =  +1.35      117  |   +1.29  521 |   +0.06 1568 |  +19.06  213 |  Florida
- 785  Mervedi Miteo             =  +1.34       92  |   +0.94  756 |   +0.41 1155 |  +15.73  341 |  Rutgers
- 786  Nils Cooper               =  +1.34      242  |   +0.31 1353 |   +1.03  581 |   +5.72 1044 |  UC Irvine
- 787  Luke Moore                =  +1.34      225  |   +0.28 1387 |   +1.07  558 |   -3.58 1932 |  Central Ark.
- 788  Jonovan Wilkinson         =  +1.34      181  |   +1.00  688 |   +0.33 1250 |   +7.17  919 |  St. Thomas (MN)
- 789  Caleb Sanders             =  +1.34      326  |   +2.68   71 |   -1.34 2914 |   +3.61 1250 |  Tennessee Tech
- 790  Kobe McDowell-White       =  +1.33      268  |   +1.47  409 |   -0.14 1808 |   +5.17 1097 |  Chattanooga
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 791  EJ Horton                 =  +1.33      131  |   -0.77 2455 |   +2.10   99 |   +9.31  744 |  North Texas
- 792  Marcus Johnson            =  +1.33      245  |   +1.16  596 |   +0.17 1456 |  +10.66  661 |  South Carolina
- 793  Johan Munch               =  +1.33      187  |   +0.82  859 |   +0.50 1053 |  +12.04  556 |  SMU
- 794  Billy White III           =  +1.32      222  |   +2.18  164 |   -0.85 2558 |  +11.70  582 |  SMU
- 795  Terrence Brown            =  +1.32      296  |   +0.49 1172 |   +0.83  729 |   +7.00  935 |  North Carolina
- 796  Promis N'Landu            =  +1.32      199  |   +0.92  774 |   +0.40 1163 |  +18.70  227 |  George Washington
- 797  Kam Craft                 =  +1.32      327  |   +1.28  523 |   +0.04 1604 |   +8.28  834 |  Georgia Tech
- 798  Arness Lawson             =  +1.31      178  |   +0.78  882 |   +0.53 1027 |  +10.40  678 |  Duquesne
- 799  DaKari Spear              =  +1.31      138  |   -1.19 2789 |   +2.50   48 |  +20.58  166 |  Texas Tech
- 800  Caden Powell              =  +1.31      190  |   +0.65 1002 |   +0.66  897 |  +13.05  489 |  Baylor
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 801  Taylor Bol Bowen          =  +1.31      122  |   +0.91  782 |   +0.39 1173 |  +12.56  527 |  Oregon
- 802  Owen Foxwell              =  +1.31      319  |   +0.50 1157 |   +0.81  744 |   +4.76 1141 |  Wisconsin
- 803  Cooper Campbell           =  +1.31      251  |   +1.37  471 |   -0.06 1708 |   +3.96 1221 |  Liberty
- 804  Reid Cason                =  +1.31      132  |   +0.59 1072 |   +0.72  842 |  +11.84  570 |  UTEP
- 805  Kolton Mitchell           =  +1.31      228  |   +1.53  384 |   -0.23 1915 |   +6.99  936 |  Ohio
- 806  Parker Friedrichsen       =  +1.30      139  |   +1.00  689 |   +0.30 1294 |   +9.04  767 |  Washington
- 807  Kaiden Bailey             =  +1.30      145  |   +0.44 1227 |   +0.86  697 |  +11.67  583 |  Georgia Tech
- 808  Trent Mosquera            =  +1.30      287  |   +1.39  452 |   -0.09 1745 |   +5.15 1099 |  Tennessee Tech
- 809  JRob Croy                 =  +1.30      203  |   +1.60  356 |   -0.31 2006 |  +15.61  346 |  Arizona St.
- 810  Malik Reneau              =  +1.30      207  |   +1.00  687 |   +0.29 1306 |  +16.04  331 |  Miami (FL)
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 811  Jacolb Fredson-Cole       =  +1.30      337  |   +1.70  325 |   -0.40 2105 |   +5.23 1091 |  Georgia St.
- 812  Troy Plumtree             =  +1.29      139  |   +2.05  204 |   -0.76 2461 |   +0.73 1503 |  Cal Poly
- 813  Tanner Davis              =  +1.29      100  |   +1.18  584 |   +0.11 1516 |  +11.26  612 |  Utah Valley
- 814  Noah Meeusen              =  +1.29      272  |   +1.23  547 |   +0.06 1571 |  +11.00  637 |  DePaul
- 815  Ryan Jackson, Jr.         =  +1.29      110  |   +0.92  778 |   +0.37 1200 |  +12.71  512 |  UTEP
- 816  Chris Johnson             =  +1.29      282  |   +1.46  414 |   -0.18 1857 |  +15.20  370 |  Oregon St.
- 817  Macon Emory               =  +1.29      174  |   +0.67  993 |   +0.62  937 |  +12.88  499 |  Tulsa
- 818  Nathan De Sousa           =  +1.28      169  |   +1.87  265 |   -0.58 2297 |   +8.58  809 |  Gonzaga
- 819  Roddie Anderson III       =  +1.28      273  |   +0.11 1571 |   +1.18  477 |  +10.70  655 |  Seton Hall
- 820  Shane Cherry              =  +1.27      209  |   +0.94  748 |   +0.33 1253 |   -1.29 1700 |  Mercer
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 821  Lachlan Crate             =  +1.27      214  |   -0.12 1810 |   +1.39  361 |  +18.50  233 |  Murray St.
- 822  Evan Chatman              =  +1.27      171  |   -0.80 2483 |   +2.07  106 |  +14.58  401 |  Baylor
- 823  Devin Williams            =  +1.27      198  |   +0.71  948 |   +0.56 1003 |  +10.91  644 |  Seton Hall
- 824  Giannos Xanthopoulos      =  +1.27       99  |   -0.55 2249 |   +1.81  165 |   +3.92 1225 |  New Hampshire
- 825  Pharaoh Compton           =  +1.27      130  |   +1.26  530 |   +0.01 1631 |   +7.12  924 |  Oregon
- 826  Mike James                =  +1.27      322  |   -0.39 2080 |   +1.65  229 |  +10.58  664 |  South Fla.
- 827  Bilal Abdur-Rahman        =  +1.26      156  |   -0.09 1779 |   +1.35  384 |   +0.78 1497 |  Alabama A&M
- 828  Ben Waller                =  +1.26      147  |   +1.46  415 |   -0.20 1890 |   +1.93 1407 |  UC Riverside
- 829  Deron Rippey Jr.          =  +1.26      110  |   -0.18 1876 |   +1.44  335 |  +17.26  274 |  Duke
- 830  Gabriel Landeira          =  +1.26      143  |   +0.77  894 |   +0.49 1069 |  +13.68  455 |  Georgetown
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 831  Brayden Boe               =  +1.26      151  |   +0.76  902 |   +0.50 1061 |  +23.32   93 |  Utah St.
- 832  Christian Martin          =  +1.25      109  |   +0.15 1533 |   +1.11  522 |   +7.04  932 |  Massachusetts
- 833  Will Garlock              =  +1.25      172  |   +0.48 1187 |   +0.77  780 |   +5.36 1078 |  Wisconsin
- 834  Ven-Allen Lubin           =  +1.24      311  |   +0.70  959 |   +0.54 1016 |  +14.04  431 |  NC State
- 835  Darnell Lloyd IV          =  +1.24      167  |   -1.01 2660 |   +2.26   74 |   +7.57  884 |  Boston U.
- 836  Tunde Vahlberg Fasasi     =  +1.24      257  |   +0.73  927 |   +0.51 1044 |   +9.89  712 |  New Mexico
- 837  Davis Fogle               =  +1.24      340  |   +0.26 1402 |   +0.98  612 |   +6.73  954 |  Gonzaga
- 838  Alex Wilkins              =  +1.24      267  |   +1.29  516 |   -0.05 1705 |   +6.01 1020 |  Kentucky
- 839  DANIEL.JAMES              =  +1.24      134  |   +0.03 1660 |   +1.21  451 |   +5.95 1026 |  Central Conn. St.
- 840  Moussa Konare             =  +1.24      153  |   +0.20 1476 |   +1.04  574 |   +5.00 1116 |  Western Ky.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 841  Eetu Heinonen             =  +1.24      125  |   +0.06 1616 |   +1.17  480 |  +17.32  272 |  Davidson
- 842  Zach Halligan             =  +1.23      148  |   -0.14 1831 |   +1.37  375 |  +10.57  666 |  Akron
- 843  London Praytor            =  +1.23      122  |   +0.29 1371 |   +0.94  641 |   +1.98 1397 |  Montana St.
- 844  Cole Cloer                =  +1.23      233  |   +0.72  933 |   +0.50 1057 |   +5.14 1102 |  Alabama
- 845  Jack Janicki              =  +1.23      104  |   +0.78  881 |   +0.44 1128 |  +13.48  464 |  Wisconsin
- 846  Caden Wilkins             =  +1.22      217  |   +1.12  619 |   +0.11 1523 |   +5.80 1037 |  St. Thomas (MN)
- 847  Tyrell Ward               =  +1.22       98  |   +1.09  634 |   +0.13 1492 |  +17.47  266 |  VCU
- 848  Drayton Jones             =  +1.22      270  |   +0.80  869 |   +0.42 1145 |   +8.71  795 |  Butler
- 849  Kayde Dotson              =  +1.22      120  |   +0.24 1425 |   +0.98  613 |   +3.19 1291 |  UC San Diego
- 850  Cam Miles                 =  +1.22      326  |   +1.70  323 |   -0.48 2191 |   +1.98 1399 |  UNLV
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 851  Lase Olalere              =  +1.22      234  |   +0.10 1576 |   +1.11  518 |   +2.55 1346 |  Charleston So.
- 852  Damarien Yates            =  +1.22      116  |   -0.04 1722 |   +1.26  428 |   -1.05 1673 |  North Ala.
- 853  Ernas Valauskas           =  +1.21      100  |   +0.43 1231 |   +0.78  770 |  +11.56  589 |  Dartmouth
- 854  Kevin Patton Jr.          =  +1.21      201  |   +1.21  569 |   +0.01 1634 |   -5.06 2076 |  Bethune-Cookman
- 855  Landon Vanderwarker       =  +1.21      161  |   -0.38 2076 |   +1.59  260 |   +5.95 1025 |  Kent St.
- 856  Ty Owens                  =  +1.20      259  |   +1.03  669 |   +0.18 1449 |   +5.01 1112 |  Tennessee Tech
- 857  Kaden Johnson             =  +1.20      197  |   +0.07 1609 |   +1.13  502 |   +5.51 1063 |  Eastern Mich.
- 858  Dominick Nelson           =  +1.20      292  |   +0.32 1348 |   +0.88  681 |   +2.72 1330 |  Utah Valley
- 859  Jameel Brown              =  +1.20      167  |   -0.28 1977 |   +1.48  306 |   +8.63  806 |  Delaware
- 860  Khoi Thurmon              =  +1.20      153  |   +0.02 1664 |   +1.17  478 |   +7.58  882 |  Old Dominion
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 861  Cam Scott                 =  +1.19      292  |   +2.17  165 |   -0.98 2684 |   +0.55 1524 |  Temple
- 862  Jayden Riley              =  +1.19      104  |   +0.24 1418 |   +0.95  635 |   +3.46 1268 |  SIUE
- 863  Luke Gray                 =  +1.19      220  |   +0.49 1167 |   +0.70  859 |   +0.29 1561 |  Oral Roberts
- 864  TJ Drain                  =  +1.19      110  |   +1.01  685 |   +0.18 1443 |   +7.91  858 |  Liberty
- 865  Tyler Doyle               =  +1.18      328  |   +1.03  671 |   +0.16 1468 |   -4.39 2008 |  Bellarmine
- 866  Torian Lee                =  +1.18      111  |   +0.28 1384 |   +0.91  663 |   +9.41  738 |  UC Irvine
- 867  Braeden Smith             =  +1.18      381  |   +1.77  298 |   -0.59 2303 |  +10.51  670 |  Notre Dame
- 868  Kendall Campbell          =  +1.18      177  |   +0.72  939 |   +0.46 1103 |   +5.85 1035 |  ETSU
- 869  Roman Domon               =  +1.18      379  |   +0.45 1215 |   +0.72  837 |  +16.34  311 |  Murray St.
- 870  Brock Mendoza             =  +1.17      152  |   +1.21  566 |   -0.04 1683 |   -0.98 1668 |  Central Mich.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 871  Braeden Carrington        =  +1.17      310  |   +0.52 1139 |   +0.66  901 |   +4.38 1176 |  Wisconsin
- 872  Anthony Nimani            =  +1.17      246  |   +0.40 1263 |   +0.77  781 |   +5.59 1056 |  Cornell
- 873  Josh Omojafo              =  +1.17      233  |   +1.16  595 |   +0.01 1628 |  +10.05  703 |  South Fla.
- 874  Darren Buchanan Jr.       =  +1.17      259  |   +0.36 1306 |   +0.81  743 |   +7.43  900 |  Rutgers
- 875  Trey Pearson              =  +1.17      111  |   -0.01 1694 |   +1.18  471 |  +18.97  218 |  High Point
- 876  Isaac Hawkins             =  +1.17      161  |   +1.37  467 |   -0.20 1879 |   +4.51 1160 |  Utah Valley
- 877  Miles Rubin               =  +1.17      240  |   +0.64 1016 |   +0.53 1030 |   +7.49  893 |  Tennessee
- 878  Goc Malual                =  +1.17       83  |   -1.34 2886 |   +2.51   47 |  +12.33  537 |  Colorado
- 879  Timothy Bollin            =  +1.16      255  |   -0.06 1741 |   +1.22  445 |   +2.37 1362 |  Brown
- 880  Cameron Lomax             =  +1.16      117  |   +2.04  208 |   -0.88 2595 |  +16.09  327 |  SMU
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 881  Sam Brown                 =  +1.16      348  |   +0.86  820 |   +0.30 1301 |  +11.41  605 |  Davidson
- 882  Hayden Tibbits            =  +1.16      407  |   +1.56  373 |   -0.40 2104 |   +4.19 1193 |  St. Thomas (MN)
- 883  Jonathan Sanderson        =  +1.16      186  |   +1.10  629 |   +0.06 1575 |  +10.33  683 |  Notre Dame
- 884  Miles Byrd                =  +1.16      342  |   -0.18 1882 |   +1.34  396 |   +8.31  830 |  Providence
- 885  Andreas Holst             =  +1.15       98  |   +1.82  283 |   -0.67 2378 |   +4.18 1197 |  FIU
- 886  Rytis Petraitis           =  +1.15       86  |   +0.52 1136 |   +0.62  935 |  +12.86  501 |  New Mexico
- 887  Adrian Wooley             =  +1.15      324  |   +1.37  470 |   -0.22 1906 |   +5.37 1076 |  Louisville
- 888  Jerrin Samuel             =  +1.14      133  |   +0.20 1475 |   +0.95  632 |  +11.16  621 |  Furman
- 889  Conrad Luczynski          =  +1.14      132  |   +0.88  804 |   +0.27 1340 |   -2.26 1807 |  Central Mich.
- 890  Davian Williams           =  +1.14      193  |   +0.11 1575 |   +1.04  577 |  -10.81 2587 |  Prairie View
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 891  Ryan Beasley              =  +1.14      368  |   +0.72  932 |   +0.42 1147 |   +4.73 1144 |  Washington
- 892  Gicarri Harris            =  +1.14      235  |   +1.35  478 |   -0.22 1903 |   +6.79  948 |  Purdue
- 893  Jasen Green               =  +1.14      184  |   +1.20  571 |   -0.06 1716 |   +5.35 1079 |  Creighton
- 894  Bryce Slay                =  +1.14      321  |   +0.66  996 |   +0.47 1090 |   +6.46  973 |  Marshall
- 895  Oskar Giltay              =  +1.13      145  |   -0.46 2159 |   +1.60  256 |  +12.41  534 |  UConn
- 896  Jayson Petty              =  +1.13      261  |   -0.06 1733 |   +1.19  464 |   -3.36 1908 |  Central Mich.
- 897  Sin'Cere Jones            =  +1.13       87  |   +0.05 1635 |   +1.08  543 |  +18.85  223 |  Virginia Tech
- 898  Gavin Ripp                =  +1.13      287  |   +0.39 1277 |   +0.74  807 |   +5.97 1024 |  Pacific
- 899  Marqus Marion             =  +1.13      233  |   +0.38 1286 |   +0.75  801 |   +2.29 1371 |  ETSU
- 900  Ian Platteeuw             =  +1.13      292  |   -0.21 1902 |   +1.34  395 |  +11.74  576 |  Davidson
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 901  Denis Badalau             =  +1.13      112  |   +0.02 1671 |   +1.11  519 |  +10.41  676 |  Towson
- 902  Trevon Lewis              =  +1.13      119  |   +0.40 1265 |   +0.73  831 |   -9.41 2460 |  Texas Southern
- 903  Dax Hall                  =  +1.13      173  |   +1.94  231 |   -0.82 2526 |  +12.33  536 |  New Mexico
- 904  Kenyon Giles              =  +1.12      294  |   +1.43  428 |   -0.31 2005 |  +10.49  672 |  Wichita St.
- 905  Anton Bonke               =  +1.12      132  |   -0.09 1777 |   +1.21  449 |  +16.02  333 |  Michigan St.
- 906  Brian Harris              =  +1.12       98  |   +0.41 1250 |   +0.71  846 |   +4.50 1161 |  South Carolina St.
- 907  Colin White               =  +1.12      108  |   +0.28 1377 |   +0.84  720 |  +10.76  652 |  Akron
- 908  Khaafiq Myers             =  +1.12      300  |   +0.56 1094 |   +0.56  997 |   +5.86 1034 |  Saint Joseph's
- 909  Keoni Sacco               =  +1.12       85  |   +1.30  513 |   -0.18 1862 |  +13.27  473 |  Saint Joseph's
- 910  Vaughn Weems              =  +1.11      278  |   +0.86  823 |   +0.25 1358 |  +10.05  702 |  Nevada
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 911  Kameron Foman             =  +1.11      262  |   +0.57 1090 |   +0.55 1010 |   -6.24 2184 |  Chicago St.
- 912  Thomas Bassong            =  +1.11      227  |   +0.47 1201 |   +0.64  917 |   +8.47  819 |  Mississippi St.
- 913  Lathan Sommerville        =  +1.11      188  |   +1.35  481 |   -0.24 1930 |   +5.61 1054 |  Washington
- 914  Beckett Currie            =  +1.11      313  |   +0.79  876 |   +0.32 1272 |   +0.18 1569 |  Lafayette
- 915  Tamiel Green              =  +1.11      149  |   +0.88  805 |   +0.23 1378 |   -0.47 1623 |  Northern Ariz.
- 916  Kaden House               =  +1.11      231  |   +1.10  627 |   +0.01 1632 |   +4.54 1157 |  Maryland
- 917  Justin Román              =  +1.11      202  |   -0.00 1686 |   +1.11  520 |   +4.36 1180 |  FIU
- 918  Boubacar Djigo            =  +1.11      112  |   +0.35 1313 |   +0.75  795 |  +11.06  630 |  Marshall
- 919  Vincent Delano            =  +1.11      214  |   +0.94  752 |   +0.17 1461 |   -5.21 2097 |  Northern Colo.
- 920  Jaylen Alexander          =  +1.11      217  |   -1.14 2761 |   +2.25   75 |   +0.39 1546 |  Kansas St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 921  Trevor Mullin             =  +1.11      344  |   +0.86  828 |   +0.25 1363 |   -3.31 1905 |  Yale
- 922  Dylan Williamson          =  +1.10      293  |   +0.34 1328 |   +0.77  785 |  +11.89  564 |  Rhode Island
- 923  Rashaud Marshall          =  +1.10      187  |   -0.21 1907 |   +1.32  406 |   +0.22 1567 |  Austin Peay
- 924  Arrinten Page             =  +1.10      214  |   +0.61 1055 |   +0.49 1070 |   +8.19  839 |  Providence
- 925  Ruben Dominguez           =  +1.10      215  |   -0.33 2020 |   +1.43  339 |  +14.37  413 |  Xavier
- 926  Nick Townsend             =  +1.10      381  |   +0.74  920 |   +0.36 1211 |   +8.12  846 |  Stanford
- 927  Jahmere Tripp             =  +1.10      220  |   +1.23  550 |   -0.12 1795 |  +13.32  471 |  Rhode Island
- 928  Ronnie Harrison           =  +1.10      267  |   +0.76  896 |   +0.34 1244 |   +0.99 1476 |  Washington St.
- 929  Jaxon Prunty              =  +1.10      130  |   +0.83  856 |   +0.27 1329 |   -1.09 1676 |  Western Caro.
- 930  Beau Billingsley          =  +1.10      134  |   -0.43 2120 |   +1.53  286 |   +0.91 1483 |  A&M-Corpus Christi
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 931  Emmanuel Okorafor         =  +1.10      113  |   +0.87  810 |   +0.23 1387 |  +10.42  675 |  Wichita St.
- 932  Zach Philipkoski          =  +1.10      319  |   +1.11  624 |   -0.01 1659 |   +9.07  764 |  St. Bonaventure
- 933  Nino Carter-Smith         =  +1.10      111  |   +0.86  822 |   +0.24 1376 |   +7.93  857 |  NIU
- 934  Damon Howard Jr           =  +1.09       90  |   -0.38 2075 |   +1.47  310 |  +11.95  560 |  Tennessee St.
- 935  Karim Rtail               =  +1.09      179  |   +2.55   95 |   -1.46 2991 |   +3.52 1261 |  Campbell
- 936  Javan Simmons             =  +1.09      240  |   +0.97  716 |   +0.12 1507 |   +5.34 1080 |  Ohio
- 937  Elijah Jones              =  +1.09      216  |   +0.08 1598 |   +1.01  594 |  +13.90  441 |  George Mason
- 938  RaSheed Jones             =  +1.09      174  |   +0.77  890 |   +0.32 1278 |   +8.41  827 |  Rutgers
- 939  Cavin Holden              =  +1.09      265  |   +1.24  538 |   -0.15 1828 |   -1.92 1768 |  Montana St.
- 940  Mouhamed Sylla            =  +1.09      197  |   +0.96  723 |   +0.13 1499 |  +14.79  389 |  West Virginia
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 941  Michael Marcus Jr.        =  +1.08      101  |   +0.87  817 |   +0.22 1396 |  +18.25  238 |  George Mason
- 942  Kanaan Carlyle            =  +1.08      334  |   +1.06  645 |   +0.02 1614 |   +3.16 1292 |  Fla. Atlantic
- 943  Benicio Leons             =  +1.08      187  |   +0.43 1234 |   +0.66  900 |   -2.99 1870 |  Stonehill
- 944  Luke Laczkowski           =  +1.08       88  |   +0.21 1467 |   +0.88  685 |  +15.64  345 |  Saint Louis
- 945  Jaylen Benard             =  +1.08      323  |   +1.00  695 |   +0.09 1547 |   +0.53 1526 |  Longwood
- 946  Ryan Mela                 =  +1.08      213  |   +0.38 1284 |   +0.70  862 |   +5.19 1096 |  Providence
- 947  Isaiah Henry              =  +1.08      329  |   +0.86  824 |   +0.22 1393 |   -3.56 1928 |  Queens (NC)
- 948  Jake DiMichele            =  +1.08      193  |   +0.93  767 |   +0.15 1472 |  +11.03  634 |  Duquesne
- 949  Brandon Jennings          =  +1.08      245  |   +1.79  291 |   -0.71 2416 |   +8.80  790 |  VCU
- 950  Jonathan Griman           =  +1.08      125  |   +0.38 1287 |   +0.69  864 |   +8.29  832 |  Arizona St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 951  Martay Barnes             =  +1.07      164  |   +0.41 1248 |   +0.66  891 |  +13.12  484 |  Florida St.
- 952  Peyton McCollum           =  +1.07      139  |   +1.53  385 |   -0.46 2163 |  +16.32  317 |  Iowa
- 953  Keelan Steele             =  +1.07      108  |   +0.63 1033 |   +0.45 1120 |   +4.14 1201 |  Mercer
- 954  Malik Mack                =  +1.07      368  |   +0.61 1046 |   +0.46 1107 |   +7.16  921 |  Providence
- 955  Luka Savanovic            =  +1.07      105  |   +0.89  794 |   +0.18 1445 |   +5.01 1113 |  Campbell
- 956  Ben Defty                 =  +1.07      192  |   -0.01 1691 |   +1.07  553 |  +14.25  420 |  Arizona St.
- 957  Justin Begg               =  +1.07      226  |   +0.71  951 |   +0.35 1224 |   -3.46 1918 |  Sam Houston
- 958  Ishan Sharma              =  +1.06      324  |   +1.49  402 |   -0.43 2132 |   +8.70  800 |  Saint Louis
- 959  Sage Mateo                =  +1.06       82  |   +0.71  957 |   +0.35 1226 |   +9.70  722 |  Cornell
- 960  Peyton Marshall           =  +1.06      109  |   +0.92  769 |   +0.14 1489 |  +13.16  482 |  Charlotte
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 961  Xabi Lopez                =  +1.06       97  |   +1.41  443 |   -0.35 2049 |   +4.77 1139 |  Abilene Christian
- 962  Jamarion Batemon          =  +1.05      247  |   +0.62 1037 |   +0.43 1135 |  +16.03  332 |  Iowa St.
- 963  Kamden McGilveary         =  +1.05      141  |   +1.20  572 |   -0.15 1819 |   -2.10 1790 |  Ball St.
- 964  Triston Wilson            =  +1.05      316  |   +1.36  473 |   -0.32 2016 |   -3.47 1919 |  Presbyterian
- 965  Kruz McClure              =  +1.05      221  |   -1.07 2709 |   +2.12   95 |  +13.93  439 |  DePaul
- 966  Nedas Raupelis            =  +1.05      183  |   +0.76  901 |   +0.29 1316 |  +10.89  645 |  Rhode Island
- 967  Marcis Ponder             =  +1.04      216  |   +0.89  793 |   +0.16 1469 |  +13.80  449 |  Florida St.
- 968  Tristian Ford             =  +1.04      302  |   +2.12  179 |   -1.08 2765 |   +6.17 1004 |  Dayton
- 969  Erik Makke                =  +1.04      245  |   +1.60  357 |   -0.56 2275 |   +3.76 1238 |  SFA
- 970  Austin Parks              =  +1.04      248  |   +0.36 1303 |   +0.68  876 |   +2.26 1372 |  Toledo
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 971  Zoom Diallo               =  +1.03      282  |   +0.26 1396 |   +0.77  779 |   +6.24  996 |  Kentucky
- 972  Mohammad Habhab           =  +1.03      302  |   -0.06 1731 |   +1.09  538 |   +4.37 1178 |  Eastern Mich.
- 973  Jaylen Smith              =  +1.03      351  |   +1.12  614 |   -0.09 1753 |   +3.04 1305 |  Kansas City
- 974  Jackson Rasmussen         =  +1.02       95  |   +0.48 1182 |   +0.54 1015 |  +19.98  180 |  Oregon St.
- 975  Curtis Williams Jr.       =  +1.02      237  |   +0.29 1367 |   +0.73  826 |  +14.34  415 |  High Point
- 976  Amarion Dickerson         =  +1.02      229  |   +1.22  553 |   -0.20 1893 |   +7.83  865 |  Grand Canyon
- 977  Amael L'Etang             =  +1.02      280  |   +0.63 1034 |   +0.39 1172 |   +6.12 1012 |  Dayton
- 978  Jemai Lake                =  +1.02      151  |   +0.96  720 |   +0.05 1580 |  +17.48  265 |  Oregon St.
- 979  Jalen Vazquez             =  +1.02      228  |   +0.95  739 |   +0.07 1564 |   +3.90 1228 |  Lehigh
- 980  Cade Norris               =  +1.02      283  |   +1.37  462 |   -0.36 2058 |   -0.18 1600 |  Samford
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 981  Jabez Jenkins             =  +1.02      247  |   -0.53 2231 |   +1.55  278 |   +4.05 1211 |  Belmont
- 982  Austin Swartz             =  +1.02      296  |   -0.04 1720 |   +1.06  564 |   +5.27 1089 |  Creighton
- 983  Montana Wheeler           =  +1.01      155  |   +1.08  638 |   -0.06 1713 |   +3.91 1226 |  Kansas St.
- 984  Dylan Darling             =  +1.01      323  |   -0.81 2493 |   +1.82  160 |  +10.02  705 |  Grand Canyon
- 985  Jalen Wilson              =  +1.01      159  |   -0.42 2107 |   +1.43  343 |   -3.20 1895 |  UNI
- 986  Kameron Taylor            =  +1.01      321  |   +1.77  296 |   -0.76 2471 |  +12.09  553 |  Florida St.
- 987  B.J. Edwards              =  +1.01      303  |   +0.68  983 |   +0.33 1257 |   +7.42  902 |  Oklahoma
- 988  Tylen Riley               =  +1.01      196  |   +0.48 1191 |   +0.53 1024 |  +11.83  571 |  Cincinnati
- 989  CJ Luster                 =  +1.01      272  |   +1.88  255 |   -0.88 2585 |   +7.68  872 |  UNCW
- 990  Alonzo Dodd               =  +1.01      266  |   +1.10  628 |   -0.09 1757 |   -5.14 2085 |  East Texas A&M
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 991  Tama Isaac                =  +1.01      242  |   +0.28 1382 |   +0.73  825 |   +4.44 1167 |  UC Irvine
- 992  Max Pikaar                =  +1.00      302  |   +1.47  412 |   -0.46 2175 |   +6.14 1007 |  Southern Ill.
- 993  Dallas Gardner            =  +1.00      408  |   +0.53 1126 |   +0.47 1085 |   +0.33 1557 |  Ga. Southern
- 994  Arturo Dean               =  +1.00      289  |   +0.76  897 |   +0.24 1369 |   +4.60 1153 |  UCF
- 995  Kobi Williams             =  +1.00      216  |   +1.17  593 |   -0.16 1840 |  +10.20  690 |  Tulsa
- 996  Brice Dessert             =  +1.00      206  |   +0.70  963 |   +0.31 1289 |  +14.56  402 |  LSU
- 997  Andrew Osasuyi            =  +1.00      110  |   +0.23 1440 |   +0.77  782 |  +12.54  529 |  Georgia
- 998  Salim London              =  +1.00      351  |   +0.71  952 |   +0.29 1312 |   +1.85 1414 |  UAB
- 999  Nigel James Jr.           =  +1.00      304  |   -1.03 2672 |   +2.03  114 |  +15.42  356 |  Marquette
-1000  Kenyon DeMuynck           =  +0.99      215  |   +0.94  757 |   +0.06 1574 |   -5.72 2143 |  Idaho St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1001  Caden Pierce              =  +0.99      255  |   +0.54 1112 |   +0.45 1117 |   +5.37 1075 |  Purdue
-1002  Isaiah Johnson-Arigu      =  +0.99      261  |   +1.87  263 |   -0.88 2592 |   -4.13 1976 |  UNI
-1003  Tyus Parrish-Tillman      =  +0.99      211  |   -0.08 1768 |   +1.07  556 |   -0.76 1646 |  UC Riverside
-1004  LeJuan Watts              =  +0.99      322  |   +1.22  554 |   -0.24 1923 |   +4.22 1192 |  Washington
-1005  Julien Gomez              =  +0.98      184  |   +0.54 1121 |   +0.45 1118 |   +7.04  931 |  Western Mich.
-1006  Dontrez Williams          =  +0.98      233  |   +0.24 1426 |   +0.74  810 |   +2.87 1321 |  UNLV
-1007  Uzziah Buntyn             =  +0.98      192  |   +1.03  668 |   -0.05 1700 |   +5.07 1108 |  NIU
-1008  Solomon Ominu             =  +0.98      147  |   +0.21 1468 |   +0.77  777 |   -4.92 2063 |  LSU New Orleans
-1009  Jalen Haralson            =  +0.97      181  |   +1.22  560 |   -0.24 1929 |   +5.03 1110 |  Tennessee
-1010  Jaquan Womack             =  +0.97      296  |   +0.64 1013 |   +0.32 1269 |   +7.06  930 |  Towson
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1011  Kai Rogers                =  +0.97      194  |   -0.26 1956 |   +1.23  443 |   +6.39  978 |  Oklahoma
-1012  Will Shaver               =  +0.97      218  |   +0.17 1511 |   +0.80  753 |   +0.52 1528 |  Samford
-1013  Devin Vanterpool          =  +0.96      116  |   +0.05 1636 |   +0.92  659 |  +11.42  604 |  Providence
-1014  Ponce James               =  +0.96      221  |   -1.24 2822 |   +2.21   83 |   +6.19 1001 |  N.C. A&T
-1015  Shane Kirker              =  +0.96      221  |   +1.23  548 |   -0.27 1953 |   -6.81 2230 |  Mercyhurst
-1016  Diing Maiwen              =  +0.96       95  |   +0.34 1330 |   +0.62  934 |   +2.37 1363 |  FDU
-1017  Elton James               =  +0.96      136  |   +0.69  974 |   +0.27 1336 |   +3.20 1289 |  Ga. Southern
-1018  Chansey Willis Jr.        =  +0.96      286  |   +0.79  878 |   +0.17 1453 |   +1.54 1435 |  Kent St.
-1019  Emmanuel Innocenti        =  +0.95      179  |   +0.70  961 |   +0.26 1356 |   +8.86  787 |  Arizona St.
-1020  Connor Dubsky             =  +0.95      219  |   +2.03  213 |   -1.09 2773 |   -1.79 1755 |  UNC Asheville
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1021  Hayden Jones              =  +0.94      136  |   +0.25 1410 |   +0.69  865 |   +2.68 1339 |  Wisconsin
-1022  Massamba Diop             =  +0.94      238  |   +1.31  501 |   -0.37 2075 |   +8.71  797 |  Gonzaga
-1023  Lance Waddles             =  +0.94      355  |   +1.81  285 |   -0.87 2578 |   -0.40 1615 |  Campbell
-1024  Marqui Worthy             =  +0.94      264  |   +1.50  394 |   -0.56 2278 |   +7.86  861 |  San Diego
-1025  Aidan Cammann             =  +0.93      169  |   +0.61 1048 |   +0.32 1273 |  +11.07  629 |  Stanford
-1026  Preston Fowler            =  +0.93      301  |   +1.69  327 |   -0.76 2473 |   +6.36  982 |  James Madison
-1027  Isaiah Williams           =  +0.93      133  |   +0.33 1333 |   +0.60  951 |  +10.13  696 |  Wright St.
-1028  Matthieu Biembongo        =  +0.93      114  |   -0.92 2576 |   +1.85  151 |   -0.95 1664 |  Western Ill.
-1029  Isaiah Lewis              =  +0.93      148  |   -0.09 1775 |   +1.02  590 |   -0.81 1655 |  A&M-Corpus Christi
-1030  Gregory Dunson Jr         =  +0.93      144  |   +0.83  848 |   +0.10 1530 |   +5.63 1051 |  Colorado St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1031  Oliver Junker             =  +0.92      109  |   +0.48 1186 |   +0.44 1123 |   -0.46 1621 |  North Dakota St.
-1032  John Carter               =  +0.92      210  |   -0.62 2317 |   +1.54  279 |  +11.82  572 |  Davidson
-1033  Justin Kirby              =  +0.92      228  |   +0.08 1602 |   +0.85  711 |   +6.25  993 |  Miami (OH)
-1034  Grant Neal                =  +0.92      160  |   +0.46 1204 |   +0.46 1108 |   -3.17 1890 |  Bellarmine
-1035  Jackson Holt              =  +0.92      171  |   +0.32 1344 |   +0.60  950 |   -2.21 1803 |  Eastern Ky.
-1036  EJ Vernon                 =  +0.92      175  |   -0.65 2352 |   +1.57  266 |   +6.39  977 |  Boston U.
-1037  Samson Aletan             =  +0.92       91  |   -0.55 2253 |   +1.47  312 |  +12.91  497 |  Providence
-1038  Anton Strelnikov          =  +0.92      158  |   +0.65 1010 |   +0.27 1337 |   +5.09 1104 |  Dartmouth
-1039  Ariik Mawien              =  +0.91       84  |   +0.85  832 |   +0.07 1565 |   +1.71 1428 |  Northern Colo.
-1040  Dallas Washington         =  +0.91      143  |   +0.17 1509 |   +0.74  808 |   -0.23 1604 |  UC Riverside
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1041  Marley Zeller             =  +0.91      132  |   +0.32 1346 |   +0.59  955 |   +3.95 1223 |  Cal St. Fullerton
-1042  Kristian Gonzalez         =  +0.91      242  |   +0.63 1026 |   +0.28 1319 |   +0.23 1566 |  Idaho
-1043  JaQualon "JQ" Roberts     =  +0.91      148  |   +0.35 1310 |   +0.56 1004 |  +13.20  480 |  Davidson
-1044  Logan Duncomb             =  +0.91      312  |   +1.96  227 |   -1.05 2742 |  +11.36  607 |  Notre Dame
-1045  KJ Cochran                =  +0.91       89  |   +1.37  469 |   -0.46 2169 |   +8.00  853 |  Santa Clara
-1046  Pace Prosser              =  +0.91      454  |   +1.70  324 |   -0.79 2497 |   +5.94 1029 |  Siena
-1047  Onyx Nnani                =  +0.91      293  |   -0.29 1983 |   +1.20  461 |   -4.25 1992 |  Bryant
-1048  Buddy Hammer Jr.          =  +0.91      133  |   +0.03 1653 |   +0.87  692 |   +9.60  728 |  Akron
-1049  Ali Assran                =  +0.90      134  |   -0.08 1762 |   +0.98  614 |   -1.97 1776 |  Cal Poly
-1050  Dylan James               =  +0.90      268  |   -0.45 2136 |   +1.34  391 |  +17.94  246 |  George Washington
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1051  Dallas Thomas             =  +0.90      221  |   +0.36 1304 |   +0.54 1020 |   +3.97 1219 |  Clemson
-1052  Lazar Milosevic           =  +0.90      201  |   +2.04  210 |   -1.15 2806 |   +0.54 1525 |  Longwood
-1053  Khalil London             =  +0.89      239  |   +0.88  801 |   +0.02 1621 |  -12.64 2723 |  ULM
-1054  Kris Keinys               =  +0.89      136  |   +0.39 1280 |   +0.51 1051 |   +8.67  804 |  Houston Christian
-1055  Jaylin Stewart            =  +0.89      113  |   +1.39  451 |   -0.50 2209 |   +6.27  992 |  SMU
-1056  Fabian Flores             =  +0.89      169  |   -0.18 1877 |   +1.07  557 |  +13.46  465 |  DePaul
-1057  Trevon Payton             =  +0.89      254  |   -0.75 2432 |   +1.64  238 |   -0.88 1657 |  Bradley
-1058  Josh Bowman               =  +0.89      101  |   +1.23  540 |   -0.35 2041 |   +8.50  816 |  Chattanooga
-1059  Baron Walker              =  +0.89       87  |   +0.26 1408 |   +0.63  927 |   +8.43  825 |  Butler
-1060  LA Pratt                  =  +0.88      345  |   +0.93  761 |   -0.05 1693 |   -1.14 1677 |  Northwestern
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1061  Rene D'Amelio             =  +0.88      181  |   -0.14 1829 |   +1.02  587 |   +0.30 1560 |  California Baptist
-1062  Jason Clarke Jr.          =  +0.88      176  |   +0.42 1244 |   +0.46 1100 |   +1.41 1445 |  IU Indy
-1063  D.J. Wagner               =  +0.88      274  |   +0.68  982 |   +0.20 1426 |   +4.18 1198 |  Maryland
-1064  Madden Collins            =  +0.87      356  |   +1.72  315 |   -0.84 2548 |   +0.30 1559 |  American
-1065  Maximo Adams              =  +0.87      251  |   -0.81 2495 |   +1.69  210 |   +6.55  964 |  North Carolina
-1066  Obinna Ekezie Jr.         =  +0.87      155  |   +0.40 1266 |   +0.47 1087 |   +7.64  875 |  Louisville
-1067  Al Amadou                 =  +0.87       99  |   +1.40  447 |   -0.53 2242 |   -7.50 2298 |  Milwaukee
-1068  Jalin Holland             =  +0.87      243  |   -0.51 2206 |   +1.38  368 |   +5.78 1039 |  Colorado
-1069  Hank Alvey                =  +0.87      258  |   +0.47 1196 |   +0.40 1167 |   +2.17 1379 |  Lehigh
-1070  Dai Dai Ames              =  +0.87      231  |   +0.60 1064 |   +0.27 1332 |   +5.20 1093 |  Tennessee
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1071  Cooper Haynes             =  +0.87      103  |   +0.15 1529 |   +0.71  843 |   +6.95  941 |  Belmont
-1072  Adriel Nyorha             =  +0.86      338  |   +0.79  879 |   +0.08 1554 |   +4.80 1133 |  Pacific
-1073  Sam Orme                  =  +0.86      213  |   +0.22 1457 |   +0.64  916 |  +11.71  581 |  Nebraska
-1074  Bo Ogden                  =  +0.86      131  |   +0.03 1657 |   +0.83  732 |  +20.45  169 |  Texas
-1075  Isaiah Mbeng              =  +0.86      203  |   +0.63 1032 |   +0.24 1377 |   -1.30 1701 |  Elon
-1076  Antoine Lorick III        =  +0.86      214  |   +0.18 1502 |   +0.68  877 |   +0.14 1570 |  Buffalo
-1077  Donovan Williams Jr.      =  +0.85      111  |   +1.63  347 |   -0.78 2491 |  +14.75  394 |  Georgia
-1078  Caleb Steger              =  +0.85       97  |   +0.83  851 |   +0.02 1615 |  +14.89  386 |  Texas St.
-1079  William Whorton           =  +0.85      110  |   +0.99  702 |   -0.14 1807 |   +7.03  933 |  Memphis
-1080  Zach Clemence             =  +0.85      225  |   +0.75  912 |   +0.10 1528 |  +11.44  601 |  Texas A&M
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1081  Elijah Mahi               =  +0.85      278  |   +0.94  753 |   -0.09 1755 |   +5.79 1038 |  Santa Clara
-1082  Yonatan Levy              =  +0.84      189  |   +0.60 1062 |   +0.25 1367 |   +4.98 1118 |  Chattanooga
-1083  Roddy Gayle Jr.           =  +0.84      286  |   +0.11 1567 |   +0.73  820 |   +3.90 1230 |  Michigan
-1084  Korbin Dixon              =  +0.84       98  |   -0.42 2106 |   +1.26  430 |   +2.06 1392 |  Elon
-1085  Darius Bivins             =  +0.84      312  |   +0.91  787 |   -0.07 1726 |   +6.95  940 |  Saint Mary's (CA)
-1086  Johnny Kinziger           =  +0.83      346  |   +1.00  686 |   -0.17 1849 |   +4.15 1200 |  Illinois St.
-1087  Jordan Watford            =  +0.83      354  |   +1.99  218 |   -1.16 2813 |   -3.22 1896 |  Queens (NC)
-1088  Chendall Weaver           =  +0.83      191  |   +0.42 1240 |   +0.41 1152 |  +14.44  410 |  Houston
-1089  Milhan Charles            =  +0.83      131  |   +0.51 1150 |   +0.33 1264 |   +6.31  987 |  Fla. Atlantic
-1090  RJ Jones                  =  +0.83      151  |   +0.54 1123 |   +0.30 1303 |   +2.40 1359 |  Washington St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1091  Aidan Hadaway             =  +0.83      161  |   -0.62 2321 |   +1.45  325 |   -1.24 1690 |  Green Bay
-1092  Rory Hawke                =  +0.83       94  |   +1.31  507 |   -0.48 2193 |  +13.56  460 |  Saint Mary's (CA)
-1093  Drae Vasser               =  +0.82      121  |   +0.45 1224 |   +0.38 1192 |   +2.64 1342 |  Eastern Ky.
-1094  Adam Harakow              =  +0.82      237  |   +0.12 1559 |   +0.71  850 |   +6.44  974 |  Western Mich.
-1095  Devin Royal               =  +0.82      341  |   +0.26 1403 |   +0.56 1002 |   +7.85  863 |  Villanova
-1096  Sir Issac Herron          =  +0.82      108  |   +0.24 1430 |   +0.58  973 |   +2.72 1333 |  Temple
-1097  Chris Riddle              =  +0.82       92  |   +0.93  763 |   -0.11 1783 |   +1.18 1462 |  Toledo
-1098  Eternity Eguagie          =  +0.82      221  |   +1.27  526 |   -0.45 2157 |   +6.05 1017 |  Rice
-1099  Dusan Makitan             =  +0.81      271  |   +1.46  418 |   -0.65 2359 |   +5.14 1101 |  Ohio
-1100  Dhani Miller              =  +0.81      251  |   -0.19 1886 |   +1.00  599 |   +1.76 1422 |  Kent St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1101  Ladji Coulibaly           =  +0.81      115  |   +0.22 1453 |   +0.59  959 |  +12.87  500 |  Seattle U
-1102  Kamari Jones              =  +0.81      111  |   +0.24 1434 |   +0.57  977 |   -3.71 1943 |  LIU
-1103  HARRY.BEAUCHAMP           =  +0.81       99  |   +0.18 1493 |   +0.63  932 |   -1.52 1729 |  Central Ark.
-1104  Jonathan Moss             =  +0.81      162  |   +0.30 1363 |   +0.51 1043 |   +4.07 1206 |  App State
-1105  Walter Campbell           =  +0.81      114  |   -0.08 1771 |   +0.89  674 |   -2.46 1831 |  LSU New Orleans
-1106  Aginaldo Neto             =  +0.81      351  |   +0.74  918 |   +0.07 1566 |   +8.20  838 |  Boise St.
-1107  Kaleb Glenn               =  +0.81      156  |   -0.38 2079 |   +1.19  465 |  +13.09  487 |  Michigan St.
-1108  Jacob Dar                 =  +0.81      288  |   +0.34 1322 |   +0.46 1098 |   +3.35 1275 |  Rice
-1109  Cobi Campbell             =  +0.80       88  |   +1.52  386 |   -0.72 2425 |   +6.32  985 |  Liberty
-1110  Luke Winkel               =  +0.80      264  |   +0.66  999 |   +0.14 1486 |   +0.60 1516 |  North Dakota
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1111  Antione West              =  +0.80      295  |   +0.50 1161 |   +0.30 1293 |   +5.51 1062 |  Purdue
-1112  Jasai Miles               =  +0.80      343  |   +0.39 1271 |   +0.40 1161 |   +1.95 1403 |  LMU (CA)
-1113  Brock McClure             =  +0.80       95  |   +1.18  586 |   -0.38 2083 |   +9.85  715 |  Southern Ill.
-1114  Douglas Langford          =  +0.79      207  |   +0.74  914 |   +0.05 1589 |   +7.28  911 |  Columbia
-1115  Chad Cook                 =  +0.79      132  |   -0.93 2588 |   +1.73  192 |   +6.38  980 |  Richmond
-1116  Jackson Williams          =  +0.79      103  |   +0.29 1374 |   +0.51 1048 |  +15.20  371 |  Duquesne
-1117  Jaion Pitt                =  +0.79      304  |   +0.30 1357 |   +0.49 1077 |   +4.42 1169 |  Pacific
-1118  KJ LaMonte                =  +0.79      240  |   +0.34 1323 |   +0.45 1121 |   -3.62 1937 |  Mercer
-1119  Akai Fleming              =  +0.79       96  |   +0.54 1120 |   +0.25 1364 |  +15.28  364 |  Cincinnati
-1120  Orlando Lovejoy           =  +0.78      299  |   +0.28 1379 |   +0.51 1050 |   -1.41 1715 |  Green Bay
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1121  Axton Perry               =  +0.78      168  |   +1.02  674 |   -0.24 1922 |   -4.87 2054 |  Southeast Mo. St.
-1122  Jeremy Foumena            =  +0.78      128  |   +0.72  934 |   +0.06 1577 |   +4.19 1194 |  UNLV
-1123  John Bol                  =  +0.78      240  |   +0.36 1308 |   +0.42 1142 |   +5.41 1073 |  UCF
-1124  Braylon Wenger            =  +0.77      308  |   -0.32 2006 |   +1.09  537 |   +4.02 1213 |  Louisiana Tech
-1125  Ben Oosterbaan            =  +0.77      195  |   -0.11 1805 |   +0.88  682 |   +8.17  841 |  San Francisco
-1126  Gavin Gores               =  +0.77      211  |   -0.18 1872 |   +0.94  636 |  +11.10  627 |  Wyoming
-1127  Mister Dean               =  +0.77       89  |   +0.64 1019 |   +0.13 1497 |   +3.04 1306 |  UCF
-1128  Naithan George            =  +0.77      358  |   -0.03 1712 |   +0.79  754 |   +9.19  757 |  Pittsburgh
-1129  Jon Mekonnen              =  +0.77      256  |   +1.59  363 |   -0.82 2533 |   +5.95 1028 |  South Dakota St.
-1130  Noah Cleveland            =  +0.76      197  |   -0.49 2192 |   +1.26  432 |   +4.32 1184 |  Illinois St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1131  Jayden Harris             =  +0.76      283  |   +0.43 1233 |   +0.33 1260 |   +0.25 1565 |  UMass Lowell
-1132  Tai Turnage               =  +0.76      223  |   +0.84  840 |   -0.08 1733 |   -0.80 1653 |  Quinnipiac
-1133  Dasonte Bowen             =  +0.76      324  |   +1.18  587 |   -0.42 2119 |   +3.80 1235 |  Penn St.
-1134  Jamari Phillips           =  +0.76      250  |   +0.04 1644 |   +0.72  841 |   +0.86 1488 |  Washington St.
-1135  KC Ugwuakazi              =  +0.76      222  |   -0.61 2310 |   +1.37  374 |   -5.77 2148 |  Robert Morris
-1136  Ian Inman                 =  +0.76      219  |   +0.41 1245 |   +0.34 1236 |   +5.51 1064 |  Colorado
-1137  Youssouf Singare          =  +0.76      198  |   -1.10 2734 |   +1.86  147 |  -14.55 2842 |  Wagner
-1138  Cale Barclay              =  +0.76      210  |   +0.46 1212 |   +0.30 1297 |   -7.97 2338 |  Southern Utah
-1139  Riley Jacobs              =  +0.75      330  |   -0.01 1700 |   +0.77  783 |   -5.82 2154 |  UMBC
-1140  Jevon Porter              =  +0.75      339  |   +1.04  664 |   -0.28 1978 |   +2.14 1381 |  LMU (CA)
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1141  Lazar Djokovic            =  +0.75      276  |   -0.09 1778 |   +0.84  715 |   +8.50  815 |  VCU
-1142  Vincent Neugebauer        =  +0.75      239  |   -0.33 2014 |   +1.08  545 |   +2.51 1349 |  Belmont
-1143  Noah Feddersen            =  +0.75      262  |   -0.46 2151 |   +1.21  453 |   +4.43 1168 |  Colorado
-1144  Milan Momcilovic          =  +0.75      355  |   +0.72  938 |   +0.03 1608 |   +4.38 1175 |  Kentucky
-1145  Dante Censori-Hercules    =  +0.75      155  |   +0.04 1647 |   +0.71  848 |   -0.46 1622 |  Portland
-1146  Jaylen Harrell            =  +0.75      313  |   +1.64  343 |   -0.89 2604 |   -1.36 1710 |  Washington St.
-1147  Nolan Groves              =  +0.75      141  |   -1.61 3041 |   +2.36   59 |  +12.11  551 |  Minnesota
-1148  Elijah Duval              =  +0.75      195  |   +0.82  860 |   -0.08 1732 |   +3.95 1222 |  UAB
-1149  Reid Ducharme             =  +0.75      328  |   +1.37  466 |   -0.62 2341 |   +6.13 1010 |  Siena
-1150  Javon Perry               =  +0.75       87  |   +0.24 1433 |   +0.51 1045 |  +15.18  376 |  Rhode Island
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1151  Elmarko Jackson           =  +0.75      350  |   +2.09  188 |   -1.35 2918 |   +9.08  763 |  Georgetown
-1152  Julius Thedford           =  +0.74      185  |   +0.83  843 |   -0.09 1750 |   +4.41 1171 |  Memphis
-1153  Hudson Mayes              =  +0.74      245  |   +1.23  551 |   -0.48 2199 |   +8.46  822 |  New Mexico
-1154  Gage Lattimore            =  +0.74      129  |   -0.02 1702 |   +0.75  796 |   +4.07 1207 |  James Madison
-1155  Josiah Cunningham         =  +0.74      223  |   +1.07  643 |   -0.33 2027 |   +7.40  903 |  Columbia
-1156  Hunter Harding            =  +0.74      146  |   +1.19  578 |   -0.45 2160 |   -3.00 1876 |  Elon
-1157  Luke Jack                 =  +0.73      142  |   -0.38 2071 |   +1.11  517 |   -3.56 1927 |  Lipscomb
-1158  Jibbe Sicking             =  +0.73      262  |   -0.87 2535 |   +1.60  255 |   +3.36 1274 |  Kansas City
-1159  Maxim Logue               =  +0.73       87  |   -0.22 1915 |   +0.95  629 |   +5.00 1115 |  Memphis
-1160  Siebe Ledegen             =  +0.73      229  |   +1.32  496 |   -0.59 2316 |   +5.32 1083 |  Ohio
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1161  Brandon Fussell           =  +0.73      136  |   +0.68  978 |   +0.04 1598 |   +1.72 1427 |  Samford
-1162  Julen Iturbe              =  +0.73      309  |   +0.46 1210 |   +0.27 1344 |   +1.06 1473 |  American
-1163  Victor Payne              =  +0.72      157  |   +0.77  887 |   -0.05 1697 |   +0.93 1479 |  Central Conn. St.
-1164  Josh Goodwin              =  +0.72      102  |   +0.05 1631 |   +0.67  885 |   +3.57 1253 |  Northeastern
-1165  Kerem Konan               =  +0.72      294  |   +0.46 1207 |   +0.26 1351 |   +8.33  828 |  Duquesne
-1166  Braden Frager             =  +0.72      327  |   +0.92  772 |   -0.20 1891 |  +12.66  518 |  Nebraska
-1167  Jeremiah Cherry           =  +0.72      248  |   +0.88  799 |   -0.16 1841 |   +9.85  716 |  San Diego St.
-1168  Spencer Ahrens            =  +0.71      319  |   +1.90  251 |   -1.19 2830 |   +8.04  851 |  Boise St.
-1169  Sean Pouedet              =  +0.71       89  |   -0.13 1822 |   +0.84  714 |   +6.78  950 |  CSU Bakersfield
-1170  Jeremy Clayville          =  +0.71      118  |   -0.46 2150 |   +1.16  486 |   -3.00 1875 |  Le Moyne
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1171  LJ Hackman                =  +0.71      212  |   +0.88  796 |   -0.18 1858 |   +1.41 1446 |  Western Ky.
-1172  Joshua Obiora             =  +0.71      316  |   +0.83  854 |   -0.12 1793 |   +1.45 1439 |  Delaware St.
-1173  Billy Smith               =  +0.70      306  |   +1.41  441 |   -0.71 2412 |   +0.84 1491 |  IU Indy
-1174  Uriah Tenette             =  +0.70      268  |   +0.42 1242 |   +0.28 1323 |   +7.12  925 |  New Mexico
-1175  Desmond Kent Jr.          =  +0.70      169  |   +0.65 1003 |   +0.04 1596 |   -4.10 1973 |  A&M-Corpus Christi
-1176  Langston Redfield         =  +0.70      124  |   +0.53 1129 |   +0.17 1459 |   +4.76 1142 |  UC Irvine
-1177  Isaiah Sutherland         =  +0.70      172  |   +0.61 1050 |   +0.08 1550 |   -1.26 1692 |  Green Bay
-1178  Lee Dort                  =  +0.69      100  |   +0.79  875 |   -0.09 1761 |   +7.60  880 |  California
-1179  Antonio Dorn              =  +0.69      108  |   +0.62 1041 |   +0.08 1557 |  +12.85  502 |  Wake Forest
-1180  Josiah Shackelford        =  +0.69      244  |   +1.43  431 |   -0.74 2448 |   +4.42 1170 |  Bowling Green
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1181  Uriyah Rojas              =  +0.69      276  |   +1.57  368 |   -0.88 2589 |   +9.79  721 |  Wyoming
-1182  Guillaume Grotzinger      =  +0.69      269  |   -0.23 1918 |   +0.91  660 |   +5.07 1107 |  Loyola Chicago
-1183  Jordan Clayton            =  +0.69      336  |   +0.42 1243 |   +0.27 1331 |   +0.12 1573 |  Massachusetts
-1184  Conrad Martinez           =  +0.69      151  |   +0.03 1654 |   +0.65  905 |  +13.28  472 |  High Point
-1185  Ryan Blount               =  +0.69      217  |   +0.37 1294 |   +0.32 1280 |   +2.31 1367 |  Tulane
-1186  Trevon Carter-Givens      =  +0.68       95  |   -0.64 2338 |   +1.32  403 |  +11.03  633 |  Creighton
-1187  Chidi Chiakwelu           =  +0.68      227  |   +0.24 1419 |   +0.44 1130 |   -3.09 1884 |  Presbyterian
-1188  Bradley Floyd             =  +0.68      174  |   -1.01 2649 |   +1.68  212 |   -1.25 1691 |  Austin Peay
-1189  Derrick Green             =  +0.68      178  |   -0.88 2548 |   +1.56  267 |   -1.41 1716 |  Coastal Carolina
-1190  Tom Stoiber               =  +0.68       84  |   -0.63 2334 |   +1.31  409 |  +12.29  539 |  Davidson
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1191  Josiah Sanders            =  +0.68      284  |   +0.25 1414 |   +0.43 1137 |   +4.74 1143 |  Colorado
-1192  Gasper Kocevar            =  +0.68      101  |   -0.04 1721 |   +0.72  835 |   +4.72 1146 |  Howard
-1193  Jeff Nwankwo              =  +0.68      288  |   -0.16 1856 |   +0.84  724 |   -0.96 1665 |  Youngstown St.
-1194  Malick Kordel             =  +0.67      151  |   -0.06 1734 |   +0.73  822 |   +9.02  772 |  Minnesota
-1195  Clyde Walters             =  +0.67       92  |   -0.10 1793 |   +0.77  774 |  +12.21  546 |  Providence
-1196  Trevian Carson            =  +0.67      119  |   +0.46 1206 |   +0.21 1403 |  +13.96  435 |  Cincinnati
-1197  Demar Burton              =  +0.67      170  |   +0.54 1113 |   +0.13 1491 |   -9.99 2517 |  Eastern Ill.
-1198  Christopher Kirkpatrick   =  +0.67      289  |   +0.91  786 |   -0.24 1925 |   +1.94 1406 |  Princeton
-1199  Chandler Watts            =  +0.67      152  |   +0.40 1269 |   +0.28 1325 |   -3.16 1889 |  Southern Miss.
-1200  Foday Sheriff             =  +0.67      195  |   +1.47  408 |   -0.80 2507 |   -6.81 2231 |  Chicago St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1201  Josh Irving               =  +0.67      147  |   -0.35 2048 |   +1.02  585 |  +15.20  373 |  Texas A&M
-1202  Evan Stinson              =  +0.67      182  |   -0.70 2400 |   +1.37  372 |   +5.50 1065 |  Stanford
-1203  K.J. Windham              =  +0.67      292  |   +0.62 1039 |   +0.05 1585 |   +6.00 1022 |  James Madison
-1204  Kole Williams             =  +0.67      191  |   +0.36 1300 |   +0.30 1290 |   -3.74 1950 |  Le Moyne
-1205  Martin Giant              =  +0.67      121  |   +0.82  862 |   -0.15 1823 |   -3.34 1906 |  UNC Greensboro
-1206  Armandas Bancevicius      =  +0.67      129  |   -0.06 1738 |   +0.73  828 |   +4.97 1121 |  UT Martin
-1207  Precious Idiaru           =  +0.66      255  |   +1.43  433 |   -0.76 2476 |   -0.25 1605 |  IU Indy
-1208  Gabe Weis                 =  +0.66      121  |   +0.69  977 |   -0.02 1673 |   +2.41 1358 |  Western Ky.
-1209  Zander Carter             =  +0.66      254  |   +0.73  931 |   -0.06 1715 |   +2.48 1352 |  Liberty
-1210  Brett Freeman             =  +0.66      140  |   -0.48 2186 |   +1.15  497 |   -1.66 1742 |  Tarleton St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1211  Ethan Elliott             =  +0.66      159  |   -0.06 1736 |   +0.72  838 |   +5.28 1088 |  Northern Ky.
-1212  Noah Lewis                =  +0.66      123  |   +0.31 1354 |   +0.35 1230 |  +10.13  697 |  Wright St.
-1213  David Terrell Jr.         =  +0.66      260  |   +0.15 1530 |   +0.51 1047 |  +10.22  688 |  SMU
-1214  Jonas Nichols             =  +0.66      100  |   +1.12  615 |   -0.47 2178 |   +6.51  966 |  Houston Christian
-1215  Tyler King                =  +0.65      132  |   -0.69 2386 |   +1.34  394 |   +4.59 1155 |  SIUE
-1216  Khaman Maker              =  +0.65      155  |   -0.07 1760 |   +0.72  832 |   +7.25  915 |  Marshall
-1217  Ryan Burbach              =  +0.65      152  |   -0.20 1897 |   +0.85  708 |   +4.61 1151 |  Cornell
-1218  Manie Joses               =  +0.65      115  |   -0.72 2408 |   +1.36  378 |   +5.95 1027 |  Hawaii
-1219  Sheek Pearson             =  +0.65      106  |   +0.52 1138 |   +0.13 1498 |  +11.42  603 |  Saint Louis
-1220  Abdramane Siby            =  +0.64      140  |   +0.37 1298 |   +0.28 1322 |  +13.27  474 |  Syracuse
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1221  Mike Broxton jr           =  +0.64      129  |   +1.40  446 |   -0.76 2472 |   -0.91 1659 |  UTSA
-1222  Oscar Goodman             =  +0.64      110  |   +0.35 1318 |   +0.29 1311 |   +9.90  711 |  Michigan
-1223  Nate Pickens              =  +0.64      164  |   +0.45 1217 |   +0.18 1442 |  +11.89  565 |  BYU
-1224  Elijah Saunders           =  +0.64      148  |   +0.93  759 |   -0.30 1992 |   +7.55  886 |  Providence
-1225  Ben Bradford              =  +0.63      298  |   -0.08 1765 |   +0.71  845 |   +1.98 1398 |  Col. of Charleston
-1226  Isaiah Chappell           =  +0.63      267  |   +0.24 1422 |   +0.39 1177 |   +5.88 1033 |  UC Davis
-1227  Nehemiah Pollard          =  +0.63       94  |   +0.63 1035 |   +0.01 1633 |   +3.27 1280 |  Portland St.
-1228  Alex Couto                =  +0.63       98  |   +0.17 1515 |   +0.46 1099 |   +4.18 1195 |  Oral Roberts
-1229  Julian Bowie              =  +0.63      190  |   +1.22  555 |   -0.59 2312 |   +6.78  951 |  Boise St.
-1230  Will James, Jr.           =  +0.63      258  |   -0.18 1878 |   +0.81  745 |   -0.78 1649 |  Toledo
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1231  Kris Parker               =  +0.63      158  |   -1.28 2846 |   +1.91  131 |   +8.58  810 |  Kennesaw St.
-1232  Xavier McKinney           =  +0.63      134  |   +1.49  397 |   -0.86 2568 |   -0.22 1603 |  Cleveland St.
-1233  Caden Symons              =  +0.63      255  |   +0.53 1135 |   +0.10 1529 |   +1.77 1421 |  Evansville
-1234  Cameron Fens              =  +0.63       98  |   +0.38 1290 |   +0.25 1362 |   +7.61  877 |  North Carolina
-1235  Brayden Young             =  +0.63      221  |   -0.84 2513 |   +1.47  313 |   +0.21 1568 |  Northeastern
-1236  Bryce Heard               =  +0.62      234  |   -0.08 1767 |   +0.71  853 |   +8.71  794 |  Wichita St.
-1237  Kaseem Watson             =  +0.62      298  |   +0.06 1625 |   +0.57  990 |   +1.73 1425 |  East Carolina
-1238  Gediminas Alisas          =  +0.62      207  |   +1.46  416 |   -0.84 2546 |   +3.12 1297 |  SFA
-1239  LJ Smith                  =  +0.62      169  |   +1.07  641 |   -0.45 2161 |   +8.68  801 |  Ohio St.
-1240  Bryce Quinet              =  +0.62      329  |   +0.70  967 |   -0.08 1729 |   +1.40 1447 |  Evansville
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1241  Avery Thomas II           =  +0.62      227  |   -0.28 1978 |   +0.90  667 |   +5.65 1049 |  Kennesaw St.
-1242  Gerard O'Keefe            =  +0.62      319  |   +0.71  956 |   -0.09 1751 |   +5.41 1072 |  Columbia
-1243  Cedric Taylor III         =  +0.62      383  |   -0.77 2456 |   +1.38  366 |   -0.40 1614 |  Howard
-1244  Cole Certa                =  +0.61      336  |   -0.09 1774 |   +0.70  856 |   +1.74 1424 |  Clemson
-1245  Kyle Evans                =  +0.61      144  |   -0.25 1948 |   +0.87  694 |  +13.23  476 |  NC State
-1246  Chase Martin              =  +0.61      190  |   -0.06 1737 |   +0.67  880 |   +0.27 1563 |  Oral Roberts
-1247  Emmanuel Stephen          =  +0.61      100  |   +0.85  834 |   -0.23 1920 |   +2.92 1317 |  CSUN
-1248  A'lahn Sumler             =  +0.61      328  |   +0.56 1099 |   +0.05 1581 |   +9.27  746 |  Pittsburgh
-1249  Griffen Goodbary          =  +0.61       86  |   +0.26 1399 |   +0.35 1231 |   +6.12 1013 |  Drake
-1250  Alton Hamilton IV         =  +0.61      301  |   -0.01 1693 |   +0.61  945 |   -7.22 2268 |  Eastern Wash.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1251  Dillon Watt               =  +0.61      279  |   +0.59 1068 |   +0.01 1625 |   -0.75 1644 |  Army West Point
-1252  Ben Shtolzberg            =  +0.61      150  |   +0.45 1222 |   +0.16 1465 |  +15.25  367 |  Murray St.
-1253  King Grace                =  +0.60      204  |   +1.42  436 |   -0.82 2529 |   +6.32  986 |  Mississippi St.
-1254  Abou Magassa              =  +0.60      138  |   +1.07  640 |   -0.47 2183 |   -2.16 1796 |  UNC Asheville
-1255  Kayvaun Mulready          =  +0.60      359  |   +1.61  354 |   -1.01 2710 |   +9.22  753 |  Georgetown
-1256  Jaydon Young              =  +0.60      154  |   +0.75  906 |   -0.16 1832 |   +7.57  883 |  North Carolina
-1257  Damien Mayo Jr.           =  +0.60      291  |   +0.96  719 |   -0.37 2072 |   +5.73 1043 |  Southern Ill.
-1258  Jake Holmes               =  +0.60      159  |   +0.96  722 |   -0.37 2070 |   -2.47 1833 |  UC San Diego
-1259  Isaac Celiscar            =  +0.59      235  |   -0.14 1834 |   +0.73  819 |  +10.68  657 |  Baylor
-1260  Aaron Goldstein           =  +0.59      125  |   +1.10  626 |   -0.51 2227 |   +2.46 1355 |  South Alabama
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1261  Mekai Johnson             =  +0.58      111  |   -0.52 2219 |   +1.10  526 |   +6.05 1018 |  Saint Joseph's
-1262  Christian Doerr           =  +0.58      215  |   -0.07 1750 |   +0.65  907 |   +8.01  852 |  Towson
-1263  RJ.YOUNG                  =  +0.58       87  |   -0.43 2115 |   +1.01  593 |   -2.67 1845 |  Central Ark.
-1264  TJ Power                  =  +0.58      368  |   +0.54 1106 |   +0.04 1601 |   +1.88 1412 |  Penn
-1265  Jaiden Glover-Toscano     =  +0.58      284  |   +0.03 1658 |   +0.55 1007 |   +6.05 1019 |  Saint Joseph's
-1266  Jonas Boulefaa            =  +0.58      149  |   +0.73  925 |   -0.15 1827 |  +14.63  399 |  Murray St.
-1267  Amadou Doumbia            =  +0.58      214  |   -0.28 1961 |   +0.85  706 |   +4.72 1145 |  Arkansas St.
-1268  Seven Spurlock            =  +0.58      127  |   +0.86  819 |   -0.29 1979 |   +2.55 1345 |  Oregon
-1269  Yoav Berman               =  +0.58      301  |   +0.75  910 |   -0.17 1851 |   +7.80  866 |  Duquesne
-1270  Deywilk Tavarez           =  +0.57      128  |   +1.12  613 |   -0.55 2264 |   -3.76 1952 |  Hofstra
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1271  Jamie Kaiser, Jr.         =  +0.57      339  |   +0.77  889 |   -0.20 1881 |   +4.47 1163 |  Richmond
-1272  Joshua Dalton             =  +0.57      280  |   +0.49 1164 |   +0.08 1556 |   -4.25 1994 |  Elon
-1273  Jacob Bascom              =  +0.57      147  |   -0.92 2582 |   +1.49  301 |   -2.18 1798 |  Central Mich.
-1274  Boogie Fland              =  +0.57      122  |   +0.26 1400 |   +0.30 1291 |   +3.91 1227 |  Florida
-1275  Bryson Lucas              =  +0.56      305  |   +1.95  229 |   -1.39 2946 |   -1.35 1706 |  FGCU
-1276  Camden Heide              =  +0.56      249  |   +0.77  886 |   -0.21 1897 |   +8.84  788 |  South Carolina
-1277  Dwayne Aristode           =  +0.56      150  |   +1.06  648 |   -0.50 2219 |   +4.03 1212 |  Oregon
-1278  Jaidyn Coon               =  +0.56      105  |   +0.09 1593 |   +0.47 1089 |  +15.54  348 |  Iowa
-1279  Sean Logan                =  +0.56      276  |   -0.85 2515 |   +1.41  355 |   +5.07 1106 |  Saint Joseph's
-1280  Alonzo Clawson-Smith      =  +0.56      207  |   +0.80  867 |   -0.24 1932 |   -8.22 2358 |  Southeast Mo. St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1281  Adlan Elamin              =  +0.56      123  |   +0.11 1560 |   +0.44 1127 |  +12.09  554 |  Cincinnati
-1282  Zati Loubaki              =  +0.56       91  |   -0.23 1928 |   +0.79  760 |   +7.07  929 |  Utah
-1283  Tianhao (Howie) Wu        =  +0.55      124  |   +0.28 1383 |   +0.28 1320 |  -14.56 2843 |  Mississippi Val.
-1284  Amon Dörries              =  +0.55      266  |   +1.83  274 |   -1.28 2877 |   +4.77 1138 |  Richmond
-1285  Ashton Simmons            =  +0.55      100  |   +0.70  962 |   -0.15 1820 |   +6.51  967 |  SFA
-1286  Armon Almuttar            =  +0.55       97  |   -0.11 1807 |   +0.66  892 |   -2.86 1860 |  Northwestern St.
-1287  Jazz Gardner              =  +0.55      147  |   -0.49 2188 |   +1.04  575 |   +8.47  820 |  Saint Mary's (CA)
-1288  Corey Chest               =  +0.55       89  |   +0.15 1534 |   +0.40 1158 |   +3.25 1284 |  McNeese
-1289  Izan Almansa              =  +0.55      218  |   -0.62 2322 |   +1.17  482 |   +4.96 1122 |  Gonzaga
-1290  Augustus Gerhart          =  +0.55      218  |   +0.45 1213 |   +0.09 1538 |   +3.20 1288 |  Penn
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1291  Jalyn Collingwood         =  +0.54       90  |   +0.21 1459 |   +0.33 1262 |   +8.95  776 |  Mississippi St.
-1292  Malchiah Marable          =  +0.54      121  |   -0.39 2081 |   +0.93  649 |   -4.63 2034 |  Central Ark.
-1293  Hudson Scroggins          =  +0.54       83  |   +0.53 1127 |   +0.01 1629 |   +5.46 1068 |  Valparaiso
-1294  Tristen Guillouette       =  +0.54      104  |   +0.83  845 |   -0.29 1989 |   +5.26 1090 |  FGCU
-1295  Jahki Gupton              =  +0.54      151  |   +2.81   54 |   -2.27 3204 |   -7.46 2293 |  Norfolk St.
-1296  Jamarion Davis-Fleming    =  +0.53      104  |   -0.93 2584 |   +1.46  321 |   +5.77 1040 |  Alabama
-1297  Harrison Beauchamp        =  +0.53      100  |   +0.96  726 |   -0.43 2139 |   -5.50 2116 |  Central Ark.
-1298  Ace Buckner               =  +0.53      346  |   +1.49  400 |   -0.96 2668 |   +1.33 1454 |  Clemson
-1299  Kai Simpson               =  +0.52      273  |   +0.25 1409 |   +0.27 1327 |   -6.33 2192 |  Northwestern St.
-1300  Rylie Marshall            =  +0.52       83  |   -0.14 1840 |   +0.67  889 |   -1.93 1770 |  Central Ark.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1301  Benny Gealer              =  +0.52      243  |   +0.72  940 |   -0.20 1885 |   +5.55 1058 |  UIC
-1302  Jaylen Fenner             =  +0.52      313  |   -0.03 1714 |   +0.55 1006 |   +3.74 1239 |  Louisiana Tech
-1303  Terry McMorris            =  +0.52      204  |   -0.64 2340 |   +1.16  491 |   +4.69 1147 |  San Diego
-1304  Dayton Forsythe           =  +0.52      138  |   +0.71  955 |   -0.19 1872 |   +7.49  894 |  Oklahoma
-1305  Nick Allen                =  +0.52      113  |   -0.08 1763 |   +0.59  958 |   +6.75  953 |  Illinois St.
-1306  Isaac Davis               =  +0.52      214  |   +0.56 1095 |   -0.04 1690 |   +2.43 1356 |  Utah Valley
-1307  Nolan Winter              =  +0.51      278  |   -0.01 1695 |   +0.52 1033 |   +3.01 1311 |  Wisconsin
-1308  Nes Emeneke               =  +0.51      142  |   -0.28 1966 |   +0.79  761 |   +4.51 1159 |  UC Irvine
-1309  Zion Ibekwe               =  +0.51       97  |   +0.59 1069 |   -0.08 1739 |   -1.26 1694 |  Hampton
-1310  Trey Harris III           =  +0.51      173  |   +0.19 1478 |   +0.31 1282 |   +0.46 1536 |  Tarleton St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1311  Shane Blakeney            =  +0.50      129  |   +0.51 1140 |   -0.01 1653 |  +11.05  631 |  South Carolina
-1312  Anthony Parker            =  +0.50      300  |   -0.09 1781 |   +0.59  954 |   +0.72 1505 |  Delaware St.
-1313  Aidan McDowell            =  +0.50      284  |   +0.17 1507 |   +0.33 1258 |   -4.55 2024 |  Sam Houston
-1314  Tajuan Simpkins           =  +0.50      218  |   +1.49  396 |   -0.99 2700 |   +6.70  955 |  Mississippi St.
-1315  Wei Lin                   =  +0.50      142  |   +0.21 1463 |   +0.29 1307 |   +5.32 1082 |  Oregon
-1316  Paulius Narvilas          =  +0.50      248  |   +0.79  874 |   -0.29 1982 |   +2.12 1383 |  VMI
-1317  Stas Sivka                =  +0.50      173  |   +0.67  987 |   -0.17 1852 |   -0.05 1590 |  William & Mary
-1318  Christophe Pare           =  +0.50      106  |   -0.96 2607 |   +1.46  324 |   -7.98 2339 |  UIW
-1319  Maruan Cicic              =  +0.50      122  |   +1.00  698 |   -0.50 2212 |   -1.55 1731 |  Green Bay
-1320  Jamier Jones              =  +0.50      228  |   +0.24 1427 |   +0.26 1354 |   +9.50  731 |  Missouri
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1321  Brady MacAdams            =  +0.50      100  |   -0.35 2052 |   +0.85  707 |   +2.37 1361 |  Marist
-1322  Josiah Moore              =  +0.49      275  |   -0.36 2061 |   +0.86  702 |   +2.43 1357 |  Tulane
-1323  Dominykas Daubaris        =  +0.49      146  |   +1.18  585 |   -0.69 2395 |   +8.91  782 |  California
-1324  Ilia Ermakov              =  +0.48      300  |   +0.72  942 |   -0.24 1921 |   +7.50  891 |  St. Bonaventure
-1325  Okku Federiko             =  +0.48      264  |   +0.49 1165 |   -0.01 1657 |   -1.00 1670 |  Northwestern
-1326  Howie Keene               =  +0.48      200  |   +0.34 1327 |   +0.14 1482 |   -2.03 1782 |  Montana St.
-1327  TreVaun Clark             =  +0.48      126  |   -0.05 1725 |   +0.53 1029 |   +0.00 1582 |  UT Arlington
-1328  JT Pettigrew              =  +0.48      247  |   +0.73  928 |   -0.26 1943 |   +4.05 1210 |  Valparaiso
-1329  Josh Lowe                 =  +0.47      220  |   +0.47 1194 |   -0.00 1641 |   -4.28 1998 |  Eastern Ky.
-1330  Pearson Carmichael        =  +0.47      225  |   +0.41 1247 |   +0.06 1576 |   +8.13  845 |  Boise St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1331  Kam Burton                =  +0.47      257  |   +1.83  275 |   -1.36 2929 |   -1.03 1671 |  La Salle
-1332  Maksim Brnovic            =  +0.47      156  |   +0.97  712 |   -0.50 2218 |  +11.13  625 |  Arizona
-1333  Lenny Anigbata            =  +0.47      229  |   +0.55 1103 |   -0.08 1738 |   +3.10 1301 |  Chattanooga
-1334  DeShawn Gory              =  +0.47      347  |   +0.33 1339 |   +0.14 1485 |  +13.68  454 |  Oregon St.
-1335  Erich Harding             =  +0.46      162  |   -1.09 2725 |   +1.55  271 |   +3.51 1264 |  Marshall
-1336  Mookie Cook               =  +0.46      204  |   +0.57 1083 |   -0.11 1782 |   +5.43 1069 |  San Jose St.
-1337  LaDricus Pittman          =  +0.46      268  |   +0.33 1335 |   +0.13 1496 |   +0.59 1517 |  Drexel
-1338  Kiyan Anthony             =  +0.46      207  |   -0.24 1933 |   +0.70  857 |   +9.43  735 |  Syracuse
-1339  Terrance Arceneaux        =  +0.46      150  |   +0.39 1278 |   +0.07 1563 |  +16.26  319 |  George Washington
-1340  Trey Williams Jr          =  +0.46      131  |   +0.16 1525 |   +0.30 1300 |   +0.93 1480 |  Missouri St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1341  Aiden Disu                =  +0.45      258  |   -0.42 2104 |   +0.87  689 |   +3.56 1254 |  Iona
-1342  Dylan Bordon              =  +0.45      342  |   -0.52 2225 |   +0.98  615 |   +4.10 1205 |  San Francisco
-1343  Evan Ashe                 =  +0.45      174  |   +0.16 1521 |   +0.29 1305 |   -1.15 1679 |  Binghamton
-1344  Jayden Pretty             =  +0.45      111  |   +0.10 1584 |   +0.36 1220 |   +0.77 1499 |  South Carolina St.
-1345  Sean Cusano               =  +0.45      114  |   +1.05  657 |   -0.60 2324 |   +4.57 1156 |  Chattanooga
-1346  Sean Jones                =  +0.45      377  |   +0.10 1589 |   +0.35 1223 |   -1.37 1711 |  Toledo
-1347  Brandon Rechsteiner       =  +0.45      362  |   +0.10 1585 |   +0.35 1228 |   -2.15 1795 |  Kansas St.
-1348  Scottie Hubbard           =  +0.45       87  |   +0.27 1394 |   +0.18 1446 |   +6.28  989 |  Old Dominion
-1349  Sayon Keita               =  +0.45      202  |   +0.23 1446 |   +0.21 1401 |   +5.09 1103 |  North Carolina
-1350  Sam Walters               =  +0.44      185  |   +0.46 1205 |   -0.02 1669 |   -2.78 1853 |  Troy
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1351  Tyler Harris              =  +0.44      116  |   -0.77 2454 |   +1.21  452 |   +3.12 1299 |  UNLV
-1352  Cade Bennett              =  +0.44      161  |   +1.18  588 |   -0.73 2443 |   -3.80 1956 |  Northern Ariz.
-1353  Karl Poom                 =  +0.44      165  |   +0.93  764 |   -0.49 2202 |   -5.16 2089 |  North Dakota St.
-1354  Linus Holmstrom           =  +0.44      254  |   +0.25 1415 |   +0.19 1432 |   -1.88 1764 |  Youngstown St.
-1355  Fallou Diagne             =  +0.44       96  |   +0.55 1104 |   -0.11 1776 |   -2.04 1784 |  Southern Miss.
-1356  Baye Fall                 =  +0.43      122  |   +0.05 1633 |   +0.38 1186 |   +2.72 1334 |  Fresno St.
-1357  Malick Diallo             =  +0.43      135  |   -0.50 2198 |   +0.93  647 |   +2.77 1328 |  Loyola Chicago
-1358  Devon Pryor               =  +0.43      226  |   -0.17 1864 |   +0.60  952 |   -2.30 1811 |  UTRGV
-1359  Alliou Fall               =  +0.43      160  |   -1.03 2673 |   +1.46  322 |   +3.26 1282 |  Iona
-1360  Gavin Lowe                =  +0.43      296  |   +0.72  941 |   -0.29 1985 |   -7.46 2290 |  Weber St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1361  Jay Rodgers               =  +0.42       96  |   -0.01 1697 |   +0.43 1136 |   +6.84  946 |  Penn St.
-1362  Tre Powell                =  +0.42      117  |   +0.80  872 |   -0.38 2082 |  -12.28 2693 |  Alabama St.
-1363  Jeremiah Davis            =  +0.42      227  |   +1.61  352 |   -1.20 2831 |   -3.56 1929 |  Montana St.
-1364  De'Ante Green             =  +0.41      275  |   +0.66 1000 |   -0.25 1935 |   +4.38 1177 |  Tennessee Tech
-1365  Parker Jones              =  +0.41      286  |   +0.97  713 |   -0.56 2271 |   -3.55 1925 |  Colgate
-1366  Matt Dann                 =  +0.41      102  |   +0.26 1401 |   +0.15 1476 |   -5.19 2094 |  Sam Houston
-1367  Jaden Daughtry            =  +0.41      201  |   +0.24 1417 |   +0.17 1460 |   +7.16  920 |  Stony Brook
-1368  Malik Shackleford         =  +0.41       83  |   +0.68  981 |   -0.27 1958 |  -12.84 2738 |  Coppin St.
-1369  Gavin Doty                =  +0.41      189  |   +0.51 1149 |   -0.10 1766 |  +12.22  543 |  Syracuse
-1370  Makhan Diouf              =  +0.41      161  |   -0.25 1938 |   +0.66  898 |   -2.23 1805 |  Lindenwood
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1371  Dominic Pangonis          =  +0.41      112  |   +0.62 1040 |   -0.21 1900 |  +11.49  596 |  Wright St.
-1372  Jhett Carter              =  +0.40      208  |   +0.69  968 |   -0.29 1984 |   -1.05 1672 |  Wofford
-1373  Olivier Rioux             =  +0.40      161  |   +0.35 1316 |   +0.04 1595 |   +2.96 1313 |  UC Irvine
-1374  Nic Codie                 =  +0.39      142  |   -0.92 2583 |   +1.32  405 |   +8.16  843 |  SMU
-1375  Michael Belle             =  +0.39      163  |   +0.19 1484 |   +0.20 1420 |   +7.14  922 |  VCU
-1376  Nick Petronio             =  +0.39      281  |   +0.49 1177 |   -0.09 1758 |   +3.29 1278 |  Delaware
-1377  Mikehi Williams           =  +0.39      180  |   +0.88  798 |   -0.49 2204 |   +3.51 1265 |  Cornell
-1378  Nikas Stuknys             =  +0.39      172  |   +0.55 1100 |   -0.16 1842 |   +2.52 1348 |  UT Martin
-1379  Cooper Schwieger          =  +0.39      140  |   -0.37 2067 |   +0.76  791 |  +12.92  496 |  Florida St.
-1380  Federico Grani            =  +0.39      107  |   +0.06 1623 |   +0.33 1261 |   +9.65  725 |  New Mexico
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1381  Eoin Dillon               =  +0.38      165  |   -0.45 2146 |   +0.84  723 |   +0.51 1530 |  Belmont
-1382  Kevon Vanderhorst         =  +0.38      379  |   -1.10 2730 |   +1.48  304 |   +1.39 1449 |  Iona
-1383  Darius Adams              =  +0.38      187  |   -0.24 1930 |   +0.62  940 |  +12.80  507 |  NC State
-1384  Julius Price              =  +0.38      388  |   +0.63 1027 |   -0.25 1936 |   +6.57  961 |  Stanford
-1385  Jeremiah Jones            =  +0.38      248  |   +0.50 1155 |   -0.12 1787 |   +7.12  923 |  Lamar University
-1386  Abdullah Ahmed            =  +0.38      183  |   -1.25 2825 |   +1.63  241 |   -0.08 1594 |  Massachusetts
-1387  Marcus Adams Jr.          =  +0.38      114  |   -1.22 2806 |   +1.60  257 |   +2.86 1322 |  Hawaii
-1388  Jaden Tengan              =  +0.38      321  |   +1.96  225 |   -1.58 3047 |   -5.78 2149 |  Long Beach St.
-1389  Ryan Hunt                 =  +0.38      126  |   +0.57 1085 |   -0.19 1877 |  +11.96  559 |  TCU
-1390  Landon Clark              =  +0.38      273  |   +0.54 1118 |   -0.16 1837 |   +0.67 1509 |  Princeton
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1391  Jorke Aav                 =  +0.38      159  |   -0.51 2209 |   +0.89  677 |   -0.50 1626 |  Longwood
-1392  Xavier Amos               =  +0.38      131  |   -0.58 2277 |   +0.95  630 |   +6.12 1011 |  Loyola Chicago
-1393  BJ Ranson                 =  +0.37      286  |   -0.25 1940 |   +0.62  933 |   +4.62 1150 |  Saint Joseph's
-1394  Marin Petkov              =  +0.37      101  |   -0.34 2031 |   +0.71  844 |   +3.55 1257 |  Ohio
-1395  Evan Boisdur              =  +0.37      236  |   +0.28 1375 |   +0.09 1541 |   -2.03 1783 |  Abilene Christian
-1396  Kaden Magwood             =  +0.37      125  |   -0.35 2046 |   +0.72  836 |  +10.56  668 |  Murray St.
-1397  Brock Vice                =  +0.37      259  |   +0.91  789 |   -0.54 2255 |   -2.81 1856 |  Kansas St.
-1398  Mason Jones               =  +0.37      240  |   -0.95 2600 |   +1.32  404 |   -4.70 2041 |  Ball St.
-1399  Chace Holley              =  +0.36      183  |   -0.43 2116 |   +0.79  757 |   +4.81 1132 |  San Diego
-1400  Tristan Burth             =  +0.36      213  |   -0.74 2426 |   +1.10  524 |   -1.95 1774 |  New Haven
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1401  Ethan Lin                 =  +0.36      197  |   +1.05  661 |   -0.68 2390 |   +2.26 1373 |  Penn
-1402  Riley Massey              =  +0.36      362  |   +1.26  528 |   -0.90 2618 |   -5.67 2136 |  North Dakota St.
-1403  Ozgur Cengiz              =  +0.36      135  |   +0.43 1235 |   -0.07 1722 |   +5.67 1047 |  Stony Brook
-1404  Sam Wright                =  +0.36      245  |   +0.56 1093 |   -0.20 1887 |   -2.74 1849 |  Colgate
-1405  James O'Donnell           =  +0.36      154  |   -0.06 1735 |   +0.42 1146 |   -0.52 1630 |  Portland
-1406  Amaree Abram              =  +0.36      279  |   -0.96 2612 |   +1.32  402 |   +0.14 1572 |  Drexel
-1407  Caden Bell                =  +0.36      212  |   +0.35 1312 |   +0.00 1637 |   -2.92 1865 |  UTRGV
-1408  Jaziah Harper             =  +0.36      186  |   +1.73  313 |   -1.38 2937 |   -5.20 2096 |  North Dakota St.
-1409  Tristan Hankins           =  +0.35      325  |   +0.74  922 |   -0.38 2090 |   -2.28 1808 |  UT Arlington
-1410  Luke Rasmussen            =  +0.35      229  |   -0.22 1911 |   +0.57  988 |   +3.67 1245 |  Marshall
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1411  Justin Bolis              =  +0.35      240  |   +0.51 1142 |   -0.16 1839 |   -7.12 2257 |  Omaha
-1412  CHRIS.JONES               =  +0.35      163  |   -0.01 1699 |   +0.36 1210 |   +6.57  962 |  Georgia St.
-1413  Baboucarr Njie            =  +0.35      166  |   +0.23 1443 |   +0.12 1510 |   +1.11 1467 |  Temple
-1414  Michael Madueme           =  +0.35      165  |   -1.15 2774 |   +1.50  295 |   +5.14 1100 |  Columbia
-1415  Danny Delgardo III        =  +0.34      254  |   +0.01 1676 |   +0.34 1248 |   +2.67 1340 |  N.C. A&T
-1416  Ty Pence                  =  +0.34      185  |   -0.35 2053 |   +0.69  866 |   +6.28  991 |  Akron
-1417  Ethan Taylor              =  +0.33      127  |   +0.41 1252 |   -0.07 1727 |  +11.34  609 |  Michigan St.
-1418  Damarion Winston          =  +0.33      122  |   -1.10 2735 |   +1.44  336 |   -4.92 2064 |  A&M-Corpus Christi
-1419  Elijah Gertrude           =  +0.33      217  |   -0.23 1922 |   +0.56  999 |  +13.94  438 |  Virginia
-1420  Jaden Steppe              =  +0.33      195  |   +0.70  960 |   -0.37 2077 |   -2.89 1863 |  Montana St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1421  Alessandro Perotti        =  +0.33      171  |   -0.85 2514 |   +1.17  479 |   -2.07 1786 |  USC Upstate
-1422  Izzy Miles                =  +0.33      124  |   +0.23 1441 |   +0.09 1537 |   -5.79 2150 |  Northwestern St.
-1423  Je'Shawn Stevenson        =  +0.32      334  |   +0.51 1147 |   -0.19 1866 |   +0.91 1484 |  North Texas
-1424  Tijan Saine Jr.           =  +0.32      308  |   +0.45 1220 |   -0.13 1797 |   +0.36 1553 |  FIU
-1425  Tylis Jordan              =  +0.32      365  |   +1.64  345 |   -1.32 2897 |   +4.99 1117 |  Georgia Tech
-1426  Jabri Fitzpatrick         =  +0.32      253  |   +0.23 1442 |   +0.09 1545 |   +3.00 1312 |  Eastern Mich.
-1427  Jaheem Webber             =  +0.32      205  |   +0.36 1302 |   -0.04 1688 |   +5.65 1050 |  Southern Ill.
-1428  Jaxson Terry              =  +0.32      126  |   +0.60 1058 |   -0.28 1975 |   +3.76 1237 |  Boston U.
-1429  Jaxson Ford               =  +0.32      146  |   -0.34 2032 |   +0.66  896 |   -5.62 2131 |  East Texas A&M
-1430  Jamal Sumlin              =  +0.32      250  |   +0.62 1043 |   -0.30 1997 |   +0.55 1522 |  Kent St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1431  Marcus McDonald           =  +0.31      147  |   +0.02 1663 |   +0.29 1314 |   -8.46 2372 |  LSU New Orleans
-1432  Brandon Garrison          =  +0.31      219  |   +1.60  359 |   -1.29 2882 |   +3.48 1267 |  Alabama
-1433  Owen Bronston, Jr.        =  +0.31      134  |   +0.11 1570 |   +0.20 1419 |   -3.27 1901 |  Cleveland St.
-1434  Zach Kinziger             =  +0.31      134  |   +0.65 1009 |   -0.34 2033 |   +3.90 1231 |  Wisconsin
-1435  Kent Jackson              =  +0.31      303  |   -0.25 1944 |   +0.56 1001 |   -4.76 2046 |  North Florida
-1436  Kaleb Popotte             =  +0.30       94  |   -0.73 2417 |   +1.03  578 |   -9.06 2427 |  Chicago St.
-1437  Jayce Nathaniel           =  +0.30      188  |   +0.01 1675 |   +0.29 1309 |   +3.98 1218 |  UIC
-1438  Mynor Strong              =  +0.30      379  |   -0.29 1980 |   +0.59  964 |   -1.66 1741 |  Toledo
-1439  Tony Williams             =  +0.30      294  |   +0.14 1536 |   +0.16 1467 |   +2.05 1393 |  Fairfield
-1440  Trap Johnson              =  +0.29      266  |   -0.34 2036 |   +0.63  924 |   +1.32 1455 |  VMI
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1441  Tayshawn Comer            =  +0.28      253  |   -0.80 2478 |   +1.08  547 |   +3.03 1309 |  Washington
-1442  Carlos Medlock Jr.        =  +0.28      136  |   +0.63 1025 |   -0.35 2046 |  +10.92  643 |  Michigan St.
-1443  Yoav Vitlem               =  +0.28      314  |   -1.21 2801 |   +1.50  298 |   +3.81 1233 |  San Francisco
-1444  Izaiah Pasha              =  +0.28      208  |   -0.18 1874 |   +0.46 1104 |   +7.68  871 |  Duquesne
-1445  Isaiah Brown              =  +0.28      129  |   +0.02 1669 |   +0.26 1348 |   -0.00 1585 |  Howard
-1446  Timoty van der Knaap      =  +0.28      175  |   -1.15 2773 |   +1.43  341 |   -2.37 1825 |  Bradley
-1447  Yaroslav Nikonov          =  +0.28      316  |   +0.58 1082 |   -0.30 1998 |   -1.94 1772 |  Portland St.
-1448  Jordan Marsh              =  +0.27      160  |   +0.18 1498 |   +0.09 1539 |   +0.45 1540 |  Temple
-1449  Brock Felder              =  +0.27      106  |   +1.44  424 |   -1.17 2816 |   -6.09 2174 |  Weber St.
-1450  Chike Ndefo               =  +0.27      117  |   -2.10 3167 |   +2.37   57 |   +7.11  926 |  Towson
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1451  Filip Malesevic           =  +0.27       85  |   +0.67  995 |   -0.39 2100 |  +14.37  412 |  Arizona St.
-1452  Frederik Erichsen         =  +0.27      247  |   -0.52 2222 |   +0.79  758 |   -3.73 1948 |  Radford
-1453  James Morrow              =  +0.27      170  |   +0.35 1317 |   -0.08 1737 |   -8.43 2369 |  Jacksonville
-1454  Chandler Jackson          =  +0.26      264  |   +1.13  605 |   -0.87 2579 |  -11.14 2617 |  Milwaukee
-1455  TJ Burch                  =  +0.26      203  |   -0.36 2058 |   +0.62  936 |   +1.46 1437 |  Utah
-1456  Aaron Ekwere              =  +0.26      288  |   -0.48 2184 |   +0.74  809 |   -3.72 1946 |  The Citadel
-1457  Eric Parnell              =  +0.26      123  |   +0.73  926 |   -0.47 2185 |   +3.38 1272 |  Georgia St.
-1458  Bryce Ruglass Dortch      =  +0.26      136  |   -0.16 1855 |   +0.42 1143 |   +9.23  751 |  Notre Dame
-1459  Tanner Hayhurst           =  +0.26      251  |   -0.82 2497 |   +1.07  552 |   +4.14 1202 |  Western Mich.
-1460  Dontae Russo-Nance        =  +0.25      169  |   -0.67 2366 |   +0.92  652 |   +7.10  928 |  Pepperdine
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1461  Marvin Christie III       =  +0.25      100  |   -0.26 1952 |   +0.51 1041 |   -0.91 1658 |  Jacksonville St.
-1462  Rahmir Barno              =  +0.25      171  |   +1.16  597 |   -0.91 2621 |   -1.99 1779 |  UC San Diego
-1463  Kany Musungay Tchanda     =  +0.25      126  |   +0.61 1054 |   -0.36 2065 |   -3.04 1878 |  Longwood
-1464  Dallis Dillard            =  +0.25      167  |   +0.59 1075 |   -0.34 2034 |   -1.88 1765 |  Temple
-1465  Krisnan-Cole Ioane        =  +0.24      157  |   -0.13 1825 |   +0.38 1195 |  -10.97 2601 |  UIW
-1466  Tyran Mason               =  +0.24      290  |   +0.05 1641 |   +0.20 1427 |   +0.75 1501 |  ETSU
-1467  Isaiah Miranda            =  +0.24       83  |   -0.13 1817 |   +0.37 1207 |  -10.93 2598 |  Grambling
-1468  Mujahiid Burton           =  +0.24       91  |   +0.72  935 |   -0.48 2198 |   +0.91 1482 |  N.C. A&T
-1469  CJ Beaumont               =  +0.24       97  |   -0.09 1782 |   +0.33 1259 |   +6.19 1002 |  Kennesaw St.
-1470  Christian Williams        =  +0.24      282  |   +0.49 1166 |   -0.25 1938 |   -0.01 1588 |  Cal St. Fullerton
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1471  Kanye Clary               =  +0.24       90  |   +0.16 1524 |   +0.08 1555 |   +3.48 1266 |  Oklahoma St.
-1472  Eren Banks                =  +0.23      179  |   +0.13 1551 |   +0.11 1522 |   +0.00 1583 |  App State
-1473  Papa Amadou Kante         =  +0.23      163  |   +0.48 1180 |   -0.25 1937 |   -3.37 1909 |  Little Rock
-1474  Myles Mayfield            =  +0.23      295  |   +0.49 1178 |   -0.25 1941 |   -4.73 2043 |  UNC Asheville
-1475  Dillon Tingler            =  +0.23      179  |   -0.45 2137 |   +0.67  878 |   +0.45 1541 |  Drexel
-1476  Caleb Hollenbeck          =  +0.23      199  |   +0.97  715 |   -0.74 2452 |   +3.84 1232 |  Tennessee Tech
-1477  Oliver Kanden             =  +0.22      128  |   +1.04  663 |   -0.82 2522 |   +1.60 1433 |  Pepperdine
-1478  Dennis Parker, Jr.        =  +0.22      124  |   +0.84  838 |   -0.62 2338 |   +7.86  862 |  Kansas
-1479  Kedrick Curtis            =  +0.22      300  |   +1.66  336 |   -1.44 2969 |   -0.80 1651 |  Sacred Heart
-1480  Kaden Tate                =  +0.22      173  |   -1.61 3036 |   +1.83  158 |   -6.21 2182 |  North Dakota St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1481  Isaiah Watts              =  +0.22      259  |   -0.05 1730 |   +0.28 1326 |   -3.65 1939 |  UTSA
-1482  Matt Mayock               =  +0.22      308  |   +0.96  724 |   -0.74 2453 |   -0.14 1597 |  American
-1483  Elias Obenyah             =  +0.22      140  |   +0.18 1497 |   +0.04 1602 |   +4.86 1127 |  Stanford
-1484  Cameron Holmes            =  +0.22      181  |   +0.94  754 |   -0.72 2428 |  +10.16  694 |  Arizona
-1485  Edward Onyia              =  +0.21      169  |   -0.28 1962 |   +0.49 1073 |   -1.17 1681 |  Marist
-1486  Mason Lee                 =  +0.21      209  |   +0.49 1176 |   -0.27 1961 |   -1.31 1703 |  North Florida
-1487  Jack Graham               =  +0.21      274  |   -0.42 2108 |   +0.63  926 |   -1.61 1736 |  Marist
-1488  Saliou Niang              =  +0.21      265  |   +0.44 1225 |   -0.23 1916 |  +14.04  430 |  LSU
-1489  Braelon Green             =  +0.21      280  |   -0.68 2373 |   +0.89  678 |   +2.86 1323 |  Eastern Mich.
-1490  CJ Jones                  =  +0.21      302  |   -0.92 2580 |   +1.13  506 |   +2.91 1318 |  Pacific
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1491  Aeneas Alexander          =  +0.21      208  |   -0.09 1783 |   +0.30 1299 |   +2.04 1395 |  North Texas
-1492  Ethan Potter              =  +0.20      282  |   +0.22 1458 |   -0.01 1655 |   -6.26 2186 |  Utah Tech
-1493  Christian Jones           =  +0.20      217  |   +0.27 1393 |   -0.06 1714 |  +12.68  515 |  Murray St.
-1494  Cal Liston                =  +0.20      106  |   +0.24 1421 |   -0.04 1686 |   +1.67 1431 |  VMI
-1495  Owen Larson               =  +0.20      316  |   -0.06 1744 |   +0.27 1345 |   +1.82 1416 |  Drake
-1496  Sasha Savkov              =  +0.20      301  |   -0.44 2132 |   +0.64  921 |   +3.53 1258 |  UT Martin
-1497  Josh Reed                 =  +0.20      282  |   +0.19 1482 |   +0.01 1627 |   +3.64 1248 |  Penn St.
-1498  Sebastian Mack            =  +0.20      301  |   +0.40 1268 |   -0.20 1882 |   -0.29 1606 |  UNLV
-1499  Kaia Isaac                =  +0.20      237  |   -1.02 2662 |   +1.22  446 |   -4.22 1988 |  Portland
-1500  Makhi Leach               =  +0.20      262  |   +1.14  604 |   -0.94 2649 |   +3.23 1285 |  Bowling Green
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1501  Karter Knox               =  +0.20      297  |   +0.51 1143 |   -0.31 2012 |   +1.97 1400 |  Louisville
-1502  Issac Williamson          =  +0.20      204  |   -1.15 2764 |   +1.34  393 |   -1.18 1682 |  UNLV
-1503  Felipe Quinones           =  +0.20      323  |   +1.30  509 |   -1.11 2790 |   +1.39 1448 |  Fla. Atlantic
-1504  Jason Fontenet II         =  +0.19      266  |   +0.05 1639 |   +0.14 1481 |   +9.49  732 |  Rhode Island
-1505  Lucas Toukam              =  +0.19      242  |   +0.24 1435 |   -0.05 1694 |   -6.70 2221 |  Northern Ariz.
-1506  Justin McBride            =  +0.19      108  |   +0.46 1209 |   -0.27 1959 |   +6.11 1014 |  Kentucky
-1507  Dallas Hobbs              =  +0.19      207  |   -0.02 1707 |   +0.21 1414 |   +0.55 1520 |  Rice
-1508  Jacob McFarland           =  +0.19       90  |   +0.27 1395 |   -0.08 1736 |   +3.68 1244 |  Pacific
-1509  Connor Teasley            =  +0.19      108  |   -0.11 1808 |   +0.30 1298 |  -12.53 2714 |  Bethune-Cookman
-1510  Jalen Langsy              =  +0.19      308  |   +0.46 1208 |   -0.27 1965 |   +1.59 1434 |  South Alabama
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1511  Jarne Elouna Eyenga       =  +0.18      136  |   +1.22  558 |   -1.04 2735 |   +0.48 1534 |  Rice
-1512  Chance Puryear            =  +0.18      204  |   +0.50 1163 |   -0.31 2010 |   -1.76 1753 |  Indiana St.
-1513  Preston Turner            =  +0.18      138  |   -1.17 2779 |   +1.35  388 |   -1.49 1726 |  UTSA
-1514  Eian Elmer                =  +0.18      215  |   -0.34 2029 |   +0.52 1036 |   +3.72 1241 |  Wisconsin
-1515  Matija Samar              =  +0.17      187  |   +1.18  582 |   -1.01 2712 |   +2.88 1320 |  Kansas City
-1516  RJ Nance                  =  +0.17      220  |   -0.66 2361 |   +0.83  730 |   -3.10 1886 |  Portland
-1517  Jeremy Lorenz             =  +0.17      342  |   +1.15  602 |   -0.97 2680 |   +2.84 1325 |  St. Thomas (MN)
-1518  Micah Smith               =  +0.17      179  |   -0.08 1770 |   +0.25 1360 |   -9.22 2437 |  West Ga.
-1519  EJ Walker                 =  +0.16      180  |   +0.22 1451 |   -0.06 1707 |   +0.46 1535 |  Western Ky.
-1520  Devyn Martin              =  +0.16       93  |   -0.25 1942 |   +0.41 1150 |   -1.37 1712 |  Lipscomb
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1521  Christian Alston          =  +0.16      168  |   +0.93  762 |   -0.77 2479 |   -1.28 1697 |  Tennessee St.
-1522  Dylan Benner              =  +0.16      180  |   +0.28 1378 |   -0.12 1788 |   -2.29 1809 |  Army West Point
-1523  Will Occomy               =  +0.16       99  |   -1.38 2904 |   +1.54  282 |   -3.44 1913 |  Robert Morris
-1524  Brendan Coyle             =  +0.16      377  |   +0.05 1629 |   +0.11 1525 |   +4.82 1131 |  Siena
-1525  Cauã Pacheco              =  +0.16      211  |   -0.33 2023 |   +0.49 1071 |   -2.77 1852 |  Troy
-1526  Ty-Laur Johnson           =  +0.16      237  |   -0.76 2446 |   +0.92  657 |   -2.36 1824 |  Tennessee St.
-1527  Tiefing Diawara           =  +0.16      117  |   +1.54  381 |   -1.38 2941 |   +6.79  949 |  South Fla.
-1528  Josiah Parker             =  +0.15      207  |   +0.62 1044 |   -0.46 2172 |   +7.10  927 |  Georgetown
-1529  Makuei Riek               =  +0.15      255  |   -0.54 2244 |   +0.70  863 |   +1.77 1419 |  Evansville
-1530  Jacob Meyer               =  +0.15      390  |   -0.09 1785 |   +0.25 1366 |   +2.84 1324 |  Georgia St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1531  Lazerek Houston           =  +0.15      331  |   +1.29  515 |   -1.14 2805 |   -2.29 1810 |  Washington St.
-1532  Dominykas Pleta           =  +0.15      191  |   -0.46 2160 |   +0.62  943 |  +12.35  535 |  Iowa St.
-1533  Vasileious Pourlidas      =  +0.15      173  |   +1.24  536 |   -1.09 2778 |   +2.22 1376 |  N.C. A&T
-1534  Blake Nettles             =  +0.15      111  |   +0.18 1495 |   -0.03 1682 |  -11.84 2662 |  Jackson St.
-1535  Aidan Rice                =  +0.15      211  |   -0.07 1745 |   +0.22 1399 |   -3.07 1880 |  UC Riverside
-1536  Victor Valdes             =  +0.15      279  |   +0.53 1134 |   -0.38 2081 |   +1.95 1404 |  Georgia Tech
-1537  Darius Ratliff            =  +0.15      229  |   -0.05 1728 |   +0.20 1423 |  +12.93  495 |  Southern California
-1538  Dayton Williams           =  +0.15       93  |   +0.47 1195 |   -0.33 2022 |   +5.36 1077 |  Loyola Chicago
-1539  Luke Isaak                =  +0.14       84  |   -0.50 2203 |   +0.65  909 |   +5.71 1045 |  UC Irvine
-1540  Ethan Sabec               =  +0.14       85  |   -0.40 2086 |   +0.54 1018 |   +0.92 1481 |  Princeton
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1541  Zack Davidson             =  +0.14      196  |   +0.05 1628 |   +0.09 1546 |   +3.52 1259 |  Hawaii
-1542  Reese Miller              =  +0.14      246  |   -0.57 2266 |   +0.70  854 |   +5.52 1061 |  UTEP
-1543  Peteris Pinnis            =  +0.14      134  |   +0.18 1492 |   -0.05 1696 |  +11.51  593 |  Oregon St.
-1544  Akir Souare               =  +0.14      139  |   -0.20 1892 |   +0.33 1254 |   +8.41  826 |  Pittsburgh
-1545  Nyk Lewis                 =  +0.14      281  |   +0.69  975 |   -0.55 2267 |   +7.25  913 |  VCU
-1546  Josh Smith                =  +0.14      206  |   +0.58 1078 |   -0.44 2152 |   -5.69 2139 |  Southern Ind.
-1547  Jackson Hicke             =  +0.13      369  |   -0.14 1830 |   +0.27 1338 |   +0.01 1581 |  Princeton
-1548  Ne'quan Brown             =  +0.13      207  |   +0.72  944 |   -0.59 2306 |   -2.14 1794 |  Green Bay
-1549  Victor Okojie             =  +0.13      374  |   +0.13 1547 |   -0.00 1642 |   -0.45 1619 |  UMass Lowell
-1550  Ty'Reek Coleman           =  +0.13      159  |   +0.40 1267 |   -0.27 1957 |  +11.73  578 |  Iowa
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1551  Dragos Lungu              =  +0.13      324  |   +0.39 1274 |   -0.27 1951 |   +1.36 1452 |  Fresno St.
-1552  Jefferson McLamb          =  +0.13      195  |   -0.10 1788 |   +0.22 1392 |   -2.47 1832 |  Charleston So.
-1553  Charlie Dimmock           =  +0.12       98  |   -0.32 2007 |   +0.44 1126 |   -5.72 2142 |  Denver
-1554  Louis OKeefe              =  +0.12      145  |   -0.82 2498 |   +0.94  638 |   +0.80 1494 |  Princeton
-1555  Deke Cooper Jr            =  +0.12      171  |   +0.59 1074 |   -0.47 2180 |   +1.38 1450 |  Army West Point
-1556  Daniel Ogunyemi           =  +0.12      267  |   +0.39 1272 |   -0.27 1962 |   -5.16 2091 |  Yale
-1557  Cameron Elwer             =  +0.12      223  |   +0.97  710 |   -0.85 2555 |   +6.28  990 |  Furman
-1558  Eli Pippins               =  +0.12      253  |   -0.40 2089 |   +0.52 1034 |  -19.47 3036 |  Mississippi Val.
-1559  Anthony Isaac Jr.         =  +0.12      237  |   -0.06 1732 |   +0.17 1452 |   -4.22 1990 |  Purdue Fort Wayne
-1560  Jeremy Elyzee             =  +0.12      310  |   +1.29  517 |   -1.17 2819 |   +0.55 1523 |  UAB
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1561  David Torresani           =  +0.12      107  |   -1.46 2959 |   +1.58  263 |   +9.41  737 |  San Diego St.
-1562  Kyle Waltz                =  +0.11      176  |   +0.77  895 |   -0.65 2368 |   +2.57 1343 |  Miami (OH)
-1563  Austin Williford          =  +0.11      210  |   -0.79 2477 |   +0.90  665 |   +5.53 1060 |  Saint Joseph's
-1564  Jeremiah Johnson          =  +0.11      114  |   +0.13 1550 |   -0.02 1664 |   +7.73  870 |  Tulsa
-1565  Jameel Morris             =  +0.11      196  |   -0.16 1847 |   +0.27 1346 |  -12.07 2676 |  Bethune-Cookman
-1566  AJ Abrams                 =  +0.11      193  |   -0.36 2057 |   +0.47 1095 |  -19.69 3043 |  Mississippi Val.
-1567  Chris Uwayo Jr            =  +0.11      108  |   -0.52 2223 |   +0.63  928 |   +0.00 1584 |  UTRGV
-1568  Jaen Chatman              =  +0.11       84  |   +0.64 1023 |   -0.53 2244 |  +10.05  701 |  Rhode Island
-1569  Seydina N'Diaye           =  +0.11      194  |   -0.67 2371 |   +0.78  768 |   +0.58 1518 |  FIU
-1570  Jaylen Thompson           =  +0.11      193  |   -0.88 2547 |   +0.99  610 |   +2.07 1391 |  Pacific
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1571  Marvin McGhee IV          =  +0.10      163  |   +1.00  690 |   -0.90 2609 |   +9.21  754 |  UC Santa Barbara
-1572  Will McClendon            =  +0.10      245  |   +0.87  808 |   -0.77 2482 |   +3.98 1217 |  Pepperdine
-1573  Jackson Cooper            =  +0.10      257  |   -0.62 2316 |   +0.72  840 |   -1.86 1763 |  Indiana St.
-1574  Del Jones                 =  +0.10      103  |   -0.92 2578 |   +1.02  588 |   +8.10  848 |  Seton Hall
-1575  Levi Ball                 =  +0.10      199  |   -0.57 2275 |   +0.67  886 |   +5.42 1071 |  Kennesaw St.
-1576  Andy Sigiscar             =  +0.09      188  |   -0.48 2178 |   +0.57  984 |   +0.85 1490 |  LMU (CA)
-1577  Mikah Ballew              =  +0.09      271  |   +0.41 1255 |   -0.31 2011 |   -1.54 1730 |  CSUN
-1578  Carter Bjerke             =  +0.09      344  |   +0.49 1174 |   -0.39 2098 |   +3.12 1298 |  St. Thomas (MN)
-1579  B.B. Knight               =  +0.09       84  |   -0.23 1926 |   +0.32 1266 |   -1.51 1727 |  UTRGV
-1580  Blake Forrest             =  +0.09      224  |   -0.28 1975 |   +0.37 1199 |   -4.37 2006 |  Colgate
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1581  Chance Trujillo           =  +0.09      280  |   -1.03 2671 |   +1.12  512 |   +2.71 1335 |  Hawaii
-1582  Ognjen Stankovic          =  +0.09      263  |   -0.47 2174 |   +0.56  996 |   -4.41 2010 |  Manhattan
-1583  Brandon Hall              =  +0.09       86  |   +0.45 1216 |   -0.36 2067 |   +6.25  994 |  Duquesne
-1584  Isaiah Howard             =  +0.09      316  |   -0.15 1845 |   +0.24 1373 |   -2.80 1855 |  Grambling
-1585  Jake Davis                =  +0.09      131  |   -1.42 2929 |   +1.51  294 |   -5.56 2122 |  Cal Poly
-1586  Ali Diouf                 =  +0.09      103  |   +0.99  699 |   -0.90 2614 |   -3.81 1958 |  Quinnipiac
-1587  Elijah Hulsewe            =  +0.09       84  |   +0.30 1364 |   -0.21 1902 |   +6.36  981 |  UCF
-1588  Alex Atkinson             =  +0.08      146  |   -1.36 2893 |   +1.44  333 |   +5.29 1086 |  Towson
-1589  Jasiah Jervis             =  +0.08      270  |   -0.59 2293 |   +0.67  882 |  +10.22  687 |  Michigan St.
-1590  Brennan Miller            =  +0.08      219  |   +0.51 1141 |   -0.43 2135 |   -4.20 1985 |  SIUE
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1591  Elijah Parker             =  +0.08      150  |   +0.08 1595 |   -0.01 1648 |   -2.13 1793 |  Central Conn. St.
-1592  Quintero Barnett          =  +0.08      284  |   -0.47 2167 |   +0.54 1014 |   -1.48 1722 |  Middle Tenn.
-1593  Courtland Muldrew         =  +0.07      114  |   -0.24 1937 |   +0.32 1277 |  +10.11  698 |  Georgia Tech
-1594  Vice Zanki                =  +0.07      105  |   +0.15 1531 |   -0.08 1730 |   -2.72 1847 |  La Salle
-1595  Khani Rooths              =  +0.07      238  |   -1.04 2689 |   +1.11  516 |   +5.73 1042 |  Oklahoma
-1596  Abijah Franklin           =  +0.07      246  |   +0.77  891 |   -0.70 2405 |   +5.49 1066 |  Furman
-1597  Madison Durr              =  +0.07      267  |   -0.43 2123 |   +0.50 1059 |  -10.49 2557 |  Monmouth
-1598  Xander Pintelon           =  +0.07      168  |   -0.39 2084 |   +0.46 1106 |   +6.97  938 |  Wake Forest
-1599  Jayden Ndjigue            =  +0.07      110  |   -0.51 2204 |   +0.57  982 |   -4.40 2009 |  Massachusetts
-1600  Shawn Simmons II          =  +0.07       83  |   +0.14 1540 |   -0.07 1724 |   +4.90 1126 |  Houston Christian
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1601  Amir Taylor               =  +0.07      218  |   -0.20 1894 |   +0.26 1347 |   +3.29 1279 |  Kennesaw St.
-1602  Luke Skaljac              =  +0.07      212  |   +0.61 1056 |   -0.54 2260 |   +2.09 1385 |  Miami (OH)
-1603  TJ Robinson               =  +0.07      226  |   +0.18 1500 |   -0.12 1785 |   -1.43 1718 |  Longwood
-1604  Elidjah Savane            =  +0.06      225  |   -1.04 2678 |   +1.10  531 |   -1.06 1674 |  Ga. Southern
-1605  Ethan Croley              =  +0.06      266  |   +1.06  650 |   -1.00 2702 |   -3.60 1935 |  Jacksonville St.
-1606  Tahlan Pettway            =  +0.06      344  |   +1.21  565 |   -1.15 2809 |   +5.09 1105 |  UNCW
-1607  Isaiah Malone             =  +0.06      161  |   +0.60 1063 |   -0.54 2256 |   +3.09 1302 |  UCF
-1608  Tom House                 =  +0.06      294  |   +1.26  531 |   -1.20 2832 |   +5.53 1059 |  Furman
-1609  Jack Medalie              =  +0.05      118  |   -0.56 2263 |   +0.62  942 |   -7.42 2288 |  Stonehill
-1610  Gavin Headings            =  +0.05      115  |   +0.29 1373 |   -0.23 1917 |   -4.82 2049 |  Cleveland St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1611  Jayden Harrington         =  +0.05      130  |   -1.04 2679 |   +1.09  539 |   -4.31 2004 |  Colgate
-1612  Elijah Brooks             =  +0.05      195  |   -0.46 2156 |   +0.51 1039 |   -1.99 1778 |  FGCU
-1613  Deng Garang               =  +0.05      105  |   +0.83  857 |   -0.78 2487 |   +3.51 1263 |  Illinois St.
-1614  Dalton Scantlebury        =  +0.05      130  |   +0.11 1572 |   -0.06 1709 |   +0.90 1485 |  Penn
-1615  Josh Hayes                =  +0.04      174  |   -1.00 2644 |   +1.04  573 |   -0.50 1627 |  Tarleton St.
-1616  Ryan Zan                  =  +0.04      344  |   -0.43 2117 |   +0.47 1091 |   -2.11 1792 |  New Hampshire
-1617  Brycen Blaine             =  +0.04      354  |   -0.96 2616 |   +1.00  596 |   +0.34 1556 |  East Carolina
-1618  Tristan Thompson          =  +0.04      260  |   -1.40 2917 |   +1.43  340 |   -5.16 2088 |  Coastal Carolina
-1619  Sasa Ciani                =  +0.03      133  |   -0.30 1996 |   +0.34 1243 |   -7.80 2325 |  Sacramento St.
-1620  RJ Greer                  =  +0.03      140  |   +0.86  825 |   -0.82 2534 |   -3.72 1947 |  UNC Greensboro
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1621  Ernest Shelton            =  +0.03      250  |   +0.71  950 |   -0.68 2387 |  +10.96  640 |  Boston College
-1622  TJ Crumble                =  +0.03      128  |   -0.85 2523 |   +0.88  679 |   +1.91 1409 |  North Texas
-1623  Gioacchino Panzini        =  +0.03      119  |   -0.47 2168 |   +0.50 1064 |   +3.04 1308 |  Cornell
-1624  Mikhail Pocknett          =  +0.03      213  |   +0.20 1474 |   -0.17 1848 |  -10.03 2519 |  Gardner-Webb
-1625  Noah Pagotto              =  +0.03      321  |   -0.33 2017 |   +0.36 1218 |   -2.87 1861 |  Northern Ky.
-1626  Jordan Pyke               =  +0.03      302  |   +0.53 1131 |   -0.50 2216 |   +5.21 1092 |  Arkansas St.
-1627  Kareem Watson             =  +0.03      206  |   -0.64 2347 |   +0.67  884 |  -15.21 2874 |  Wagner
-1628  Arterio Morris            =  +0.03      177  |   -0.48 2180 |   +0.50 1056 |   -2.26 1806 |  Tennessee St.
-1629  Wyatt DeGraaf             =  +0.02      106  |   +0.12 1557 |   -0.10 1762 |   -0.44 1618 |  Brown
-1630  Anthony Thompson          =  +0.02      199  |   -0.07 1757 |   +0.10 1533 |   +6.29  988 |  Ohio St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1631  Maki Johnson              =  +0.02      232  |   +1.87  260 |   -1.85 3132 |   +1.44 1440 |  ETSU
-1632  Ashley Sims, II           =  +0.02      282  |   -0.34 2027 |   +0.36 1219 |  -10.80 2585 |  Southeastern La.
-1633  Mantas Kocanas            =  +0.02      103  |   +0.14 1538 |   -0.12 1791 |   +5.03 1109 |  California
-1634  Victory Onuetu            =  +0.02      107  |   -1.29 2854 |   +1.31  412 |   +3.12 1300 |  Wisconsin
-1635  Charles Johnston          =  +0.02      268  |   +0.94  749 |   -0.92 2639 |   +4.84 1128 |  Furman
-1636  BJ Omot                   =  +0.02      176  |   -0.22 1912 |   +0.23 1381 |   -3.44 1914 |  CSUN
-1637  Kareem Thomas             =  +0.01       86  |   -1.81 3097 |   +1.83  159 |  +11.23  617 |  Seton Hall
-1638  Cooper Noard              =  +0.01      298  |   +0.94  750 |   -0.93 2644 |   -2.35 1820 |  Samford
-1639  DJ Sandi                  =  +0.01      134  |   -0.76 2448 |   +0.77  776 |   -1.49 1725 |  American
-1640  Zsombor Maronka           =  +0.01      119  |   +1.00  691 |   -0.99 2696 |  +11.01  635 |  St. John's (NY)
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1641  Ashton Reynolds           =  +0.01      158  |   -0.34 2038 |   +0.35 1222 |   -6.78 2225 |  Central Conn. St.
-1642  Katrelle Harmon           =  +0.01      230  |   +0.11 1566 |   -0.10 1769 |   +3.25 1283 |  Creighton
-1643  Jaren Curtis              =  +0.01      107  |   +0.37 1296 |   -0.36 2062 |  -14.54 2841 |  Wagner
-1644  Hamad Mousa               =  +0.01      261  |   +0.54 1115 |   -0.53 2247 |   -7.57 2306 |  Cal Poly
-1645  Tyrin Jones               =  +0.01      357  |   +0.88  797 |   -0.87 2581 |   -1.22 1686 |  UNLV
-1646  Mitchell Taylor           =  +0.01      189  |   -0.77 2463 |   +0.78  766 |   -2.33 1816 |  South Carolina St.
-1647  Freddie Dilione V         =  +0.01      205  |   -1.87 3119 |   +1.88  136 |   +7.01  934 |  Georgia
-1648  Javion Guy-King           =  +0.01      157  |   -0.55 2258 |   +0.56 1000 |   -2.30 1813 |  Ball St.
-1649  Elhadji Diallo            =  +0.01      137  |   -1.46 2955 |   +1.46  319 |   -1.08 1675 |  UMass Lowell
-1650  Boden Williams            =  -0.00      282  |   +0.19 1490 |   -0.19 1871 |   -4.26 1996 |  Oral Roberts
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1651  Cameron Jackson           =  -0.00      179  |   +0.75  911 |   -0.75 2456 |   -3.81 1957 |  Radford
-1652  Oliver Kullamäe           =  -0.00      183  |   +0.24 1431 |   -0.24 1928 |   +4.10 1204 |  San Jose St.
-1653  Dimitri Clerc             =  -0.01       96  |   -0.25 1945 |   +0.25 1365 |   +0.39 1545 |  Massachusetts
-1654  Max Majerle               =  -0.01      144  |   +1.31  508 |   -1.32 2896 |   -9.79 2498 |  Northern Ariz.
-1655  Quentin Heady             =  -0.01      132  |   +1.33  492 |   -1.34 2913 |   -9.88 2511 |  Bethune-Cookman
-1656  Shaun Wysocki             =  -0.01      387  |   +0.55 1102 |   -0.56 2282 |   -4.86 2053 |  Denver
-1657  Chudi Dioramma            =  -0.02      160  |   +0.10 1586 |   -0.11 1781 |   +2.48 1351 |  CSU Bakersfield
-1658  Jarred Hall               =  -0.02      135  |   +0.69  973 |   -0.71 2413 |   -1.46 1719 |  Middle Tenn.
-1659  Cole Crissman             =  -0.02       88  |   -0.89 2558 |   +0.87  693 |   -1.85 1762 |  Ga. Southern
-1660  Bowyn Beatty              =  -0.02      119  |   +0.41 1246 |   -0.43 2140 |   -3.74 1949 |  La Salle
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1661  Jaeden Roberts            =  -0.02      212  |   +0.21 1462 |   -0.23 1919 |   -7.63 2314 |  Western Caro.
-1662  Nate Guerengomba          =  -0.02      146  |   +0.76  899 |   -0.79 2493 |   -6.50 2211 |  Quinnipiac
-1663  Justus McNair             =  -0.03      213  |   +0.03 1659 |   -0.05 1706 |   +2.14 1380 |  Valparaiso
-1664  Liam McChesney            =  -0.03      185  |   +0.35 1311 |   -0.38 2088 |   -4.97 2066 |  Manhattan
-1665  Diego Garavaglia          =  -0.03       92  |   +0.61 1053 |   -0.64 2356 |   +8.77  792 |  Rutgers
-1666  Assane Diop               =  -0.03      320  |   +1.06  649 |   -1.09 2777 |   +1.96 1402 |  Kansas City
-1667  Chaze Harris              =  -0.03      194  |   +0.85  830 |   -0.88 2593 |   +4.16 1199 |  Charlotte
-1668  Bradey Henige             =  -0.03      269  |   +0.95  741 |   -0.98 2692 |   +0.38 1548 |  Fresno St.
-1669  Ryan Agarwal              =  -0.03      235  |   -0.38 2070 |   +0.34 1235 |   +2.05 1394 |  Loyola Chicago
-1670  Nikola Janicic            =  -0.04      173  |   -0.78 2465 |   +0.74  814 |   +2.32 1366 |  UT Martin
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1671  Tolu Samuels              =  -0.04       82  |   -0.05 1729 |   +0.02 1620 |   +4.80 1136 |  NIU
-1672  Christopher Parker        =  -0.04      159  |   -1.21 2804 |   +1.18  475 |   -4.53 2017 |  South Carolina St.
-1673  Mason Ritter              =  -0.04      263  |   +0.39 1282 |   -0.43 2131 |   +3.96 1220 |  Columbia
-1674  Jayden Dawson             =  -0.04      234  |   -0.26 1949 |   +0.22 1398 |   +3.07 1304 |  Loyola Chicago
-1675  Tyler Nelson              =  -0.04      267  |   +1.35  482 |   -1.39 2948 |   +5.32 1084 |  UNCW
-1676  Jalen Lyn                 =  -0.04      193  |   +0.73  930 |   -0.77 2483 |   -4.74 2045 |  Little Rock
-1677  Momo Nkugwa               =  -0.04      276  |   +0.87  815 |   -0.91 2622 |   -4.89 2057 |  Vermont
-1678  James Brown               =  -0.04      304  |   -0.10 1791 |   +0.06 1579 |   -1.31 1704 |  Howard
-1679  Josh Jones                =  -0.04      196  |   -0.69 2384 |   +0.65  913 |   -0.80 1650 |  North Dakota
-1680  Bailey Nunn               =  -0.05      216  |   -0.14 1827 |   +0.09 1540 |   +0.26 1564 |  Cal St. Fullerton
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1681  Ndewedo Newbury           =  -0.05      189  |   -1.15 2768 |   +1.10  532 |   +4.80 1135 |  San Francisco
-1682  Clayton Parker            =  -0.05      249  |   +1.66  339 |   -1.71 3097 |   -7.30 2277 |  Morehead St.
-1683  Will Lovings-Watts        =  -0.05      290  |   +0.87  809 |   -0.92 2636 |   -9.88 2509 |  Chicago St.
-1684  Quentin Duncan            =  -0.05      169  |   -0.45 2142 |   +0.40 1166 |   -8.53 2380 |  NJIT
-1685  Tim Franks                =  -0.05      280  |   +0.09 1590 |   -0.15 1821 |   +1.73 1426 |  St. Thomas (MN)
-1686  Taye Moore                =  -0.06      205  |   -0.70 2396 |   +0.64  915 |   -7.62 2311 |  Western Ill.
-1687  Demetrius Lilley          =  -0.06      258  |   +0.04 1649 |   -0.10 1763 |   -1.18 1683 |  Binghamton
-1688  Tan Yildizoglu            =  -0.06      269  |   -0.24 1936 |   +0.19 1441 |   +4.92 1124 |  Siena
-1689  Tyler Behrend             =  -0.06      163  |   +0.18 1494 |   -0.24 1931 |   +6.51  968 |  Grand Canyon
-1690  Alon Michaeli             =  -0.06      142  |   -0.54 2239 |   +0.48 1084 |   +4.44 1166 |  Saint Louis
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1691  Jasraj Gill               =  -0.06      281  |   +0.20 1471 |   -0.27 1956 |   -2.34 1819 |  Lafayette
-1692  Mari Jordan               =  -0.07      212  |   -0.34 2034 |   +0.27 1328 |  -12.09 2677 |  Bethune-Cookman
-1693  Jay Tyler                 =  -0.07      213  |   -0.02 1701 |   -0.05 1704 |   +0.97 1477 |  Louisiana Tech
-1694  Christian King            =  -0.07      197  |   +0.64 1014 |   -0.72 2421 |   -4.25 1991 |  Montana St.
-1695  Stefanos Spartalis        =  -0.07      335  |   -0.80 2481 |   +0.73  829 |  -10.02 2518 |  Monmouth
-1696  Jean Lafleur              =  -0.07      110  |   -0.41 2094 |   +0.33 1252 |  -18.27 2998 |  ULM
-1697  Bryson Wilson             =  -0.07      124  |   -0.47 2175 |   +0.40 1168 |   -5.83 2155 |  Saint Peter's
-1698  Alier Maluk               =  -0.08      200  |   +0.95  738 |   -1.03 2725 |   +4.94 1123 |  McNeese
-1699  Chuck Love III            =  -0.08      180  |   -0.07 1755 |   -0.00 1647 |   -6.20 2181 |  Austin Peay
-1700  Timotej Malovec           =  -0.08      207  |   +0.82  861 |   -0.90 2608 |   -4.84 2051 |  Kansas St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1701  Tiger Cuff                =  -0.08       88  |   -0.46 2149 |   +0.38 1191 |   +2.68 1338 |  Hawaii
-1702  Owen Mackay               =  -0.08      286  |   -0.01 1696 |   -0.07 1721 |   -6.28 2188 |  Utah Tech
-1703  Danny Carbuccia           =  -0.08      287  |   -1.14 2762 |   +1.06  562 |   +0.07 1575 |  Massachusetts
-1704  Malik Messina-Moore       =  -0.08      271  |   +0.85  833 |   -0.93 2645 |   +1.99 1396 |  Illinois St.
-1705  Amari McCottry            =  -0.08      293  |   -0.83 2509 |   +0.75  798 |   +4.06 1208 |  Saint Louis
-1706  Kevin Paul Jr.            =  -0.08      154  |   +0.48 1189 |   -0.56 2273 |   -4.29 1999 |  Alabama A&M
-1707  Cam Thrower               =  -0.08      154  |   +0.05 1634 |   -0.13 1803 |   -5.02 2073 |  Elon
-1708  Kade Sebastian            =  -0.09      146  |   +0.35 1314 |   -0.44 2151 |   -3.02 1877 |  American
-1709  Oskar Stumer              =  -0.09      310  |   +0.32 1341 |   -0.41 2118 |   -5.06 2075 |  Denver
-1710  KK Robinson               =  -0.09      132  |   -0.32 2003 |   +0.22 1390 |   -7.29 2276 |  New Mexico St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1711  Bol Dengdit               =  -0.10      230  |   -0.57 2274 |   +0.48 1083 |   +2.78 1327 |  Hawaii
-1712  Jack Payne                =  -0.10      313  |   -0.21 1904 |   +0.11 1518 |   -6.31 2191 |  Long Beach St.
-1713  Zack Parks                =  -0.10      244  |   -0.06 1740 |   -0.04 1687 |   -1.70 1748 |  North Dakota
-1714  Eli Sancomb               =  -0.10      259  |   +0.64 1018 |   -0.74 2454 |   +0.38 1547 |  Liberty
-1715  Trashaun Combs-Pierce     =  -0.10       96  |   -0.59 2295 |   +0.49 1075 |   -4.98 2067 |  Louisiana Tech
-1716  Kendrick De Luna          =  -0.10      165  |   -0.59 2301 |   +0.49 1072 |   -0.70 1641 |  Cal St. Fullerton
-1717  Filip Borovicanin         =  -0.10      316  |   -0.07 1761 |   -0.03 1679 |   +8.57  811 |  Xavier
-1718  Michael Walz              =  -0.11      187  |   -0.68 2380 |   +0.58  974 |   +4.37 1179 |  Charlotte
-1719  Elías Pálsson             =  -0.11       82  |   +0.20 1473 |   -0.31 2002 |  -10.98 2606 |  Detroit Mercy
-1720  Christian Nitu            =  -0.11      171  |   -0.28 1967 |   +0.17 1457 |   +3.99 1216 |  McNeese
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1721  Carlos Varela             =  -0.11      247  |   -1.12 2747 |   +1.01  592 |   -7.14 2258 |  UMBC
-1722  Eric Acker                =  -0.11      339  |   -0.22 1916 |   +0.12 1513 |   -4.25 1993 |  Northern Ky.
-1723  Mohamed Sankhe            =  -0.11      139  |   -0.81 2491 |   +0.70  860 |   -3.18 1891 |  Washington St.
-1724  Bradyn Hubbard            =  -0.11      200  |   +1.34  488 |   -1.45 2987 |   -4.99 2070 |  Little Rock
-1725  Rickey Ballard            =  -0.12      310  |   +0.32 1347 |   -0.43 2138 |   -5.69 2140 |  Queens (NC)
-1726  Ryan Kalambay             =  -0.12      124  |   -1.11 2741 |   +1.00  604 |   +2.25 1374 |  St. Bonaventure
-1727  Aliou Maiga               =  -0.12      103  |   +0.18 1503 |   -0.30 1995 |   +5.02 1111 |  Arkansas St.
-1728  Trent Middleton Jr.       =  -0.12      139  |   -0.46 2162 |   +0.34 1233 |   -4.87 2056 |  Louisiana
-1729  Mert Kocagozoglu          =  -0.12      127  |   +0.73  929 |   -0.85 2560 |   -7.78 2324 |  Bucknell
-1730  Isaiah Abraham            =  -0.13      262  |   +0.06 1617 |   -0.19 1873 |   -1.29 1699 |  Kansas St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1731  Ramel Bethea              =  -0.13       85  |   -0.52 2226 |   +0.40 1171 |   -5.24 2099 |  The Citadel
-1732  Keyon Kensie Jr.          =  -0.13      111  |   -0.18 1879 |   +0.05 1588 |   +3.33 1276 |  Nevada
-1733  Kordrick Turner           =  -0.13      208  |   -0.59 2299 |   +0.46 1101 |   -7.28 2272 |  Northwestern St.
-1734  Francis Chukwudebelu      =  -0.13       86  |   -0.47 2170 |   +0.34 1247 |   +1.90 1410 |  Santa Clara
-1735  Anthony Smith lll         =  -0.14      310  |   +2.21  153 |   -2.34 3214 |   -8.22 2356 |  Winthrop
-1736  Jeremiah Jenkins          =  -0.14      342  |   -0.14 1832 |   -0.00 1643 |   -1.68 1745 |  Brown
-1737  Carter Evanson            =  -0.14      276  |   -0.11 1804 |   -0.03 1680 |   -1.62 1739 |  North Dakota
-1738  Kota Suttle Jr.           =  -0.14      118  |   -0.13 1819 |   -0.01 1656 |   -2.30 1812 |  UNLV
-1739  Mayar Wol                 =  -0.14       95  |   -0.83 2505 |   +0.69  869 |   +7.39  906 |  Seton Hall
-1740  Ylan Esso Essis           =  -0.14      248  |   -0.32 2011 |   +0.18 1444 |   +2.08 1389 |  UC Davis
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1741  Youssouf Traore           =  -0.15      167  |   +0.97  714 |   -1.12 2797 |   +4.78 1137 |  UTEP
-1742  Kareem Stagg              =  -0.15      218  |   +1.50  391 |   -1.65 3072 |   +4.24 1191 |  Georgia
-1743  Leo Ricketts              =  -0.15      245  |   -0.12 1814 |   -0.03 1675 |   -9.27 2443 |  Loyola Maryland
-1744  Antoine Hurns             =  -0.15      140  |   -0.33 2013 |   +0.18 1450 |   +3.15 1293 |  N.C. A&T
-1745  Dwayne Pierce             =  -0.15      295  |   +0.19 1489 |   -0.34 2030 |   -4.61 2031 |  Grambling
-1746  Andrew Ball               =  -0.15      164  |   +0.41 1251 |   -0.56 2276 |   +1.80 1418 |  Richmond
-1747  Malik Abdullahi           =  -0.15      215  |   -0.37 2066 |   +0.22 1395 |   -0.61 1637 |  Princeton
-1748  Jaylen Washington         =  -0.16      274  |   -0.73 2420 |   +0.58  976 |   +3.66 1246 |  Western Mich.
-1749  Akbar Waheed III          =  -0.16       88  |   -0.79 2471 |   +0.63  931 |   +2.72 1332 |  St. Bonaventure
-1750  Brenden Moss              =  -0.16      131  |   -0.40 2090 |   +0.24 1372 |   -1.59 1735 |  Kent St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1751  Kylan Howze               =  -0.17      201  |   -0.61 2306 |   +0.44 1129 |   +3.65 1247 |  Old Dominion
-1752  Mathis Courbon            =  -0.17      115  |   -0.49 2187 |   +0.32 1275 |  +10.78  650 |  Murray St.
-1753  Zamoku Weluche-Ume        =  -0.17       88  |   -0.31 2000 |   +0.14 1480 |   +0.42 1544 |  Old Dominion
-1754  Jase Butler               =  -0.17      381  |   +1.17  589 |   -1.34 2912 |   +0.57 1519 |  Colorado St.
-1755  Jed Miller                =  -0.17      226  |   +0.23 1449 |   -0.40 2102 |   -4.30 2001 |  Montana St.
-1756  Tyler Lundblade           =  -0.17      207  |   -0.77 2452 |   +0.60  953 |   +5.00 1114 |  Tennessee
-1757  Nate Malosa               =  -0.17      229  |   -1.52 2992 |   +1.35  386 |  -12.44 2707 |  Milwaukee
-1758  Declan Wucherpfennig      =  -0.17      288  |   -1.48 2967 |   +1.31  411 |   +3.44 1270 |  Fairfield
-1759  KC Ibekwe                 =  -0.17      172  |   -0.86 2526 |   +0.68  871 |   -2.57 1840 |  Portland St.
-1760  Jaden Johnson             =  -0.18      256  |   +1.33  490 |   -1.51 3012 |   -2.57 1839 |  La Salle
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1761  Myles Walker              =  -0.18      109  |   -0.43 2130 |   +0.26 1357 |   +1.85 1415 |  Nevada
-1762  Phat Phat Brooks          =  -0.18      321  |   +0.54 1109 |   -0.72 2432 |   -7.04 2251 |  Central Mich.
-1763  Sash Gavalyugov           =  -0.18      228  |   +0.45 1221 |   -0.63 2350 |   +4.28 1188 |  Santa Clara
-1764  Samuel Nosakhare          =  -0.19      223  |   +0.27 1389 |   -0.46 2174 |   -9.43 2463 |  Gardner-Webb
-1765  Stephen Williams          =  -0.19      251  |   +0.84  836 |   -1.03 2730 |   +1.16 1465 |  South Alabama
-1766  Anthony Ruffolo           =  -0.19      340  |   -0.02 1704 |   -0.17 1850 |   -0.67 1640 |  Charleston So.
-1767  Jackson Paveletzke        =  -0.19      269  |   +0.35 1319 |   -0.54 2253 |   +2.68 1337 |  Ohio
-1768  Nehemiah Lawrence         =  -0.19      106  |   -0.91 2570 |   +0.72  839 |  -12.78 2730 |  Hampton
-1769  Drew Steffe               =  -0.19      262  |   -0.26 1953 |   +0.07 1561 |   -4.02 1968 |  Buffalo
-1770  Junjie Wang               =  -0.19      284  |   -1.05 2695 |   +0.86  698 |   -1.35 1707 |  Massachusetts
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1771  Anquan Boldin Jr.         =  -0.19      207  |   +0.21 1466 |   -0.40 2106 |   -8.71 2394 |  Stonehill
-1772  Leroy Kelly IV            =  -0.20      273  |   -1.26 2839 |   +1.07  561 |   -2.80 1854 |  Tarleton St.
-1773  Noah Williams             =  -0.20      159  |   -1.34 2887 |   +1.14  498 |   -4.56 2025 |  Bradley
-1774  Terrell Wright            =  -0.20      155  |   -0.51 2213 |   +0.31 1283 |   -4.69 2038 |  UTRGV
-1775  Marcus Overstreet         =  -0.20       82  |   -0.10 1798 |   -0.10 1764 |   -7.20 2265 |  Southern Miss.
-1776  Rashaad Williams          =  -0.20      221  |   +0.19 1483 |   -0.39 2099 |   -0.53 1632 |  Ga. Southern
-1777  Osmar Garcia-Araujo       =  -0.20      115  |   -0.31 1998 |   +0.11 1524 |   -3.38 1910 |  Liberty
-1778  Anthony Robinson          =  -0.20      241  |   +1.05  660 |   -1.25 2859 |   +3.08 1303 |  Pepperdine
-1779  Todd Jones Jr.            =  -0.20       87  |   +0.06 1620 |   -0.27 1952 |   -6.84 2233 |  Louisiana
-1780  Sheridan Sharp            =  -0.20      272  |   -0.89 2553 |   +0.68  872 |  -10.15 2526 |  Nicholls
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1781  Colt Langdon              =  -0.21      106  |   +0.07 1606 |   -0.28 1971 |   +1.89 1411 |  Marshall
-1782  Trevor Manhertz           =  -0.21      129  |   +0.63 1029 |   -0.83 2542 |  +11.52  592 |  Indiana
-1783  Colton Watson             =  -0.21       91  |   -0.33 2018 |   +0.12 1503 |   -3.51 1920 |  Lehigh
-1784  Josh Ahayere              =  -0.21      277  |   +0.74  917 |   -0.95 2660 |   -4.57 2026 |  Colgate
-1785  Julian Adigun             =  -0.21       92  |   -0.18 1881 |   -0.03 1677 |  -10.48 2555 |  Harvard
-1786  Eli Wilborn               =  -0.21      182  |   -1.62 3042 |   +1.41  354 |   -4.64 2035 |  Merrimack
-1787  Stevie Elam               =  -0.21      215  |   +0.36 1301 |   -0.57 2291 |   +1.46 1438 |  Miami (OH)
-1788  Japhet Moupadele          =  -0.21      184  |   -0.41 2099 |   +0.20 1424 |   -5.06 2077 |  Youngstown St.
-1789  Victor Yimga Moukouri     =  -0.22      138  |   +0.17 1516 |   -0.38 2093 |   -4.58 2027 |  Abilene Christian
-1790  Jaylen Colon              =  -0.22      326  |   +0.30 1360 |   -0.52 2238 |   -0.47 1625 |  App State
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1791  MJ Thomas                 =  -0.22      153  |   +0.02 1668 |   -0.24 1927 |   -2.23 1804 |  UNLV
-1792  Dace Pleasant             =  -0.22      152  |   -1.42 2928 |   +1.20  460 |  -10.49 2558 |  Omaha
-1793  Tey Barbour               =  -0.22      265  |   +0.16 1520 |   -0.38 2092 |   -7.75 2322 |  Harvard
-1794  Larry Johnson             =  -0.22      267  |   +0.82  864 |   -1.04 2739 |   +3.99 1214 |  McNeese
-1795  Justin Moore              =  -0.23      321  |   -0.28 1968 |   +0.05 1586 |   -6.77 2224 |  Hofstra
-1796  Joe Sayler                =  -0.23      300  |   +0.67  986 |   -0.90 2617 |   +3.52 1260 |  South Dakota St.
-1797  Josh Harris               =  -0.23      276  |   +0.67  988 |   -0.90 2616 |   +1.11 1468 |  Fla. Atlantic
-1798  Ruey Ruey                 =  -0.24      251  |   -0.32 2012 |   +0.09 1542 |   -2.52 1838 |  Niagara
-1799  Erwann Bussing            =  -0.24      157  |   -0.62 2319 |   +0.38 1185 |   -5.36 2107 |  UAlbany
-1800  Ja'Corey Lipkins          =  -0.24      225  |   -0.14 1833 |   -0.10 1765 |   -5.41 2112 |  UNC Asheville
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1801  Ryan Lafferty             =  -0.24      153  |   -0.46 2158 |   +0.22 1389 |   -3.55 1926 |  Idaho
-1802  Malik Ferguson            =  -0.24      169  |   -0.55 2256 |   +0.31 1286 |  -19.80 3048 |  Southern U.
-1803  Ogbe Uagboe               =  -0.24      151  |   -0.27 1960 |   +0.03 1605 |   -5.23 2098 |  Cleveland St.
-1804  Owen Kelly                =  -0.25      290  |   -0.33 2021 |   +0.09 1544 |   -2.63 1843 |  Lafayette
-1805  Jack Daugherty            =  -0.25       84  |   -0.20 1899 |   -0.04 1689 |   -2.06 1785 |  NIU
-1806  Carmelo Adkins            =  -0.25      301  |   -0.16 1850 |   -0.09 1754 |   +1.86 1413 |  Rice
-1807  Luka Skoric               =  -0.25      142  |   -0.95 2603 |   +0.70  855 |   +6.50  970 |  San Diego St.
-1808  Matt Bewley               =  -0.25      104  |   -0.55 2252 |   +0.30 1302 |  -10.80 2584 |  LIU
-1809  Josiah Johnson            =  -0.25      192  |   -0.73 2415 |   +0.47 1088 |   +1.24 1459 |  UC Irvine
-1810  Louis Hutchinson          =  -0.26      139  |   -0.46 2155 |   +0.20 1416 |  -13.51 2776 |  West Ga.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1811  Markus Maxwell-Grimes     =  -0.26      117  |   +0.41 1261 |   -0.66 2375 |  -10.67 2572 |  Mercyhurst
-1812  Jack Karasinski           =  -0.26      230  |   +0.31 1355 |   -0.56 2281 |   -4.03 1970 |  Northwestern
-1813  Amir Lindsey              =  -0.26      284  |   -0.17 1867 |   -0.09 1747 |   +4.91 1125 |  Fordham
-1814  Anthony Gause             =  -0.26       88  |   -0.15 1843 |   -0.11 1778 |  -23.27 3131 |  Prairie View
-1815  Daniel Rouzan             =  -0.26      137  |   +0.67  990 |   -0.93 2647 |  -14.13 2816 |  Bethune-Cookman
-1816  Elijah Garner             =  -0.26      200  |   +0.44 1228 |   -0.70 2406 |   -9.37 2456 |  Idaho St.
-1817  Joshua Skinner            =  -0.26      174  |   -1.43 2933 |   +1.16  487 |   -9.65 2482 |  LIU
-1818  Cameron Ward              =  -0.26      207  |   +0.28 1380 |   -0.54 2258 |   +8.68  802 |  Michigan St.
-1819  Aaron Gutman              =  -0.26      242  |   -0.50 2195 |   +0.23 1383 |   -1.30 1702 |  Evansville
-1820  Hayden Johns              =  -0.26      190  |   -0.52 2227 |   +0.26 1350 |   -5.85 2157 |  Vermont
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1821  Almar Atlason             =  -0.27      221  |   +0.59 1073 |   -0.85 2559 |   +1.77 1420 |  Miami (OH)
-1822  JaVaughn Hannah           =  -0.27      302  |   +0.63 1028 |   -0.90 2613 |   +4.18 1196 |  San Jose St.
-1823  Caleb Jones               =  -0.27      354  |   +1.96  226 |   -2.23 3196 |   -7.54 2303 |  Queens (NC)
-1824  Aiden Derkack             =  -0.27      327  |   -0.38 2074 |   +0.11 1521 |   +3.13 1296 |  Dayton
-1825  Patrick Tivnan Jr.        =  -0.27      136  |   +0.17 1514 |   -0.44 2143 |   +0.64 1511 |  Dartmouth
-1826  Aaron Womack III          =  -0.27      215  |   +0.23 1450 |   -0.50 2214 |  -12.07 2675 |  Milwaukee
-1827  Aaron Clark               =  -0.27      259  |   +0.65 1005 |   -0.92 2642 |   -5.17 2092 |  Little Rock
-1828  Dean Shepherd             =  -0.28      134  |   -0.13 1820 |   -0.14 1816 |   +0.61 1514 |  Delaware St.
-1829  Collin O'Connor           =  -0.28      123  |   +0.07 1612 |   -0.34 2040 |   +1.70 1429 |  Stony Brook
-1830  Pape N'Diaye              =  -0.28      122  |   -1.01 2656 |   +0.73  817 |   -4.61 2029 |  Kansas St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1831  Jaylen Hunter-Coleman     =  -0.28       97  |   -0.21 1901 |   -0.07 1728 |   +0.49 1532 |  San Francisco
-1832  Julius Halaifonua         =  -0.28      237  |   +0.29 1370 |   -0.57 2290 |   +8.27  835 |  Oklahoma St.
-1833  Colin Hardrick            =  -0.28      189  |   +0.58 1080 |   -0.86 2562 |   -0.39 1612 |  NIU
-1834  TJ Coulter                =  -0.28      145  |   +0.19 1480 |   -0.48 2188 |   +5.58 1057 |  Nevada
-1835  Luka Toews                =  -0.28      204  |   -0.74 2422 |   +0.45 1113 |   +4.45 1164 |  Furman
-1836  Kyrone Alexander          =  -0.28      376  |   -0.27 1958 |   -0.01 1660 |   +1.10 1470 |  Boston U.
-1837  Chase Cormier             =  -0.29      221  |   -0.67 2370 |   +0.38 1184 |   -5.98 2169 |  The Citadel
-1838  Noah Otshudi              =  -0.29      340  |   -0.74 2427 |   +0.45 1110 |   +2.47 1353 |  Marshall
-1839  Brandon Ivery             =  -0.29       95  |   -0.86 2531 |   +0.57  980 |   -0.35 1609 |  N.C. A&T
-1840  Jaiden Martin             =  -0.29      195  |   +0.49 1173 |   -0.78 2490 |   +0.45 1538 |  Eastern Mich.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1841  Tiernan Stynes            =  -0.29      245  |   +1.03  666 |   -1.32 2902 |   -0.91 1661 |  Cal St. Fullerton
-1842  KJ Martin Jr.             =  -0.29      217  |   +0.54 1122 |   -0.83 2537 |   +3.63 1249 |  San Jose St.
-1843  Quante Berry              =  -0.30      279  |   +0.54 1107 |   -0.84 2544 |   +4.77 1140 |  Lamar University
-1844  Amar Hot                  =  -0.30      102  |   +0.50 1153 |   -0.80 2509 |  -11.47 2632 |  East Texas A&M
-1845  AJ Casey                  =  -0.30      106  |   -0.16 1859 |   -0.13 1801 |   +0.86 1489 |  Evansville
-1846  Musa Sagnia               =  -0.30      123  |   -0.52 2220 |   +0.22 1391 |   +6.53  965 |  Virginia Tech
-1847  Mikhail Dulkay            =  -0.30      158  |   -0.94 2592 |   +0.64  918 |   -8.00 2340 |  Louisiana
-1848  Felipe Patino             =  -0.30      195  |   -0.89 2557 |   +0.58  967 |   -8.19 2354 |  Stonehill
-1849  Myles Blackley            =  -0.30      235  |   -0.67 2368 |   +0.36 1209 |   -4.61 2030 |  New Hampshire
-1850  Terron Garrett            =  -0.31      226  |   +0.38 1285 |   -0.69 2400 |   +2.73 1329 |  Valparaiso
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1851  David Thomas              =  -0.31      340  |   +0.61 1051 |   -0.92 2629 |   +2.13 1382 |  Georgia St.
-1852  Rodrigo Farias            =  -0.31      127  |   -0.37 2064 |   +0.06 1572 |   -6.93 2244 |  West Florida
-1853  Lionel Larvadain          =  -0.31      120  |   -0.98 2629 |   +0.67  881 |  -20.07 3061 |  Southern U.
-1854  Luke Susko                =  -0.31      189  |   +0.23 1444 |   -0.54 2257 |   +3.20 1287 |  Southern Ill.
-1855  Tayeshaun Smith           =  -0.31      142  |   -0.51 2211 |   +0.20 1415 |   -8.88 2410 |  Western Caro.
-1856  Trevor Polite             =  -0.31      146  |   +1.55  375 |   -1.86 3136 |   -2.20 1801 |  NIU
-1857  Easton Reagan             =  -0.31      209  |   -1.26 2834 |   +0.95  634 |   -3.25 1898 |  UC Riverside
-1858  Angelo Ciaravino          =  -0.31      314  |   -0.16 1848 |   -0.15 1829 |   -2.81 1857 |  Northwestern
-1859  Drew Fuquay               =  -0.31      150  |   -1.11 2743 |   +0.80  748 |   -7.61 2310 |  Coastal Carolina
-1860  Josh Ward                 =  -0.31      308  |   +0.32 1345 |   -0.63 2347 |   -1.48 1723 |  Cal St. Fullerton
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1861  Ricky Liburd              =  -0.31      224  |   -0.12 1811 |   -0.19 1876 |   +2.96 1314 |  Michigan
-1862  Janis Jünemann            =  -0.31       82  |   +0.34 1321 |   -0.66 2372 |   +1.74 1423 |  Western Mich.
-1863  Mathieu Grujicic          =  -0.31      282  |   -0.42 2105 |   +0.10 1526 |   -5.71 2141 |  Radford
-1864  Jacoby Hill               =  -0.32      247  |   -0.74 2425 |   +0.42 1141 |   +3.72 1240 |  Kennesaw St.
-1865  Justin Houser             =  -0.32      191  |   -0.57 2270 |   +0.25 1361 |   -3.89 1962 |  FGCU
-1866  Ryan Sabol                =  -0.32       89  |   -0.12 1809 |   -0.20 1892 |   +8.51  814 |  Providence
-1867  BB.WASHINGTON             =  -0.32      148  |   +0.18 1501 |   -0.51 2221 |   -1.14 1678 |  FGCU
-1868  Tony Duckett              =  -0.33      234  |   -0.05 1726 |   -0.27 1963 |   -4.13 1975 |  UC Riverside
-1869  Chancellor Perkins        =  -0.33      102  |   -0.28 1965 |   -0.05 1701 |   -7.47 2294 |  Grambling
-1870  Jack Browder              =  -0.33      121  |   +0.55 1101 |   -0.88 2590 |   -0.77 1648 |  Campbell
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1871  JaVar Daniel              =  -0.33       89  |   -0.47 2176 |   +0.15 1479 |   -3.59 1934 |  Tarleton St.
-1872  Robbie Long III           =  -0.33      159  |   -0.54 2240 |   +0.21 1413 |   -7.53 2301 |  Loyola Maryland
-1873  Sammie Yeanay             =  -0.33      223  |   -0.54 2247 |   +0.21 1407 |   +6.20 1000 |  California
-1874  Mason Fuentes             =  -0.33       94  |   -0.58 2278 |   +0.24 1368 |  -19.72 3045 |  Stetson
-1875  Emanuel Richards          =  -0.33      238  |   -0.45 2145 |   +0.12 1508 |   +1.18 1463 |  Eastern Mich.
-1876  Ty Robinson               =  -0.34      210  |   -0.28 1964 |   -0.06 1710 |   -8.99 2423 |  Central Ark.
-1877  Alex Dupre                =  -0.34       95  |   +0.04 1646 |   -0.38 2087 |   +0.80 1495 |  Utah Tech
-1878  Alexander Leeth           =  -0.34      140  |   -0.89 2554 |   +0.55 1008 |   -1.38 1713 |  Rice
-1879  Ousseynou Sambe           =  -0.34      143  |   -0.68 2378 |   +0.34 1242 |   -1.27 1695 |  UT Martin
-1880  Zach Howell               =  -0.34      255  |   +0.70  958 |   -1.05 2741 |   +1.49 1436 |  Bowling Green
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1881  Trent Sisley              =  -0.34      100  |   +0.30 1356 |   -0.65 2362 |  +11.21  620 |  Indiana
-1882  Joe Hurlburt              =  -0.34      247  |   +0.54 1105 |   -0.89 2598 |   -5.76 2147 |  The Citadel
-1883  Jared Taylor              =  -0.35      161  |   -1.43 2939 |   +1.09  540 |  -10.26 2537 |  Nicholls
-1884  Angelo Brizzi             =  -0.35       95  |   +0.03 1655 |   -0.38 2086 |   +2.95 1315 |  North Carolina
-1885  Zaxton King               =  -0.35      141  |   -1.61 3037 |   +1.26  429 |   +1.70 1430 |  Illinois St.
-1886  BJ Ward                   =  -0.35      303  |   +0.34 1326 |   -0.69 2398 |   -1.56 1733 |  ETSU
-1887  Dayan Nessah              =  -0.35      221  |   -0.35 2042 |   -0.00 1645 |   +2.81 1326 |  Loyola Chicago
-1888  Krystian Lewis            =  -0.35      385  |   +0.28 1385 |   -0.63 2345 |   +0.45 1537 |  Tulane
-1889  Cameron Grant             =  -0.35      275  |   +0.74  923 |   -1.09 2774 |   -7.43 2289 |  UNC Greensboro
-1890  Tate McCubbin             =  -0.35      178  |   +1.34  486 |   -1.69 3089 |   -6.07 2173 |  UNI
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1891  Greg Jones                =  -0.35      239  |   +0.33 1337 |   -0.68 2392 |   -2.75 1850 |  American
-1892  Jovan Jester Jr.          =  -0.35      220  |   -0.19 1887 |   -0.17 1843 |   +0.50 1531 |  UC Irvine
-1893  Andrew Urosevic           =  -0.36       91  |   -0.34 2037 |   -0.01 1658 |   -4.92 2062 |  Lehigh
-1894  Luca Ace-Nasteski         =  -0.36      142  |   -1.12 2749 |   +0.77  787 |   -8.81 2403 |  Harvard
-1895  Jackson Holcombe          =  -0.36      284  |   -0.50 2194 |   +0.14 1484 |   +0.44 1543 |  Utah
-1896  Noah Treadwell            =  -0.36      218  |   -0.72 2414 |   +0.37 1206 |   -5.14 2087 |  South Carolina St.
-1897  Juan Cranford, Jr.        =  -0.36      152  |   +0.30 1365 |   -0.66 2377 |   -1.24 1689 |  Bowling Green
-1898  Osiris Grady              =  -0.37      204  |   -0.95 2602 |   +0.58  969 |   -9.43 2462 |  Sacramento St.
-1899  Michelangelo Oberti       =  -0.37      266  |   +1.00  694 |   -1.37 2933 |   +0.03 1579 |  Boston U.
-1900  Latief Lorenzano-White    =  -0.37      258  |   -0.24 1931 |   -0.14 1804 |   -1.83 1759 |  Drexel
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1901  Shareef Jackson           =  -0.37      254  |   -0.59 2298 |   +0.22 1394 |   -3.08 1883 |  Lafayette
-1902  Rashund Washington Jr     =  -0.37      250  |   -0.19 1888 |   -0.19 1865 |   +3.03 1310 |  UIC
-1903  Adante’ Holiman           =  -0.38      243  |   +1.05  659 |   -1.42 2960 |   +2.90 1319 |  Old Dominion
-1904  Quincy Wadley             =  -0.38      107  |   +0.83  842 |   -1.21 2838 |   +3.51 1262 |  Oklahoma
-1905  Preston Vandermyde        =  -0.38      144  |   +0.19 1487 |   -0.57 2284 |  -10.76 2581 |  Utah Tech
-1906  Binael Basil              =  -0.38      147  |   -0.97 2622 |   +0.59  960 |   -8.68 2392 |  A&M-Corpus Christi
-1907  Amire Robinson            =  -0.38       93  |   -0.03 1711 |   -0.35 2055 |   -7.21 2266 |  Oral Roberts
-1908  Troy Henderson            =  -0.38      111  |   +0.08 1596 |   -0.46 2176 |   +2.49 1350 |  Tennessee
-1909  Truman Claytor IV         =  -0.38      415  |   -1.30 2865 |   +0.92  658 |   -2.07 1787 |  Ga. Southern
-1910  Kelvin Amoako             =  -0.38      221  |   -0.50 2196 |   +0.11 1515 |   -4.26 1995 |  Youngstown St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1911  Ose Okojie                =  -0.38      105  |   -0.69 2388 |   +0.31 1287 |   -3.09 1885 |  Howard
-1912  Curtis Stinson Jr.        =  -0.38      235  |   -1.29 2856 |   +0.90  666 |   -7.83 2326 |  Cleveland St.
-1913  Turk Brown                =  -0.39      248  |   +0.94  747 |   -1.33 2907 |   -3.00 1873 |  FGCU
-1914  CJ Happy                  =  -0.39      122  |   -0.59 2292 |   +0.20 1421 |   -1.70 1747 |  Princeton
-1915  Mason Blazer              =  -0.39      180  |   +0.41 1258 |   -0.80 2506 |   -1.21 1685 |  FIU
-1916  Trey Lewis                =  -0.39      236  |   +0.44 1226 |   -0.83 2538 |   -7.75 2323 |  Ball St.
-1917  Carl Daughtery Jr.        =  -0.39      222  |   -0.29 1982 |   -0.11 1774 |   -0.65 1639 |  Kansas City
-1918  Dezdrick Lindsay          =  -0.39      156  |   +0.20 1472 |   -0.60 2319 |   -5.54 2119 |  Kansas St.
-1919  Erik Taylor               =  -0.40      223  |   +0.07 1614 |   -0.46 2173 |   -5.91 2161 |  Presbyterian
-1920  Kosy Akametu              =  -0.40      111  |   -0.61 2309 |   +0.21 1405 |   -6.12 2179 |  Iona
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1921  Lucas Lueth               =  -0.40      306  |   +0.26 1407 |   -0.66 2371 |   -0.45 1620 |  Penn
-1922  Deshaun Jackson Jr.       =  -0.40      260  |   -0.97 2620 |   +0.57  986 |   -4.31 2003 |  South Carolina St.
-1923  Gus Yalden                =  -0.40      128  |   +0.16 1526 |   -0.56 2269 |   -2.20 1799 |  Vermont
-1924  Cameron Williams          =  -0.40      141  |   +0.51 1152 |   -0.90 2619 |   -2.99 1869 |  Kent St.
-1925  Tylon Chatman             =  -0.40      210  |   -1.07 2712 |   +0.67  879 |   -4.74 2044 |  UNC Asheville
-1926  Peyton Smith              =  -0.40      234  |   -0.63 2337 |   +0.23 1380 |   -0.17 1599 |  Fairfield
-1927  Landon Williams           =  -0.40      196  |   +0.45 1214 |   -0.86 2563 |   -4.34 2005 |  Dartmouth
-1928  Cam'Ron Fletcher          =  -0.40      198  |   -0.91 2574 |   +0.51 1042 |  +11.13  624 |  High Point
-1929  Leif Moeller              =  -0.41      225  |   -0.35 2050 |   -0.05 1703 |   +3.21 1286 |  UTEP
-1930  Jackson Crawford          =  -0.41      278  |   -0.03 1713 |   -0.37 2080 |   -1.95 1773 |  Charleston So.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1931  Maurice Vassel            =  -0.41      130  |   -1.01 2651 |   +0.60  949 |  -13.92 2806 |  N.C. Central
-1932  Darius Washington III     =  -0.41      247  |   -0.80 2479 |   +0.39 1180 |   -6.00 2170 |  Coastal Carolina
-1933  Tim Hall Jr.              =  -0.41      114  |   -0.98 2633 |   +0.57  985 |   -9.42 2461 |  West Florida
-1934  Jaden Alexander           =  -0.41      295  |   +0.19 1481 |   -0.60 2325 |   +1.06 1474 |  CSU Bakersfield
-1935  Samuel Mbingazo           =  -0.41      124  |   -0.00 1685 |   -0.41 2114 |  -12.90 2740 |  Jacksonville
-1936  Parker Seithel            =  -0.41      117  |   -0.43 2124 |   +0.02 1616 |   -7.54 2302 |  Lindenwood
-1937  Grant Best                =  -0.41      315  |   -0.54 2243 |   +0.13 1494 |   -2.59 1841 |  Air Force
-1938  Jah Hatchett              =  -0.41      302  |   -0.58 2282 |   +0.17 1462 |   +0.14 1571 |  Fairfield
-1939  Lenni Kunzewitsch         =  -0.42      183  |   +1.42  439 |   -1.83 3126 |   +0.82 1493 |  South Alabama
-1940  Elliot Tulip              =  -0.42      108  |   +0.00 1682 |   -0.42 2124 |   -3.07 1881 |  Southern Miss.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1941  EJ King                   =  -0.42       82  |   +0.57 1089 |   -0.99 2693 |  -10.43 2551 |  North Ala.
-1942  Jaden Jackson             =  -0.42      388  |   +0.60 1061 |   -1.02 2717 |   +1.65 1432 |  Georgia St.
-1943  Amari Jedkins             =  -0.42      105  |   -0.46 2157 |   +0.04 1600 |  -10.68 2573 |  Montana
-1944  Vernon Collins Jr.        =  -0.42      117  |   -1.04 2682 |   +0.62  941 |   -9.90 2513 |  UNC Greensboro
-1945  Max Alexander             =  -0.42      242  |   +1.02  678 |   -1.44 2972 |   +0.79 1496 |  Houston Christian
-1946  Roger Fabrega Urpina      =  -0.42      333  |   +0.30 1359 |   -0.73 2439 |   +0.89 1486 |  Fresno St.
-1947  Quinn Gibson              =  -0.42      207  |   +0.84  839 |   -1.26 2869 |   +0.35 1555 |  Cornell
-1948  Jackson Kiss              =  -0.42      187  |   -0.92 2581 |   +0.50 1066 |   -2.32 1815 |  UNLV
-1949  Mikey Williams            =  -0.42      138  |   -1.77 3082 |   +1.34  390 |   -8.89 2414 |  Sacramento St.
-1950  Bishop Boswell            =  -0.43      218  |   -0.59 2288 |   +0.16 1463 |   -0.71 1642 |  Maryland
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1951  Simeon Wilcher            =  -0.43      177  |   -0.40 2087 |   -0.03 1678 |   +6.36  983 |  Seton Hall
-1952  Cade Kelderman            =  -0.43      390  |   +0.37 1292 |   -0.80 2508 |   -3.05 1879 |  South Dakota
-1953  Cheick Sylla              =  -0.43      108  |   -0.33 2015 |   -0.10 1770 |   -3.34 1907 |  Massachusetts
-1954  Ethan Kizer               =  -0.43      105  |   -0.09 1780 |   -0.34 2032 |   -2.42 1828 |  South Dakota
-1955  Michael Eley              =  -0.44      221  |   -1.02 2667 |   +0.59  962 |  -18.15 2994 |  Prairie View
-1956  Oliver Spence             =  -0.44      110  |   +0.14 1539 |   -0.58 2293 |   -8.92 2418 |  Morgan St.
-1957  Ante Beljan               =  -0.44      142  |   +0.45 1219 |   -0.89 2600 |   -6.36 2195 |  UNC Greensboro
-1958  Connor Sevilla            =  -0.44      214  |   -0.63 2327 |   +0.19 1439 |   +4.49 1162 |  UC Davis
-1959  Jake West                 =  -0.44      372  |   +0.64 1022 |   -1.08 2769 |   -3.66 1941 |  Northwestern
-1960  Ousmane Ndour             =  -0.44      184  |   -0.31 1999 |   -0.13 1802 |   -1.76 1752 |  North Texas
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1961  Liutauras Lelevicius      =  -0.44      282  |   -0.16 1860 |   -0.28 1973 |   +0.76 1500 |  Clemson
-1962  Jacob Beccles             =  -0.44      210  |   -0.54 2242 |   +0.10 1532 |   +2.11 1384 |  Cornell
-1963  Keshawn Fisher            =  -0.45      364  |   +1.89  254 |   -2.33 3211 |   -9.96 2515 |  Winthrop
-1964  Jordan Stiemke            =  -0.45      342  |   +0.10 1588 |   -0.54 2259 |   -4.66 2036 |  Jacksonville St.
-1965  Kaden Cooper              =  -0.45      187  |   -0.35 2043 |   -0.10 1768 |   -0.00 1586 |  East Carolina
-1966  Amar Amkou                =  -0.45      174  |   -1.10 2736 |   +0.65  904 |   -2.50 1835 |  North Texas
-1967  Nick Jefferson            =  -0.45      285  |   +0.05 1627 |   -0.51 2222 |   -7.21 2267 |  Hofstra
-1968  Derek Goodman             =  -0.46      270  |   +0.56 1098 |   -1.01 2714 |   -9.36 2454 |  Mercer
-1969  Alex Harper               =  -0.46      158  |   +0.10 1578 |   -0.56 2277 |   -2.85 1858 |  Charleston So.
-1970  Jahvin Carter             =  -0.46      284  |   +0.02 1672 |   -0.48 2189 |   -2.50 1836 |  Middle Tenn.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1971  Desmond Bellot Jr         =  -0.46       88  |   -1.26 2838 |   +0.80  751 |   -0.77 1647 |  Fordham
-1972  Heri Bukinga              =  -0.46       86  |   -0.98 2628 |   +0.52 1037 |  -13.89 2801 |  Omaha
-1973  Lincoln Goodwin           =  -0.46      313  |   +1.29  514 |   -1.75 3105 |   +1.92 1408 |  Kansas City
-1974  Tucker Anderson           =  -0.46      133  |   -0.45 2139 |   -0.02 1666 |   -9.70 2487 |  Central Ark.
-1975  Logan Woods               =  -0.47      344  |   +0.63 1024 |   -1.10 2782 |   -4.16 1979 |  Niagara
-1976  Alex Charlotin            =  -0.47       88  |   -0.67 2369 |   +0.20 1418 |   -5.03 2074 |  Marshall
-1977  Daemon Ely                =  -0.47      121  |   -0.56 2265 |   +0.09 1535 |   -4.93 2065 |  North Dakota
-1978  Andrew Hilman             =  -0.47      245  |   -0.25 1943 |   -0.22 1909 |   +2.19 1378 |  San Francisco
-1979  Isak Homelius             =  -0.47      186  |   +0.64 1020 |   -1.11 2791 |  -10.14 2525 |  Eastern Wash.
-1980  Isaiah Walter             =  -0.47      313  |   +0.21 1461 |   -0.69 2396 |   -2.10 1789 |  UMass Lowell
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1981  Samson Reilly             =  -0.48      242  |   +1.58  365 |   -2.06 3177 |   -3.82 1959 |  Sacred Heart
-1982  Colin Smith               =  -0.48      165  |   -1.28 2845 |   +0.79  756 |   -5.34 2105 |  Northwestern
-1983  Samuel Dada               =  -0.48      156  |   +0.54 1119 |   -1.02 2719 |   -8.99 2424 |  Western Caro.
-1984  Karon Boyd                =  -0.49      305  |   -0.35 2039 |   -0.14 1811 |   -7.15 2261 |  Mercer
-1985  Felipe Minzer             =  -0.49      260  |   -1.05 2696 |   +0.57  991 |   -6.47 2208 |  Austin Peay
-1986  Deke Thompson             =  -0.49      239  |   -0.35 2044 |   -0.14 1809 |  -10.35 2547 |  Omaha
-1987  Michael Montano           =  -0.49      112  |   -0.17 1870 |   -0.31 2014 |  -11.92 2667 |  Southern Miss.
-1988  Aleksander Pachucki       =  -0.49      397  |   +0.01 1677 |   -0.50 2208 |  -10.78 2582 |  Bucknell
-1989  Isaiah Wilks              =  -0.49      126  |   -1.28 2848 |   +0.79  755 |   -9.43 2464 |  Louisiana
-1990  Taj Walters               =  -0.49      167  |   +0.80  873 |   -1.29 2883 |   -7.84 2327 |  Little Rock
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-1991  Cbo Newton                =  -0.49      104  |   -0.38 2078 |   -0.11 1775 |   -7.25 2270 |  Tennessee Tech
-1992  Will Feagles              =  -0.49      132  |   +0.53 1128 |   -1.02 2720 |   -3.42 1912 |  William & Mary
-1993  Jerimiyah Smith           =  -0.49      120  |   -0.44 2135 |   -0.05 1698 |   -5.69 2138 |  UT Arlington
-1994  Gasper Skorjanc           =  -0.49      247  |   -1.56 3013 |   +1.07  559 |   -8.89 2412 |  East Texas A&M
-1995  Spence Wewe               =  -0.49      138  |   -0.22 1913 |   -0.27 1964 |  -10.27 2538 |  Hofstra
-1996  Julius Clark              =  -0.50      113  |   -1.00 2648 |   +0.51 1049 |  -10.68 2574 |  North Ala.
-1997  Louis Bond                =  -0.50      398  |   +1.06  646 |   -1.56 3042 |   -2.95 1867 |  Northeastern
-1998  Shey Eberwein             =  -0.50      193  |   -0.16 1854 |   -0.34 2035 |   -7.51 2299 |  UTSA
-1999  Eze Wali                  =  -0.50      212  |   +0.18 1504 |   -0.68 2385 |   -6.10 2176 |  West Florida
-2000  Souleymane Sylla          =  -0.50       87  |   -0.76 2442 |   +0.25 1359 |  -23.50 3136 |  UMES
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2001  Trey Miller               =  -0.50      175  |   -0.96 2608 |   +0.46 1109 |  -17.77 2986 |  Alabama St.
-2002  Darius Carr               =  -0.50      102  |   -0.64 2342 |   +0.14 1487 |   -7.40 2286 |  UTRGV
-2003  Emondrek Erkins-Ford      =  -0.50      169  |   -0.33 2026 |   -0.17 1845 |   -3.13 1888 |  Western Ky.
-2004  Adrame Diongue            =  -0.50      128  |   -0.94 2593 |   +0.44 1132 |   -8.74 2396 |  New Mexico St.
-2005  Samuel Hincapie           =  -0.51      289  |   -0.42 2113 |   -0.09 1744 |   -3.00 1871 |  North Dakota
-2006  Bo Aldridge               =  -0.51      232  |   +0.13 1543 |   -0.65 2361 |   -9.69 2486 |  East Texas A&M
-2007  Cutter Sisk               =  -0.51      158  |   +0.60 1066 |   -1.11 2788 |   -7.58 2307 |  Wofford
-2008  Matai Baptiste            =  -0.51      191  |   +0.51 1148 |   -1.02 2721 |   -0.52 1629 |  Boston U.
-2009  Deng Deng                 =  -0.51      104  |   -0.77 2459 |   +0.26 1352 |   -4.21 1987 |  Utah Valley
-2010  Ryan Williams             =  -0.52      116  |   +0.42 1239 |   -0.94 2653 |   -8.18 2353 |  Northeastern
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2011  DJ Hubbard                =  -0.52      280  |   -1.06 2704 |   +0.55 1009 |   -2.17 1797 |  Charleston So.
-2012  Isaiah Langham            =  -0.52      200  |   +0.07 1608 |   -0.59 2307 |   -3.59 1933 |  Brown
-2013  Colby Duggan              =  -0.52      243  |   -0.83 2503 |   +0.31 1285 |   +6.25  995 |  Boston College
-2014  Connor Dow                =  -0.52      152  |   +0.04 1645 |   -0.56 2279 |   -4.54 2021 |  Oral Roberts
-2015  JoJo Wallace              =  -0.52      180  |   +0.11 1563 |   -0.64 2352 |   -1.48 1724 |  Sacred Heart
-2016  Malek Gomma               =  -0.52      140  |   -0.41 2093 |   -0.12 1789 |   -1.43 1717 |  Utah
-2017  Isaiah Rogers             =  -0.52      140  |   -0.52 2216 |   -0.01 1650 |   +5.42 1070 |  Stanford
-2018  Abdoulaye Fall            =  -0.53      186  |   -1.53 2995 |   +1.00  601 |   -7.29 2275 |  UAlbany
-2019  Saxton Simley             =  -0.53      147  |   -0.36 2059 |   -0.17 1846 |   -0.51 1628 |  N.C. A&T
-2020  Darnez Slater             =  -0.53      130  |   -0.95 2595 |   +0.42 1144 |   -8.33 2365 |  Montana St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2021  Makhai Valentine          =  -0.53      248  |   -0.35 2051 |   -0.17 1854 |   +8.54  812 |  George Mason
-2022  Chad Moodie               =  -0.53      231  |   +0.00 1681 |   -0.53 2249 |   -2.08 1788 |  App State
-2023  Lucas Hobin               =  -0.53      308  |   +0.50 1159 |   -1.03 2727 |   -2.43 1830 |  Air Force
-2024  Alexander Daushvili       =  -0.53      215  |   -0.85 2520 |   +0.31 1281 |   -1.56 1732 |  VMI
-2025  Gerlouis Tokody           =  -0.54       91  |   -0.73 2416 |   +0.19 1430 |  -21.55 3092 |  UMES
-2026  TJ Johnson                =  -0.54      296  |   -0.22 1910 |   -0.32 2019 |   -0.97 1667 |  VMI
-2027  Justin Burns              =  -0.54      140  |   -0.23 1927 |   -0.30 1999 |   +1.29 1456 |  Drake
-2028  Keegan Harvey             =  -0.54      302  |   -1.39 2913 |   +0.85  709 |   -7.55 2304 |  Bryant
-2029  Cameron Hiatt             =  -0.54      202  |   +0.43 1236 |   -0.97 2672 |   -4.70 2040 |  Dartmouth
-2030  Aidan Able                =  -0.54      344  |   -1.36 2894 |   +0.82  741 |   -8.86 2408 |  UMBC
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2031  Segun Ezekiel Obe         =  -0.54       98  |   +0.70  966 |   -1.24 2852 |  -20.02 3056 |  Rider
-2032  Carter Hopoi              =  -0.54      264  |   -0.63 2326 |   +0.08 1551 |   +2.72 1331 |  Valparaiso
-2033  Travis Perry              =  -0.54      120  |   -0.01 1692 |   -0.54 2251 |   +2.09 1386 |  Dayton
-2034  Dennis Johnson III        =  -0.54      263  |   +0.80  871 |   -1.34 2916 |   -3.87 1960 |  Portland St.
-2035  Sawyer Dotson             =  -0.55      144  |   -0.43 2126 |   -0.11 1780 |  -11.01 2608 |  Lipscomb
-2036  Ayden Johnson             =  -0.55      325  |   -0.07 1746 |   -0.48 2195 |   -5.81 2151 |  Merrimack
-2037  Mier Panoam               =  -0.55      328  |   +0.70  965 |   -1.25 2857 |   -4.26 1997 |  UT Arlington
-2038  Sir Mohammed              =  -0.55       90  |   -0.69 2387 |   +0.14 1483 |   -6.68 2219 |  Penn
-2039  Bryce Ford                =  -0.55      116  |   +0.62 1038 |   -1.17 2818 |   +6.47  972 |  Arizona St.
-2040  Neil Summers              =  -0.56       95  |   +0.60 1057 |   -1.16 2811 |   +4.83 1129 |  Wyoming
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2041  Gabriel Ferreira          =  -0.56      146  |   -1.37 2902 |   +0.82  740 |  -10.20 2529 |  Radford
-2042  McCaden Adams             =  -0.56      335  |   +0.24 1416 |   -0.80 2511 |   -6.93 2243 |  Long Beach St.
-2043  Seth Joba                 =  -0.56      221  |   +0.84  835 |   -1.40 2954 |   -3.92 1963 |  Idaho
-2044  Dean Hogans               =  -0.56      138  |   -0.30 1994 |   -0.25 1942 |   -3.54 1923 |  American
-2045  Justin Johnson            =  -0.56      270  |   -0.97 2619 |   +0.41 1156 |  -10.98 2604 |  LIU
-2046  CJ Geathers               =  -0.56      147  |   +2.06  200 |   -2.62 3236 |   +1.43 1443 |  Arkansas St.
-2047  Takai Simpkins            =  -0.56      266  |   +0.83  849 |   -1.39 2945 |   -8.57 2384 |  Lipscomb
-2048  Amir Danforth             =  -0.56       90  |   +0.96  728 |   -1.52 3019 |   -9.71 2490 |  North Dakota St.
-2049  MJ Williams               =  -0.56      303  |   +0.89  795 |   -1.45 2984 |   -2.90 1864 |  Longwood
-2050  Hudson Franz              =  -0.57      338  |   -0.75 2438 |   +0.19 1440 |   -6.86 2238 |  Maine
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2051  Yaniel Rivera             =  -0.57      239  |   -0.56 2264 |   -0.01 1652 |   -5.44 2113 |  Abilene Christian
-2052  Jyi Dawkins               =  -0.57      122  |   -0.21 1903 |   -0.36 2064 |   -7.93 2335 |  Wofford
-2053  Ronald Jessamy            =  -0.57      135  |   -0.39 2082 |   -0.18 1864 |   +9.15  758 |  Texas St.
-2054  Marshal Destremau         =  -0.57       92  |   -1.07 2711 |   +0.50 1062 |  -15.49 2884 |  West Ga.
-2055  Ryder Bradley             =  -0.57      297  |   +0.31 1352 |   -0.89 2596 |  -16.03 2908 |  Oakland
-2056  Terry Coner Jr.           =  -0.57      338  |   -0.19 1890 |   -0.38 2089 |   -4.06 1972 |  California Baptist
-2057  Randall Pettus II         =  -0.57      274  |   -0.30 1991 |   -0.28 1968 |   -7.34 2281 |  Elon
-2058  Ilja Kurucs               =  -0.57       94  |   -0.00 1689 |   -0.57 2289 |   -3.07 1882 |  Georgia Tech
-2059  Mambourou Mara            =  -0.58      183  |   -0.05 1724 |   -0.53 2245 |   +0.68 1507 |  Houston Christian
-2060  Bryce Cofield             =  -0.58      247  |   -1.01 2661 |   +0.43 1134 |   +0.37 1550 |  CSU Bakersfield
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2061  Evan Mahaffey             =  -0.59      203  |   -1.17 2778 |   +0.58  972 |   +3.14 1295 |  Akron
-2062  Filip Brankovic           =  -0.59      111  |   -1.02 2664 |   +0.44 1133 |   +5.77 1041 |  High Point
-2063  Kole Hanson               =  -0.59      216  |   -0.95 2597 |   +0.36 1213 |   -9.43 2465 |  Holy Cross
-2064  Ethan Simmon              =  -0.59      158  |   -1.90 3128 |   +1.31  407 |   +4.06 1209 |  Stony Brook
-2065  SIMMMARTEN.SAADI          =  -0.59      108  |   +0.26 1397 |   -0.86 2561 |  -12.95 2744 |  Central Ark.
-2066  Amani Lyles               =  -0.60      116  |   -1.04 2684 |   +0.45 1122 |   +6.87  945 |  Cincinnati
-2067  Hunter Carter             =  -0.60      116  |   -0.42 2111 |   -0.18 1856 |  -10.65 2570 |  Nicholls
-2068  Carson Johnson            =  -0.60      418  |   -0.28 1979 |   -0.31 2013 |   -5.59 2127 |  Denver
-2069  Jadin Collins-Roberts     =  -0.60      274  |   -1.38 2903 |   +0.78  771 |   -2.60 1842 |  Marist
-2070  Samuel Obenjo             =  -0.60      242  |   -0.80 2484 |   +0.20 1425 |  -11.24 2621 |  Robert Morris
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2071  Christian Gibson          =  -0.60      283  |   +1.22  559 |   -1.82 3123 |   -7.50 2297 |  Utah Tech
-2072  Josiah Dotzler            =  -0.60      312  |   -0.00 1683 |   -0.60 2322 |   -3.54 1924 |  South Dakota
-2073  Eric Chatfield Jr         =  -0.60      178  |   +0.12 1554 |   -0.73 2441 |   -9.17 2433 |  Bryant
-2074  Mike Evbagharu            =  -0.60      198  |   +1.04  665 |   -1.64 3066 |  -12.99 2746 |  North Ala.
-2075  Cole McCormick            =  -0.61      181  |   +0.07 1611 |   -0.67 2382 |  -10.24 2534 |  Central Ark.
-2076  Noah Mendy                =  -0.61      225  |   +0.02 1670 |   -0.63 2344 |   -0.99 1669 |  FIU
-2077  Holden Pierre-Louis       =  -0.61       93  |   -0.99 2642 |   +0.38 1188 |  -10.35 2546 |  Quinnipiac
-2078  Gabe Cupps                =  -0.61      213  |   -0.09 1784 |   -0.52 2236 |   +2.20 1377 |  UIC
-2079  Jaden Winston             =  -0.62      200  |   -0.38 2072 |   -0.24 1924 |   +3.56 1256 |  Pacific
-2080  Edouard Benoit            =  -0.62      216  |   +0.39 1283 |   -1.00 2708 |   -1.35 1708 |  Lehigh
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2081  EJ Ryans                  =  -0.62      286  |   +0.57 1091 |   -1.19 2827 |   +2.33 1365 |  South Dakota St.
-2082  Ben Brown                 =  -0.63      144  |   -0.97 2623 |   +0.34 1232 |   +0.55 1521 |  Dartmouth
-2083  Iliam Fevry               =  -0.63      194  |   +0.17 1508 |   -0.80 2505 |   -3.25 1899 |  South Dakota
-2084  Tate Laczkowski           =  -0.63      257  |   -0.91 2567 |   +0.28 1318 |   -4.52 2016 |  Army West Point
-2085  Jamar Livingston          =  -0.63      122  |   -1.52 2987 |   +0.89  672 |   -7.22 2269 |  Youngstown St.
-2086  Anderson Diaz             =  -0.63      155  |   -0.45 2148 |   -0.17 1853 |   -1.72 1749 |  Alabama
-2087  Melakih Cunningham        =  -0.63      199  |   +0.29 1368 |   -0.92 2638 |   -7.16 2262 |  Missouri St.
-2088  Quinn Costello            =  -0.63      248  |   +0.58 1076 |   -1.22 2842 |   +1.37 1451 |  Michigan
-2089  Isaiah Sullivan           =  -0.64      259  |   -0.05 1727 |   -0.58 2299 |   -0.60 1635 |  Delaware St.
-2090  Bryson Wheatfall          =  -0.64       94  |   -0.75 2437 |   +0.12 1512 |  -12.33 2699 |  A&M-Corpus Christi
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2091  Clen David Jacob Moore    =  -0.64      177  |   +0.54 1108 |   -1.18 2823 |   -6.69 2220 |  Merrimack
-2092  Malachi Johnson           =  -0.64      259  |   -0.45 2138 |   -0.19 1878 |   -9.57 2474 |  Idaho St.
-2093  Armonii Benjamin          =  -0.64       87  |   -0.58 2280 |   -0.07 1718 |  -25.59 3177 |  Southern U.
-2094  Kwame Evans Jr.           =  -0.65      227  |   -1.23 2812 |   +0.58  971 |   +2.46 1354 |  Villanova
-2095  Isaiah Brown              =  -0.65      104  |   +0.23 1447 |   -0.87 2582 |  -12.22 2687 |  North Florida
-2096  Marcus Jackson            =  -0.65      122  |   -0.85 2516 |   +0.20 1422 |  -12.50 2712 |  Mercyhurst
-2097  George Natsvlishvili      =  -0.65      200  |   +0.63 1030 |   -1.28 2873 |   -9.22 2438 |  Winthrop
-2098  Christian Jones           =  -0.65      170  |   -1.13 2750 |   +0.48 1080 |   -7.53 2300 |  Long Beach St.
-2099  Deuce Jones               =  -0.65      292  |   +0.24 1436 |   -0.89 2597 |   -1.28 1698 |  UAB
-2100  Elijah Perkins            =  -0.65      142  |   -0.98 2636 |   +0.33 1249 |   -6.73 2223 |  Saint Peter's
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2101  Tyler Kropp               =  -0.65      200  |   -1.46 2957 |   +0.81  746 |   -5.58 2124 |  Washington St.
-2102  Novak Manojlovic          =  -0.66      119  |   -0.53 2236 |   -0.12 1794 |   -9.76 2492 |  Manhattan
-2103  Paul Jones III            =  -0.66      211  |   -0.52 2215 |   -0.14 1810 |   +0.64 1512 |  James Madison
-2104  Liam Koelsch              =  -0.66      133  |   +0.26 1405 |   -0.92 2628 |   -5.81 2152 |  Northeastern
-2105  LoLo Rudolph              =  -0.66      131  |   -0.18 1880 |   -0.48 2190 |  -10.71 2577 |  Montana
-2106  Jayson Peterson           =  -0.66      201  |   -1.11 2739 |   +0.45 1116 |   -7.14 2259 |  UTSA
-2107  Drew Harris               =  -0.66      260  |   -0.85 2518 |   +0.19 1437 |   -3.57 1930 |  Howard
-2108  Pharrel Payne             =  -0.66      298  |   +0.10 1577 |   -0.77 2477 |   -0.71 1643 |  Maryland
-2109  Ivan Juric                =  -0.66      312  |   +0.08 1600 |   -0.74 2451 |   -0.21 1601 |  Penn St.
-2110  Jaden Newell              =  -0.66      101  |   +0.54 1111 |   -1.20 2835 |  -17.22 2962 |  Jacksonville
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2111  Isaiah Carroll            =  -0.67      100  |   -0.78 2470 |   +0.12 1509 |   -5.98 2168 |  Penn
-2112  Dylan Faulkner            =  -0.67      286  |   +0.77  885 |   -1.44 2978 |   +0.27 1562 |  Clemson
-2113  Fynn Schott               =  -0.67       91  |   +0.74  921 |   -1.41 2958 |   -5.65 2134 |  Utah
-2114  Connor Lyons              =  -0.67       88  |   -1.30 2866 |   +0.63  929 |  -13.09 2756 |  Bryant
-2115  Semetri (TT) Carr         =  -0.67      217  |   +0.12 1558 |   -0.79 2495 |   +3.57 1252 |  California
-2116  Vukasin Todorovic         =  -0.67       99  |   -1.15 2766 |   +0.47 1086 |   -6.44 2206 |  Niagara
-2117  Romari Robinson           =  -0.67      111  |   -0.32 2009 |   -0.35 2047 |  -11.55 2635 |  Sacramento St.
-2118  Jaden Slaughter           =  -0.67      236  |   -0.07 1747 |   -0.61 2330 |   -3.46 1917 |  Sacred Heart
-2119  Peter Kramer              =  -0.67      116  |   +0.41 1260 |   -1.08 2766 |   -3.20 1894 |  Lehigh
-2120  Kenyata Carbon            =  -0.67      136  |   +0.33 1336 |   -1.00 2709 |   -6.42 2204 |  Morehead St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2121  Chase DeGraffenried       =  -0.67      209  |   -0.80 2482 |   +0.12 1501 |  -10.95 2599 |  Southern Utah
-2122  Alex Egbuonu              =  -0.68      102  |   +0.06 1622 |   -0.74 2449 |   +8.90  783 |  Marquette
-2123  Evan Ramsey               =  -0.68      195  |   -0.27 1959 |   -0.41 2112 |   -7.56 2305 |  Wofford
-2124  Kenyon Aguino             =  -0.68      104  |   -0.92 2575 |   +0.23 1379 |  -13.05 2753 |  Montana
-2125  Jason Singleton           =  -0.68      207  |   +0.08 1597 |   -0.76 2475 |   -8.56 2382 |  Harvard
-2126  Chris Morgan              =  -0.69      179  |   -0.32 2004 |   -0.37 2073 |   -6.57 2212 |  Purdue Fort Wayne
-2127  Ryan Curry                =  -0.69      361  |   +0.19 1477 |   -0.88 2591 |   -4.17 1981 |  Army West Point
-2128  Sebastian Akins           =  -0.69      232  |   -0.90 2563 |   +0.21 1408 |   -4.48 2014 |  Washington St.
-2129  Josiah LeGree             =  -0.69      160  |   +0.32 1343 |   -1.01 2711 |   -8.49 2376 |  UTSA
-2130  Eli Greenberg             =  -0.69      196  |   -1.07 2708 |   +0.38 1189 |  -10.63 2565 |  Stonehill
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2131  KJ Torbert                =  -0.69       94  |   +1.02  679 |   -1.71 3096 |   -5.00 2071 |  Bowling Green
-2132  Hassan Washington         =  -0.70      157  |   -0.74 2428 |   +0.05 1591 |   -5.34 2106 |  Grambling
-2133  Jacob Taylor              =  -0.70      307  |   -1.29 2853 |   +0.59  963 |   -2.21 1802 |  Charleston So.
-2134  Franck Emmou              =  -0.70      246  |   -0.35 2045 |   -0.35 2052 |   -0.93 1662 |  Tarleton St.
-2135  Abdou Yadd                =  -0.71      175  |   -0.43 2118 |   -0.28 1967 |   -5.13 2084 |  Sacred Heart
-2136  Caleb Smith               =  -0.71      109  |   -0.53 2228 |   -0.18 1861 |   -5.12 2082 |  CSUN
-2137  Brannon Martinsen         =  -0.71      116  |   -1.48 2968 |   +0.78  772 |   +0.65 1510 |  San Diego
-2138  Clayton Jewell            =  -0.71       93  |   -0.41 2098 |   -0.30 1991 |  -13.88 2800 |  Southeast Mo. St.
-2139  PHOENIX.WOODSON           =  -0.71       82  |   -0.18 1873 |   -0.53 2246 |   -7.38 2285 |  New Mexico St.
-2140  Edwin Daniel              =  -0.71       99  |   -1.49 2974 |   +0.78  764 |   -1.64 1740 |  SFA
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2141  Luca Soroa Schaller       =  -0.71      385  |   +0.03 1662 |   -0.73 2444 |  -10.92 2597 |  Bucknell
-2142  KiJan Robinson            =  -0.71      119  |   -1.11 2737 |   +0.40 1170 |   -4.69 2039 |  Binghamton
-2143  Steven Reynolds III       =  -0.71      197  |   -1.08 2719 |   +0.37 1203 |   -5.88 2159 |  California Baptist
-2144  Peyton White              =  -0.71      227  |   -0.00 1690 |   -0.71 2410 |   +4.26 1189 |  Nevada
-2145  Levi Valdo                =  -0.71      161  |   -0.16 1858 |   -0.55 2265 |  -10.30 2542 |  UNI
-2146  Tyler Wagner              =  -0.71      168  |   -0.83 2502 |   +0.11 1514 |   -6.42 2203 |  North Dakota
-2147  Fredy-Salam Sylla         =  -0.72      181  |   -0.67 2365 |   -0.05 1695 |   -8.61 2388 |  Southern Ind.
-2148  Aleix Sempere             =  -0.72      156  |   -0.52 2218 |   -0.20 1884 |  -13.90 2802 |  West Ga.
-2149  Jaiden Haynes             =  -0.72      330  |   -0.52 2224 |   -0.20 1880 |   -4.81 2047 |  Youngstown St.
-2150  Xavier Booker             =  -0.72      174  |   +0.04 1648 |   -0.76 2466 |   +4.31 1185 |  UCLA
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2151  Markus Pastorcic-Straun   =  -0.72      166  |   -0.00 1684 |   -0.72 2422 |   -3.67 1942 |  IU Indy
-2152  Duane Thompson            =  -0.72      252  |   -0.13 1823 |   -0.58 2300 |   -8.10 2346 |  Bryant
-2153  Chase Konieczny           =  -0.72      335  |   +0.86  818 |   -1.58 3050 |   -3.31 1903 |  FGCU
-2154  Trey Campbell             =  -0.72      336  |   -0.11 1803 |   -0.61 2337 |   -0.13 1596 |  Utah
-2155  Jaylin Craine             =  -0.72       94  |   -0.87 2540 |   +0.15 1475 |  -25.17 3170 |  Alcorn
-2156  Christian Green           =  -0.72      199  |   -0.36 2055 |   -0.37 2074 |   -1.67 1744 |  SFA
-2157  Peyton Heiss              =  -0.73      237  |   -0.65 2353 |   -0.08 1734 |   -2.88 1862 |  IU Indy
-2158  Trevor Roe                =  -0.73      347  |   -0.58 2279 |   -0.15 1826 |  -10.27 2539 |  Le Moyne
-2159  Mike White                =  -0.73      179  |   +0.54 1116 |   -1.27 2871 |  -17.70 2980 |  ULM
-2160  Marcus Whitlock           =  -0.73      201  |   +0.41 1257 |   -1.14 2804 |   -4.17 1980 |  Middle Tenn.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2161  Jordan Pickett            =  -0.73      260  |   -0.81 2492 |   +0.07 1559 |   -7.06 2255 |  SIUE
-2162  Isaac Dye                 =  -0.73      231  |   +0.90  791 |   -1.64 3065 |   -5.39 2111 |  Abilene Christian
-2163  Zyree Collins             =  -0.73      298  |   -1.04 2687 |   +0.31 1288 |   -6.72 2222 |  Austin Peay
-2164  Isaiah Kerr               =  -0.74       95  |   +0.35 1315 |   -1.09 2775 |   -4.18 1983 |  Hawaii
-2165  Pedro Santos              =  -0.74      223  |   -0.54 2241 |   -0.20 1883 |   -9.21 2434 |  UAlbany
-2166  Bryson Cokley             =  -0.74      233  |   +0.10 1587 |   -0.84 2543 |   -7.37 2283 |  Elon
-2167  Kase Wynott               =  -0.74      308  |   +0.12 1556 |   -0.87 2572 |   -4.16 1978 |  Idaho
-2168  Brian Amuneke             =  -0.74      321  |   +1.17  590 |   -1.92 3157 |   -0.58 1634 |  Fresno St.
-2169  Jaxon Richardson          =  -0.75      161  |   -0.04 1717 |   -0.71 2414 |   -1.82 1758 |  Alabama
-2170  Vuk Boskovic              =  -0.75      222  |   -1.65 3052 |   +0.90  664 |  -14.61 2846 |  Bethune-Cookman
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2171  Adam Oumiddoch            =  -0.75      114  |   +0.36 1307 |   -1.11 2785 |   +3.26 1281 |  Villanova
-2172  Tyler Rolison             =  -0.75      364  |   +0.23 1438 |   -0.99 2697 |  -11.72 2652 |  Southeastern La.
-2173  AT Manyuon                =  -0.75      163  |   -1.25 2828 |   +0.50 1065 |  -19.89 3052 |  Jackson St.
-2174  T.J. Caldwell             =  -0.76      227  |   +0.13 1544 |   -0.89 2602 |   -1.32 1705 |  UAB
-2175  Jacobe Whitted            =  -0.76      139  |   -0.25 1946 |   -0.51 2225 |  -11.09 2615 |  North Ala.
-2176  De'Vion Lavergne          =  -0.76      228  |   -1.03 2675 |   +0.27 1341 |   -8.61 2387 |  Louisiana
-2177  Joseph Hunter             =  -0.77      125  |   -0.20 1898 |   -0.56 2280 |  -21.09 3082 |  Southern U.
-2178  Adrian Shackleton         =  -0.77      198  |   -0.70 2399 |   -0.07 1717 |   -4.83 2050 |  Tarleton St.
-2179  Jordan Ellerbee           =  -0.77      187  |   -1.06 2705 |   +0.29 1310 |   +0.72 1504 |  Butler
-2180  Ethan Sage                =  -0.77      203  |   +0.04 1651 |   -0.81 2517 |   -1.62 1738 |  Belmont
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2181  David Bolden              =  -0.77      453  |   -1.29 2855 |   +0.51 1038 |  -10.85 2591 |  NJIT
-2182  Sami Pissis               =  -0.77      258  |   +0.07 1607 |   -0.85 2551 |   -6.41 2200 |  Alabama A&M
-2183  Deuce Drake               =  -0.77      122  |   +0.53 1132 |   -1.30 2887 |   -5.66 2135 |  Temple
-2184  AJ Rodriguez              =  -0.78      160  |   -1.12 2745 |   +0.34 1240 |  -20.50 3066 |  Wagner
-2185  Treyson Anderson          =  -0.78      185  |   -0.17 1866 |   -0.61 2333 |   +0.37 1552 |  Butler
-2186  Jayden Teat               =  -0.78      265  |   -0.38 2069 |   -0.40 2109 |  -10.70 2576 |  Le Moyne
-2187  Martin Minarovjech        =  -0.78       93  |   -0.60 2304 |   -0.18 1859 |   -3.75 1951 |  Lamar University
-2188  Mike Price                =  -0.78      302  |   +0.22 1452 |   -1.00 2706 |  -12.62 2720 |  Chicago St.
-2189  David Fuchs               =  -0.78      177  |   -0.65 2351 |   -0.14 1805 |   -2.31 1814 |  Clemson
-2190  Hamoudy Mashhour          =  -0.78      158  |   +0.13 1549 |   -0.91 2624 |  -18.05 2991 |  Oakland
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2191  Quinton Perkins II        =  -0.78      299  |   -0.10 1789 |   -0.69 2399 |   -9.36 2453 |  Mercer
-2192  Xavier Thomas             =  -0.79      239  |   -1.97 3148 |   +1.18  470 |   -8.16 2349 |  Saint Peter's
-2193  Kole Grandison            =  -0.79       89  |   -0.17 1865 |   -0.62 2340 |   +6.63  959 |  Texas St.
-2194  Kellen Hampton            =  -0.79       93  |   +0.02 1673 |   -0.80 2514 |   -2.36 1823 |  Hawaii
-2195  Jacob Zhu                 =  -0.79      167  |   +0.27 1388 |   -1.06 2751 |   -9.77 2495 |  Western Caro.
-2196  Ray Cuevas                =  -0.79      208  |   -2.17 3181 |   +1.37  373 |   -4.91 2060 |  Brown
-2197  Sentinel Moore            =  -0.80      197  |   -0.66 2358 |   -0.14 1815 |   -5.31 2103 |  Campbell
-2198  Ross Candelino            =  -0.80      369  |   +0.28 1386 |   -1.07 2762 |   -0.80 1652 |  Fresno St.
-2199  Filip Radaković           =  -0.80      107  |   -0.67 2372 |   -0.13 1796 |   -2.86 1859 |  Lamar University
-2200  Nehemiah Reedus           =  -0.80      107  |   -1.16 2776 |   +0.36 1214 |   -9.71 2489 |  Delaware St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2201  Frank Oguche              =  -0.80      176  |   +0.00 1680 |   -0.80 2513 |   -0.06 1592 |  Charlotte
-2202  Michael Parrotta          =  -0.80      131  |   -0.87 2539 |   +0.07 1560 |   -7.02 2248 |  Quinnipiac
-2203  Trevion LaBeaux           =  -0.80      161  |   +0.06 1626 |   -0.86 2564 |   -3.76 1954 |  Western Ky.
-2204  Kerrington Kiel           =  -0.80      256  |   -0.12 1815 |   -0.68 2386 |   -6.49 2210 |  Troy
-2205  JJ Chaikovsky             =  -0.80      124  |   -0.29 1984 |   -0.51 2231 |   -9.22 2436 |  Long Beach St.
-2206  Chris Mubiru              =  -0.81      222  |   +0.82  858 |   -1.63 3061 |   -0.08 1593 |  Houston Christian
-2207  Nathan Kirk               =  -0.81      157  |   +0.18 1506 |   -0.98 2691 |   -0.75 1645 |  Iona
-2208  Jayden Williams           =  -0.81      177  |   -0.17 1869 |   -0.64 2354 |   -4.20 1986 |  Ga. Southern
-2209  Rickey Bradley            =  -0.81      281  |   -0.76 2451 |   -0.05 1692 |   -1.73 1750 |  VMI
-2210  EESHER.SINGH.SARAI        =  -0.81      158  |   +0.32 1340 |   -1.13 2802 |  -15.68 2895 |  Winthrop
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2211  Isaiah Manning            =  -0.81      177  |   -1.02 2666 |   +0.21 1402 |   -9.68 2485 |  Western Caro.
-2212  Josh Ojianwuna            =  -0.81      114  |   +0.22 1454 |   -1.03 2726 |   +1.20 1461 |  Ohio St.
-2213  Josiah Sabino             =  -0.81      337  |   -0.23 1921 |   -0.59 2301 |   -5.57 2123 |  Manhattan
-2214  Matt Mbole                =  -0.81       94  |   -1.35 2890 |   +0.54 1017 |   -3.40 1911 |  UAB
-2215  Jae'Coby Osborne          =  -0.81      274  |   -0.77 2457 |   -0.04 1691 |   -8.17 2352 |  New Mexico St.
-2216  Trevor Best               =  -0.81      313  |   -0.81 2490 |   -0.01 1651 |   -1.41 1714 |  East Carolina
-2217  Cole Scherer              =  -0.82      243  |   -1.15 2767 |   +0.33 1256 |  -11.71 2650 |  Eastern Wash.
-2218  CADE.TYSON                =  -0.82       90  |   +0.22 1456 |   -1.04 2734 |  -10.91 2595 |  Minnesota
-2219  Afan Trnka                =  -0.82      230  |   -1.01 2657 |   +0.19 1429 |   -9.05 2426 |  Southern Ind.
-2220  Kayden Allen              =  -0.82      141  |   +0.39 1276 |   -1.21 2840 |   -1.83 1761 |  Georgia Tech
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2221  LJ Wells                  =  -0.82       97  |   -0.14 1828 |   -0.68 2393 |   -2.34 1818 |  Louisville
-2222  Bennett Basich            =  -0.82      165  |   -1.20 2797 |   +0.38 1181 |   -2.68 1846 |  NIU
-2223  Izaiah Day                =  -0.82      111  |   +0.86  821 |   -1.68 3087 |  -13.24 2765 |  Morehead St.
-2224  Hassan Koureissi          =  -0.82      188  |   -1.69 3070 |   +0.87  690 |   +0.61 1513 |  Fordham
-2225  Brandon Stores Jr.        =  -0.83      286  |   -1.33 2878 |   +0.50 1054 |  -11.58 2637 |  NJIT
-2226  Jaylen Robinson           =  -0.83      228  |   +0.16 1523 |   -0.99 2695 |   -1.69 1746 |  Sacred Heart
-2227  Kilian Brockhoff          =  -0.83      128  |   -0.85 2522 |   +0.02 1613 |   -3.77 1955 |  Eastern Mich.
-2228  Etienne Strothers         =  -0.83      251  |   -0.92 2579 |   +0.09 1543 |   -9.24 2441 |  Hampton
-2229  Tomas Valentiny           =  -0.83      102  |   -0.83 2504 |   -0.00 1640 |   +2.35 1364 |  Stony Brook
-2230  Dalen Davis               =  -0.83      152  |   -1.45 2953 |   +0.62  938 |   -5.55 2120 |  Princeton
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2231  Thomas Batties II         =  -0.83      289  |   -1.66 3053 |   +0.82  737 |   -9.28 2444 |  Harvard
-2232  Nick Coval                =  -0.83      111  |   -1.58 3017 |   +0.74  805 |   +2.55 1347 |  Davidson
-2233  Alec Anigbata             =  -0.84      282  |   -1.21 2802 |   +0.38 1193 |   -0.94 1663 |  Utah
-2234  Elijah Hayeems            =  -0.84       92  |   -1.40 2920 |   +0.57  994 |   -8.45 2371 |  Bryant
-2235  Grant Stubblefield        =  -0.84      275  |   -0.77 2464 |   -0.07 1719 |   -9.31 2450 |  Omaha
-2236  Mike Williams III         =  -0.84      100  |   -0.89 2560 |   +0.05 1584 |   -0.42 1617 |  Tulsa
-2237  Belal El Shakery          =  -0.84      126  |   +0.38 1288 |   -1.22 2843 |  -20.22 3063 |  Oakland
-2238  Sherman Weatherspoon IV   =  -0.84      128  |   -1.21 2803 |   +0.37 1198 |   -2.50 1834 |  Utah Valley
-2239  Mateen Rafiq              =  -0.84      219  |   -0.25 1941 |   -0.59 2308 |   -0.63 1638 |  Cornell
-2240  Jake Blackburn            =  -0.84      115  |   -0.44 2134 |   -0.40 2107 |   -5.62 2132 |  Binghamton
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2241  Ethan Griffin             =  -0.84      112  |   -0.89 2562 |   +0.05 1587 |  -24.00 3147 |  Alcorn
-2242  Keyshawn Mitchell         =  -0.84      281  |   -0.93 2585 |   +0.08 1549 |   -1.99 1780 |  Iona
-2243  KaiMani Murdock           =  -0.85      133  |   -1.55 3008 |   +0.71  849 |   -8.02 2342 |  Lafayette
-2244  Phoenix Gill              =  -0.85      185  |   -1.20 2795 |   +0.35 1227 |   -6.27 2187 |  Northwestern
-2245  Jotham Nweke              =  -0.85      113  |   -0.04 1718 |   -0.81 2518 |   -0.14 1598 |  Old Dominion
-2246  Andre Mills               =  -0.85      212  |   -0.30 1995 |   -0.55 2261 |   +1.16 1464 |  Maryland
-2247  Kenneth Francis Jr.       =  -0.85      111  |   +0.33 1331 |   -1.19 2826 |   -5.96 2165 |  Brown
-2248  Ray Adams                 =  -0.85      117  |   +0.06 1619 |   -0.92 2627 |   +3.56 1255 |  Seattle U
-2249  Najimi George             =  -0.85      113  |   -0.48 2183 |   -0.37 2079 |   -7.28 2271 |  Samford
-2250  Max Garcia-Plata          =  -0.86      104  |   -0.54 2248 |   -0.31 2009 |  -18.03 2990 |  UIW
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2251  Alex Godley               =  -0.86      191  |   +0.79  877 |   -1.64 3068 |   -8.95 2421 |  West Florida
-2252  Abdou Toure               =  -0.86      125  |   -0.21 1909 |   -0.65 2363 |   +8.49  818 |  Arkansas
-2253  Dom Aekins                =  -0.86      297  |   -0.66 2362 |   -0.20 1888 |   -5.38 2110 |  Youngstown St.
-2254  Travis Torain             =  -0.87      288  |   +0.49 1179 |   -1.35 2921 |   -8.48 2374 |  FDU
-2255  Shamiere Green            =  -0.87      269  |   -1.38 2910 |   +0.52 1035 |   -6.86 2237 |  Lindenwood
-2256  Jeremiah Evans            =  -0.87      102  |   -1.06 2699 |   +0.19 1435 |  -12.83 2737 |  Louisiana
-2257  Jack Collins              =  -0.87      320  |   -1.26 2835 |   +0.39 1175 |  -11.63 2642 |  Monmouth
-2258  Chamberlain Burgess       =  -0.87      178  |   -1.10 2729 |   +0.23 1382 |  -10.14 2523 |  Weber St.
-2259  Casmir Chavis             =  -0.87      298  |   -1.72 3073 |   +0.85  704 |   -1.61 1737 |  North Texas
-2260  Misha Bednostin           =  -0.87      110  |   -0.86 2525 |   -0.02 1663 |   -9.75 2491 |  Lafayette
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2261  Carey Booth               =  -0.87      351  |   +0.19 1479 |   -1.07 2755 |   -0.33 1607 |  Colorado St.
-2262  Neo Avdalas               =  -0.88      100  |   -0.08 1772 |   -0.79 2502 |   +2.31 1368 |  North Carolina
-2263  Demari Williams           =  -0.88      107  |   +0.14 1542 |   -1.01 2715 |   -8.49 2375 |  UTSA
-2264  Austin Goode              =  -0.88      182  |   -0.99 2639 |   +0.11 1520 |  -11.38 2628 |  Cal Poly
-2265  Justin Menard             =  -0.88      237  |   -0.16 1857 |   -0.72 2427 |   -1.20 1684 |  Colorado St.
-2266  Xavier Shegog             =  -0.88       82  |   -1.35 2889 |   +0.47 1093 |  -18.82 3017 |  West Ga.
-2267  Duce Paschal              =  -0.88      156  |   -1.08 2716 |   +0.20 1428 |   -5.14 2086 |  Indiana St.
-2268  Kelvin Odih               =  -0.88      169  |   -0.54 2245 |   -0.34 2031 |   -0.36 1610 |  Fordham
-2269  Alec Squires              =  -0.88      171  |   -0.31 2001 |   -0.57 2287 |   +1.12 1466 |  South Dakota St.
-2270  Ian Imegwu                =  -0.89      110  |   -0.43 2121 |   -0.46 2167 |   -3.58 1931 |  Cornell
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2271  Oliver Faubert            =  -0.89       85  |   -0.35 2047 |   -0.54 2252 |  -12.25 2691 |  Maine
-2272  Regimantas Ciunys         =  -0.89      122  |   -1.48 2971 |   +0.59  957 |  -11.85 2663 |  UMBC
-2273  Charles Barnes            =  -0.89      184  |   -0.45 2144 |   -0.44 2146 |   -9.87 2508 |  UNC Greensboro
-2274  Timo George               =  -0.89      217  |   -0.23 1925 |   -0.66 2376 |   -7.62 2312 |  Portland
-2275  Jack Whitbourn            =  -0.89      216  |   +0.09 1592 |   -0.99 2694 |   +1.42 1444 |  Fordham
-2276  Davion Cunningham         =  -0.89      119  |   +0.04 1652 |   -0.93 2646 |  -10.64 2567 |  Morehead St.
-2277  Ore Odutayo               =  -0.89      286  |   -0.96 2617 |   +0.07 1562 |   -1.95 1775 |  Iona
-2278  Ahmad Henderson II        =  -0.90      175  |   -1.40 2921 |   +0.51 1046 |   +0.67 1508 |  UIC
-2279  Mason Nicholson           =  -0.90      118  |   -0.28 1970 |   -0.62 2339 |   -3.63 1938 |  Georgia St.
-2280  Isaiah Kalala             =  -0.90      100  |   -1.44 2948 |   +0.54 1012 |   -8.86 2406 |  Longwood
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2281  Roberts Blums             =  -0.90      102  |   -0.08 1766 |   -0.82 2527 |   -8.92 2419 |  Penn St.
-2282  Kevin Gad                 =  -0.90       89  |   +0.20 1470 |   -1.10 2784 |   -3.51 1921 |  Saint Mary's (CA)
-2283  Roi Behar                 =  -0.90      274  |   -1.05 2694 |   +0.15 1477 |   -8.77 2400 |  Bryant
-2284  Jose Roberto Tanchyn      =  -0.90      201  |   -1.37 2898 |   +0.47 1094 |   +0.60 1515 |  San Diego
-2285  Jaylen Jones              =  -0.90      163  |   +0.64 1015 |   -1.55 3032 |  -14.32 2827 |  Bethune-Cookman
-2286  Mateo Esmeraldo           =  -0.91      375  |   +0.11 1564 |   -1.02 2718 |   -8.95 2420 |  Lipscomb
-2287  Justin Payne              =  -0.91       92  |   -0.65 2350 |   -0.26 1946 |  -15.71 2897 |  Morehead St.
-2288  David Jevtic              =  -0.91      262  |   +0.45 1223 |   -1.35 2922 |   -8.91 2416 |  FDU
-2289  Isaac Taveras             =  -0.91      310  |   -1.88 3121 |   +0.97  618 |   -6.34 2194 |  Southern Miss.
-2290  Mihailo Stijovic          =  -0.91       94  |   -1.42 2932 |   +0.51 1040 |  -19.87 3050 |  Florida A&M
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2291  Bukky Oboye               =  -0.91      169  |   +0.69  976 |   -1.60 3055 |   +6.07 1016 |  Auburn
-2292  Hudson Ward               =  -0.91      236  |   +0.61 1049 |   -1.52 3020 |   -5.31 2104 |  Idaho
-2293  Jordan Clark              =  -0.92      245  |   -1.41 2925 |   +0.49 1074 |  -11.78 2657 |  Montana
-2294  Taison Chatman            =  -0.92      241  |   +0.19 1491 |   -1.11 2787 |   -1.26 1693 |  Utah
-2295  Jaiun Simon               =  -0.92       98  |   -0.85 2521 |   -0.07 1723 |   +0.04 1577 |  Dayton
-2296  Donovan Oday              =  -0.92      306  |   +0.87  813 |   -1.79 3117 |   -5.29 2102 |  Troy
-2297  Ty Davis                  =  -0.92      241  |   +0.53 1130 |   -1.45 2986 |   -4.91 2061 |  Samford
-2298  EJ Mosley                 =  -0.92      270  |   -0.10 1795 |   -0.82 2531 |   -5.68 2137 |  Purdue Fort Wayne
-2299  AJ Patterson              =  -0.92      145  |   -0.47 2172 |   -0.45 2162 |   -6.63 2217 |  Air Force
-2300  Bryan Ndjonga             =  -0.92      218  |   -0.74 2429 |   -0.18 1860 |   +2.94 1316 |  Stony Brook
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2301  Ismail Habib              =  -0.92      302  |   -0.50 2200 |   -0.42 2126 |  -13.24 2766 |  UIW
-2302  Brandin Cummings          =  -0.93      132  |   +0.41 1259 |   -1.33 2908 |   -5.59 2125 |  Memphis
-2303  David Wilson              =  -0.93      165  |   -0.62 2320 |   -0.31 2003 |   -9.64 2479 |  SIUE
-2304  Isaiah Buckley            =  -0.93      109  |   -1.06 2698 |   +0.13 1493 |  -16.20 2921 |  N.C. Central
-2305  Stefan Marjanovic         =  -0.93      122  |   -1.14 2758 |   +0.21 1409 |  -13.79 2792 |  Monmouth
-2306  Mason Watkins             =  -0.93      252  |   -1.58 3023 |   +0.65  908 |   -9.36 2455 |  North Florida
-2307  Darryl Simmons II         =  -0.93       99  |   -0.48 2182 |   -0.45 2156 |   +0.04 1578 |  Villanova
-2308  Yoda Oke                  =  -0.93      222  |   +0.86  827 |   -1.79 3115 |   -9.28 2445 |  Sam Houston
-2309  Jalik Dunkley             =  -0.93      263  |   -0.65 2354 |   -0.28 1972 |  -10.19 2528 |  Robert Morris
-2310  James Graham              =  -0.93      267  |   -0.64 2343 |   -0.29 1983 |   -6.88 2240 |  Alabama A&M
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2311  Robert Jennings           =  -0.93      119  |   -1.09 2723 |   +0.15 1473 |   -2.76 1851 |  Maryland
-2312  Augusto Cassia            =  -0.94      203  |   -1.83 3104 |   +0.89  676 |   +1.96 1401 |  UTEP
-2313  Dre Kindell               =  -0.94      304  |   +0.39 1275 |   -1.33 2905 |   -0.42 1616 |  Drake
-2314  Chace Watley              =  -0.94      314  |   +0.09 1591 |   -1.03 2728 |   -7.33 2280 |  Wofford
-2315  Bobby Crawford Jr         =  -0.94      167  |   -0.36 2056 |   -0.58 2295 |   -6.38 2196 |  UTRGV
-2316  Parrish Edmond, Jr.       =  -0.94      175  |   -0.05 1723 |   -0.89 2603 |   -0.81 1654 |  Siena
-2317  Sano Rutatika             =  -0.94      191  |   +0.53 1125 |   -1.47 2993 |   -8.75 2398 |  West Florida
-2318  Leo Beath                 =  -0.94      238  |   -0.11 1801 |   -0.83 2541 |   -6.41 2201 |  UC San Diego
-2319  Babacar Sane              =  -0.95      134  |   -0.26 1950 |   -0.69 2397 |   +5.40 1074 |  St. John's (NY)
-2320  Ryan Tolliver             =  -0.95      172  |   -0.60 2302 |   -0.35 2044 |   -9.09 2429 |  Northern Ky.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2321  Matheo Coffi              =  -0.95      339  |   -0.79 2475 |   -0.16 1835 |  -10.85 2592 |  NJIT
-2322  Luke Flynn                =  -0.95      173  |   -0.06 1743 |   -0.89 2599 |  -12.28 2695 |  Wofford
-2323  Patrick McDonough         =  -0.95       87  |   -0.61 2305 |   -0.35 2043 |   -7.37 2284 |  Army West Point
-2324  Trey Beamer               =  -0.95      306  |   -0.60 2303 |   -0.35 2051 |   -2.20 1800 |  FIU
-2325  Matthew Hampton           =  -0.95      255  |   -0.43 2127 |   -0.52 2234 |   +0.53 1527 |  Chattanooga
-2326  Mac Wrecke                =  -0.96       82  |   -1.91 3131 |   +0.95  626 |  -14.26 2823 |  Green Bay
-2327  Yohandry Ortiz            =  -0.96      147  |   -0.02 1709 |   -0.94 2652 |  -14.64 2847 |  LSU New Orleans
-2328  Ian Smikle                =  -0.96      132  |   +0.36 1309 |   -1.32 2895 |  -11.62 2641 |  UNI
-2329  Dylan Sanders             =  -0.96      209  |   -0.04 1719 |   -0.92 2640 |  -14.26 2824 |  Southern Utah
-2330  Kyler D'Augustino         =  -0.96      109  |   -1.23 2816 |   +0.27 1343 |   -4.00 1966 |  Ohio
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2331  Caden Diggs               =  -0.97      107  |   +0.24 1423 |   -1.21 2836 |  -10.84 2590 |  Troy
-2332  Cam Cole                  =  -0.97      274  |   -1.71 3071 |   +0.74  812 |   -9.50 2469 |  Navy
-2333  Cian Medley               =  -0.97      373  |   -0.71 2402 |   -0.26 1949 |   -1.51 1728 |  East Carolina
-2334  Dwayne Wimbley, Jr.       =  -0.97      332  |   -1.51 2986 |   +0.54 1019 |   -2.35 1822 |  Massachusetts
-2335  Rashaan Mbemba            =  -0.97      182  |   -0.41 2100 |   -0.56 2274 |   -3.52 1922 |  Colorado St.
-2336  Desmond Williams          =  -0.98       84  |   -0.62 2312 |   -0.36 2063 |   -4.53 2020 |  South Alabama
-2337  KJ Garris Jr              =  -0.98      237  |   -0.18 1875 |   -0.80 2512 |  -12.82 2734 |  Robert Morris
-2338  Ras Elijah Godbolt        =  -0.98      129  |   -1.26 2841 |   +0.28 1317 |  -12.45 2709 |  FDU
-2339  Lance Carr                =  -0.98      225  |   -1.33 2879 |   +0.35 1229 |  -17.33 2965 |  ULM
-2340  Jaylan Ouwinga            =  -0.98      344  |   -0.79 2472 |   -0.19 1875 |   -4.30 2000 |  Toledo
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2341  Alex Constanza            =  -0.99      164  |   +0.24 1420 |   -1.23 2848 |   -1.28 1696 |  Pepperdine
-2342  Tyler Mason               =  -0.99      269  |   -1.32 2869 |   +0.33 1265 |  -15.03 2864 |  N.C. Central
-2343  Jamese Jordan             =  -0.99      149  |   -0.80 2485 |   -0.19 1868 |  -16.09 2911 |  Norfolk St.
-2344  John Squire               =  -0.99      290  |   -0.58 2281 |   -0.41 2115 |   -5.12 2080 |  New Hampshire
-2345  Josh Holloway             =  -0.99      134  |   -0.58 2283 |   -0.41 2116 |   -6.11 2177 |  Memphis
-2346  Dionjahe Thomas           =  -0.99      116  |   -0.70 2395 |   -0.29 1988 |  -12.78 2731 |  Northwestern St.
-2347  Cameron Love              =  -0.99      136  |   +0.10 1582 |   -1.09 2779 |   -2.38 1826 |  Kansas City
-2348  Chiante Tramble           =  -0.99      108  |   +0.04 1642 |   -1.04 2737 |  -11.72 2651 |  Northern Colo.
-2349  Jovani Ruff               =  -0.99      140  |   -1.83 3103 |   +0.83  731 |   -1.17 1680 |  California
-2350  Yakhya Diop               =  -0.99      225  |   -1.04 2683 |   +0.05 1592 |   -6.40 2198 |  Mount St. Mary's
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2351  TJ.COPE                   =  -1.00      211  |   -1.08 2715 |   +0.07 1558 |   -6.82 2232 |  Tarleton St.
-2352  Jordyn Kee                =  -1.00      114  |   -1.29 2860 |   +0.29 1308 |  -10.91 2596 |  Radford
-2353  Redd Thompson Jr.         =  -1.00      337  |   -0.65 2357 |   -0.35 2045 |   -6.88 2239 |  Mount St. Mary's
-2354  Junseok Yeo               =  -1.01      225  |   -1.75 3079 |   +0.74  811 |   +6.75  952 |  Seattle U
-2355  Farouk Muntari            =  -1.01       88  |   -1.81 3095 |   +0.80  750 |   -6.48 2209 |  Delaware St.
-2356  Evan Haywood              =  -1.01      310  |   +0.41 1249 |   -1.42 2961 |   +0.89 1487 |  Pepperdine
-2357  Tristan Gross             =  -1.01      300  |   -1.22 2810 |   +0.21 1412 |   -7.61 2309 |  Radford
-2358  Jeremiah Quigley          =  -1.02      326  |   -0.47 2173 |   -0.55 2262 |   -3.98 1965 |  Binghamton
-2359  Jordan Brathwaite         =  -1.02      296  |   -0.86 2534 |   -0.16 1838 |   -8.64 2391 |  Yale
-2360  Ben Ndour                 =  -1.03      223  |   -2.23 3190 |   +1.20  459 |  -17.47 2972 |  Florida A&M
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2361  Caleb Walker              =  -1.03      346  |   +0.06 1624 |   -1.08 2770 |   -3.72 1944 |  Air Force
-2362  Tyler Mrus                =  -1.03      270  |   -0.13 1824 |   -0.89 2606 |   -6.98 2247 |  The Citadel
-2363  Jaquan Johnson            =  -1.03      183  |   -0.10 1787 |   -0.94 2651 |   +6.21  998 |  Iowa St.
-2364  ND Okafor                 =  -1.03      144  |   -1.25 2824 |   +0.21 1400 |   +0.82 1492 |  Mississippi St.
-2365  Teshaun Steele            =  -1.03      311  |   -1.46 2958 |   +0.43 1139 |   -6.33 2193 |  New Haven
-2366  Narit Chotikavanic        =  -1.03      254  |   -0.28 1976 |   -0.75 2457 |   -0.60 1636 |  SFA
-2367  Gabrielius Jokubauskas    =  -1.04      144  |   +0.17 1513 |   -1.20 2834 |   -9.70 2488 |  Northern Ky.
-2368  Aidan Braccia             =  -1.04      106  |   -0.69 2381 |   -0.35 2056 |   -3.11 1887 |  San Francisco
-2369  Jacob Furphy              =  -1.04      119  |   -0.39 2083 |   -0.65 2366 |   +0.51 1529 |  Boston College
-2370  Dan Mukuna                =  -1.04      221  |   -0.88 2541 |   -0.17 1844 |   -9.65 2481 |  A&M-Corpus Christi
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2371  Da'Mori Lytch             =  -1.04      168  |   -0.32 2008 |   -0.72 2430 |   -4.68 2037 |  App State
-2372  Jackson Furman            =  -1.04      272  |   -0.51 2208 |   -0.53 2248 |  -12.35 2701 |  Southeastern La.
-2373  SAM.SIMMONS               =  -1.04      116  |   -0.13 1816 |   -0.92 2632 |   -5.45 2114 |  Richmond
-2374  Abdou Khadre Kébé         =  -1.05      335  |   -0.88 2544 |   -0.17 1847 |   -7.16 2263 |  Mount St. Mary's
-2375  Nasir Muhammad            =  -1.05      271  |   -0.92 2577 |   -0.13 1799 |   -0.58 1633 |  Delaware St.
-2376  Caden Harris              =  -1.05      156  |   -0.34 2033 |   -0.71 2419 |  -16.42 2932 |  North Ala.
-2377  Peter Da Cruz             =  -1.05      155  |   -1.12 2744 |   +0.06 1570 |  -13.91 2804 |  Hampton
-2378  Jayshayne Woodard         =  -1.05      116  |   -0.39 2085 |   -0.66 2373 |   -6.63 2216 |  East Carolina
-2379  Miles Mitchell            =  -1.06       96  |   -1.93 3139 |   +0.87  691 |  -17.06 2956 |  Norfolk St.
-2380  Brandon Hardy             =  -1.06      286  |   -0.30 1989 |   -0.76 2470 |   -5.81 2153 |  Grambling
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2381  Khalon Hudson             =  -1.06      112  |   -0.63 2329 |   -0.43 2134 |  -12.48 2711 |  Presbyterian
-2382  Colby Garland             =  -1.06      308  |   -0.55 2251 |   -0.51 2228 |   -1.94 1771 |  Georgia Tech
-2383  Ethan Greenberg           =  -1.06      178  |   +0.41 1253 |   -1.47 2992 |   -5.73 2144 |  Air Force
-2384  Clem Edomwonyin           =  -1.06      167  |   -0.85 2519 |   -0.22 1904 |   -5.52 2118 |  Drexel
-2385  Kaidon Rayfield           =  -1.07      146  |   -1.29 2859 |   +0.23 1386 |  -12.30 2698 |  Northern Colo.
-2386  MJ Russell                =  -1.07      211  |   -0.61 2311 |   -0.45 2159 |   -2.39 1827 |  SFA
-2387  Gabrielius Bubnys         =  -1.07       96  |   -0.53 2232 |   -0.54 2250 |   -5.13 2083 |  UT Martin
-2388  Eric Mejia                =  -1.07      126  |   -0.85 2517 |   -0.22 1910 |   -6.98 2246 |  Fairfield
-2389  Lucius Gibson-Savadel     =  -1.07      257  |   -1.30 2867 |   +0.23 1384 |  -22.57 3121 |  UMES
-2390  Noah Shelby               =  -1.07      278  |   +0.53 1124 |   -1.61 3057 |   -5.18 2093 |  UT Arlington
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2391  Samuele Miccoli           =  -1.07      307  |   -0.62 2324 |   -0.45 2158 |   -5.60 2129 |  Niagara
-2392  Joshua Osayanrhion        =  -1.08      123  |   -0.33 2019 |   -0.75 2460 |  -13.64 2784 |  Queens (NC)
-2393  Alex Cotton               =  -1.08      261  |   -1.41 2923 |   +0.32 1268 |   -4.53 2018 |  Howard
-2394  JR Jacobs                 =  -1.09      274  |   -0.28 1973 |   -0.81 2515 |   -8.90 2415 |  FDU
-2395  Carson Vis                =  -1.09      317  |   +0.17 1510 |   -1.26 2863 |   -8.71 2393 |  UNI
-2396  Trey Pettigrew            =  -1.09      108  |   -1.11 2740 |   +0.03 1610 |  -12.58 2716 |  Morgan St.
-2397  Alex Doyle                =  -1.09      152  |   -0.38 2073 |   -0.71 2409 |  -21.14 3083 |  Stetson
-2398  Clayton Mpiana            =  -1.09      163  |   -0.59 2289 |   -0.50 2213 |  -14.92 2857 |  Montana
-2399  Samuel Shoptaw            =  -1.09      153  |   -0.52 2217 |   -0.57 2286 |   -1.79 1756 |  South Alabama
-2400  Thomas Allard             =  -1.09      294  |   +0.51 1151 |   -1.60 3054 |   +0.74 1502 |  Penn St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2401  Jayden Cooper             =  -1.09      165  |   -1.94 3142 |   +0.84  716 |   -7.05 2253 |  ETSU
-2402  Kade Speckman             =  -1.09       88  |   -0.34 2030 |   -0.76 2464 |  -12.24 2689 |  Indiana St.
-2403  Carson Schwieger          =  -1.09      171  |   -0.74 2423 |   -0.36 2060 |   -1.67 1743 |  Tulane
-2404  Vinny Sigona              =  -1.10      215  |   -0.32 2005 |   -0.78 2489 |  -13.77 2791 |  Canisius
-2405  Sam Donald                =  -1.10      328  |   +0.40 1264 |   -1.50 3007 |   -8.82 2404 |  Bellarmine
-2406  Malik Johnson             =  -1.10       86  |   -0.15 1844 |   -0.95 2658 |  -15.62 2891 |  Idaho St.
-2407  Anthony Finkley           =  -1.10      267  |   -0.58 2285 |   -0.52 2233 |   -4.85 2052 |  La Salle
-2408  Bencao Vungo              =  -1.10      302  |   -0.78 2467 |   -0.32 2020 |  -17.99 2989 |  Texas Southern
-2409  Trey Patterson            =  -1.10      184  |   -0.69 2383 |   -0.42 2120 |   -9.80 2499 |  Saint Peter's
-2410  T'Johnn Brown             =  -1.10       95  |   -0.53 2237 |   -0.57 2288 |  -11.01 2607 |  UTRGV
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2411  Kaan Onat                 =  -1.11      172  |   -0.96 2615 |   -0.14 1814 |   -3.19 1893 |  UT Martin
-2412  Chris Walker              =  -1.11      273  |   -1.38 2906 |   +0.27 1334 |  -15.07 2866 |  Norfolk St.
-2413  Mohamed Diakite           =  -1.11      289  |   +0.09 1594 |   -1.19 2829 |  -10.27 2540 |  East Texas A&M
-2414  Chris Komin               =  -1.11      275  |   +0.76  898 |   -1.87 3139 |   -9.57 2473 |  Northern Ariz.
-2415  Josiah Lawson             =  -1.11      206  |   -0.82 2496 |   -0.29 1987 |   -3.87 1961 |  Howard
-2416  TRE.BLASSINGAME           =  -1.11      186  |   -0.75 2430 |   -0.37 2068 |   -9.68 2483 |  William & Mary
-2417  Jalen Haynes              =  -1.11      131  |   -0.48 2177 |   -0.64 2351 |   -2.92 1866 |  Dayton
-2418  Damarion Bonds            =  -1.11      185  |   -0.86 2527 |   -0.26 1944 |  -20.08 3062 |  Alabama St.
-2419  Tarris Bouie              =  -1.12      100  |   -0.86 2530 |   -0.25 1940 |   -2.01 1781 |  Alabama
-2420  Collin Kuhl               =  -1.12      194  |   +0.76  900 |   -1.88 3141 |  -21.73 3098 |  Stetson
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2421  Eli DeLaurier             =  -1.12      160  |   -0.12 1813 |   -0.99 2701 |   -5.07 2078 |  East Carolina
-2422  Treyvon Maddox            =  -1.12      129  |   -1.24 2820 |   +0.12 1500 |   -1.92 1767 |  UNCW
-2423  Dusan Eric                =  -1.12       82  |   -1.15 2770 |   +0.03 1606 |  -12.00 2674 |  Manhattan
-2424  Vince Dawson III          =  -1.12      238  |   +0.10 1579 |   -1.22 2845 |  -10.26 2536 |  Morehead St.
-2425  RJ Taylor                 =  -1.12      251  |   -0.07 1751 |   -1.06 2745 |  -18.21 2996 |  Oakland
-2426  Cam McDaniels             =  -1.13      186  |   -0.04 1716 |   -1.09 2776 |   +2.56 1344 |  UTEP
-2427  Jack Riley                =  -1.13      311  |   -0.76 2447 |   -0.37 2071 |  -10.58 2562 |  Western Ill.
-2428  Bastien Rieber            =  -1.13      318  |   -0.16 1861 |   -0.97 2673 |   -6.41 2199 |  Niagara
-2429  Caleb Zhu                 =  -1.13      135  |   -1.12 2746 |   -0.01 1661 |   -9.28 2447 |  Elon
-2430  Ralfs Rudusans            =  -1.13      107  |   -1.04 2686 |   -0.09 1749 |   -8.57 2385 |  Lehigh
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2431  Eddrin Bronson            =  -1.13      198  |   -0.77 2453 |   -0.37 2069 |   -5.83 2156 |  The Citadel
-2432  Kevin de Kovachich        =  -1.14       82  |   -1.16 2775 |   +0.02 1611 |   -8.75 2397 |  Middle Tenn.
-2433  Josh Townley-Thomas       =  -1.14      185  |   -0.55 2250 |   -0.59 2309 |   -6.78 2227 |  South Dakota
-2434  Kaiden Myers              =  -1.14       89  |   -0.41 2095 |   -0.73 2447 |   -6.38 2197 |  Rice
-2435  Johann Pautsch            =  -1.14      134  |   -0.43 2125 |   -0.71 2415 |  -12.82 2735 |  Southern Ind.
-2436  Will Davies               =  -1.14      387  |   +1.05  652 |   -2.20 3193 |   -4.89 2058 |  Vermont
-2437  DJ Shine                  =  -1.15      247  |   -0.69 2385 |   -0.46 2164 |   -8.73 2395 |  West Florida
-2438  Andre Wright Jr.          =  -1.15      341  |   -0.23 1919 |   -0.92 2634 |   -4.82 2048 |  Campbell
-2439  Jack Smiley               =  -1.15      263  |   -0.35 2041 |   -0.80 2510 |   -3.44 1915 |  Belmont
-2440  Daeshun Ruffin            =  -1.15      159  |   -1.81 3098 |   +0.66  890 |  -24.97 3166 |  Jackson St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2441  Jalyke Gaines-Wyatt       =  -1.15      398  |   -0.17 1868 |   -0.98 2688 |   -6.92 2242 |  Southern Miss.
-2442  Mathok Majok              =  -1.15      128  |   -0.44 2133 |   -0.72 2424 |   -9.23 2439 |  Charleston So.
-2443  Tim Walker                =  -1.15      210  |   -1.53 2994 |   +0.37 1201 |   -7.64 2315 |  New Haven
-2444  Jasiah Cannady            =  -1.16      291  |   -1.59 3032 |   +0.44 1131 |   -3.72 1945 |  UMass Lowell
-2445  Kayden Fish               =  -1.16      124  |   -0.07 1752 |   -1.09 2772 |   -5.96 2164 |  Belmont
-2446  Dennis Evans              =  -1.16      153  |   -0.94 2590 |   -0.22 1911 |   +6.40  976 |  Oregon St.
-2447  Yuto Yamanouchi-Williams  =  -1.16      131  |   -1.17 2781 |   +0.01 1623 |  -12.80 2733 |  Southern Ind.
-2448  Jaevian Alston            =  -1.16      104  |   -0.33 2025 |   -0.83 2535 |  -12.62 2718 |  Coastal Carolina
-2449  Xander Alarie             =  -1.16      156  |   -1.40 2918 |   +0.24 1374 |   -7.08 2256 |  Bradley
-2450  Melian Martinez           =  -1.16       90  |   -0.64 2346 |   -0.52 2235 |  -21.46 3090 |  Bethune-Cookman
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2451  Donovan Rakotonanahary    =  -1.17      195  |   -0.47 2169 |   -0.70 2404 |   -7.69 2319 |  Northern Ky.
-2452  Camaren Sparrow           =  -1.17      296  |   -1.56 3012 |   +0.39 1176 |  -15.66 2894 |  Coppin St.
-2453  Jacob Hogarth             =  -1.17      135  |   -0.57 2273 |   -0.60 2317 |   -4.87 2055 |  James Madison
-2454  Stef van Bussel           =  -1.17      211  |   -0.57 2268 |   -0.60 2327 |   -5.96 2166 |  South Dakota
-2455  Zion Sensley              =  -1.17      377  |   -0.30 1988 |   -0.88 2583 |   -1.58 1734 |  LMU (CA)
-2456  Rashawn Inglemon          =  -1.17      350  |   +1.24  537 |   -2.41 3224 |   -4.22 1989 |  Campbell
-2457  Tyler Thompson            =  -1.17      238  |   -0.95 2605 |   -0.22 1913 |  -12.28 2696 |  Montana
-2458  Hunter Te Ratana          =  -1.18      174  |   -1.11 2742 |   -0.06 1712 |  -18.39 3002 |  Mercyhurst
-2459  Junior Sileu              =  -1.18       97  |   -1.06 2702 |   -0.12 1784 |  -18.92 3021 |  Nicholls
-2460  Alessio Calamita          =  -1.18      144  |   -1.08 2722 |   -0.09 1760 |   -6.95 2245 |  Indiana St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2461  Lucas Sekasi              =  -1.18      340  |   -0.75 2439 |   -0.42 2129 |   -6.07 2172 |  Quinnipiac
-2462  Ben Tweedy                =  -1.18      197  |   -0.80 2486 |   -0.38 2084 |   -8.35 2366 |  Manhattan
-2463  Omer Mayer                =  -1.18      150  |   -1.86 3115 |   +0.68  873 |   -3.46 1916 |  Purdue
-2464  Kevin Kearney             =  -1.18      133  |   -0.36 2054 |   -0.83 2536 |  -12.88 2739 |  Manhattan
-2465  Drew Haffner              =  -1.19      132  |   -0.42 2109 |   -0.77 2480 |   -8.79 2401 |  Abilene Christian
-2466  Raúl Villar               =  -1.19      233  |   -0.31 1997 |   -0.88 2594 |   -9.33 2451 |  Elon
-2467  Donovan Hunter            =  -1.19      155  |   -0.42 2110 |   -0.77 2485 |  -14.21 2819 |  Southern Ind.
-2468  Rich Barron               =  -1.19      141  |   -0.99 2638 |   -0.21 1896 |  -10.22 2532 |  Toledo
-2469  Alijah Curry              =  -1.20       89  |   -2.35 3207 |   +1.16  492 |  -13.79 2793 |  Jacksonville St.
-2470  Tanner Thomas             =  -1.20      288  |   -0.72 2407 |   -0.48 2194 |   -8.86 2409 |  Hofstra
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2471  Azmar Abdullah            =  -1.20      309  |   -0.59 2296 |   -0.60 2328 |   -1.78 1754 |  Boston U.
-2472  Deion Ware                =  -1.20      112  |   -0.20 1893 |   -1.00 2705 |  -16.07 2909 |  Louisiana
-2473  Kellen Robinson           =  -1.20      127  |   -1.04 2688 |   -0.16 1831 |  -10.97 2603 |  Lindenwood
-2474  Timeo Pons                =  -1.20      201  |   +0.57 1086 |   -1.77 3108 |   -7.93 2334 |  Abilene Christian
-2475  RJ Smith                  =  -1.20      173  |   -1.58 3025 |   +0.38 1183 |   -7.91 2333 |  La Salle
-2476  Rollie Castineyra         =  -1.20       83  |   -1.52 2988 |   +0.32 1276 |   -8.89 2413 |  Massachusetts
-2477  DJ Dudley                 =  -1.20      221  |   -1.54 3002 |   +0.34 1246 |  -11.05 2611 |  New Mexico St.
-2478  Jordyn Buchanan           =  -1.20      185  |   -1.22 2805 |   +0.01 1624 |   -4.55 2023 |  East Carolina
-2479  Quincy Allen              =  -1.20      262  |   +0.03 1661 |   -1.23 2849 |  -13.00 2749 |  Southeastern La.
-2480  Seifeldin Hendawy         =  -1.20      312  |   -0.16 1852 |   -1.04 2740 |  -11.29 2624 |  Winthrop
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2481  Isaac Johnson             =  -1.20      144  |   -0.96 2609 |   -0.25 1934 |   -7.17 2264 |  Manhattan
-2482  Uchenna Amene             =  -1.21       90  |   -0.95 2598 |   -0.26 1945 |  -13.32 2768 |  Central Mich.
-2483  Mark Brown                =  -1.21      263  |   +0.11 1562 |   -1.32 2900 |  -10.24 2535 |  Utah Tech
-2484  JJ Gray                   =  -1.21      189  |   +0.23 1445 |   -1.44 2979 |  -11.37 2627 |  Long Beach St.
-2485  Alexander Lesburt Jr.     =  -1.21      361  |   -0.88 2546 |   -0.33 2026 |   -5.59 2128 |  Merrimack
-2486  David Simonovic           =  -1.21      202  |   +0.14 1535 |   -1.35 2924 |   -6.22 2183 |  Drexel
-2487  Kjay Bradley              =  -1.21      263  |   -0.71 2406 |   -0.50 2220 |   -0.91 1660 |  CSU Bakersfield
-2488  Isaiah Campbell-Finch     =  -1.22      136  |   -0.23 1917 |   -0.99 2699 |   -7.58 2308 |  Samford
-2489  Davis Kern                =  -1.22      253  |   +0.22 1455 |   -1.43 2967 |   +0.69 1506 |  South Dakota St.
-2490  Shadrak Lasu              =  -1.22      147  |   -1.48 2969 |   +0.27 1342 |  -11.44 2630 |  Eastern Ky.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2491  Harrison Pickett          =  -1.22      121  |   -1.63 3045 |   +0.41 1153 |  -34.94 3238 |  Ark.-Pine Bluff
-2492  Ethan Duncan              =  -1.22      221  |   -0.43 2119 |   -0.79 2499 |   -5.92 2162 |  California Baptist
-2493  Cooper Kesler             =  -1.22      324  |   -0.50 2197 |   -0.72 2429 |   -5.55 2121 |  Lafayette
-2494  Sidi Gueye                =  -1.22      153  |   +0.51 1145 |   -1.73 3102 |   -1.83 1760 |  Santa Clara
-2495  Travelle Bryson           =  -1.22      150  |   -0.43 2128 |   -0.79 2494 |  -12.63 2722 |  Western Caro.
-2496  Mykolaus Ivanauskas       =  -1.23      125  |   -0.81 2488 |   -0.42 2125 |   -4.17 1982 |  NIU
-2497  Gage Howard               =  -1.23      144  |   -0.89 2550 |   -0.34 2038 |  -13.96 2810 |  Loyola Maryland
-2498  Andre Ngomabie            =  -1.23      136  |   -0.72 2410 |   -0.51 2224 |   -8.30 2362 |  South Carolina St.
-2499  Isaiah Barganier          =  -1.23      124  |   -1.23 2813 |   -0.00 1644 |  -23.49 3135 |  Alabama St.
-2500  Niko Abusara              =  -1.23      154  |   +0.06 1621 |   -1.29 2884 |   -7.95 2337 |  Dartmouth
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2501  Matthew Zobrist           =  -1.23      162  |   -0.38 2077 |   -0.85 2552 |   -5.52 2117 |  Belmont
-2502  Ryan Bewley               =  -1.23      167  |   -0.88 2543 |   -0.35 2054 |  -15.04 2865 |  LIU
-2503  Jaylen Curry              =  -1.24      266  |   -0.78 2469 |   -0.46 2165 |   +4.66 1149 |  Virginia Tech
-2504  Manasseh Stackhouse       =  -1.24      220  |   -0.63 2335 |   -0.60 2326 |   -3.96 1964 |  IU Indy
-2505  RChaun King               =  -1.24      140  |   -1.10 2733 |   -0.14 1806 |  -25.17 3169 |  Southern U.
-2506  Christian Henry           =  -1.24      195  |   -0.72 2412 |   -0.52 2237 |   -4.99 2068 |  Kent St.
-2507  Jinup Dobuol              =  -1.24      132  |   -1.92 3138 |   +0.68  874 |  -15.54 2889 |  Monmouth
-2508  Braden Housley            =  -1.24      230  |   -0.36 2060 |   -0.88 2588 |   -3.61 1936 |  Utah Valley
-2509  David Simon               =  -1.24      129  |   -0.64 2341 |   -0.61 2329 |  -18.36 3000 |  West Ga.
-2510  Kaleb Siler               =  -1.24      173  |   -1.38 2907 |   +0.14 1490 |   -6.01 2171 |  Middle Tenn.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2511  Dylan Godfrey             =  -1.25      243  |   -0.28 1963 |   -0.97 2676 |   -5.19 2095 |  Binghamton
-2512  Lureon Walker             =  -1.25       94  |   -1.46 2956 |   +0.21 1404 |  -17.61 2975 |  Monmouth
-2513  Bobby Cannon              =  -1.25      184  |   -1.06 2703 |   -0.19 1867 |  -23.96 3145 |  Alcorn
-2514  Antoine Almuttar          =  -1.25      239  |   -0.51 2212 |   -0.73 2445 |  -11.15 2618 |  Northwestern St.
-2515  Taj Glover                =  -1.25       98  |   -0.88 2542 |   -0.37 2076 |  -15.58 2890 |  Sacramento St.
-2516  William Kassi             =  -1.25      138  |   +0.01 1678 |   -1.26 2866 |  -22.03 3109 |  Oakland
-2517  Nehemiah Turner           =  -1.25      125  |   -0.87 2538 |   -0.38 2085 |  -14.81 2853 |  Jacksonville
-2518  Naas Cunningham           =  -1.25      253  |   -0.49 2189 |   -0.76 2474 |   -7.71 2320 |  Jacksonville St.
-2519  Nedas Cholevinskas        =  -1.26       90  |   -0.53 2234 |   -0.73 2437 |  -12.18 2681 |  Quinnipiac
-2520  Dylan Rowe                =  -1.26      149  |   -0.13 1818 |   -1.13 2801 |  -10.28 2541 |  Missouri St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2521  Brady Shoulders           =  -1.26      312  |   -0.08 1769 |   -1.18 2822 |  -10.46 2554 |  Mercer
-2522  Hunter Vaughn             =  -1.26      175  |   -1.20 2794 |   -0.06 1711 |   -9.15 2432 |  Western Ill.
-2523  Cameron Wallace           =  -1.26      262  |   -0.00 1687 |   -1.26 2867 |   -7.89 2332 |  Southern Miss.
-2524  Hayden Wood               =  -1.26      205  |   +0.10 1581 |   -1.36 2928 |  -12.37 2702 |  Jacksonville
-2525  Kyle Marshall             =  -1.26      119  |   -0.82 2499 |   -0.44 2148 |  -17.38 2968 |  Bucknell
-2526  Jace Posey                =  -1.26      243  |   +0.36 1305 |   -1.62 3059 |   -6.85 2236 |  UTRGV
-2527  Tycen McDaniels           =  -1.27      205  |   -0.75 2436 |   -0.51 2230 |   -7.48 2296 |  UT Arlington
-2528  Richie Rosa               =  -1.27      149  |   -1.33 2876 |   +0.06 1573 |  -18.46 3005 |  Rider
-2529  Amare Hereford            =  -1.27      326  |   +0.29 1372 |   -1.56 3038 |  -14.33 2828 |  Milwaukee
-2530  Fidel Rotta               =  -1.27      217  |   -0.21 1905 |   -1.06 2748 |   -8.85 2405 |  Niagara
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2531  Ja'Caiden Cone            =  -1.28      100  |   -0.63 2336 |   -0.64 2358 |  -11.27 2622 |  South Carolina St.
-2532  Oswin Erhunmwunse         =  -1.28      136  |   -1.00 2643 |   -0.28 1977 |   -1.36 1709 |  Creighton
-2533  Isaac Ondekane            =  -1.28      183  |   +0.15 1527 |   -1.44 2975 |  -14.20 2818 |  Omaha
-2534  Carl Parrish              =  -1.29      330  |   -0.08 1764 |   -1.21 2839 |   -8.36 2367 |  Presbyterian
-2535  Jordan Gabriel            =  -1.29      207  |   -1.01 2658 |   -0.28 1969 |   -5.02 2072 |  Marist
-2536  Robert Davis Jr.          =  -1.29      222  |   +0.08 1601 |   -1.37 2932 |   -9.81 2501 |  Troy
-2537  Jerry Guerrero            =  -1.29      131  |   +0.19 1488 |   -1.48 2999 |  -15.09 2869 |  Canisius
-2538  Lucas Scroggins           =  -1.30      149  |   -0.75 2431 |   -0.55 2263 |   -1.90 1766 |  UIC
-2539  Zoumana Traore            =  -1.30      253  |   -2.81 3237 |   +1.51  291 |   -7.86 2328 |  New Haven
-2540  Jonny Jordan Jr.          =  -1.30      244  |   -0.88 2549 |   -0.42 2122 |  -11.94 2668 |  Omaha
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2541  Steele Venters            =  -1.30      252  |   +0.50 1158 |   -1.80 3119 |   -0.40 1613 |  Washington
-2542  Daye Kaba                 =  -1.31       82  |   -0.34 2035 |   -0.97 2671 |  -22.33 3115 |  Wagner
-2543  Nasir Mann                =  -1.31      449  |   +1.17  592 |   -2.48 3230 |   -7.48 2295 |  Queens (NC)
-2544  Rich Brisco               =  -1.31      290  |   -1.05 2693 |   -0.26 1948 |  -16.10 2912 |  Rider
-2545  Delyle Williams           =  -1.31      163  |   -0.44 2131 |   -0.88 2586 |  -19.09 3025 |  Jackson St.
-2546  Iverson King              =  -1.31      156  |   -0.33 2024 |   -0.98 2687 |  -10.85 2593 |  Presbyterian
-2547  Zion Wilburn              =  -1.32      126  |   -0.64 2344 |   -0.68 2383 |   -2.33 1817 |  Georgia St.
-2548  Josh Scott                =  -1.32      218  |   -0.57 2267 |   -0.76 2467 |  -11.31 2625 |  Lipscomb
-2549  Kenyon Goodin             =  -1.33      294  |   -1.02 2663 |   -0.31 2000 |   -9.54 2472 |  Bellarmine
-2550  Kam Sanders               =  -1.33      346  |   +0.50 1160 |   -1.83 3125 |   -4.53 2019 |  Air Force
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2551  Derek Edmond              =  -1.33      323  |   -1.48 2970 |   +0.15 1471 |   -7.05 2252 |  USC Upstate
-2552  Mazi Mosley               =  -1.33      323  |   -0.89 2552 |   -0.45 2155 |   -1.92 1769 |  LMU (CA)
-2553  Clayton Everett, Jr       =  -1.33      102  |   -1.13 2754 |   -0.20 1886 |  -12.21 2685 |  South Carolina St.
-2554  Rokas Zilys               =  -1.34      185  |   -0.10 1794 |   -1.24 2850 |   -5.12 2081 |  VMI
-2555  Erik Oliver-Bush          =  -1.34      264  |   -2.80 3236 |   +1.46  318 |   -6.85 2235 |  New Hampshire
-2556  Omer Hamama               =  -1.34      145  |   -0.59 2286 |   -0.75 2458 |  -12.39 2703 |  Eastern Ky.
-2557  Zion Pipkin               =  -1.34      220  |   -1.29 2858 |   -0.05 1699 |   -9.81 2503 |  Sam Houston
-2558  Torrey Brooks Jr          =  -1.34      194  |   -0.48 2179 |   -0.87 2573 |  -12.40 2704 |  Monmouth
-2559  Bobby Montgomery Jr.      =  -1.34      213  |   -1.85 3110 |   +0.50 1055 |   -7.15 2260 |  Binghamton
-2560  Wilguens Junior Exacte    =  -1.35      301  |   -0.84 2511 |   -0.51 2226 |   -8.52 2379 |  Mount St. Mary's
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2561  Evan Morton               =  -1.35      234  |   -0.77 2461 |   -0.58 2292 |  -11.79 2658 |  UMBC
-2562  Tyler Weaver              =  -1.35      113  |   -0.71 2404 |   -0.64 2355 |   -8.22 2359 |  Utah Valley
-2563  Tyler McKinley            =  -1.35      117  |   -1.07 2710 |   -0.28 1970 |   -2.66 1844 |  Charlotte
-2564  Aidan Losiewicz           =  -1.35      132  |   -0.17 1871 |   -1.18 2821 |  -10.23 2533 |  New Haven
-2565  Devin Brown               =  -1.35      137  |   -1.58 3020 |   +0.23 1388 |  -13.13 2761 |  Alabama A&M
-2566  O'Marion Harvey           =  -1.35      125  |   -0.53 2238 |   -0.82 2532 |  -16.35 2927 |  Monmouth
-2567  DeAndre Lewis             =  -1.35      162  |   -0.63 2330 |   -0.73 2438 |   -9.35 2452 |  Purdue Fort Wayne
-2568  Melvin Bell Jr.           =  -1.36      347  |   +0.49 1168 |   -1.85 3129 |   -9.28 2446 |  North Dakota St.
-2569  Cam Lowe                  =  -1.36      276  |   +1.48  406 |   -2.84 3245 |   -9.26 2442 |  Wofford
-2570  Darius Kane               =  -1.36      231  |   -1.26 2832 |   -0.10 1771 |  -16.12 2915 |  N.C. Central
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2571  Isaiah Vick               =  -1.36      245  |   -1.67 3060 |   +0.31 1284 |  -10.61 2564 |  Northwestern St.
-2572  Reece Robinson            =  -1.36      166  |   -0.27 1957 |   -1.09 2780 |   -5.64 2133 |  North Texas
-2573  Brandon Arnold            =  -1.36      118  |   -1.37 2899 |   +0.01 1626 |   -9.83 2505 |  Marist
-2574  Amont'e Allen-Johnson     =  -1.36      307  |   -0.28 1972 |   -1.08 2768 |   -7.41 2287 |  USC Upstate
-2575  Maguire Mitchell          =  -1.36      268  |   -1.51 2985 |   +0.15 1478 |   -5.38 2109 |  Indiana St.
-2576  Courtney Wallace          =  -1.36      263  |   -1.46 2960 |   +0.10 1531 |   -7.95 2336 |  Yale
-2577  Ashton Walker             =  -1.36      274  |   -1.06 2700 |   -0.31 2004 |  -13.15 2762 |  Monmouth
-2578  Bryce Eaton               =  -1.37      257  |   -1.94 3141 |   +0.57  992 |   -8.51 2378 |  Saint Peter's
-2579  Sebastian Hartmann        =  -1.37      249  |   -0.91 2568 |   -0.46 2170 |   -3.25 1900 |  Kansas City
-2580  Rylan Parsley             =  -1.37      118  |   -0.77 2460 |   -0.60 2320 |   -6.42 2202 |  Fresno St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2581  Daquan Davis              =  -1.37      395  |   -1.22 2807 |   -0.16 1830 |  -12.71 2727 |  LIU
-2582  Jalen Harper              =  -1.37      104  |   -0.51 2207 |   -0.86 2566 |   +0.31 1558 |  Rhode Island
-2583  Mekhi Connor              =  -1.37      203  |   -1.51 2984 |   +0.14 1488 |  -15.97 2904 |  UIW
-2584  PJ Farmer                 =  -1.37      195  |   +0.26 1398 |   -1.64 3064 |  -12.76 2729 |  Southeast Mo. St.
-2585  Villiam Garcia Adsten     =  -1.38      152  |   -1.95 3145 |   +0.57  983 |  -13.36 2769 |  Maine
-2586  Dani Pounds               =  -1.38      153  |   -1.75 3078 |   +0.37 1208 |  -12.94 2742 |  Louisiana
-2587  Jamil Miller              =  -1.38      312  |   -0.96 2610 |   -0.42 2128 |  -11.99 2673 |  Eastern Wash.
-2588  Malik Olafioye            =  -1.38      154  |   -1.04 2690 |   -0.34 2036 |  -14.87 2854 |  Chicago St.
-2589  Benjamin Thornbrue        =  -1.39      192  |   -1.06 2701 |   -0.33 2025 |   -8.77 2399 |  Bradley
-2590  Ayuba Bryant Jr.          =  -1.39      225  |   -0.98 2632 |   -0.41 2113 |   -9.50 2468 |  North Florida
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2591  Nas Hart                  =  -1.39      227  |   -1.46 2954 |   +0.07 1567 |   -6.17 2180 |  Quinnipiac
-2592  Anastasios Rozakeas       =  -1.39      140  |   -1.79 3089 |   +0.40 1159 |  -11.74 2654 |  Mount St. Mary's
-2593  Larry Hughes II           =  -1.39      222  |   -1.45 2952 |   +0.06 1578 |  -12.45 2708 |  Sacramento St.
-2594  Thomas Ndong              =  -1.40      110  |   -0.24 1932 |   -1.16 2810 |   -2.97 1868 |  Saint Mary's (CA)
-2595  Cameron Brown             =  -1.40      114  |   -0.59 2290 |   -0.81 2519 |  -14.41 2835 |  Little Rock
-2596  Gus Etchison              =  -1.40      265  |   +0.08 1604 |   -1.47 2996 |   -5.37 2108 |  IU Indy
-2597  Justin McCarter           =  -1.40      183  |   +0.03 1656 |   -1.43 2964 |  -10.14 2524 |  Eastern Ky.
-2598  Truman Byrne              =  -1.40      233  |   -0.37 2062 |   -1.03 2732 |  -13.63 2783 |  Lipscomb
-2599  Jordan Briggs             =  -1.40      185  |   -1.05 2692 |   -0.35 2050 |  -16.68 2945 |  Detroit Mercy
-2600  Jordan Cain               =  -1.40      111  |   -1.90 3127 |   +0.50 1058 |  -13.84 2798 |  Western Ill.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2601  Edir Ortiz                =  -1.40      206  |   -0.25 1947 |   -1.15 2808 |   -9.94 2514 |  Purdue Fort Wayne
-2602  Macarhy Morris            =  -1.40      298  |   -0.54 2246 |   -0.86 2565 |  -12.44 2706 |  Idaho St.
-2603  Willan Marie-Anais        =  -1.41      185  |   -0.70 2397 |   -0.71 2408 |   -8.04 2344 |  Abilene Christian
-2604  Joshua Ingram             =  -1.41      244  |   -0.55 2259 |   -0.85 2557 |   -4.03 1969 |  Lehigh
-2605  Jayden Thomas             =  -1.41      155  |   -0.07 1756 |   -1.34 2910 |  -17.71 2981 |  UIW
-2606  Jean Paul Ndong           =  -1.41      112  |   -0.91 2573 |   -0.50 2210 |  -16.39 2929 |  UMBC
-2607  Max Frazier               =  -1.42      300  |   -1.42 2931 |   +0.01 1630 |  -11.73 2653 |  Hampton
-2608  Rashaad Davis             =  -1.42      288  |   +0.23 1439 |   -1.65 3070 |  -14.37 2832 |  Southern Utah
-2609  Max Langenfeld            =  -1.42      264  |   -0.10 1799 |   -1.31 2893 |   -3.30 1902 |  Evansville
-2610  Deshawn Jean-Charles      =  -1.42      180  |   -0.55 2255 |   -0.87 2574 |  -14.70 2848 |  LIU
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2611  Logan Threatt             =  -1.42      141  |   -0.53 2233 |   -0.89 2601 |  -11.65 2645 |  Denver
-2612  Daivion Traylor           =  -1.42      238  |   -0.42 2102 |   -1.00 2707 |  -13.11 2759 |  Western Ill.
-2613  Sean Stewart              =  -1.42       87  |   -0.42 2112 |   -1.00 2704 |   -4.14 1977 |  Oregon
-2614  Thiago Sucatzky           =  -1.42      219  |   -0.03 1710 |   -1.40 2951 |  -22.90 3124 |  Stetson
-2615  Miikka Muurinen           =  -1.42      202  |   -0.18 1885 |   -1.24 2851 |   +5.62 1052 |  Arkansas
-2616  Isaiah Alexander          =  -1.42      229  |   -0.45 2143 |   -0.97 2677 |   -7.89 2331 |  West Florida
-2617  Joao Panzo                =  -1.42       95  |   -1.67 3058 |   +0.24 1370 |  -10.09 2521 |  VMI
-2618  Daniil Glazkov            =  -1.43      113  |   -1.42 2930 |   -0.00 1646 |  -13.93 2807 |  Vermont
-2619  Jayden Wright             =  -1.43      232  |   -0.50 2199 |   -0.93 2643 |  -16.57 2939 |  Eastern Ill.
-2620  Reece Hagy                =  -1.43      100  |   -1.03 2674 |   -0.40 2101 |  -11.65 2646 |  IU Indy
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2621  Jerry Ashley Jr.          =  -1.43      251  |   -0.94 2589 |   -0.49 2207 |   -9.64 2480 |  Navy
-2622  Miles Goodman             =  -1.43      101  |   -0.76 2450 |   -0.67 2379 |  -12.19 2682 |  UT Arlington
-2623  Ryan Abelman              =  -1.43      259  |   +0.83  846 |   -2.26 3202 |  -10.52 2560 |  Northern Ariz.
-2624  Ahmed Nedal Abdelrahman   =  -1.44      185  |   -0.12 1812 |   -1.31 2894 |  -20.51 3067 |  Texas Southern
-2625  Jeremiah Hammond          =  -1.44      193  |   +0.11 1561 |   -1.55 3037 |  -13.07 2755 |  Northern Colo.
-2626  Marcus Banks              =  -1.44      259  |   -0.59 2291 |   -0.85 2553 |   -8.17 2351 |  The Citadel
-2627  Noah Collier              =  -1.44      267  |   -0.18 1884 |   -1.26 2865 |   -5.26 2100 |  La Salle
-2628  Spencer Elliott           =  -1.44      130  |   -1.11 2738 |   -0.34 2028 |   -3.65 1940 |  UNCW
-2629  Noah Amenhauser           =  -1.44      215  |   +0.35 1320 |   -1.79 3116 |  -10.65 2569 |  Long Beach St.
-2630  Vophcy Prophete           =  -1.45      164  |   -0.49 2191 |   -0.95 2662 |  -13.44 2772 |  FDU
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2631  Always Wright             =  -1.45      135  |   -0.02 1708 |   -1.43 2963 |  -11.90 2665 |  UTRGV
-2632  Greyson Uelmen            =  -1.45      301  |   +0.46 1203 |   -1.91 3155 |   -9.40 2459 |  UNI
-2633  N'famara Dabo             =  -1.45      302  |   -1.01 2650 |   -0.44 2149 |   -4.38 2007 |  Brown
-2634  Treysen Eaglestaff        =  -1.45      200  |   -0.07 1754 |   -1.38 2939 |   -9.44 2467 |  UC San Diego
-2635  Marcos Gonzales           =  -1.45       87  |   -0.06 1739 |   -1.39 2947 |  -16.67 2943 |  The Citadel
-2636  Makhi Myles               =  -1.45      145  |   +0.95  745 |   -2.40 3221 |  -24.75 3160 |  Stetson
-2637  Mikkel Tyne               =  -1.45      199  |   -0.32 2010 |   -1.13 2799 |   -7.03 2250 |  Buffalo
-2638  Max Green                 =  -1.45      247  |   -0.76 2444 |   -0.69 2401 |   -3.31 1904 |  Col. of Charleston
-2639  Trey Moss                 =  -1.45      201  |   +0.11 1573 |   -1.56 3040 |   -7.28 2273 |  La Salle
-2640  Carson Smith              =  -1.45      111  |   +0.41 1254 |   -1.86 3137 |  -16.34 2926 |  North Dakota St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2641  Will Mortimore            =  -1.45      140  |   +0.05 1632 |   -1.51 3010 |   -8.21 2355 |  Col. of Charleston
-2642  Zach Matulu               =  -1.46      271  |   -0.51 2205 |   -0.95 2655 |   -9.31 2449 |  UAlbany
-2643  Miles Klapper             =  -1.46      299  |   +0.12 1555 |   -1.58 3048 |   -5.98 2167 |  Idaho
-2644  Antonio Shannon           =  -1.46      220  |   -0.06 1742 |   -1.40 2953 |   -8.62 2389 |  Grambling
-2645  Robert Hinton             =  -1.46      284  |   -0.66 2364 |   -0.80 2504 |  -10.83 2588 |  Harvard
-2646  Vasean Allette            =  -1.46      231  |   -1.03 2668 |   -0.44 2141 |  -14.06 2812 |  LIU
-2647  JT Rock                   =  -1.47       85  |   -0.68 2379 |   -0.79 2492 |  -14.41 2834 |  Kansas St.
-2648  Josh Akpovwa              =  -1.47      115  |   -1.43 2942 |   -0.04 1684 |  -26.37 3190 |  Texas Southern
-2649  Declan Ryan               =  -1.47      105  |   -1.00 2647 |   -0.47 2181 |  -15.54 2888 |  Holy Cross
-2650  Ebenezer Ogoh             =  -1.47       96  |   -0.70 2394 |   -0.78 2488 |  -24.94 3165 |  UMES
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2651  Leandro Gysel             =  -1.47      256  |   -1.40 2915 |   -0.08 1735 |  -12.65 2724 |  Le Moyne
-2652  Chip Brunt                =  -1.47      100  |   -1.26 2833 |   -0.22 1905 |  -23.65 3139 |  Jackson St.
-2653  Brandon McCreesh          =  -1.47      297  |   -1.33 2875 |   -0.15 1818 |  -15.90 2901 |  UIW
-2654  Xander Wedlow             =  -1.47      128  |   -1.38 2905 |   -0.10 1767 |  -19.74 3047 |  Texas Southern
-2655  Jaelyn Lee                =  -1.48      161  |   -0.16 1853 |   -1.32 2899 |  -23.14 3128 |  Prairie View
-2656  Jermaurhiyun Anderson     =  -1.48      103  |   -1.58 3018 |   +0.10 1534 |  -13.65 2785 |  UNC Asheville
-2657  Griffin Barrouk           =  -1.48      320  |   +1.11  623 |   -2.59 3234 |   -4.62 2032 |  Sacred Heart
-2658  Ashton Williamson         =  -1.49      135  |   -0.84 2512 |   -0.65 2369 |  -12.94 2741 |  Purdue Fort Wayne
-2659  Jalen Kampen              =  -1.49      197  |   -0.29 1985 |   -1.20 2833 |  -10.97 2602 |  Central Mich.
-2660  Langston Hackworth        =  -1.49      102  |   -0.63 2328 |   -0.86 2569 |  -16.32 2925 |  Presbyterian
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2661  Alex Kazanecki            =  -1.49      111  |   -0.93 2587 |   -0.56 2270 |   -8.30 2361 |  Delaware
-2662  Josiah Davis              =  -1.49      298  |   -0.97 2621 |   -0.53 2241 |   -5.74 2145 |  CSUN
-2663  DJ Daniel                 =  -1.49      148  |   -0.70 2398 |   -0.79 2501 |  -12.26 2692 |  Gardner-Webb
-2664  Jaelon Germany            =  -1.50      284  |   -1.35 2888 |   -0.15 1824 |  -10.84 2589 |  Holy Cross
-2665  Ziyade Ndancky            =  -1.50      210  |   -0.59 2287 |   -0.91 2623 |  -18.09 2992 |  ULM
-2666  Alex Bruskotter           =  -1.50      148  |   -1.48 2966 |   -0.02 1670 |  -15.08 2868 |  Cleveland St.
-2667  Zion Stanford             =  -1.50      287  |   -0.81 2489 |   -0.69 2402 |   +1.82 1417 |  Towson
-2668  Stephen Osei              =  -1.50      103  |   -0.89 2555 |   -0.61 2336 |  -21.41 3088 |  Monmouth
-2669  Daniel Thomas             =  -1.50      285  |   -0.67 2367 |   -0.83 2540 |   -9.38 2457 |  UNC Asheville
-2670  Dalman Alexander          =  -1.50      187  |   -1.21 2799 |   -0.30 1994 |  -12.79 2732 |  Morehead St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2671  Carl Thompson III         =  -1.51      172  |   -0.86 2528 |   -0.65 2364 |  -10.05 2520 |  Purdue Fort Wayne
-2672  Ace Talbert               =  -1.51      185  |   -0.75 2435 |   -0.76 2462 |  -14.07 2813 |  Gardner-Webb
-2673  Ladji Dembele             =  -1.51      182  |   +0.07 1613 |   -1.57 3044 |   -9.77 2496 |  Washington St.
-2674  John Broom                =  -1.51      322  |   +1.42  438 |   -2.93 3248 |   -4.70 2042 |  Vermont
-2675  Davee Flowers             =  -1.51      166  |   -0.20 1896 |   -1.31 2892 |  -15.65 2892 |  Western Ill.
-2676  Joven Dulay               =  -1.51      128  |   +0.33 1334 |   -1.85 3130 |  -14.23 2822 |  Idaho St.
-2677  Andrew Alia               =  -1.51      258  |   +0.05 1640 |   -1.56 3039 |   -3.00 1874 |  Drake
-2678  Corey Caulker             =  -1.52      243  |   -0.76 2445 |   -0.76 2463 |   -4.62 2033 |  FIU
-2679  Nasir Whitlock            =  -1.52      247  |   -1.04 2685 |   -0.47 2187 |   -1.46 1720 |  Georgia Tech
-2680  Malachi Brown             =  -1.52      213  |   -1.23 2811 |   -0.29 1981 |  -12.28 2694 |  Western Caro.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2681  Arius Alijosius           =  -1.52      256  |   -1.94 3143 |   +0.42 1149 |  -11.09 2614 |  Holy Cross
-2682  Marcus Eaves              =  -1.52      184  |   +0.47 1200 |   -1.99 3164 |  -15.26 2877 |  Southeast Mo. St.
-2683  Doyel Cockrill III        =  -1.52      272  |   -0.80 2480 |   -0.73 2436 |  -12.61 2717 |  Nicholls
-2684  Cole Kirouac              =  -1.52      137  |   -1.43 2938 |   -0.09 1752 |   -4.06 1971 |  Georgia Tech
-2685  Garrett Shoemaker         =  -1.53      264  |   +0.33 1332 |   -1.86 3134 |  -13.75 2790 |  Southeastern La.
-2686  Delang Muon               =  -1.53      215  |   -1.10 2732 |   -0.42 2130 |   -1.23 1687 |  Arkansas St.
-2687  Yanis Ndjonga             =  -1.53      279  |   -0.78 2468 |   -0.75 2455 |  -12.34 2700 |  Southeastern La.
-2688  Lyndell Buckingham Jr.    =  -1.53      130  |   -0.46 2154 |   -1.07 2757 |  -19.58 3041 |  Jacksonville
-2689  Sean Griffin              =  -1.54      143  |   -0.81 2494 |   -0.73 2440 |  -13.51 2775 |  Navy
-2690  Mason Blackwood           =  -1.54      142  |   -0.57 2269 |   -0.97 2679 |   -5.86 2158 |  St. Bonaventure
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2691  Levi Beckwith             =  -1.54      198  |   -1.10 2727 |   -0.44 2154 |  -23.86 3143 |  UMES
-2692  Matar Diop                =  -1.54       96  |   -1.10 2728 |   -0.44 2147 |  -21.36 3087 |  Lindenwood
-2693  Max Iversen               =  -1.54      386  |   +0.92  775 |   -2.46 3228 |   -8.89 2411 |  North Dakota St.
-2694  K'Jei Parker              =  -1.54      160  |   -1.59 3027 |   +0.04 1597 |   -9.24 2440 |  Ball St.
-2695  Makai Kvamme              =  -1.55      356  |   -0.48 2181 |   -1.07 2758 |  -10.79 2583 |  Western Ill.
-2696  Mobi Ikegwuruka           =  -1.55      150  |   -0.50 2193 |   -1.05 2743 |  -11.10 2616 |  Troy
-2697  Landyn Colyer             =  -1.55      192  |   -1.37 2901 |   -0.17 1855 |   -7.46 2291 |  Middle Tenn.
-2698  Parby Kabamba             =  -1.55      109  |   -0.64 2348 |   -0.91 2620 |  -13.66 2786 |  Radford
-2699  EJ Smith                  =  -1.55      140  |   -0.00 1688 |   -1.55 3031 |  -14.36 2829 |  Presbyterian
-2700  Karmani Gregory           =  -1.55      304  |   -1.29 2851 |   -0.27 1955 |   -5.27 2101 |  Indiana St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2701  Luke Hunger               =  -1.56      200  |   -0.18 1883 |   -1.37 2934 |   +1.00 1475 |  Boston College
-2702  Cameron Simpson           =  -1.56      129  |   -0.71 2405 |   -0.85 2554 |  -17.97 2987 |  Nicholls
-2703  ArDarius Grayson          =  -1.57      248  |   +0.13 1546 |   -1.70 3093 |  -13.53 2778 |  Weber St.
-2704  Diego Roman               =  -1.57      192  |   -1.29 2852 |   -0.29 1980 |   -4.00 1967 |  South Alabama
-2705  Jamari Piercy             =  -1.57      219  |   -1.86 3114 |   +0.29 1313 |  -17.75 2985 |  Coppin St.
-2706  Jaylen Peterson           =  -1.57      322  |   -0.89 2561 |   -0.68 2391 |   -9.76 2493 |  Presbyterian
-2707  Dylan Warlick             =  -1.58      325  |   -0.47 2165 |   -1.11 2792 |  -12.99 2747 |  Weber St.
-2708  Darrion Baker             =  -1.58      180  |   -1.31 2868 |   -0.27 1960 |  -10.45 2552 |  SIUE
-2709  Andrija Radojevic         =  -1.59      110  |   -0.40 2091 |   -1.19 2825 |  -12.95 2743 |  North Dakota
-2710  Trey Simmons              =  -1.59       92  |   -1.26 2840 |   -0.33 2021 |   -8.56 2383 |  Bowling Green
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2711  Isaiah Dorceus            =  -1.59      141  |   -0.96 2606 |   -0.64 2353 |  -18.75 3013 |  Milwaukee
-2712  Wyatt Triestman           =  -1.60      148  |   -1.62 3043 |   +0.02 1612 |  -13.28 2767 |  Maine
-2713  Caleb Cameron             =  -1.60      293  |   -0.63 2333 |   -0.97 2678 |  -23.66 3140 |  Mississippi Val.
-2714  Jeremiah Kwarteng         =  -1.60      227  |   -1.09 2724 |   -0.52 2232 |  -10.75 2580 |  Morgan St.
-2715  Jasir Rencher             =  -1.61       97  |   -1.13 2751 |   -0.48 2197 |   -8.10 2345 |  Washington
-2716  Josh Dixon                =  -1.61      188  |   -0.07 1749 |   -1.55 3029 |   -7.06 2254 |  Ga. Southern
-2717  Chuck Hare                =  -1.61      161  |   -0.69 2390 |   -0.92 2633 |  -15.65 2893 |  Holy Cross
-2718  Kyle Grill                =  -1.62      155  |   -1.77 3083 |   +0.15 1474 |   -8.55 2381 |  Bradley
-2719  Lohan Stephane Djiya      =  -1.62      146  |   -1.39 2911 |   -0.23 1918 |  -19.07 3024 |  Chicago St.
-2720  Ace Meeks                 =  -1.62      131  |   -1.60 3033 |   -0.03 1676 |   -6.11 2178 |  James Madison
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2721  Marcus Wilson             =  -1.62      221  |   -0.71 2403 |   -0.92 2630 |  -13.01 2750 |  Sacramento St.
-2722  Josh Pickett              =  -1.63      252  |   -2.01 3152 |   +0.38 1190 |  -13.79 2794 |  LIU
-2723  Gavin Welch               =  -1.63      295  |   -0.35 2049 |   -1.28 2874 |  -17.71 2982 |  Eastern Ill.
-2724  Cam Gillus                =  -1.63      369  |   -2.32 3205 |   +0.69  870 |   -4.20 1984 |  Howard
-2725  Adrian Petkovic           =  -1.63      111  |   -1.20 2793 |   -0.43 2137 |   -8.26 2360 |  Drexel
-2726  Justin Redmond            =  -1.63      237  |   -0.68 2374 |   -0.95 2664 |  -15.91 2902 |  West Ga.
-2727  Landren Blocker           =  -1.63      147  |   -1.23 2815 |   -0.40 2108 |  -19.37 3034 |  Southeast Mo. St.
-2728  Christian Barnes          =  -1.64       95  |   -1.15 2765 |   -0.49 2203 |  -16.39 2930 |  South Carolina St.
-2729  Omer Suljanovic           =  -1.64      118  |   -0.14 1839 |   -1.50 3006 |   -4.45 2012 |  UC Davis
-2730  Cam Ryans                 =  -1.64      227  |   -1.18 2788 |   -0.46 2168 |   -9.51 2470 |  Austin Peay
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2731  Dehrio McCaskill          =  -1.64      216  |   -0.96 2613 |   -0.68 2389 |  -10.21 2530 |  SIUE
-2732  Danny Young               =  -1.65      201  |   -1.56 3011 |   -0.09 1746 |   -9.59 2475 |  New Haven
-2733  Mekhi Fitts               =  -1.65      237  |   -1.44 2949 |   -0.20 1895 |  -10.64 2566 |  Grambling
-2734  Will Fowler               =  -1.65      157  |   -1.63 3046 |   -0.02 1672 |  -14.47 2838 |  Canisius
-2735  Jaden Vance               =  -1.65      122  |   -0.24 1934 |   -1.41 2959 |  -13.59 2782 |  UC San Diego
-2736  Yvens Paul                =  -1.66      168  |   -1.08 2714 |   -0.58 2296 |  -14.42 2836 |  Eastern Ky.
-2737  Leon Horner               =  -1.66      280  |   +0.76  903 |   -2.42 3225 |   -6.66 2218 |  Jacksonville St.
-2738  Jordan Mathews            =  -1.66      143  |   -1.03 2669 |   -0.63 2346 |  -13.95 2809 |  Saint Peter's
-2739  Mooda Gittens             =  -1.66      143  |   -0.59 2297 |   -1.07 2753 |  -10.88 2594 |  Sacred Heart
-2740  Daylon Dickerson          =  -1.66      202  |   -0.33 2022 |   -1.33 2904 |  -10.37 2548 |  West Florida
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2741  Danilo Jovanovich         =  -1.66      355  |   +0.18 1496 |   -1.84 3128 |  -15.14 2871 |  Milwaukee
-2742  Sebastian Robinson        =  -1.67      173  |   +0.63 1031 |   -2.29 3207 |  -13.49 2774 |  A&M-Corpus Christi
-2743  Jacob Huggins             =  -1.67      186  |   -0.66 2360 |   -1.01 2713 |   -6.30 2190 |  Princeton
-2744  Jayden Williams           =  -1.67      322  |   -1.54 3003 |   -0.13 1800 |  -13.39 2770 |  Bucknell
-2745  Samu Adler                =  -1.67      221  |   -1.39 2912 |   -0.28 1976 |   -1.46 1721 |  Butler
-2746  Jahki Howard              =  -1.67      274  |   +0.70  964 |   -2.37 3218 |  -13.02 2751 |  LIU
-2747  Elton Smith               =  -1.67       90  |   -0.80 2487 |   -0.87 2580 |  -16.00 2906 |  ETSU
-2748  Kam Martin                =  -1.67      332  |   -0.61 2308 |   -1.07 2754 |   -8.03 2343 |  Denver
-2749  Chris Tshibola            =  -1.68      221  |   -1.58 3024 |   -0.09 1759 |   -4.90 2059 |  Lehigh
-2750  Cameron McNamee           =  -1.68      206  |   +0.65 1011 |   -2.32 3210 |   -6.80 2228 |  Dartmouth
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2751  All Wright                =  -1.68      339  |   -0.73 2418 |   -0.95 2659 |   -2.52 1837 |  LMU (CA)
-2752  Antoine Shannon           =  -1.68      130  |   -1.33 2881 |   -0.35 2048 |  -15.33 2878 |  Grambling
-2753  Duor Duor                 =  -1.68      202  |   -0.75 2433 |   -0.93 2648 |  -17.44 2971 |  N.C. Central
-2754  Yesan Warren              =  -1.68      118  |   -1.13 2753 |   -0.55 2268 |  -15.20 2873 |  Southern Ind.
-2755  Jah'Likai King            =  -1.68      294  |   +0.47 1199 |   -2.15 3189 |   -8.37 2368 |  Little Rock
-2756  Seth Brown                =  -1.69      236  |   -1.33 2882 |   -0.36 2061 |  -14.50 2839 |  Gardner-Webb
-2757  Jaden Schutt              =  -1.69      350  |   -1.19 2790 |   -0.50 2217 |   -5.93 2163 |  Kansas St.
-2758  Tyrese Lacey              =  -1.69      179  |   -0.47 2163 |   -1.23 2847 |  -11.53 2634 |  Little Rock
-2759  Ayomi Odetoyinbo          =  -1.69       93  |   -1.81 3099 |   +0.12 1506 |  -18.21 2997 |  Colgate
-2760  Ty Tabales                =  -1.70      203  |   -0.62 2318 |   -1.08 2763 |  -12.25 2690 |  Bryant
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2761  Collin Tanner             =  -1.70      108  |   -1.25 2830 |   -0.44 2153 |   -8.14 2348 |  Richmond
-2762  Gustav Knudsen            =  -1.70      307  |   -1.52 2989 |   -0.18 1863 |   -0.52 1631 |  San Francisco
-2763  Alfredo Addesa            =  -1.70       86  |   -0.73 2419 |   -0.97 2675 |  -15.07 2867 |  Lehigh
-2764  Chris Lockett Jr.         =  -1.71      353  |   -0.42 2114 |   -1.28 2881 |   -6.59 2213 |  Jacksonville St.
-2765  Elijah Kelly              =  -1.71      191  |   -1.64 3051 |   -0.07 1725 |   -7.46 2292 |  Longwood
-2766  Christian Matos           =  -1.71      125  |   -0.35 2040 |   -1.36 2931 |   -8.11 2347 |  Chattanooga
-2767  Cal Furnish               =  -1.71      236  |   -0.76 2449 |   -0.95 2656 |   -9.09 2430 |  Oral Roberts
-2768  Cayden Ward               =  -1.71      154  |   -0.64 2339 |   -1.07 2760 |  -16.89 2950 |  Cal Poly
-2769  Hugo Tidare               =  -1.71      231  |   -0.41 2101 |   -1.30 2886 |  -12.53 2713 |  Lipscomb
-2770  Martins Kilups            =  -1.71      123  |   -0.23 1923 |   -1.48 3000 |  -15.70 2896 |  Oral Roberts
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2771  Robert Cowherd            =  -1.72      196  |   -0.23 1920 |   -1.49 3003 |  -20.79 3076 |  ULM
-2772  Mason Abittan             =  -1.73      274  |   -0.28 1974 |   -1.44 2981 |  -12.20 2683 |  Weber St.
-2773  Thomas Zorbas             =  -1.73      106  |   -0.79 2473 |   -0.94 2650 |  -16.00 2907 |  Oral Roberts
-2774  Ethan Connery             =  -1.73      203  |   +0.11 1569 |   -1.83 3127 |  -12.30 2697 |  William & Mary
-2775  Meechie White             =  -1.73      146  |   -0.83 2506 |   -0.89 2607 |   -8.51 2377 |  Indiana St.
-2776  Jon Mani                  =  -1.73      240  |   -1.59 3029 |   -0.14 1812 |  -11.91 2666 |  UNC Greensboro
-2777  Campbell Blogg            =  -1.73       96  |   -2.32 3204 |   +0.59  966 |  -20.68 3074 |  Northern Colo.
-2778  KyeRon Lindsay-Martin     =  -1.73      126  |   +0.15 1528 |   -1.89 3147 |  -10.65 2568 |  UAB
-2779  Keon Mitchell             =  -1.73      145  |   -1.26 2837 |   -0.47 2186 |  -21.82 3100 |  Norfolk St.
-2780  Casey Jones               =  -1.74      130  |   -1.15 2771 |   -0.58 2298 |  -11.60 2639 |  Washington St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2781  Tom Beattie               =  -1.74      183  |   -0.07 1758 |   -1.66 3080 |   -9.78 2497 |  UC San Diego
-2782  Sublime Gbiegba           =  -1.74      181  |   -0.30 1992 |   -1.44 2977 |  -11.64 2643 |  Vermont
-2783  Jordan Blair              =  -1.74      112  |   -1.59 3030 |   -0.15 1822 |  -16.15 2918 |  Missouri St.
-2784  Niko Bundalo              =  -1.74      170  |   -1.08 2721 |   -0.66 2374 |  -11.83 2660 |  UT Arlington
-2785  D'Andre Harrison          =  -1.75      207  |   -1.12 2748 |   -0.63 2343 |  -15.09 2870 |  Loyola Maryland
-2786  David Castillo            =  -1.75      264  |   -0.40 2092 |   -1.34 2915 |   -0.47 1624 |  Santa Clara
-2787  Symon Ghai                =  -1.75       86  |   -1.18 2787 |   -0.57 2283 |  -17.37 2967 |  Northwestern
-2788  Jalen Calloway            =  -1.75      251  |   -0.47 2166 |   -1.28 2880 |  -16.44 2934 |  Eastern Ill.
-2789  Halon Rawlins             =  -1.75      240  |   -1.30 2862 |   -0.46 2166 |   -3.00 1872 |  Fairfield
-2790  Je'kel Cotton             =  -1.75      111  |   +0.13 1552 |   -1.88 3142 |  -20.80 3077 |  Detroit Mercy
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2791  Assane Mbaye              =  -1.75      138  |   -1.68 3063 |   -0.08 1731 |  -23.78 3141 |  Florida A&M
-2792  Josh Ibukunoluwa          =  -1.75      119  |   -2.06 3161 |   +0.30 1295 |  -13.91 2805 |  Bradley
-2793  Cade Orness               =  -1.75      139  |   -1.84 3107 |   +0.08 1552 |  -13.53 2779 |  Mount St. Mary's
-2794  Ky Pernell                =  -1.76      110  |   -0.07 1753 |   -1.69 3088 |   -0.01 1589 |  Texas St.
-2795  Tamaje Izuagbe            =  -1.76      151  |   -0.21 1906 |   -1.55 3030 |   -9.29 2448 |  Purdue Fort Wayne
-2796  John Awoke                =  -1.77      156  |   -0.11 1806 |   -1.65 3075 |  -11.27 2623 |  Morgan St.
-2797  Luke Jungers              =  -1.77      225  |   -1.16 2777 |   -0.61 2331 |   -5.16 2090 |  Iona
-2798  Max Gaspa                 =  -1.77      204  |   -1.44 2943 |   -0.34 2029 |   -8.45 2370 |  Bradley
-2799  Bradley Ballinger         =  -1.77       86  |   -0.28 1971 |   -1.50 3005 |  -16.58 2940 |  New Haven
-2800  Jalyn Patterson           =  -1.78      309  |   -2.10 3168 |   +0.33 1263 |   -8.80 2402 |  USC Upstate
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2801  Mark Lavrenov             =  -1.78      229  |   -1.66 3055 |   -0.12 1790 |  -11.69 2648 |  New Mexico St.
-2802  James Evans Jr.           =  -1.78       96  |   -1.81 3093 |   +0.03 1609 |  -16.11 2914 |  UC Riverside
-2803  Dylan Anderson            =  -1.78      100  |   -1.07 2713 |   -0.70 2407 |  -22.41 3118 |  Northern Ariz.
-2804  Fontaine Williams, Jr.    =  -1.78      296  |   -1.06 2697 |   -0.72 2431 |  -14.71 2849 |  Southeast Mo. St.
-2805  Jaden Zimmerman           =  -1.78      152  |   -0.20 1895 |   -1.58 3049 |   -2.42 1829 |  Grand Canyon
-2806  Brady Kennison            =  -1.78       90  |   -0.26 1954 |   -1.52 3017 |  -16.93 2952 |  Idaho
-2807  Caleb McAbee              =  -1.78       90  |   -1.26 2836 |   -0.52 2240 |  -17.36 2966 |  Campbell
-2808  Connor Dick               =  -1.79       99  |   -1.47 2964 |   -0.32 2018 |  -22.69 3123 |  Montana
-2809  Jasteven Walker           =  -1.79      108  |   -1.08 2718 |   -0.71 2418 |  -27.87 3205 |  Alabama St.
-2810  Jaxon Olvera              =  -1.79      314  |   -0.68 2375 |   -1.12 2796 |   -7.88 2330 |  Portland
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2811  Tuscan Onuoha             =  -1.80       96  |   -1.58 3019 |   -0.22 1908 |  -27.05 3198 |  Florida A&M
-2812  Christian Winborne        =  -1.80      199  |   -0.61 2307 |   -1.19 2828 |  -12.42 2705 |  Nicholls
-2813  Eltramon Smith            =  -1.80      385  |   -0.40 2088 |   -1.40 2956 |   -4.49 2015 |  Ga. Southern
-2814  Andrej Shoshkikj          =  -1.80      192  |   -0.43 2122 |   -1.37 2935 |   +1.43 1441 |  South Fla.
-2815  Saxby Sunderland          =  -1.81      227  |   -0.77 2458 |   -1.03 2733 |  -23.81 3142 |  Alcorn
-2816  Clarence Payia            =  -1.81      106  |   -0.83 2508 |   -0.98 2683 |  -16.25 2924 |  Green Bay
-2817  Gavin Griffiths           =  -1.81      290  |   -0.14 1837 |   -1.67 3083 |   -6.09 2175 |  Temple
-2818  Ben Eisendrath            =  -1.82      260  |   -1.14 2759 |   -0.68 2384 |  -11.52 2633 |  Harvard
-2819  Gianni Cobb               =  -1.82      249  |   -1.82 3100 |   +0.00 1638 |   -9.80 2500 |  SIUE
-2820  Aleksa Ristic             =  -1.82      162  |   -0.51 2210 |   -1.30 2889 |   -9.53 2471 |  Belmont
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2821  Jon Carroll               =  -1.82      268  |   -0.95 2604 |   -0.86 2567 |   -3.24 1897 |  Drake
-2822  Xavier Spencer            =  -1.82      267  |   -1.56 3014 |   -0.25 1939 |  -10.66 2571 |  Lindenwood
-2823  Greg Grays Jr.            =  -1.82      120  |   -0.86 2532 |   -0.96 2667 |  -21.15 3084 |  Detroit Mercy
-2824  Akira Jacobs              =  -1.82      217  |   -0.48 2185 |   -1.34 2911 |   -1.75 1751 |  Fordham
-2825  Andrew Crawford           =  -1.82      239  |   -1.23 2814 |   -0.59 2313 |  -13.56 2780 |  Northern Colo.
-2826  JaJuan Nicholls           =  -1.82      203  |   -1.43 2934 |   -0.40 2103 |  -15.40 2883 |  Southern Utah
-2827  Atuka Bakhtadze           =  -1.83      195  |   -0.50 2202 |   -1.33 2903 |   -5.61 2130 |  Kansas City
-2828  D'Aundre Samuels          =  -1.84      189  |   -0.49 2190 |   -1.35 2919 |   -5.12 2079 |  Houston Christian
-2829  Alex Chaikin              =  -1.84      153  |   +0.87  811 |   -2.71 3240 |  -12.68 2726 |  UC San Diego
-2830  Isaac Palmer              =  -1.84       82  |   -0.94 2594 |   -0.90 2611 |  -25.22 3171 |  Idaho St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2831  Malek Archie              =  -1.84      107  |   -0.89 2556 |   -0.95 2663 |  -23.12 3126 |  Lindenwood
-2832  Marcus Hall               =  -1.85      350  |   -0.07 1759 |   -1.77 3109 |   -7.35 2282 |  Green Bay
-2833  Rajan Roberts             =  -1.85      138  |   -0.57 2272 |   -1.28 2876 |   -4.13 1974 |  Valparaiso
-2834  Stephen Olowoniyi         =  -1.85       82  |   -1.08 2717 |   -0.77 2484 |   -5.45 2115 |  Duquesne
-2835  Justas Stonkus            =  -1.85      279  |   -0.56 2261 |   -1.30 2885 |   -7.32 2278 |  California Baptist
-2836  Tameron Ferguson          =  -1.86      343  |   -0.10 1790 |   -1.76 3106 |   +1.35 1453 |  Arkansas St.
-2837  Haki Muhammad II          =  -1.86       91  |   -0.55 2257 |   -1.30 2890 |  -26.94 3197 |  Southeastern La.
-2838  Lewis Walker              =  -1.86      142  |   +0.18 1505 |   -2.04 3172 |   -3.19 1892 |  UCF
-2839  Cole Edelen               =  -1.87      140  |   -1.85 3111 |   -0.02 1662 |   -4.58 2028 |  Fairfield
-2840  KJ Greene                 =  -1.87      371  |   -0.37 2065 |   -1.50 3004 |   -2.10 1791 |  Tulane
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2841  Ollie Engen               =  -1.88      432  |   -1.28 2849 |   -0.59 2311 |   -7.87 2329 |  UAlbany
-2842  Ace Flagg                 =  -1.88      339  |   -1.53 3000 |   -0.35 2042 |  -10.50 2559 |  Maine
-2843  Xavier Abreu              =  -1.88      213  |   -0.34 2028 |   -1.54 3026 |   -6.25 2185 |  Col. of Charleston
-2844  AJ Dixon                  =  -1.88       98  |   -0.79 2476 |   -1.09 2771 |  -13.48 2773 |  Utah Valley
-2845  Darrae Goodwin            =  -1.88      314  |   -1.36 2892 |   -0.52 2239 |  -16.45 2935 |  UIW
-2846  Jacob Wassler             =  -1.88      245  |   -0.10 1800 |   -1.78 3110 |  -11.77 2656 |  Bellarmine
-2847  Ezenwa Nwakamma           =  -1.88      168  |   -0.50 2201 |   -1.38 2940 |  -14.98 2861 |  LSU New Orleans
-2848  Caleb Crawford            =  -1.88      191  |   -0.46 2153 |   -1.42 2962 |  -11.74 2655 |  Maine
-2849  Jahni Summers             =  -1.89      312  |   -0.78 2466 |   -1.11 2789 |   -5.75 2146 |  South Dakota
-2850  Josh Smith                =  -1.89      128  |   -0.77 2462 |   -1.11 2793 |   -4.46 2013 |  Duquesne
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2851  Wyatt Nausadis            =  -1.89      235  |   -1.34 2885 |   -0.55 2266 |   -7.67 2316 |  American
-2852  Julius Gizzi              =  -1.89      161  |   -0.25 1939 |   -1.64 3067 |  -15.78 2899 |  Bellarmine
-2853  Aaron Bliss               =  -1.90      108  |   -0.55 2254 |   -1.35 2920 |  -20.56 3070 |  Utah Tech
-2854  Stephaun Walker           =  -1.90      240  |   -1.15 2763 |   -0.76 2465 |   -9.88 2510 |  Alabama A&M
-2855  Dan Civello               =  -1.90      126  |   -0.37 2063 |   -1.53 3024 |  -12.22 2686 |  Dartmouth
-2856  Jayden Joseph             =  -1.91      154  |   -1.44 2945 |   -0.47 2179 |  -21.61 3096 |  Florida A&M
-2857  Quaran McPherson          =  -1.92      183  |   -1.19 2791 |   -0.73 2435 |  -18.87 3019 |  ULM
-2858  Kingston McKoy            =  -1.92      242  |   -1.43 2940 |   -0.49 2201 |   -9.60 2477 |  Colgate
-2859  Adam Tokpah               =  -1.92      166  |   -2.34 3206 |   +0.41 1151 |  -26.40 3191 |  Alcorn
-2860  Kaden Brown               =  -1.92      248  |   -2.30 3202 |   +0.38 1197 |  -11.64 2644 |  Southern Ind.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2861  Trey Brown                =  -1.92      271  |   -1.81 3094 |   -0.12 1786 |  -18.14 2993 |  N.C. Central
-2862  Magnus Entenmann          =  -1.92      229  |   -0.45 2147 |   -1.47 2994 |  -24.57 3157 |  Stetson
-2863  Rayzhon Bergersen         =  -1.93      151  |   -1.43 2937 |   -0.50 2211 |   -0.84 1656 |  Boise St.
-2864  Iker Garmendia            =  -1.93      139  |   -1.84 3108 |   -0.09 1748 |  -14.97 2860 |  Elon
-2865  Raphel Laurent            =  -1.94      253  |   -0.98 2630 |   -0.96 2665 |   -9.44 2466 |  Central Conn. St.
-2866  Luke Soden                =  -1.94      273  |   +0.02 1665 |   -1.97 3163 |  -13.84 2796 |  Bucknell
-2867  Ryan Pettis               =  -1.95      151  |   -1.74 3077 |   -0.20 1889 |  -24.54 3155 |  Wagner
-2868  David Burnett             =  -1.95      302  |   -1.03 2677 |   -0.92 2626 |  -11.34 2626 |  Navy
-2869  Eddie Placer              =  -1.95      219  |   -0.47 2164 |   -1.49 3001 |  -10.98 2605 |  North Florida
-2870  Kevin McCarthy            =  -1.95      186  |   -0.17 1863 |   -1.79 3114 |  -14.37 2830 |  Army West Point
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2871  Jeremy Nyakundi           =  -1.95      104  |   -1.53 2997 |   -0.42 2127 |  -35.10 3239 |  Ark.-Pine Bluff
-2872  Elijah Crispin            =  -1.95      122  |   -2.13 3173 |   +0.17 1451 |  -20.58 3072 |  Bryant
-2873  Dywane Chess              =  -1.96      263  |   -0.97 2618 |   -0.99 2698 |   -6.85 2234 |  Marist
-2874  Phillip Tillman           =  -1.96      335  |   -1.49 2972 |   -0.47 2184 |  -19.22 3027 |  ULM
-2875  Trey Simpson              =  -1.96      134  |   -1.58 3026 |   -0.37 2078 |   -9.82 2504 |  Kennesaw St.
-2876  Hunter Adam               =  -1.96      354  |   -0.52 2221 |   -1.44 2971 |   -7.69 2318 |  Portland
-2877  Jael Martin               =  -1.96      215  |   -0.96 2614 |   -1.00 2703 |   -8.63 2390 |  CSUN
-2878  DaJohn Craig              =  -1.96      126  |   -1.26 2831 |   -0.71 2411 |  -15.38 2882 |  Coastal Carolina
-2879  Jamias Ferere             =  -1.97      169  |   +0.67  989 |   -2.64 3237 |  -17.33 2964 |  Gardner-Webb
-2880  Will Shortt               =  -1.98      160  |   -1.01 2655 |   -0.97 2670 |  -14.23 2821 |  Northern Ky.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2881  Max Ortega                =  -1.98      101  |   -1.63 3044 |   -0.35 2053 |  -21.77 3099 |  Loyola Maryland
-2882  Riley Fox                 =  -1.98      325  |   -1.47 2965 |   -0.51 2223 |   -9.21 2435 |  Yale
-2883  Abdullah Amzil            =  -1.99      150  |   -1.53 3001 |   -0.46 2171 |  -17.65 2977 |  Loyola Maryland
-2884  Andrew Nagy               =  -2.00      257  |   -0.14 1835 |   -1.86 3133 |  -13.13 2760 |  North Dakota St.
-2885  Mason Porter-Brown        =  -2.01      165  |   -1.33 2877 |   -0.68 2388 |   -8.01 2341 |  Fla. Atlantic
-2886  Miles Webb                =  -2.01      251  |   -0.62 2323 |   -1.39 2943 |  -10.40 2550 |  USC Upstate
-2887  Damone King               =  -2.01      217  |   -0.42 2103 |   -1.59 3053 |  -12.10 2678 |  Eastern Ky.
-2888  Yoro Diallo               =  -2.01       84  |   -1.58 3016 |   -0.44 2142 |  -10.48 2556 |  Notre Dame
-2889  Anthony Igiede            =  -2.02      349  |   -0.09 1776 |   -1.93 3159 |   -8.59 2386 |  Southern Miss.
-2890  Rocco Lamuno              =  -2.02      322  |   -1.24 2823 |   -0.77 2486 |  -13.71 2788 |  Bucknell
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2891  Daniel Michelini-Jackson  =  -2.02      250  |   -0.76 2441 |   -1.26 2870 |  -11.38 2629 |  A&M-Corpus Christi
-2892  KJ Tenner                 =  -2.02      344  |   -0.53 2235 |   -1.49 3002 |   -7.33 2279 |  UTSA
-2893  Veniamin Abosi            =  -2.03      163  |   -2.40 3209 |   +0.37 1204 |   -4.43 2011 |  UC Davis
-2894  Jeromy Davis              =  -2.03      233  |   -0.69 2389 |   -1.34 2909 |   -7.67 2317 |  Ga. Southern
-2895  Nasir Washington          =  -2.04       90  |   -1.17 2780 |   -0.87 2570 |  -30.25 3218 |  Rider
-2896  Qadir Martin              =  -2.04      168  |   -0.68 2377 |   -1.36 2926 |   -8.31 2364 |  Fairfield
-2897  Maleek Arington           =  -2.05      163  |   -0.97 2624 |   -1.07 2759 |   +0.06 1576 |  Seattle U
-2898  Jamie Phillips Jr.        =  -2.05      280  |   +0.37 1295 |   -2.42 3226 |  -14.98 2862 |  Jacksonville
-2899  Angel Montas Jr.          =  -2.05      273  |   -0.62 2315 |   -1.43 2968 |   -8.97 2422 |  Toledo
-2900  Marquintez Dixon          =  -2.05      131  |   -1.40 2919 |   -0.65 2367 |  -25.93 3182 |  Alabama St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2901  Xinyi Li                  =  -2.05      108  |   -0.98 2626 |   -1.08 2764 |  -23.99 3146 |  LIU
-2902  Adam Boyd                 =  -2.05      213  |   -1.34 2884 |   -0.72 2420 |   -6.42 2205 |  Louisiana Tech
-2903  Hunter Caldwell           =  -2.05      216  |   -0.58 2276 |   -1.48 2997 |  -14.09 2814 |  Northern Colo.
-2904  Roman Miller              =  -2.06       97  |   -0.98 2634 |   -1.07 2761 |  -31.11 3221 |  Stetson
-2905  Cam Estevez               =  -2.06      237  |   -1.94 3144 |   -0.11 1779 |  -23.51 3137 |  Wagner
-2906  Keith Richard             =  -2.06      260  |   -1.46 2961 |   -0.60 2323 |   -9.68 2484 |  Morgan St.
-2907  Maxime Carrio             =  -2.06       91  |   -1.30 2864 |   -0.77 2478 |  -21.44 3089 |  East Texas A&M
-2908  Dyllan Thompson           =  -2.07      137  |   +0.08 1605 |   -2.14 3188 |  -18.43 3004 |  Weber St.
-2909  Caleb Middleton           =  -2.07      146  |   -0.16 1849 |   -1.91 3153 |  -15.25 2876 |  Coastal Carolina
-2910  Emil Skytta               =  -2.08      142  |   -1.78 3086 |   -0.30 1996 |  -12.97 2745 |  Portland St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2911  Joel Cwik                 =  -2.08      179  |   -1.32 2874 |   -0.76 2469 |  -20.91 3079 |  Winthrop
-2912  Kaleb Myers               =  -2.08       96  |   -1.59 3031 |   -0.49 2206 |  -21.15 3085 |  New Hampshire
-2913  Cham Okey                 =  -2.09      238  |   -0.68 2376 |   -1.41 2957 |  -13.70 2787 |  LSU New Orleans
-2914  Sean Blake                =  -2.09      251  |   -2.09 3166 |   +0.00 1636 |  -10.97 2600 |  Ball St.
-2915  Ta'Zir Smith              =  -2.09      276  |   -1.88 3123 |   -0.20 1894 |  -13.07 2754 |  Robert Morris
-2916  Trey Perry                =  -2.09      287  |   -1.67 3061 |   -0.42 2123 |  -10.31 2544 |  Coastal Carolina
-2917  Emmett Marquardt          =  -2.10      283  |   -1.51 2983 |   -0.59 2302 |  -14.05 2811 |  Eastern Wash.
-2918  Jordan Wright             =  -2.10      101  |   -1.91 3132 |   -0.19 1874 |  -12.62 2719 |  Eastern Mich.
-2919  Jaylen Cross              =  -2.11      266  |   -1.05 2691 |   -1.06 2747 |   -9.59 2476 |  Coastal Carolina
-2920  Zavier Fitch              =  -2.11      167  |   -0.89 2551 |   -1.22 2844 |  -15.51 2886 |  UNC Greensboro
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2921  Sean Morgan               =  -2.11      137  |   -0.63 2331 |   -1.48 2998 |  -29.10 3209 |  Stetson
-2922  Miles Rose                =  -2.12      161  |   +0.49 1171 |   -2.61 3235 |  -11.07 2613 |  UAlbany
-2923  Ja'Corey Robinson         =  -2.12      213  |   -1.97 3149 |   -0.15 1817 |  -13.52 2777 |  Radford
-2924  Andrej Acimovic           =  -2.12      195  |   -0.88 2545 |   -1.24 2854 |  -12.68 2725 |  Missouri St.
-2925  Darren Williams           =  -2.13      241  |   -1.56 3010 |   -0.57 2285 |   -8.91 2417 |  FGCU
-2926  Fazl Oshodi               =  -2.13      162  |   -1.15 2769 |   -0.98 2686 |   -6.63 2215 |  Marshall
-2927  Riley Parker              =  -2.13      309  |   -1.41 2924 |   -0.72 2433 |   -9.05 2425 |  Portland
-2928  Olavi Suutela             =  -2.13      112  |   -0.59 2300 |   -1.54 3025 |  -15.35 2879 |  UC San Diego
-2929  Cristian Sanon            =  -2.13      284  |   -1.10 2731 |   -1.03 2731 |  -16.80 2949 |  N.C. Central
-2930  Josh Baldwin              =  -2.13      202  |   -0.70 2392 |   -1.44 2973 |  -14.09 2815 |  William & Mary
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2931  Gio Sanford               =  -2.14      197  |   -2.04 3158 |   -0.09 1756 |  -17.23 2963 |  Southeastern La.
-2932  Cameron Johnson           =  -2.15      276  |   -2.04 3157 |   -0.11 1773 |  -15.81 2900 |  Mercyhurst
-2933  Titas Sargiunas           =  -2.15      325  |   -0.76 2443 |   -1.39 2949 |  -11.17 2619 |  Lipscomb
-2934  Deandre Jones             =  -2.15      147  |   -1.66 3054 |   -0.49 2205 |  -18.57 3007 |  Cleveland St.
-2935  Roderick Williams Jr      =  -2.15      123  |   -0.83 2507 |   -1.32 2898 |  -11.95 2669 |  South Alabama
-2936  Alfred Worrell Jr.        =  -2.15      295  |   -1.21 2800 |   -0.94 2654 |  -10.30 2543 |  Morgan St.
-2937  Keziah Ekissi             =  -2.16      234  |   -0.95 2596 |   -1.21 2837 |   -7.62 2313 |  CSUN
-2938  Jess Esso Essis           =  -2.16      244  |   -1.86 3116 |   -0.29 1986 |  -13.10 2758 |  Cal Poly
-2939  Chandler Thomas           =  -2.16       96  |   -0.91 2571 |   -1.24 2856 |  -26.69 3194 |  N.C. Central
-2940  Jamyron Keller            =  -2.16      206  |   -1.44 2947 |   -0.72 2423 |  -12.99 2748 |  Louisiana
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2941  Nathan Amoran             =  -2.16      223  |   -1.76 3081 |   -0.41 2111 |  -14.89 2855 |  Idaho St.
-2942  Dylan Veillette           =  -2.16      110  |   -1.00 2645 |   -1.16 2814 |  -19.55 3040 |  Merrimack
-2943  Chris Arias               =  -2.16      251  |   -0.43 2129 |   -1.73 3101 |  -10.18 2527 |  Wofford
-2944  Julien Smith              =  -2.16      100  |   -2.98 3244 |   +0.82  742 |  -18.92 3020 |  Mount St. Mary's
-2945  Jalen StClair             =  -2.17      131  |   -1.69 3067 |   -0.48 2192 |  -10.70 2575 |  Delaware St.
-2946  Austin Ball               =  -2.18      190  |   -1.25 2827 |   -0.92 2641 |  -13.90 2803 |  Eastern Ky.
-2947  Ahmad Torrence            =  -2.18      114  |   -1.69 3069 |   -0.49 2200 |  -23.24 3130 |  Norfolk St.
-2948  Nick Richart              =  -2.18      137  |   -0.84 2510 |   -1.34 2917 |  -12.23 2688 |  California Baptist
-2949  Jaylen Wharton            =  -2.18      127  |   -1.01 2652 |   -1.17 2817 |  -30.08 3216 |  Prairie View
-2950  Dom Clay                  =  -2.18      177  |   -2.23 3191 |   +0.05 1594 |  -14.44 2837 |  Lindenwood
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2951  Semaj Carter              =  -2.18      103  |   -1.37 2897 |   -0.82 2520 |  -24.86 3161 |  Montana
-2952  Will Gerdes               =  -2.19      124  |   -1.06 2706 |   -1.13 2800 |  -18.67 3011 |  UNI
-2953  Trevor Hennig             =  -2.19      212  |   -1.30 2861 |   -0.90 2612 |   -6.80 2229 |  ETSU
-2954  Christian Thompson        =  -2.19      100  |   -1.71 3072 |   -0.48 2196 |  -19.24 3030 |  Missouri St.
-2955  Isaiah Coleman            =  -2.20      189  |   +0.05 1630 |   -2.25 3201 |  -10.57 2561 |  UTSA
-2956  Ty Bevins                 =  -2.20      303  |   -0.30 1990 |   -1.90 3151 |  -17.70 2979 |  Rider
-2957  Kyrell Shaw               =  -2.21      106  |   -0.90 2564 |   -1.31 2891 |  -22.40 3117 |  Morehead St.
-2958  Christian Jones           =  -2.21      370  |   -0.82 2500 |   -1.39 2942 |   -4.54 2022 |  UMass Lowell
-2959  Damien King               =  -2.21      189  |   -1.50 2978 |   -0.71 2417 |  -17.73 2983 |  Le Moyne
-2960  Mike Williams             =  -2.21      280  |   -2.19 3185 |   -0.02 1671 |  -23.47 3133 |  Jackson St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2961  Kam Wylie                 =  -2.22      144  |   -1.27 2842 |   -0.95 2661 |  -23.22 3129 |  Rider
-2962  Dionte Neal               =  -2.22      270  |   -0.65 2349 |   -1.57 3045 |  -11.99 2672 |  UNC Greensboro
-2963  Myles Parker              =  -2.22      152  |   -2.08 3165 |   -0.14 1813 |  -10.75 2579 |  Marist
-2964  Tyler Ringgold            =  -2.23      280  |   -0.14 1838 |   -2.09 3182 |   -4.31 2002 |  Tulane
-2965  Raysean Johnson           =  -2.23      142  |   -1.54 3005 |   -0.69 2403 |  -18.64 3010 |  FDU
-2966  Latif Diouf               =  -2.24      207  |   -0.53 2229 |   -1.71 3098 |   -8.22 2357 |  Kent St.
-2967  Brock Scholl              =  -2.24       97  |   -1.39 2914 |   -0.85 2550 |  -25.51 3175 |  Omaha
-2968  Josiah Dunham             =  -2.24      177  |   -1.37 2896 |   -0.87 2576 |  -16.70 2946 |  Southern Ind.
-2969  Tanner Cuff               =  -2.25      176  |   -1.20 2792 |   -1.06 2746 |   -4.99 2069 |  Hawaii
-2970  Jaden Smith               =  -2.26      145  |   -1.90 3126 |   -0.36 2059 |  -17.11 2958 |  Ball St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2971  Aris Rodriguez            =  -2.26      197  |   -1.36 2895 |   -0.90 2610 |  -14.94 2858 |  Utah Tech
-2972  Isaiah Griffin            =  -2.26      287  |   -1.08 2720 |   -1.18 2820 |  -23.00 3125 |  UMES
-2973  Brett Wright              =  -2.26      191  |   -0.41 2097 |   -1.85 3131 |  -13.04 2752 |  Long Beach St.
-2974  Jalen Carruth             =  -2.26      105  |   -0.14 1826 |   -2.13 3187 |  -19.23 3028 |  Alabama A&M
-2975  Rocco Awad                =  -2.27      230  |   -2.68 3229 |   +0.41 1154 |  -17.01 2955 |  NJIT
-2976  Alex Montes               =  -2.27      135  |   -0.99 2641 |   -1.28 2875 |  -24.86 3162 |  Florida A&M
-2977  Davis Bynum               =  -2.27      149  |   -1.68 3064 |   -0.59 2304 |  -26.27 3188 |  Prairie View
-2978  Brady Loughlin            =  -2.27      292  |   -1.43 2935 |   -0.84 2545 |   -6.44 2207 |  Brown
-2979  Kevin Stubblefield Jr     =  -2.27      204  |   -2.11 3171 |   -0.16 1833 |  -12.57 2715 |  Missouri St.
-2980  Anthony Breland           =  -2.27      184  |   -1.01 2653 |   -1.26 2868 |  -18.32 2999 |  Southern Utah
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2981  Jacob Daniels             =  -2.27      283  |   -0.55 2260 |   -1.72 3099 |   -9.38 2458 |  Wofford
-2982  Sebastien Emenalo         =  -2.28      185  |   -1.41 2922 |   -0.87 2575 |  -17.52 2974 |  Loyola Maryland
-2983  Jack Sullivan             =  -2.28      259  |   -1.03 2676 |   -1.25 2860 |  -11.68 2647 |  Yale
-2984  Jakai Sanders             =  -2.28      209  |   -1.61 3040 |   -0.67 2380 |  -18.56 3006 |  Monmouth
-2985  Darius Lopes              =  -2.28      310  |   -1.85 3109 |   -0.44 2145 |  -11.23 2620 |  Maine
-2986  Jayden Moore              =  -2.29      194  |   -1.89 3125 |   -0.39 2097 |  -10.73 2578 |  North Dakota
-2987  Nassim Mashhour           =  -2.29      380  |   -0.11 1802 |   -2.18 3191 |  -19.99 3055 |  Oakland
-2988  Marsai Mason              =  -2.29      211  |   -2.48 3217 |   +0.19 1431 |  -13.81 2795 |  Lindenwood
-2989  Camden Thompson           =  -2.29      213  |   -0.75 2434 |   -1.54 3028 |  -22.57 3120 |  Oakland
-2990  Seth Hubbard              =  -2.29      295  |   -0.93 2586 |   -1.36 2927 |  -13.43 2771 |  Hampton
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-2991  Ken Walker                =  -2.30      129  |   -0.86 2529 |   -1.44 2970 |  -16.99 2954 |  Saint Peter's
-2992  Sayed Sayed               =  -2.31      142  |   -2.65 3225 |   +0.34 1237 |  -24.56 3156 |  Texas Southern
-2993  Jonas Zilinskas           =  -2.31      137  |   -0.95 2599 |   -1.36 2930 |  -13.88 2799 |  California Baptist
-2994  Kelcy Phipps              =  -2.31      239  |   -1.18 2786 |   -1.13 2803 |  -12.15 2679 |  UNC Asheville
-2995  Baasil Saunders           =  -2.32      239  |   -2.17 3180 |   -0.15 1825 |  -19.95 3053 |  Coppin St.
-2996  Jalen Griffith            =  -2.32      161  |   -1.50 2979 |   -0.82 2523 |  -19.71 3044 |  Eastern Wash.
-2997  Favour Aire               =  -2.33      108  |   -1.66 3056 |   -0.67 2381 |  -30.72 3220 |  Coppin St.
-2998  Petar Ivancic             =  -2.35      118  |   -1.73 3076 |   -0.61 2335 |  -10.13 2522 |  CSU Bakersfield
-2999  De'Undrae Perteete        =  -2.35      159  |   -1.53 2999 |   -0.82 2521 |  -14.58 2844 |  UC Riverside
-3000  Marko Markovic            =  -2.35       95  |   -1.92 3136 |   -0.43 2136 |  -25.62 3179 |  East Texas A&M
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3001  Dante Kearse              =  -2.36      209  |   -0.29 1987 |   -2.07 3179 |  -15.53 2887 |  Queens (NC)
-3002  Jaxson Whitaker           =  -2.36      294  |   +0.04 1643 |   -2.41 3223 |  -12.18 2680 |  Central Mich.
-3003  Augustine Ekwe            =  -2.36      334  |   -1.64 3049 |   -0.73 2442 |  -13.93 2808 |  Weber St.
-3004  Daniel Johnson            =  -2.36      230  |   -1.01 2654 |   -1.35 2923 |  -19.87 3049 |  Bethune-Cookman
-3005  Kameron Tinsley           =  -2.37      289  |   -0.70 2391 |   -1.67 3084 |   -5.90 2160 |  IU Indy
-3006  Christian Valarezo        =  -2.37      149  |   -0.56 2262 |   -1.81 3122 |  -16.14 2917 |  West Florida
-3007  Thomas Duchamp            =  -2.37      206  |   -1.73 3074 |   -0.64 2357 |  -16.19 2920 |  East Texas A&M
-3008  Jozohn Price              =  -2.39      109  |   -0.87 2536 |   -1.52 3015 |  -27.77 3204 |  N.C. Central
-3009  Tybo Bailey               =  -2.39      197  |   -1.27 2844 |   -1.11 2795 |  -16.70 2947 |  Southeastern La.
-3010  Coen Collier              =  -2.39      165  |   -2.17 3182 |   -0.22 1912 |  -13.84 2797 |  USC Upstate
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3011  Luke Kearney              =  -2.39      146  |   -0.45 2141 |   -1.94 3160 |  -16.65 2942 |  Portland St.
-3012  Kyle Morgan               =  -2.40      224  |   -0.87 2537 |   -1.53 3021 |  -15.99 2905 |  Winthrop
-3013  Alan Gballou              =  -2.40       88  |   -1.56 3009 |   -0.85 2549 |  -25.30 3172 |  Eastern Wash.
-3014  JJ Starling               =  -2.41      248  |   -1.49 2973 |   -0.92 2631 |   -8.86 2407 |  Buffalo
-3015  Jinwoo Kim                =  -2.41      334  |   -0.91 2572 |   -1.50 3009 |  -11.69 2649 |  Navy
-3016  Tre Norman                =  -2.42      295  |   -0.63 2332 |   -1.78 3113 |  -17.98 2988 |  Milwaukee
-3017  Shay Stephens             =  -2.42      254  |   -0.98 2635 |   -1.44 2974 |  -15.37 2881 |  Western Ill.
-3018  Papa Kounta               =  -2.43       87  |   -0.99 2637 |   -1.44 2976 |  -22.49 3119 |  UAlbany
-3019  Jamai Felt                =  -2.43      124  |   -1.44 2946 |   -0.98 2690 |  -17.73 2984 |  Little Rock
-3020  John Roland               =  -2.43      106  |   -0.98 2627 |   -1.45 2985 |  -23.14 3127 |  William & Mary
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3021  Sean Van Dorn Jr.         =  -2.43      105  |   -0.19 1889 |   -2.24 3200 |  -35.79 3242 |  Southern U.
-3022  Elijah Mitchell           =  -2.43      254  |   -1.53 2998 |   -0.90 2615 |  -23.48 3134 |  Prairie View
-3023  Royal Blue Smith          =  -2.43      122  |   -0.63 2325 |   -1.81 3121 |  -10.45 2553 |  Arkansas St.
-3024  Spence Sims               =  -2.43      358  |   +0.05 1638 |   -2.48 3231 |  -12.20 2684 |  Winthrop
-3025  Quron Elliott             =  -2.45      249  |   -0.10 1792 |   -2.35 3215 |   -9.89 2512 |  Manhattan
-3026  Chol Machot               =  -2.46      125  |   -1.63 3048 |   -0.82 2530 |   -6.78 2226 |  Georgetown
-3027  Jaiden Feroah             =  -2.46      323  |   -1.67 3057 |   -0.79 2498 |  -16.18 2919 |  Southern Utah
-3028  John St. Germain III      =  -2.46      131  |   -2.27 3197 |   -0.19 1870 |  -20.53 3068 |  Holy Cross
-3029  Justin Jones              =  -2.46      231  |   -2.30 3201 |   -0.16 1836 |  -20.06 3060 |  Norfolk St.
-3030  Deven Bates               =  -2.46       93  |   -1.18 2783 |   -1.28 2878 |  -18.93 3022 |  Louisiana Tech
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3031  Zine Eddine Bedri         =  -2.46      148  |   -0.58 2284 |   -1.88 3144 |   -7.03 2249 |  San Jose St.
-3032  Miles Newton              =  -2.47       86  |   -1.60 3034 |   -0.87 2571 |  -17.09 2957 |  Northeastern
-3033  Justyn Fernandez          =  -2.47      243  |   -1.50 2980 |   -0.97 2669 |   -5.59 2126 |  UAB
-3034  Tyler Jones               =  -2.47      378  |   -2.28 3199 |   -0.19 1869 |   -9.63 2478 |  UAlbany
-3035  B.J. Davis-Ray            =  -2.48      343  |   -1.68 3065 |   -0.80 2503 |   -8.31 2363 |  Northern Ky.
-3036  Jaylin Payne              =  -2.48      104  |   -1.59 3028 |   -0.89 2605 |  -14.15 2817 |  FIU
-3037  Josiah Coleman            =  -2.48      290  |   -3.61 3254 |   +1.13  504 |   -9.81 2502 |  New Hampshire
-3038  Ayden Carter              =  -2.48      224  |   -0.37 2068 |   -2.11 3186 |  -18.81 3015 |  Detroit Mercy
-3039  U-Mier Graham             =  -2.48      317  |   -1.61 3039 |   -0.87 2577 |  -11.62 2640 |  UAlbany
-3040  Nick Jones                =  -2.49      217  |   -0.85 2524 |   -1.64 3063 |  -16.12 2916 |  LSU New Orleans
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3041  Jhace Johnson             =  -2.50      216  |   -1.81 3096 |   -0.69 2394 |  -13.19 2763 |  Central Conn. St.
-3042  Tai Hamilton              =  -2.50      108  |   -1.90 3129 |   -0.59 2314 |  -24.24 3151 |  Winthrop
-3043  Jake Lemelman             =  -2.50      370  |   -0.91 2569 |   -1.59 3051 |  -15.02 2863 |  Mercyhurst
-3044  Elijah Hernandez          =  -2.50      125  |   -1.85 3113 |   -0.65 2365 |  -41.27 3251 |  Ark.-Pine Bluff
-3045  Brendan Johnson           =  -2.50      370  |   -1.58 3021 |   -0.92 2637 |  -18.82 3016 |  Coppin St.
-3046  Terrence Hampton Jr.      =  -2.51      159  |   -1.53 2996 |   -0.98 2685 |  -27.71 3203 |  Alabama St.
-3047  Darius Livingston         =  -2.51      322  |   -2.19 3184 |   -0.31 2015 |  -14.80 2852 |  Robert Morris
-3048  Jordan Muller             =  -2.51      314  |   -0.46 2161 |   -2.04 3173 |   -7.72 2321 |  California Baptist
-3049  Chase Dawson              =  -2.51      282  |   -0.41 2096 |   -2.10 3183 |  -13.20 2764 |  Morehead St.
-3050  Mike Loughnane            =  -2.52      369  |   -0.75 2440 |   -1.76 3107 |   -6.59 2214 |  Northeastern
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3051  Jackson Seastrunk         =  -2.52      116  |   -0.74 2421 |   -1.78 3112 |  -18.36 3001 |  Bradley
-3052  Aaron Powell              =  -2.52      199  |   -2.31 3203 |   -0.21 1899 |  -16.56 2937 |  Weber St.
-3053  Pearse McGuinn            =  -2.53      106  |   -0.26 1955 |   -2.27 3203 |  -25.73 3180 |  Stonehill
-3054  Manning Shareef           =  -2.53      179  |   -1.07 2707 |   -1.46 2990 |  -17.38 2969 |  Northern Colo.
-3055  Rontavious Blackshear     =  -2.53      109  |   -1.50 2981 |   -1.03 2729 |  -21.59 3095 |  Niagara
-3056  Cortez Graham-Howard      =  -2.53      122  |   -1.18 2782 |   -1.36 2925 |  -26.58 3193 |  North Ala.
-3057  Devon Malcolm             =  -2.53      140  |   -3.28 3249 |   +0.75  803 |  -14.95 2859 |  UC Riverside
-3058  Tanner Vogel              =  -2.54      220  |   -0.16 1851 |   -2.38 3219 |  -24.15 3149 |  Eastern Ill.
-3059  Ace Valentine             =  -2.54      244  |   -0.94 2591 |   -1.61 3056 |  -16.77 2948 |  Robert Morris
-3060  Justin Hinds              =  -2.55      144  |   -0.98 2631 |   -1.57 3043 |  -11.59 2638 |  Air Force
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3061  Anton Safin               =  -2.55       97  |   -1.22 2809 |   -1.33 2906 |  -20.63 3073 |  California Baptist
-3062  Cam Amboree               =  -2.55      131  |   -0.90 2566 |   -1.65 3069 |  -32.42 3229 |  Southern U.
-3063  Keith McKnight            =  -2.55      321  |   -0.69 2382 |   -1.87 3138 |   -9.11 2431 |  Quinnipiac
-3064  Jovan Ristic              =  -2.56      278  |   -2.15 3177 |   -0.40 2110 |  -14.37 2831 |  UMBC
-3065  Michael Collins           =  -2.56      180  |   -0.66 2359 |   -1.90 3150 |   -7.29 2274 |  Lamar University
-3066  Trenton Walters           =  -2.56       94  |   -1.80 3091 |   -0.76 2468 |  -26.77 3196 |  Niagara
-3067  Jayden Kelsey             =  -2.56      168  |   -1.32 2870 |   -1.25 2858 |  -12.46 2710 |  Binghamton
-3068  Jacoi Hutchinson          =  -2.59      280  |   -1.43 2936 |   -1.16 2812 |  -11.56 2636 |  Troy
-3069  JJ Kelly                  =  -2.59      273  |   -1.20 2796 |   -1.39 2944 |  -10.81 2586 |  UTSA
-3070  Shelton Henton            =  -2.59      171  |   -1.00 2646 |   -1.59 3052 |  -11.46 2631 |  Lafayette
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3071  DeAndre Williams          =  -2.59      376  |   -0.72 2409 |   -1.88 3140 |  -11.82 2659 |  Maine
-3072  Jo Van Buggenhout         =  -2.60       92  |   -1.57 3015 |   -1.04 2736 |  -21.62 3097 |  Sacred Heart
-3073  Kedrick Osby              =  -2.61      255  |   -1.58 3022 |   -1.03 2724 |  -15.50 2885 |  LSU New Orleans
-3074  Ryan Archey               =  -2.61      164  |   -1.22 2808 |   -1.39 2950 |  -22.02 3108 |  N.C. Central
-3075  Shaedon Simpson           =  -2.61      104  |   -1.50 2977 |   -1.12 2798 |  -21.90 3103 |  Saint Peter's
-3076  Jordan Pennick            =  -2.61      308  |   -1.14 2760 |   -1.47 2995 |  -10.22 2531 |  Navy
-3077  Chase Rawlins             =  -2.62      220  |   -1.38 2908 |   -1.24 2855 |   -6.29 2189 |  UC Davis
-3078  Makoi Mabor Makoi         =  -2.63      224  |   -1.52 2991 |   -1.11 2786 |  -16.23 2923 |  Mercer
-3079  Andrew Austin             =  -2.63       98  |   -1.79 3088 |   -0.84 2547 |  -29.26 3212 |  Eastern Ill.
-3080  Kieran Mullen             =  -2.64      149  |   -2.01 3154 |   -0.63 2342 |  -11.02 2609 |  Fla. Atlantic
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3081  Taj Bryant                =  -2.64      231  |   -3.21 3247 |   +0.57  987 |  -24.40 3154 |  Wagner
-3082  DJ Davis                  =  -2.64      173  |   -1.13 2757 |   -1.51 3011 |  -27.15 3201 |  Jackson St.
-3083  Cornelius Robinson Jr.    =  -2.65      183  |   -1.68 3066 |   -0.97 2674 |  -19.43 3035 |  Hampton
-3084  Derrian Ford              =  -2.66      294  |   -0.62 2313 |   -2.04 3171 |   -8.16 2350 |  Temple
-3085  Ibrahima Traore           =  -2.66      229  |   -2.27 3196 |   -0.39 2096 |  -11.99 2671 |  Morgan St.
-3086  Tayshaun Wells            =  -2.66      194  |   -1.45 2950 |   -1.21 2841 |  -19.24 3029 |  Gardner-Webb
-3087  Warren Marshall IV        =  -2.66      261  |   -1.03 2670 |   -1.63 3062 |  -21.51 3091 |  Oakland
-3088  Kenneth Chime             =  -2.67      238  |   -0.62 2314 |   -2.05 3176 |  -19.68 3042 |  West Ga.
-3089  Guzman Vasilic            =  -2.67      217  |   -0.65 2355 |   -2.02 3169 |  -16.41 2931 |  Cal Poly
-3090  Tayeshawn Cunningham-Pemb =  -2.67      247  |   -1.42 2927 |   -1.26 2864 |  -10.40 2549 |  Quinnipiac
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3091  Langston Reynolds         =  -2.67      292  |   -1.43 2941 |   -1.24 2853 |  -13.74 2789 |  Northern Colo.
-3092  Aaron Hall                =  -2.67       93  |   -2.06 3162 |   -0.61 2334 |  -37.54 3246 |  Southern U.
-3093  Alphonzo Billups III      =  -2.70      323  |   -1.18 2784 |   -1.52 3018 |   -6.90 2241 |  Longwood
-3094  Gideon Ekukwai            =  -2.71      171  |   -1.04 2680 |   -1.67 3082 |   -9.85 2506 |  Delaware St.
-3095  Victor Vanderstraeten     =  -2.72      411  |   -1.47 2962 |   -1.25 2861 |  -14.30 2826 |  NJIT
-3096  Trent Edwards             =  -2.72      285  |   -2.77 3234 |   +0.05 1593 |  -11.89 2664 |  Morgan St.
-3097  Bobby Gardner             =  -2.73      323  |   -1.76 3080 |   -0.98 2682 |  -23.52 3138 |  UMES
-3098  Daniel Ntambwe            =  -2.73      185  |   -1.78 3087 |   -0.95 2657 |  -20.05 3059 |  Eastern Ill.
-3099  Geon Hutchins             =  -2.73      180  |   -1.88 3120 |   -0.85 2556 |  -16.47 2936 |  UNI
-3100  Dramane Camara            =  -2.73      215  |   -0.99 2640 |   -1.75 3104 |  -20.57 3071 |  Norfolk St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3101  Tafara Gapare             =  -2.74      298  |   -1.92 3133 |   -0.82 2528 |  -19.49 3038 |  Coppin St.
-3102  Antonio Baker Jr.         =  -2.74       96  |   -0.74 2424 |   -2.00 3166 |  -37.45 3245 |  Florida A&M
-3103  Chandler Davis            =  -2.75      180  |   -1.87 3118 |   -0.88 2584 |  -25.61 3178 |  Florida A&M
-3104  Ewan Steele               =  -2.75      128  |   -2.14 3175 |   -0.61 2332 |  -25.35 3173 |  Stonehill
-3105  Ty Francis                =  -2.76      293  |   -2.78 3235 |   +0.02 1618 |  -14.38 2833 |  Le Moyne
-3106  Nigel Thomas              =  -2.76      126  |   -1.49 2976 |   -1.27 2872 |  -35.25 3240 |  Alcorn
-3107  Devin Dinkins             =  -2.77      124  |   -1.67 3059 |   -1.10 2783 |  -14.50 2840 |  Delaware
-3108  Aaron Davis               =  -2.78      177  |   -2.19 3183 |   -0.59 2305 |  -19.20 3026 |  Hampton
-3109  Jude Haigh                =  -2.78      142  |   -1.32 2873 |   -1.46 2988 |  -22.61 3122 |  Holy Cross
-3110  Tayvion Tangiora          =  -2.79       96  |   -1.61 3035 |   -1.19 2824 |  -26.52 3192 |  Morehead St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3111  Elijah Elliott            =  -2.80      218  |   -1.28 2850 |   -1.51 3014 |  -15.17 2872 |  North Florida
-3112  Carlos Lopez              =  -2.80       92  |   -0.79 2474 |   -2.01 3167 |  -25.55 3176 |  Hofstra
-3113  Eddie Cooke III           =  -2.81      223  |   -3.15 3245 |   +0.34 1234 |  -17.14 2960 |  Robert Morris
-3114  Tyrell Bowles             =  -2.81      257  |   -2.42 3213 |   -0.39 2095 |  -16.64 2941 |  LIU
-3115  London Maiden             =  -2.81      215  |   -2.22 3189 |   -0.60 2318 |  -20.96 3080 |  Detroit Mercy
-3116  Caden Hawkins             =  -2.82       89  |   -0.89 2559 |   -1.93 3158 |  -18.63 3009 |  Southern Ill.
-3117  Noah Limol                =  -2.82      117  |   -2.01 3153 |   -0.81 2516 |  -20.04 3058 |  Mount St. Mary's
-3118  Jason Kimbrough Jr.       =  -2.82      287  |   -0.59 2294 |   -2.23 3197 |  -21.55 3094 |  Texas Southern
-3119  Hussain Williams          =  -2.83      194  |   -1.38 2909 |   -1.44 2982 |  -22.34 3116 |  Coppin St.
-3120  Ralph Martino Jr.         =  -2.86      177  |   -1.21 2798 |   -1.65 3073 |  -26.18 3187 |  Florida A&M
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3121  Godswill Erheriene        =  -2.87      296  |   -0.95 2601 |   -1.91 3156 |  -18.81 3014 |  UIW
-3122  Jordan Lowery             =  -2.87      173  |   -1.13 2752 |   -1.74 3103 |  -20.76 3075 |  Cleveland St.
-3123  Kahlil Singleton          =  -2.87      302  |   -1.37 2900 |   -1.50 3008 |  -14.59 2845 |  LSU New Orleans
-3124  JR Bartelus               =  -2.87      180  |   -2.58 3220 |   -0.30 1993 |  -19.37 3033 |  North Florida
-3125  Jayden Mott               =  -2.88      153  |   -1.92 3137 |   -0.96 2666 |  -18.85 3018 |  Central Conn. St.
-3126  Joshua DeCady             =  -2.91      285  |   -1.25 2829 |   -1.65 3074 |  -12.75 2728 |  Hofstra
-3127  Khalil Williams           =  -2.91      271  |   -1.51 2982 |   -1.40 2955 |  -15.23 2875 |  Le Moyne
-3128  Mark Butler               =  -2.91      310  |   -1.25 2826 |   -1.66 3079 |  -20.37 3065 |  Rider
-3129  Devon Arlington           =  -2.91      227  |   -2.45 3215 |   -0.46 2177 |  -16.21 2922 |  Stonehill
-3130  Ethan Blackmon            =  -2.92      110  |   -1.93 3140 |   -0.98 2689 |  -19.26 3031 |  Louisiana Tech
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3131  Tyler Spratt              =  -2.92      259  |   -1.54 3006 |   -1.38 2936 |  -20.54 3069 |  Detroit Mercy
-3132  Khayri Dunn               =  -2.93      193  |   -0.64 2345 |   -2.29 3206 |  -17.13 2959 |  UNC Asheville
-3133  Devin Booker              =  -2.93      239  |   -1.23 2817 |   -1.70 3092 |  -12.63 2721 |  La Salle
-3134  Keenan Garner             =  -2.94      308  |   -0.57 2271 |   -2.37 3217 |  -12.83 2736 |  Central Mich.
-3135  Nate Fouts                =  -2.94      279  |   -1.64 3050 |   -1.30 2888 |  -15.91 2903 |  Canisius
-3136  Sadiku Ibine Ayo          =  -2.94      181  |   -1.24 2819 |   -1.70 3094 |  -11.96 2670 |  Iona
-3137  Calvin Sirmans            =  -2.96      282  |   -1.30 2863 |   -1.66 3078 |  -29.10 3210 |  Alcorn
-3138  Christian Richardson      =  -2.96      159  |   -1.24 2821 |   -1.72 3100 |  -36.19 3244 |  Alcorn
-3139  Cole Farrell              =  -2.98      211  |   -1.95 3146 |   -1.02 2722 |  -16.08 2910 |  Niagara
-3140  Xavier Istomin-Monroe     =  -2.98      148  |   -0.97 2625 |   -2.01 3168 |  -28.69 3207 |  Detroit Mercy
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3141  Bahsil Laster             =  -2.99      327  |   -1.61 3038 |   -1.38 2938 |  -18.17 2995 |  Norfolk St.
-3142  Jah-Mel Bruce             =  -2.99      185  |   -1.45 2951 |   -1.54 3027 |  -20.32 3064 |  Nicholls
-3143  James Dyson-Merwe         =  -2.99       89  |   -1.44 2944 |   -1.55 3036 |  -24.35 3153 |  Evansville
-3144  Denver Anglin             =  -3.00      343  |   -0.83 2501 |   -2.17 3190 |   -9.96 2516 |  Merrimack
-3145  Jaden Ellis               =  -3.00      132  |   -1.47 2963 |   -1.53 3022 |  -18.68 3012 |  Army West Point
-3146  Jayme Mitchell Jr.        =  -3.01      153  |   -2.75 3231 |   -0.26 1947 |  -22.14 3113 |  Hampton
-3147  Tymias Williams           =  -3.01      314  |   -1.69 3068 |   -1.32 2901 |  -26.17 3186 |  Mississippi Val.
-3148  Drey Carter               =  -3.02      178  |   -0.24 1929 |   -2.79 3244 |  -22.06 3110 |  North Ala.
-3149  Kehlin Farooq             =  -3.03      241  |   -0.29 1981 |   -2.74 3241 |  -23.96 3144 |  Texas Southern
-3150  Kendall Blue              =  -3.03      184  |   -0.72 2411 |   -2.31 3208 |   -9.08 2428 |  St. Thomas (MN)
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3151  Anthony Arrington, Jr.    =  -3.04      263  |   -1.34 2883 |   -1.70 3095 |  -13.10 2757 |  Mount St. Mary's
-3152  Kaden Rickard             =  -3.04      141  |   -1.42 2926 |   -1.63 3060 |   -9.86 2507 |  Kennesaw St.
-3153  AJ Dent                   =  -3.05      309  |   -2.67 3228 |   -0.38 2094 |  -14.90 2856 |  Nicholls
-3154  Matt Anglo                =  -3.08      132  |   -1.01 2659 |   -2.07 3178 |  -34.23 3235 |  Mississippi Val.
-3155  Willie Foster             =  -3.09      223  |   -1.63 3047 |   -1.46 2989 |  -16.10 2913 |  Northern Ky.
-3156  Jermaine Coleman          =  -3.09      114  |   -1.81 3092 |   -1.28 2879 |  -25.13 3168 |  Youngstown St.
-3157  Kobe Edwards              =  -3.09      100  |   -1.40 2916 |   -1.70 3090 |  -21.92 3105 |  Col. of Charleston
-3158  Arman Madi                =  -3.09      120  |   -2.22 3188 |   -0.88 2587 |  -24.58 3158 |  Sacramento St.
-3159  Teon Tindal               =  -3.12      127  |   -1.15 2772 |   -1.97 3162 |  -20.89 3078 |  South Carolina St.
-3160  Justin Page               =  -3.12      167  |   -0.65 2356 |   -2.47 3229 |  -32.14 3228 |  Southern U.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3161  Devin Davenport           =  -3.14      133  |   -1.88 3122 |   -1.26 2862 |  -33.01 3230 |  Eastern Ill.
-3162  Devin Ceaser              =  -3.16      225  |   -2.66 3226 |   -0.50 2215 |  -16.95 2953 |  UMBC
-3163  Cahmai Crosby             =  -3.17      229  |   -2.01 3151 |   -1.17 2815 |  -19.74 3046 |  Omaha
-3164  Armari Carraway           =  -3.18      139  |   -1.18 2785 |   -2.00 3165 |  -27.05 3199 |  Chicago St.
-3165  Lance Stone               =  -3.19      222  |   -1.52 2993 |   -1.66 3081 |  -22.25 3114 |  Detroit Mercy
-3166  Geoff Sprouse             =  -3.19      319  |   -2.47 3216 |   -0.72 2426 |  -17.43 2970 |  Mercyhurst
-3167  John Kelly                =  -3.19      260  |   -2.60 3221 |   -0.59 2310 |  -18.93 3023 |  NJIT
-3168  Khalil Farmer             =  -3.20      330  |   -1.32 2871 |   -1.89 3146 |  -19.95 3054 |  Rider
-3169  Ries Naugle               =  -3.22      337  |   -1.77 3084 |   -1.45 2983 |  -11.04 2610 |  USC Upstate
-3170  Caleb Williams            =  -3.22      226  |   -1.13 2755 |   -2.09 3181 |  -20.03 3057 |  Jacksonville
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3171  Jalen Reed                =  -3.23       83  |   -2.20 3186 |   -1.03 2723 |  -19.87 3051 |  Michigan
-3172  Gabe Pickens              =  -3.23      107  |   -1.32 2872 |   -1.91 3154 |  -26.12 3185 |  New Mexico St.
-3173  Rob Diaz III              =  -3.23      303  |   -1.13 2756 |   -2.10 3184 |  -14.21 2820 |  North Dakota St.
-3174  James Jones               =  -3.24      208  |   -2.12 3172 |   -1.11 2794 |  -16.56 2938 |  Central Conn. St.
-3175  Dorian McMillian          =  -3.24      310  |   -2.97 3243 |   -0.28 1966 |  -24.02 3148 |  Jackson St.
-3176  Juaquin Dixon             =  -3.25      163  |   -2.11 3169 |   -1.15 2807 |  -24.86 3163 |  West Ga.
-3177  Chris Fields Jr.          =  -3.28      385  |   -0.96 2611 |   -2.32 3209 |  -21.92 3106 |  Oakland
-3178  DeAndre Craig             =  -3.28      307  |   -0.52 2214 |   -2.77 3242 |  -10.34 2545 |  Purdue Fort Wayne
-3179  Everett Barnes            =  -3.30      163  |   -2.24 3192 |   -1.06 2749 |  -23.27 3132 |  Loyola Maryland
-3180  Paul McMillan IV          =  -3.30      242  |   -1.27 2843 |   -2.03 3170 |  -26.32 3189 |  Alabama St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3181  Daveyon Lydner            =  -3.30      124  |   -1.87 3117 |   -1.43 2966 |  -29.46 3213 |  Coppin St.
-3182  Nathan Ojukwu             =  -3.36      130  |   -1.02 2665 |   -2.33 3212 |  -26.00 3183 |  Northwestern St.
-3183  Khalil Badru              =  -3.38      225  |   -0.46 2152 |   -2.92 3247 |  -14.30 2825 |  Vermont
-3184  Ben Kalonji               =  -3.39      221  |   -2.63 3222 |   -0.77 2481 |  -21.91 3104 |  Chicago St.
-3185  Tristen Wilson            =  -3.41      308  |   -2.65 3224 |   -0.75 2459 |  -15.36 2880 |  Holy Cross
-3186  Jordan Skyers             =  -3.45      348  |   -1.67 3062 |   -1.78 3111 |  -18.59 3008 |  Norfolk St.
-3187  Danny Stephens            =  -3.46      239  |   -2.54 3218 |   -0.92 2635 |  -16.43 2933 |  Western Ill.
-3188  Rex Stirling              =  -3.46      117  |   -1.78 3085 |   -1.68 3086 |  -33.27 3231 |  Jacksonville
-3189  Zach Kraft                =  -3.47      244  |   -1.24 2818 |   -2.24 3199 |  -11.84 2661 |  North Dakota
-3190  Andre Pasha               =  -3.47      298  |   -2.41 3211 |   -1.07 2752 |  -14.77 2851 |  Bryant
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3191  Victor Ezeh               =  -3.47      255  |   -2.41 3212 |   -1.06 2750 |  -25.76 3181 |  UMES
-3192  Michael Wilson Jr.        =  -3.48      378  |   -1.96 3147 |   -1.52 3016 |  -14.75 2850 |  Canisius
-3193  Jacen Holloway            =  -3.56      332  |   -2.74 3230 |   -0.82 2525 |   -9.77 2494 |  Army West Point
-3194  Chas Lewless              =  -3.59      255  |   -1.92 3135 |   -1.67 3085 |  -21.35 3086 |  West Ga.
-3195  Carter Berg-McLean        =  -3.59      269  |   -2.04 3159 |   -1.55 3035 |  -17.69 2978 |  Loyola Maryland
-3196  Deraje Agbaosi            =  -3.60      295  |   -2.77 3233 |   -0.83 2539 |  -19.51 3039 |  Mercyhurst
-3197  Grant Whitaker            =  -3.60      132  |   -1.04 2681 |   -2.56 3232 |  -28.25 3206 |  Bellarmine
-3198  Nikk Williams             =  -3.61      175  |   -3.17 3246 |   -0.44 2150 |  -32.12 3227 |  Jackson St.
-3199  LeBron Thomas             =  -3.62       89  |   -2.07 3163 |   -1.55 3033 |  -31.39 3226 |  Green Bay
-3200  Deondrea Lindsey          =  -3.63      178  |   -2.55 3219 |   -1.08 2767 |  -18.41 3003 |  Tennessee St.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3201  Brandon Weston            =  -3.65      217  |   -1.55 3007 |   -2.10 3185 |  -17.15 2961 |  Southern Miss.
-3202  Mike James                =  -3.65      198  |   -1.85 3112 |   -1.80 3120 |  -31.34 3224 |  Alabama St.
-3203  Tory James Jr.            =  -3.66      204  |   -1.80 3090 |   -1.86 3135 |  -31.22 3222 |  Mississippi Val.
-3204  Malek Robinson            =  -3.66      296  |   -2.11 3170 |   -1.55 3034 |  -19.47 3037 |  Chicago St.
-3205  Jahmari Hamilton-Brown    =  -3.67      157  |   -2.16 3178 |   -1.51 3013 |  -45.97 3254 |  Ark.-Pine Bluff
-3206  Kaden Stuckey             =  -3.69      146  |   -1.35 2891 |   -2.34 3213 |  -30.15 3217 |  Le Moyne
-3207  Braylon Johnson           =  -3.70      195  |   -1.29 2857 |   -2.41 3222 |  -41.46 3252 |  Ark.-Pine Bluff
-3208  Jalen Brown               =  -3.70      200  |   -2.27 3195 |   -1.43 2965 |  -21.87 3102 |  Montana
-3209  Trenton Ruth              =  -3.70      235  |   -2.14 3174 |   -1.56 3041 |  -19.27 3032 |  Stonehill
-3210  Flash Burton              =  -3.72      294  |   -2.27 3198 |   -1.44 2980 |  -17.52 2973 |  UMBC
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3211  Mario Tatum, Jr.          =  -3.72      369  |   -1.83 3105 |   -1.89 3148 |  -16.37 2928 |  NJIT
-3212  Nicholas McLean           =  -3.72      181  |   -1.52 2990 |   -2.20 3194 |  -21.02 3081 |  Queens (NC)
-3213  Alvin Cole                =  -3.73      235  |   -2.82 3238 |   -0.91 2625 |  -28.99 3208 |  UMES
-3214  Davius Loury              =  -3.73      156  |   -2.64 3223 |   -1.10 2781 |  -29.50 3214 |  Chicago St.
-3215  Aidan Richard             =  -3.73      320  |   -3.31 3250 |   -0.43 2133 |  -15.78 2898 |  Holy Cross
-3216  Jackson Skipper           =  -3.78      165  |   -1.73 3075 |   -2.04 3175 |  -24.87 3164 |  Gardner-Webb
-3217  Braylhan Thomas           =  -3.78      177  |   -2.16 3179 |   -1.62 3058 |  -34.51 3237 |  Alcorn
-3218  Karris Bilal              =  -3.79      357  |   -2.40 3210 |   -1.40 2952 |  -21.83 3101 |  Texas Southern
-3219  Josh Powell               =  -3.80      164  |   -2.14 3176 |   -1.66 3077 |  -35.82 3243 |  Alcorn
-3220  Luke Mayberry             =  -3.83      140  |   -2.76 3232 |   -1.07 2756 |  -25.08 3167 |  Navy
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3221  Rayvon Griffith           =  -3.88      195  |   -0.32 2002 |   -3.57 3256 |  -21.55 3093 |  Cleveland St.
-3222  Jesse Mcintosh            =  -3.89      163  |   -0.45 2140 |   -3.45 3255 |  -24.35 3152 |  William & Mary
-3223  Juok Riak                 =  -3.99      148  |   -1.28 2847 |   -2.70 3239 |  -29.68 3215 |  Southern Utah
-3224  Tajae Jones               =  -4.00      160  |   -2.94 3242 |   -1.05 2744 |  -35.32 3241 |  Wagner
-3225  Daniel Dormu              =  -4.01      190  |   -1.82 3102 |   -2.19 3192 |  -33.45 3232 |  Southern U.
-3226  Darrion Sutton            =  -4.02      208  |   -1.33 2880 |   -2.69 3238 |  -25.43 3174 |  Southeast Mo. St.
-3227  Trey Thomas               =  -4.08      294  |   -2.00 3150 |   -2.09 3180 |  -29.14 3211 |  Alcorn
-3228  MACALEAB.RICH             =  -4.09      140  |   -2.29 3200 |   -1.80 3118 |  -46.55 3256 |  Ark.-Pine Bluff
-3229  Vince Buzelis             =  -4.11      330  |   -1.83 3106 |   -2.28 3205 |  -11.07 2612 |  South Dakota
-3230  Kean Webb                 =  -4.11      187  |   -2.20 3187 |   -1.90 3152 |  -24.16 3150 |  UAlbany
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3231  Jaden Miller              =  -4.14      172  |   -0.90 2565 |   -3.24 3254 |  -33.55 3233 |  Eastern Ill.
-3232  Josh Pratt                =  -4.15      236  |   -2.25 3194 |   -1.90 3149 |   -8.47 2373 |  Columbia
-3233  Ben Pearce                =  -4.18      324  |   -2.24 3193 |   -1.94 3161 |  -13.58 2781 |  Manhattan
-3234  Jai’chaunn Hayes          =  -4.23      297  |   -2.03 3155 |   -2.21 3195 |  -39.95 3249 |  Ark.-Pine Bluff
-3235  Jahseem Felton            =  -4.27      136  |   -1.92 3134 |   -2.35 3216 |  -40.92 3250 |  Alcorn
-3236  Clarence Massamba         =  -4.28      227  |   -2.05 3160 |   -2.24 3198 |  -10.61 2563 |  UC Davis
-3237  Drew McKenna              =  -4.28      236  |   -3.27 3248 |   -1.01 2716 |  -17.65 2976 |  New Hampshire
-3238  Pavle Stosic              =  -4.32      140  |   -1.54 3004 |   -2.78 3243 |  -30.34 3219 |  FDU
-3239  Bryce Baker               =  -4.33      359  |   -1.09 2726 |   -3.23 3253 |  -22.12 3112 |  Rider
-3240  Gabriel Martinez          =  -4.35      264  |   -1.91 3130 |   -2.45 3227 |  -31.27 3223 |  Mississippi Val.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3241  Treven Raymon             =  -4.36      162  |   -2.66 3227 |   -1.70 3091 |  -21.97 3107 |  South Carolina St.
-3242  CJ Smith                  =  -4.40      282  |   -1.82 3101 |   -2.59 3233 |  -39.69 3248 |  Ark.-Pine Bluff
-3243  Micah Bell                =  -4.48      209  |   -2.44 3214 |   -2.04 3174 |  -31.37 3225 |  Prairie View
-3244  Preist Ryan               =  -4.51      360  |   -2.85 3239 |   -1.66 3076 |  -16.67 2944 |  Canisius
-3245  Patrick O'Brien           =  -4.54      194  |   -3.73 3257 |   -0.82 2524 |  -26.00 3184 |  Bucknell
-3246  Dayjaun Anderson          =  -4.67      398  |   -1.49 2975 |   -3.18 3252 |  -22.10 3111 |  ULM
-3247  Killian Gribben           =  -4.74      186  |   -2.92 3241 |   -1.82 3124 |  -26.71 3195 |  Maine
-3248  Ma'Kye Taylor             =  -4.75      252  |   -2.87 3240 |   -1.88 3143 |  -34.01 3234 |  Alcorn
-3249  Clinton Efinda            =  -4.77      367  |   -1.88 3124 |   -2.89 3246 |  -16.92 2951 |  Canisius
-3250  Markus Blackwell          =  -4.90      111  |   -3.32 3252 |   -1.58 3046 |  -45.99 3255 |  Eastern Ill.
-
-
-2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 14
-                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-3251  Marqueas Bell             =  -4.97      240  |   -2.03 3156 |   -2.94 3249 |  -24.59 3159 |  Southeast Mo. St.
-3252  Daisean Williford         =  -5.11      304  |   -2.07 3164 |   -3.04 3250 |  -27.28 3202 |  Florida A&M
-3253  Jalen Tatum               =  -5.19      405  |   -3.31 3251 |   -1.88 3145 |  -38.02 3247 |  Ark.-Pine Bluff
-3254  Jaden Kempson             =  -5.22      314  |   -3.69 3256 |   -1.53 3023 |  -27.13 3200 |  Florida A&M
-3255  Kalli Johnson             =  -5.44      243  |   -2.36 3208 |   -3.08 3251 |  -43.91 3253 |  Ark.-Pine Bluff
-3256  Saadiq Moore              =  -6.01      248  |   -3.62 3255 |   -2.39 3220 |  -34.35 3236 |  UMES
-3257  Creed Williamson          =  -7.42      323  |   -3.58 3253 |   -3.84 3257 |  -48.00 3257 |  Ark.-Pine Bluff
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+   1  Tyler Tanner              =  +6.66      349  |   +3.03   42 |   +3.64    6 |  +31.31   12 |  Vanderbilt
+   2  Motiejus Krivas           =  +6.48      329  |   +4.01    8 |   +2.47   51 |  +24.02   80 |  Arizona
+   3  Quentin Coleman           =  +6.34      302  |   +4.77    2 |   +1.57  260 |  +31.29   13 |  Illinois
+   4  Quinn Ellis               =  +6.27      409  |   +3.33   25 |   +2.94   20 |  +21.51  140 |  St. John's (NY)
+   5  Dedan Thomas Jr.          =  +5.81      365  |   +3.35   22 |   +2.46   53 |  +23.62   89 |  Houston
+   6  Austin Goosby             =  +5.76      313  |   +2.05  208 |   +3.72    5 |  +28.80   26 |  Texas
+   7  Dallin Hall               =  +5.70      365  |   +4.15    5 |   +1.55  271 |  +28.88   24 |  Utah St.
+   8  Pryce Sandfort            =  +5.69      355  |   +4.46    3 |   +1.23  442 |  +21.50  141 |  Nebraska
+   9  Andrej Stojakovic         =  +5.61      304  |   +5.01    1 |   +0.60  952 |  +30.64   16 |  Illinois
+  10  Mason Falslev             =  +5.59      353  |   +4.14    6 |   +1.45  324 |  +29.30   22 |  Utah St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+  11  Brady Koehler             =  +5.47      379  |   +4.22    4 |   +1.26  434 |  +17.67  267 |  Notre Dame
+  12  Caleb Holt                =  +5.41      362  |   +3.35   23 |   +2.06  115 |  +20.12  183 |  Arizona
+  13  Tounde Yessoufou          =  +5.35      313  |   +1.82  279 |   +3.52    7 |  +23.69   86 |  St. John's (NY)
+  14  Robert Wright III         =  +5.24      256  |   +3.89   10 |   +1.35  391 |  +26.23   41 |  BYU
+  15  Donovan Dent              =  +5.22      386  |   +2.35  128 |   +2.87   26 |  +22.14  118 |  LSU
+  16  Tomislav Ivisic           =  +5.22      266  |   +3.69   14 |   +1.53  283 |  +33.15    7 |  Illinois
+  17  Jaeden Mustaf             =  +5.11      317  |   +2.39  121 |   +2.72   32 |  +25.69   53 |  Indiana
+  18  Sebastian Williams-Adams  =  +5.09      266  |   +2.84   53 |   +2.24   80 |  +32.51    8 |  Vanderbilt
+  19  Zavier Zens               =  +5.06      264  |   +3.46   19 |   +1.60  244 |  +31.07   14 |  Illinois
+  20  Cruz Davis                =  +5.02      374  |   +1.04  655 |   +3.97    2 |  +22.80  103 |  Texas Tech
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+  21  Peter Bandelj             =  +4.96      262  |   +1.85  267 |   +3.11   14 |  +21.07  157 |  Nevada
+  22  Baba Oladotun             =  +4.93      216  |   +2.01  220 |   +2.92   23 |  +21.47  142 |  Maryland
+  23  Cayden Boozer             =  +4.92      257  |   +1.83  276 |   +3.08   15 |  +22.43  113 |  Duke
+  24  Brayden Shorter           =  +4.91      271  |   +2.34  130 |   +2.57   44 |  +28.32   28 |  Murray St.
+  25  Johann Grünloh            =  +4.91      355  |   +1.78  298 |   +3.13   13 |  +23.60   90 |  Virginia
+  26  Urban Klavzar             =  +4.91      261  |   +2.99   44 |   +1.92  138 |  +21.55  136 |  Florida
+  27  Ethan Brown               =  +4.86      319  |   +3.04   41 |   +1.81  171 |  +29.35   21 |  Illinois
+  28  Darren Harris             =  +4.85      326  |   +3.77   12 |   +1.08  546 |  +24.72   65 |  Indiana
+  29  Michael Ruzic             =  +4.77      260  |   +2.54   95 |   +2.24   82 |  +27.23   34 |  LSU
+  30  Simon Majok               =  +4.76      180  |   +1.60  358 |   +3.15   11 |  +26.84   37 |  Nevada
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+  31  Royce Parham              =  +4.75      335  |   +2.72   68 |   +2.04  120 |  +21.56  135 |  Marquette
+  32  Tre Singleton             =  +4.75      318  |   +1.43  436 |   +3.32   10 |  +22.27  117 |  Iowa St.
+  33  Ben Henshall              =  +4.74      267  |   +2.40  120 |   +2.35   66 |  +25.93   48 |  Ole Miss
+  34  Dovydas Butka             =  +4.74      329  |   +2.43  115 |   +2.31   73 |  +16.75  303 |  Boise St.
+  35  Ace Glass III             =  +4.71      266  |   +2.46  110 |   +2.25   78 |  +31.60   10 |  Vanderbilt
+  36  Joseph Tugler             =  +4.70      313  |   +2.87   49 |   +1.83  163 |  +22.12  121 |  Houston
+  37  Shelton Henderson         =  +4.70      369  |   +0.87  803 |   +3.83    3 |  +22.68  105 |  Miami (FL)
+  38  Jeremy Dent-Smith         =  +4.67      337  |   +3.81   11 |   +0.86  703 |  +13.99  440 |  Saint Mary's (CA)
+  39  Tre White                 =  +4.64      329  |   +2.29  143 |   +2.36   64 |  +18.57  238 |  Kansas
+  40  Brandon Williams          =  +4.62      188  |   +2.74   65 |   +1.88  146 |  +33.78    4 |  UCLA
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+  41  Tyran Stokes              =  +4.61      257  |   +2.03  215 |   +2.58   43 |  +20.93  162 |  Kansas
+  42  Tamin Lipsey              =  +4.59      327  |   +0.11 1556 |   +4.48    1 |  +22.53  110 |  Iowa St.
+  43  Thijs De Ridder           =  +4.55      323  |   +2.73   67 |   +1.82  169 |  +24.34   73 |  Virginia
+  44  Asim Djulovic             =  +4.54      307  |   +3.59   16 |   +0.96  630 |  +15.26  376 |  Butler
+  45  Kevair Kennedy            =  +4.54      389  |   +3.15   33 |   +1.39  365 |  +19.28  211 |  Wake Forest
+  46  Jake Hall                 =  +4.53      321  |   +2.36  125 |   +2.17   91 |  +15.47  365 |  New Mexico
+  47  Narcisse Ngoy             =  +4.50      177  |   +1.07  638 |   +3.42    9 |  +30.57   17 |  Auburn
+  48  Lincoln Williams          =  +4.50      179  |   +3.37   20 |   +1.13  503 |  +33.72    5 |  Illinois
+  49  Ryan Prather Jr.          =  +4.44      325  |   +2.13  185 |   +2.32   70 |  +22.02  123 |  Iowa St.
+  50  J.P. Estrella             =  +4.44      337  |   +3.55   17 |   +0.89  683 |  +11.87  568 |  Michigan
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+  51  Jaylen Petty              =  +4.44      311  |   +2.55   91 |   +1.89  145 |  +22.36  115 |  UCLA
+  52  Jeremy Fears Jr.          =  +4.39      321  |   +1.84  274 |   +2.55   47 |  +18.36  242 |  Michigan St.
+  53  David Punch               =  +4.37      318  |   +2.73   66 |   +1.64  229 |  +24.50   69 |  Texas
+  54  Adrien Stevens            =  +4.37      305  |   +2.58   85 |   +1.79  175 |  +21.54  137 |  Marquette
+  55  Eric Dailey Jr.           =  +4.36      309  |   +1.91  250 |   +2.45   55 |  +22.64  106 |  UCLA
+  56  Stefan Vaaks              =  +4.34      284  |   +3.27   29 |   +1.07  558 |  +28.98   23 |  Illinois
+  57  Brent Bland               =  +4.34      184  |   +2.55   92 |   +1.78  176 |  +30.94   15 |  Miami (FL)
+  58  JJ Andrews                =  +4.33      213  |   +2.40  118 |   +1.93  137 |  +24.83   64 |  Arkansas
+  59  Amari Allen               =  +4.33      348  |   +2.69   73 |   +1.64  227 |   +9.48  736 |  Alabama
+  60  Caleb Gaskins             =  +4.30      248  |   +1.53  386 |   +2.77   30 |  +30.06   19 |  Miami (FL)
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+  61  Damarion Dennis           =  +4.29      234  |   +1.35  482 |   +2.93   22 |  +28.25   29 |  Texas Tech
+  62  John Mobley Jr.           =  +4.28      386  |   +3.29   28 |   +0.99  611 |  +12.49  533 |  Ohio St.
+  63  Alijah Arenas             =  +4.28      400  |   +2.14  179 |   +2.14   98 |  +16.37  317 |  Southern California
+  64  Sam Lewis                 =  +4.26      332  |   +1.92  247 |   +2.34   67 |  +23.26   94 |  Virginia
+  65  Cale Jacobsen             =  +4.26      303  |   +1.23  550 |   +3.02   16 |  +19.33  207 |  Nebraska
+  66  Sananda Fru               =  +4.25      273  |   +0.74  922 |   +3.50    8 |  +23.63   88 |  Marquette
+  67  Toni Bryant               =  +4.22      289  |   +1.98  231 |   +2.24   81 |  +23.16   96 |  Missouri
+  68  Matas Vokietaitis         =  +4.21      294  |   +1.53  388 |   +2.67   35 |  +25.94   47 |  Texas
+  69  Jacob Walker              =  +4.19      310  |   +2.70   70 |   +1.49  304 |  +18.96  226 |  Oklahoma St.
+  70  Luka Bogavac              =  +4.19      170  |   +2.48  107 |   +1.71  204 |  +26.20   42 |  Oklahoma St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+  71  Martin Somerville         =  +4.18      218  |   +2.59   84 |   +1.59  249 |  +25.59   54 |  West Virginia
+  72  Chase Foster              =  +4.18      345  |   +2.78   58 |   +1.39  363 |  +17.60  271 |  Pittsburgh
+  73  Ben Hammond               =  +4.17      331  |   +2.41  116 |   +1.76  179 |  +19.00  223 |  Virginia Tech
+  74  Amadou Seini              =  +4.16      152  |   +1.53  393 |   +2.64   37 |  +31.52   11 |  West Virginia
+  75  Jalil Bethea              =  +4.14      239  |   +2.20  161 |   +1.95  132 |  +21.29  148 |  Pittsburgh
+  76  Adonis Ratliff            =  +4.14      226  |   +2.49  103 |   +1.65  223 |  +23.84   84 |  Southern California
+  77  Jamichael Stillwell       =  +4.14      243  |   +1.25  542 |   +2.89   25 |  +24.15   77 |  Texas Tech
+  78  Isaac Asuma               =  +4.14      325  |   +2.09  195 |   +2.05  117 |  +14.71  407 |  Minnesota
+  79  Adam Clark                =  +4.13      354  |   +2.23  153 |   +1.90  140 |  +21.20  153 |  Ole Miss
+  80  Braylon Mullins           =  +4.13      303  |   +3.10   35 |   +1.03  576 |  +19.62  199 |  UConn
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+  81  Josh Clark                =  +4.13      165  |   +2.65   77 |   +1.48  310 |  +29.74   20 |  Marquette
+  82  Kael Combs                =  +4.12      203  |   +2.65   76 |   +1.47  313 |  +22.86  100 |  Iowa
+  83  Layden Blocker            =  +4.10      310  |   +1.33  494 |   +2.76   31 |  +18.05  255 |  DePaul
+  84  Tae Simmons               =  +4.08      224  |   +3.31   26 |   +0.77  793 |  +20.86  163 |  San Diego St.
+  85  Jermaine O'Neal Jr.       =  +4.08      143  |   +2.34  129 |   +1.73  191 |  +35.78    2 |  SMU
+  86  Moustapha Thiam           =  +4.04      230  |   +2.62   82 |   +1.42  345 |  +15.18  386 |  Michigan
+  87  Jayden Ross               =  +4.02      321  |   +1.99  223 |   +2.03  121 |  +19.45  205 |  UConn
+  88  Jordan Scott              =  +4.00      266  |   +1.69  327 |   +2.32   71 |  +17.57  274 |  Michigan St.
+  89  Chandler Bing             =  +4.00      280  |   +2.91   48 |   +1.09  532 |  +28.85   25 |  Vanderbilt
+  90  Ivan Kharchenkov          =  +3.98      351  |   +2.44  114 |   +1.54  277 |  +16.21  329 |  Arizona
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+  91  Jason Rivera-Torres       =  +3.98      264  |   +1.18  589 |   +2.80   27 |  +21.10  155 |  High Point
+  92  Thomas Haugh              =  +3.97      350  |   +3.16   32 |   +0.81  750 |  +14.78  403 |  Florida
+  93  Thomas Dowd               =  +3.97      270  |   +0.82  854 |   +3.15   12 |  +21.62  133 |  Auburn
+  94  Elijah Perryman           =  +3.97      192  |   +2.60   83 |   +1.37  383 |  +26.13   43 |  Cincinnati
+  95  Mihailo Petrovic          =  +3.95      213  |   +0.99  702 |   +2.96   17 |  +18.23  248 |  Seton Hall
+  96  Braden Huff               =  +3.95      314  |   +2.20  159 |   +1.75  188 |  +12.82  507 |  Gonzaga
+  97  Blake Barkley             =  +3.93      233  |   +2.14  177 |   +1.78  177 |  +19.90  189 |  Grand Canyon
+  98  Trevin Jirak              =  +3.92      198  |   +3.08   39 |   +0.84  722 |  +24.28   74 |  Iowa
+  99  Paul Djobet               =  +3.91      353  |   +2.28  145 |   +1.63  234 |  +20.45  174 |  Texas St.
+ 100  Miles Sadler              =  +3.91      296  |   +2.76   62 |   +1.14  495 |  +20.13  182 |  West Virginia
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 101  Patrick Ngongba           =  +3.86      282  |   +1.31  506 |   +2.55   48 |  +18.01  256 |  Duke
+ 102  Santiago Trouet           =  +3.86      227  |   +1.44  431 |   +2.42   56 |  +26.07   44 |  Ole Miss
+ 103  Nojus Indrusaitis         =  +3.82      294  |   +3.07   40 |   +0.75  819 |  +14.45  421 |  California
+ 104  Jalen Shelley             =  +3.81      280  |   +2.77   61 |   +1.05  568 |  +19.59  200 |  Texas A&M
+ 105  Abdi Bashir Jr.           =  +3.80      266  |   +2.68   74 |   +1.12  506 |  +25.02   63 |  LSU
+ 106  Tyler Tejada              =  +3.80      284  |   +2.40  117 |   +1.40  361 |  +20.43  176 |  Cincinnati
+ 107  Leroy Blyden Jr.          =  +3.80      320  |   +1.19  583 |   +2.60   40 |  +17.59  272 |  Kansas
+ 108  Isaiah Johnson            =  +3.79      325  |   +1.84  273 |   +1.95  131 |  +21.65  132 |  Texas
+ 109  Bryce Lindsay             =  +3.79      286  |   +2.87   51 |   +0.92  659 |  +22.37  114 |  Indiana
+ 110  Kashie Natt               =  +3.78      311  |   +2.57   89 |   +1.22  449 |  +17.73  265 |  Oklahoma St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 111  Jackson Shelstad          =  +3.77      359  |   +1.60  359 |   +2.16   92 |   +9.90  715 |  Louisville
+ 112  Chance Gladden            =  +3.76      271  |   +4.03    7 |   -0.26 1903 |  +17.04  289 |  San Diego St.
+ 113  Sadiq White Jr.           =  +3.75      248  |   +1.91  253 |   +1.85  161 |  +18.66  236 |  Syracuse
+ 114  Mason Williams            =  +3.74      267  |   +2.17  171 |   +1.57  259 |  +17.98  257 |  Seattle U
+ 115  Baye Ndongo               =  +3.73      363  |   +2.14  176 |   +1.58  252 |  +16.00  342 |  Pittsburgh
+ 116  Zak Smrekar               =  +3.72      367  |   +2.37  124 |   +1.35  390 |  +15.40  368 |  Boston College
+ 117  Keanu Dawes               =  +3.70      234  |   +1.98  230 |   +1.72  196 |  +20.84  165 |  Kansas
+ 118  Robert Fields             =  +3.69      292  |   +2.30  138 |   +1.39  369 |  +21.54  138 |  Texas St.
+ 119  Leon Bond III             =  +3.68      175  |   +1.22  567 |   +2.46   54 |  +25.22   59 |  Iowa St.
+ 120  Brandon Benjamin          =  +3.67      238  |   +1.62  355 |   +2.05  116 |  +21.22  152 |  Boston College
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 121  Silas Demary Jr.          =  +3.67      338  |   +2.35  127 |   +1.32  410 |  +17.29  282 |  UConn
+ 122  Cooper Koch               =  +3.67      276  |   +2.29  142 |   +1.37  378 |  +18.78  233 |  Iowa
+ 123  Joe Philon III            =  +3.66      222  |   +2.45  111 |   +1.22  447 |  +25.71   52 |  UCLA
+ 124  Vincent Iwuchukwu         =  +3.64      272  |   +3.51   18 |   +0.14 1462 |  +17.66  269 |  Georgetown
+ 125  Coen Carr                 =  +3.64      238  |   +1.72  316 |   +1.92  139 |  +19.65  196 |  Michigan St.
+ 126  Mike McNair, Jr.          =  +3.64      316  |   +2.50  101 |   +1.14  498 |  +12.56  526 |  Maryland
+ 127  Leonardo Marangon         =  +3.62      190  |   +1.32  502 |   +2.30   74 |  +18.97  225 |  Providence
+ 128  Daniel Freitag            =  +3.61      322  |   +3.21   30 |   +0.39 1152 |  +19.12  219 |  Oregon St.
+ 129  Justin Ray                =  +3.60      316  |   +3.93    9 |   -0.34 1977 |  +19.26  213 |  Wake Forest
+ 130  Adam Olsen                =  +3.59      255  |   +1.46  420 |   +2.14   99 |  +20.94  160 |  Auburn
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 131  Semaj Stampley            =  +3.59      210  |   +3.59   15 |   -0.00 1616 |  +16.33  320 |  South Dakota St.
+ 132  Nikola Kusturica          =  +3.59      321  |   +1.72  317 |   +1.87  152 |  +19.84  190 |  UCLA
+ 133  Trey Kaufman-Renn         =  +3.58      289  |   +0.97  725 |   +2.62   39 |  +18.11  253 |  Kansas
+ 134  Hampton Sanders           =  +3.57      244  |   +2.75   64 |   +0.83  737 |  +15.78  351 |  Columbia
+ 135  Tim Ibukunoluwa           =  +3.56      470  |   +2.38  123 |   +1.18  471 |  +10.07  702 |  Siena
+ 136  Sam Alexis                =  +3.55      201  |   +2.63   81 |   +0.92  661 |  +25.22   60 |  Indiana
+ 137  Davi Remagen              =  +3.55      287  |   +2.24  149 |   +1.31  415 |  +11.12  629 |  UT Martin
+ 138  Juke Harris               =  +3.54      279  |   +1.20  577 |   +2.34   68 |  +12.76  512 |  Tennessee
+ 139  Nikos Chitikoudis         =  +3.53      192  |   +0.97  722 |   +2.57   45 |  +22.03  122 |  Xavier
+ 140  Berke Buyuktuncel         =  +3.53      272  |   +2.51   99 |   +1.02  586 |  +27.09   35 |  Vanderbilt
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 141  JJ Mandaquit              =  +3.53      353  |   +1.82  282 |   +1.71  202 |  +16.20  330 |  Arizona
+ 142  Kur Teng                  =  +3.52      172  |   +2.64   78 |   +0.87  699 |  +24.10   79 |  Michigan St.
+ 143  Josh Hubbard              =  +3.51      383  |   +1.82  284 |   +1.70  206 |  +12.13  552 |  Mississippi St.
+ 144  BJ Davis                  =  +3.51      361  |   +1.12  619 |   +2.39   58 |  +11.56  594 |  Creighton
+ 145  Gavin Hightower           =  +3.50      225  |   -0.33 1981 |   +3.83    4 |  +18.48  240 |  Providence
+ 146  Ilias Kamardine           =  +3.48      310  |   +1.14  606 |   +2.34   69 |  +21.43  143 |  Ole Miss
+ 147  Rodney Rice               =  +3.48      379  |   +1.77  300 |   +1.71  203 |  +15.97  344 |  Southern California
+ 148  Kingston Tosi             =  +3.47      294  |   +2.32  133 |   +1.15  493 |  +25.96   46 |  Utah St.
+ 149  Dame Sarr                 =  +3.46      304  |   +1.29  517 |   +2.17   89 |  +17.20  284 |  Duke
+ 150  Seth Trimble              =  +3.46      246  |   +1.97  232 |   +1.49  307 |  +11.21  622 |  Louisville
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 151  Damarius Owens            =  +3.46      183  |   +1.31  509 |   +2.15   95 |  +26.39   39 |  Marquette
+ 152  Flory Bidunga             =  +3.45      310  |   +2.78   60 |   +0.67  897 |   +9.83  724 |  Louisville
+ 153  Jayden Leverett           =  +3.45      101  |   +1.46  419 |   +1.99  126 |  +39.04    1 |  Vanderbilt
+ 154  Xavion Staton             =  +3.43      288  |   +3.09   37 |   +0.34 1217 |  +21.25  151 |  Oregon St.
+ 155  Jackson McAndrew          =  +3.43      242  |   +3.21   31 |   +0.23 1370 |  +15.78  350 |  Creighton
+ 156  Jacob Cofie               =  +3.43      262  |   +0.65 1013 |   +2.78   29 |  +19.11  220 |  Southern California
+ 157  Mercy Miller              =  +3.43      337  |   +2.67   75 |   +0.76  796 |  +20.09  184 |  Houston
+ 158  Omari Witherspoon         =  +3.43      268  |   +0.48 1173 |   +2.94   19 |  +22.80  102 |  George Washington
+ 159  Quentin Jones             =  +3.42      379  |   +2.94   46 |   +0.48 1076 |  +14.15  434 |  Saint Louis
+ 160  Kellen Pickett            =  +3.41      283  |   +2.30  140 |   +1.12  508 |  +14.66  410 |  Wright St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 161  Sonny Wilson              =  +3.41      397  |   +3.09   36 |   +0.32 1241 |  +12.78  511 |  South Fla.
+ 162  Javan Buchanan            =  +3.41      203  |   +1.65  342 |   +1.76  182 |  +23.53   91 |  West Virginia
+ 163  Tyshawn Archie            =  +3.41      137  |   +1.24  546 |   +2.17   90 |  +34.14    3 |  Texas A&M
+ 164  Alex Condon               =  +3.40      313  |   +1.96  238 |   +1.44  337 |  +14.89  400 |  Florida
+ 165  Damon Wilkinson           =  +3.39      194  |   +1.64  346 |   +1.75  189 |  +22.48  111 |  Nebraska
+ 166  Will Hornseth             =  +3.38      288  |   +2.48  106 |   +0.90  678 |  +27.65   31 |  Utah St.
+ 167  Braedan Lue               =  +3.38      165  |   +1.44  430 |   +1.94  134 |  +18.36  241 |  Tennessee
+ 168  David Iweze               =  +3.36      114  |   +2.18  167 |   +1.18  464 |  +32.18    9 |  Cincinnati
+ 169  Armelo Boone              =  +3.35      256  |   +0.75  914 |   +2.60   41 |   +8.28  829 |  Western Ky.
+ 170  Na'jai Hines              =  +3.34      247  |   +2.54   93 |   +0.80  759 |  +19.98  187 |  UConn
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 171  Seydou Traore             =  +3.34      204  |   +2.18  166 |   +1.16  486 |  +22.59  108 |  West Virginia
+ 172  Lovro Urbiha              =  +3.32      276  |   +1.88  260 |   +1.45  330 |  +21.59  134 |  George Washington
+ 173  Miles Heide               =  +3.31      198  |   +1.11  627 |   +2.21   86 |  +21.74  131 |  Virginia Tech
+ 174  Keyshawn Hall             =  +3.30      384  |   +2.47  109 |   +0.83  731 |  +17.62  270 |  St. John's (NY)
+ 175  Junior County             =  +3.29      185  |   +1.79  294 |   +1.51  292 |  +21.38  145 |  UConn
+ 176  Brandon Bass Jr.          =  +3.29      196  |   +2.53   97 |   +0.76  804 |  +21.16  154 |  Florida St.
+ 177  Mo Dioubate               =  +3.27      270  |   +1.86  263 |   +1.41  359 |  +21.37  146 |  LSU
+ 178  Preston Edmead            =  +3.24      367  |   +3.75   13 |   -0.51 2180 |  +16.57  311 |  NC State
+ 179  Blake Harper              =  +3.24      310  |   +2.15  172 |   +1.08  543 |  +14.27  427 |  VCU
+ 180  Solomon Callaghan         =  +3.23      302  |   +2.06  204 |   +1.18  470 |  +25.54   55 |  Utah St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 181  Chauncey Wiggins          =  +3.23      155  |   +2.30  139 |   +0.93  657 |  +16.42  314 |  Gonzaga
+ 182  Jaylen Crocker-Johnson    =  +3.23      309  |   +2.95   45 |   +0.28 1305 |  +12.19  548 |  Minnesota
+ 183  Dra Gibbs-Lawhorn         =  +3.23      296  |   +1.06  646 |   +2.16   93 |  +20.94  161 |  Texas Tech
+ 184  Corey Hadnot II           =  +3.22      209  |   +1.36  475 |   +1.86  155 |  +23.98   82 |  Houston
+ 185  Abass Bodija              =  +3.22      262  |   +0.83  838 |   +2.38   59 |  +13.86  454 |  Fordham
+ 186  MJ Collins                =  +3.21      298  |   +1.68  330 |   +1.53  282 |  +18.67  235 |  Cincinnati
+ 187  William Berg              =  +3.20      270  |   +1.81  285 |   +1.39  371 |  +14.96  397 |  Wichita St.
+ 188  Luke Almodovar            =  +3.19      254  |   +2.50  102 |   +0.69  874 |   +8.00  851 |  Memphis
+ 189  Trent Pierce              =  +3.19      270  |   +1.80  289 |   +1.38  373 |  +19.50  201 |  Missouri
+ 190  Derek Dixon               =  +3.18      361  |   +1.73  314 |   +1.45  326 |  +15.51  362 |  Arizona
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 191  Samet Yigitoglu           =  +3.17      235  |   +1.38  459 |   +1.79  174 |  +24.23   75 |  Indiana
+ 192  Collin Chandler           =  +3.16      268  |   +3.31   27 |   -0.15 1791 |  +19.33  208 |  BYU
+ 193  DJ Hall                   =  +3.16      335  |   +2.54   96 |   +0.62  939 |  +18.89  229 |  Texas St.
+ 194  Ben Roseborough           =  +3.16      275  |   +2.12  186 |   +1.04  575 |  +12.94  499 |  Towson
+ 195  Gustav Winther            =  +3.15      203  |   +2.11  191 |   +1.05  569 |  +10.35  681 |  Evansville
+ 196  Elijah Williams           =  +3.15      206  |   +2.32  134 |   +0.83  732 |  +20.45  173 |  Baylor
+ 197  Benjamin Bill             =  +3.14      302  |   +2.23  154 |   +0.91  668 |  +13.18  489 |  St. Bonaventure
+ 198  Chase McCarty             =  +3.14      198  |   +0.83  845 |   +2.31   72 |  +21.41  144 |  Houston
+ 199  Ryan Moesch               =  +3.14      282  |   +1.80  287 |   +1.34  402 |  +17.03  291 |  Syracuse
+ 200  Jamichael Davis           =  +3.13      199  |   +2.54   94 |   +0.59  957 |  +15.07  391 |  Rutgers
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 201  Chance Westry             =  +3.13      228  |   +1.51  399 |   +1.62  236 |  +19.67  194 |  Xavier
+ 202  Somto Cyril               =  +3.13      249  |   +1.04  654 |   +2.08  107 |  +24.11   78 |  Miami (FL)
+ 203  Tyler Betsey              =  +3.12      336  |   +2.17  170 |   +0.95  641 |  +17.24  283 |  BYU
+ 204  Christian Collins         =  +3.11      191  |   +1.36  476 |   +1.75  184 |  +18.84  232 |  Southern California
+ 205  Nick Dorn                 =  +3.11      240  |   +1.43  432 |   +1.68  212 |  +22.46  112 |  Miami (FL)
+ 206  Ryder Frost               =  +3.11      172  |   +1.52  396 |   +1.59  248 |  +26.47   38 |  George Washington
+ 207  Brooks Bahr               =  +3.11      171  |   +1.57  371 |   +1.54  274 |  +21.07  156 |  BYU
+ 208  Brock Harding             =  +3.11      372  |   +2.35  126 |   +0.76  810 |  +14.71  409 |  TCU
+ 209  Dior Johnson              =  +3.10      362  |   +2.23  155 |   +0.88  694 |   +8.65  808 |  UCF
+ 210  Gavin Walsh               =  +3.09      313  |   +2.84   54 |   +0.25 1338 |  +11.77  576 |  UNCW
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 211  Connor May                =  +3.09      161  |   +0.69  971 |   +2.40   57 |   +9.67  728 |  Yale
+ 212  Michael Gray Jr.          =  +3.09      192  |   +0.98  711 |   +2.11  104 |  +15.93  345 |  Wichita St.
+ 213  Joel Foxwell              =  +3.09      375  |   +1.37  468 |   +1.72  198 |  +13.72  461 |  Arizona St.
+ 214  Mason Williams            =  +3.09      201  |   +2.15  173 |   +0.93  653 |  +15.33  372 |  Kentucky
+ 215  RJ Keene                  =  +3.08      138  |   +1.53  390 |   +1.55  270 |  +24.51   68 |  NC State
+ 216  Rodney Brown Jr.          =  +3.08      232  |   +0.97  724 |   +2.12  103 |  +16.39  315 |  Seton Hall
+ 217  Dante Allen               =  +3.08      345  |   +1.60  361 |   +1.48  311 |  +19.73  191 |  Miami (FL)
+ 218  KJ Lewis                  =  +3.07      303  |   +1.32  504 |   +1.75  185 |  +17.40  277 |  Southern California
+ 219  Jordan Butler             =  +3.06      157  |   +1.67  339 |   +1.39  368 |  +18.59  237 |  Furman
+ 220  Tyler Boston              =  +3.05      322  |   +0.11 1557 |   +2.95   18 |  +15.25  378 |  Seattle U
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 221  Efrem Johnson             =  +3.05      211  |   +2.13  182 |   +0.92  662 |  +18.88  231 |  Virginia Tech
+ 222  Kimani Hamilton           =  +3.04      278  |   +1.58  369 |   +1.46  319 |  +13.87  453 |  Mississippi St.
+ 223  Vangelis Zougris          =  +3.03      346  |   +2.87   50 |   +0.16 1432 |  +11.50  598 |  Saint Mary's (CA)
+ 224  Warren Keel               =  +3.02      258  |   +1.92  245 |   +1.10  528 |   +2.66 1320 |  Radford
+ 225  Jalen Stokes              =  +3.02      285  |   +1.37  470 |   +1.65  221 |  +11.27  615 |  UC Davis
+ 226  Kyler Theophile           =  +3.02      247  |   +1.83  278 |   +1.18  466 |  +12.01  559 |  Kennesaw St.
+ 227  Dylan Mingo               =  +3.01      248  |   +1.36  479 |   +1.66  219 |  +17.87  261 |  Baylor
+ 228  Isiah Harwell             =  +3.01      285  |   +2.45  112 |   +0.57  991 |  +12.24  542 |  Gonzaga
+ 229  Isaac Carr                =  +3.01      274  |   +1.28  525 |   +1.73  192 |  +18.15  251 |  Wake Forest
+ 230  Ahmad Nowell              =  +3.00      229  |   +2.29  141 |   +0.71  863 |  +17.78  264 |  VCU
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 231  Isaac Garrett             =  +3.00      291  |   +2.13  181 |   +0.86  706 |  +18.95  227 |  High Point
+ 232  Jesse McCulloch           =  +2.99       90  |   +1.75  309 |   +1.25  435 |  +28.63   27 |  Michigan St.
+ 233  Anthony Robinson II       =  +2.98      230  |   +1.75  308 |   +1.24  439 |  +20.35  178 |  Florida St.
+ 234  Tomislav Buljan           =  +2.98      261  |   +2.34  131 |   +0.64  922 |  +13.70  462 |  Maryland
+ 235  London Jemison            =  +2.98      184  |   +2.93   47 |   +0.05 1564 |  +16.32  323 |  Alabama
+ 236  Jalen Reece               =  +2.97      159  |   +1.22  562 |   +1.75  187 |  +26.24   40 |  Texas A&M
+ 237  Brenen Lorient            =  +2.96      254  |   +2.14  178 |   +0.82  743 |  +19.62  198 |  West Virginia
+ 238  Thierry Darlan            =  +2.96      241  |   +3.34   24 |   -0.38 2042 |  +11.14  626 |  Santa Clara
+ 239  Chance Mallory            =  +2.95      314  |   +2.72   69 |   +0.24 1356 |  +20.35  179 |  Virginia
+ 240  Arafan Diane              =  +2.95      177  |   +1.13  613 |   +1.82  167 |  +25.20   61 |  Houston
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 241  Armoni Zeigler            =  +2.94      376  |   +1.29  518 |   +1.65  222 |  +13.52  472 |  Boston College
+ 242  Nasir Meyer               =  +2.93      336  |   +1.38  464 |   +1.56  265 |  +14.25  430 |  Wyoming
+ 243  Trevan Leonhardt          =  +2.93      190  |   +2.07  200 |   +0.85  712 |  +23.85   83 |  Nebraska
+ 244  Karson Templin            =  +2.91      252  |   +2.56   90 |   +0.36 1200 |  +25.89   49 |  Utah St.
+ 245  Churchill Abass           =  +2.91      162  |   +2.25  148 |   +0.66  902 |  +14.06  435 |  UCF
+ 246  Luke Ertel                =  +2.91      223  |   +2.25  147 |   +0.66  906 |  +11.25  618 |  Purdue
+ 247  Juan Fernández            =  +2.90      292  |   +1.26  533 |   +1.64  231 |  +13.96  442 |  South Carolina
+ 248  Nolan Adekunle            =  +2.89      268  |   +1.86  264 |   +1.03  577 |  +22.62  107 |  Virginia
+ 249  Jack Stanton              =  +2.89      268  |   +2.13  183 |   +0.76  809 |   +7.39  909 |  Princeton
+ 250  Delrecco Gillespie        =  +2.87      267  |   +1.11  624 |   +1.75  183 |  +18.95  228 |  Houston
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 251  Caden Hinker              =  +2.87      256  |   +2.86   52 |   +0.01 1600 |  +12.83  506 |  Lamar University
+ 252  Aidan Mahaney             =  +2.87      217  |   +1.85  270 |   +1.02  587 |  +17.37  278 |  UC Santa Barbara
+ 253  Jonathan Powell           =  +2.87      430  |   +1.12  623 |   +1.75  186 |  +13.57  469 |  Pittsburgh
+ 254  Kellen Thames             =  +2.85      280  |   +1.05  649 |   +1.80  172 |  +17.07  287 |  Saint Louis
+ 255  Taj DeGourville           =  +2.84      191  |   +1.42  440 |   +1.42  350 |  +19.47  204 |  Nebraska
+ 256  DJ Thomas                 =  +2.84      269  |   +0.26 1401 |   +2.58   42 |  +17.29  281 |  TCU
+ 257  Garrett Sundra            =  +2.83      260  |   +1.53  391 |   +1.30  417 |  +11.58  589 |  James Madison
+ 258  Jasper Johnson            =  +2.83      159  |   +0.98  710 |   +1.85  160 |  +15.72  354 |  Oregon
+ 259  Rowan Brumbaugh           =  +2.82      244  |   +1.38  465 |   +1.45  328 |  +15.20  381 |  SMU
+ 260  Kenny Noland              =  +2.82      145  |   +0.76  906 |   +2.06  113 |  +17.71  266 |  Michigan
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 261  Latrell Allmond           =  +2.82      165  |   +1.15  604 |   +1.67  217 |  +22.72  104 |  Oklahoma St.
+ 262  Sebastian Wilkins         =  +2.82      191  |   +0.94  751 |   +1.88  150 |  +18.23  247 |  Duke
+ 263  Jarin Stevenson           =  +2.82      298  |   +1.44  428 |   +1.38  376 |   +9.62  730 |  North Carolina
+ 264  Damari Wheeler-Thomas     =  +2.81      329  |   +2.49  105 |   +0.32 1243 |  +12.63  522 |  Boise St.
+ 265  John Blackwell            =  +2.81      315  |   +0.81  868 |   +2.00  123 |  +14.98  396 |  Duke
+ 266  Aiden Sherrell            =  +2.80      323  |   +1.80  288 |   +1.00  602 |  +21.90  126 |  Indiana
+ 267  Riley Allenspach          =  +2.80      141  |   +2.64   79 |   +0.16 1435 |  +25.37   58 |  Cincinnati
+ 268  Christian Bliss           =  +2.80      235  |   +1.16  600 |   +1.64  233 |  +15.18  385 |  Stanford
+ 269  Nick Janowski             =  +2.79      368  |   +1.43  434 |   +1.36  386 |  +14.55  417 |  Davidson
+ 270  Jakai Newton              =  +2.79      331  |   +0.57 1081 |   +2.22   85 |   +6.16 1003 |  UMass Lowell
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 271  Jason Schofield           =  +2.78      214  |   +2.13  180 |   +0.65  914 |  +12.55  528 |  Loyola Chicago
+ 272  Bruce Branch III          =  +2.78      353  |   +0.16 1506 |   +2.63   38 |  +16.89  298 |  BYU
+ 273  Rylan Griffen             =  +2.78      267  |   +0.00 1666 |   +2.78   28 |  +14.99  395 |  Texas A&M
+ 274  Isaiah Denis              =  +2.77      113  |   +1.43  433 |   +1.34  400 |  +21.27  150 |  North Carolina
+ 275  Chase Thompson            =  +2.77      317  |   +0.83  840 |   +1.93  136 |   +7.86  865 |  Clemson
+ 276  Ismaila Diagne            =  +2.76      230  |   +0.78  894 |   +1.99  127 |  +11.13  627 |  San Francisco
+ 277  Billy Richmond III        =  +2.76      344  |   +1.71  318 |   +1.05  567 |  +14.54  418 |  Arkansas
+ 278  Malik Presley             =  +2.76      143  |   +1.42  442 |   +1.34  398 |  +23.76   85 |  George Mason
+ 279  Khadim Mboup              =  +2.75      213  |   +0.81  863 |   +1.94  133 |  +19.04  222 |  BYU
+ 280  Andrija Jelavic           =  +2.75      288  |   +1.67  338 |   +1.08  548 |  +12.18  549 |  Ohio St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 281  Kahmare Holmes            =  +2.73      190  |   +2.07  198 |   +0.66  907 |  +20.61  171 |  DePaul
+ 282  Dimp Pernell              =  +2.73      284  |   +0.60 1060 |   +2.13  100 |  +21.28  149 |  Texas St.
+ 283  Jeremiah Wilkinson        =  +2.73      212  |   +0.90  783 |   +1.83  166 |  +20.85  164 |  Arkansas
+ 284  Carmelo Pacheco           =  +2.73      215  |   +3.11   34 |   -0.38 2038 |  +10.68  659 |  UCF
+ 285  Felix Kossaras            =  +2.70      240  |   +0.98  714 |   +1.73  193 |  +22.99   98 |  George Washington
+ 286  Brayden Fagbemi           =  +2.70      121  |   +0.23 1421 |   +2.47   52 |  +22.12  120 |  UC Davis
+ 287  Chris Howell              =  +2.70      194  |   +1.50  401 |   +1.20  454 |  +16.06  337 |  New Mexico
+ 288  Luigi Suigo               =  +2.70      259  |   +0.74  928 |   +1.96  130 |  +11.73  579 |  Villanova
+ 289  Cam Hutson                =  +2.70      202  |   +2.24  152 |   +0.46 1099 |  +20.25  180 |  Saint Louis
+ 290  Trent Perry               =  +2.69      308  |   +0.66 1009 |   +2.04  119 |  +19.64  197 |  UCLA
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 291  Isaiah West               =  +2.69      230  |   +0.02 1653 |   +2.67   36 |   +9.36  744 |  Belmont
+ 292  Braden Hausen             =  +2.69      309  |   +0.85  825 |   +1.84  162 |  +17.04  290 |  High Point
+ 293  George Kimble III         =  +2.68      198  |   +1.46  423 |   +1.23  444 |  +19.27  212 |  Auburn
+ 294  Oziyah Sellers            =  +2.68      365  |   +1.00  691 |   +1.68  210 |  +13.09  494 |  SMU
+ 295  Brian Carter Jr.          =  +2.68      256  |   +1.23  547 |   +1.44  335 |   +4.83 1119 |  William & Mary
+ 296  Tristan Reed              =  +2.67      222  |   +1.35  481 |   +1.32  408 |  +13.74  460 |  Mississippi St.
+ 297  Xaivian Lee               =  +2.67      251  |   -0.27 1918 |   +2.93   21 |  +12.58  525 |  Gonzaga
+ 298  Divine Ugochukwu          =  +2.67      236  |   +0.66 1007 |   +2.01  122 |  +21.94  124 |  LSU
+ 299  Christian Brown           =  +2.66       94  |   +1.23  551 |   +1.43  342 |  +33.37    6 |  Ole Miss
+ 300  Isaac Williams            =  +2.66      236  |   +0.93  766 |   +1.73  195 |  +17.82  263 |  Baylor
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 301  Zymicah Wilkins           =  +2.65      180  |   +3.08   38 |   -0.43 2085 |  +21.51  139 |  NC State
+ 302  Marcus Scurry             =  +2.64      199  |   +1.92  246 |   +0.72  854 |  +11.57  590 |  SFA
+ 303  Taylen Kinney             =  +2.63      299  |   +1.68  333 |   +0.96  631 |  +15.52  361 |  Kansas
+ 304  Darin Smith, Jr.          =  +2.63      193  |   +2.45  113 |   +0.19 1412 |  +15.11  389 |  Rutgers
+ 305  Kam Williams              =  +2.62      159  |   +0.25 1408 |   +2.37   61 |  +12.88  504 |  Kentucky
+ 306  Pavle Nikolic             =  +2.61      152  |   +0.72  950 |   +1.90  143 |  +24.53   67 |  Murray St.
+ 307  Jordan Ross               =  +2.61      283  |   +2.08  196 |   +0.53 1020 |  +11.35  612 |  California
+ 308  Acaden Lewis              =  +2.61      394  |   +1.37  467 |   +1.23  441 |  +19.65  195 |  Miami (FL)
+ 309  Amari Evans               =  +2.61      198  |   +2.07  203 |   +0.54 1014 |  +26.98   36 |  Texas
+ 310  Alex Samodurov            =  +2.61      123  |   +0.96  728 |   +1.64  226 |  +19.17  216 |  North Carolina
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 311  Jordan Pope               =  +2.60      305  |   +1.91  252 |   +0.69  882 |  +16.19  331 |  Texas A&M
+ 312  Talis Soulhac             =  +2.57      256  |   +0.68  984 |   +1.89  144 |  +21.92  125 |  Murray St.
+ 313  Jayden Reid               =  +2.56      386  |   +1.39  454 |   +1.17  473 |   +5.69 1034 |  Memphis
+ 314  Kayden Mingo              =  +2.56      287  |   +1.60  362 |   +0.97  620 |  +13.94  444 |  Baylor
+ 315  Myles Colvin              =  +2.56      201  |   +1.54  384 |   +1.02  583 |  +19.20  214 |  Cincinnati
+ 316  Dillon Battie             =  +2.56      260  |   +2.11  189 |   +0.45 1106 |  +12.66  519 |  Wichita St.
+ 317  Josiah Lake II            =  +2.56      359  |   +2.25  146 |   +0.31 1263 |  +17.19  285 |  Oregon St.
+ 318  Gavin Ward                =  +2.56      234  |   +1.79  297 |   +0.77  787 |   +4.98 1109 |  William & Mary
+ 319  Mackenzie Mgbako          =  +2.56      309  |   +0.96  733 |   +1.60  243 |  +16.79  302 |  Texas A&M
+ 320  Kristian Payne            =  +2.55      123  |   +0.86  817 |   +1.69  208 |  +14.28  426 |  CSU Bakersfield
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 321  Jerrell Colbert           =  +2.55      153  |   +1.01  684 |   +1.54  275 |  +16.80  301 |  McNeese
+ 322  Robert Miller III         =  +2.54      198  |   +1.56  374 |   +0.98  615 |  +22.85  101 |  Miami (FL)
+ 323  Elijah Crawford           =  +2.53      325  |   +1.38  461 |   +1.15  494 |  +11.04  636 |  Villanova
+ 324  Donovan Atwell            =  +2.52      240  |   -0.03 1693 |   +2.55   46 |  +17.66  268 |  Texas Tech
+ 325  Kamrin Oriol              =  +2.52      141  |   +1.67  337 |   +0.85  713 |  +17.07  288 |  Akron
+ 326  Josiah Moseley            =  +2.52      167  |   -0.38 2041 |   +2.90   24 |  +25.88   50 |  Texas Tech
+ 327  Daniel Culberson          =  +2.51      132  |   +0.90  781 |   +1.61  239 |  +12.69  515 |  CSUN
+ 328  Gabriel Pozzato           =  +2.50      204  |   +1.75  310 |   +0.76  807 |  +19.15  217 |  Xavier
+ 329  Ethan Roberts             =  +2.50      310  |   +0.96  730 |   +1.54  278 |  +14.76  405 |  Notre Dame
+ 330  Latrell Davis             =  +2.50      289  |   +2.12  187 |   +0.38 1179 |  +13.22  485 |  San Diego St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 331  Paul McNeil, Jr.          =  +2.50      389  |   +1.98  229 |   +0.51 1041 |  +14.56  414 |  NC State
+ 332  Michael Cooper            =  +2.49      293  |   +1.92  248 |   +0.58  978 |   +9.82  725 |  California
+ 333  Eemeli Yalaho             =  +2.49      169  |   +2.47  108 |   +0.02 1590 |  +20.21  181 |  NC State
+ 334  Blue Cain                 =  +2.49      340  |   +1.34  492 |   +1.15  492 |  +10.57  666 |  Georgia
+ 335  Malique Ewin              =  +2.49      225  |   +2.24  151 |   +0.25 1345 |   +9.84  723 |  Oregon
+ 336  Tru Washington            =  +2.48      343  |   +0.93  768 |   +1.56  268 |  +13.20  487 |  Xavier
+ 337  Colin Porter              =  +2.48      137  |   +1.37  469 |   +1.11  516 |  +21.77  130 |  Marquette
+ 338  Keitenn Bristow           =  +2.48      147  |   +1.04  665 |   +1.44  334 |  +16.91  297 |  Alabama
+ 339  Fredrick King             =  +2.46      151  |   +2.02  218 |   +0.45 1104 |  +13.24  483 |  Creighton
+ 340  Parker Gerrits            =  +2.46      281  |   +0.87  813 |   +1.59  247 |  +15.00  393 |  Wyoming
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 341  Sebastian Rancik          =  +2.46      349  |   +2.78   59 |   -0.33 1968 |  +15.06  392 |  Florida St.
+ 342  Antwone Woolfolk          =  +2.45      203  |   +0.46 1197 |   +1.99  125 |  +11.43  606 |  Miami (OH)
+ 343  Jacob Bannarbie           =  +2.45      244  |   +0.88  794 |   +1.57  258 |  +12.61  524 |  Providence
+ 344  Kyan Evans                =  +2.44      336  |   +1.66  340 |   +0.79  776 |  +10.29  684 |  Minnesota
+ 345  Tom Koppens               =  +2.44      210  |   +2.22  156 |   +0.22 1384 |   +8.70  803 |  CSU Bakersfield
+ 346  Elijah Fisher             =  +2.43      311  |   +1.35  484 |   +1.09  539 |  +12.13  551 |  Seton Hall
+ 347  Rakim Chaney              =  +2.43      306  |   +0.87  800 |   +1.56  269 |   +7.53  889 |  Valparaiso
+ 348  Kolby King                =  +2.43      203  |   +1.64  347 |   +0.79  774 |  +18.32  244 |  Auburn
+ 349  Jared Turner              =  +2.43      260  |   +1.55  378 |   +0.88  693 |   +9.04  772 |  Old Dominion
+ 350  Andrija Grbovic           =  +2.42      133  |   +1.00  688 |   +1.41  354 |  +21.06  158 |  Oklahoma St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 351  François Wibaut           =  +2.41      193  |   +1.32  503 |   +1.09  533 |  +10.99  639 |  Penn St.
+ 352  Joson Sanon               =  +2.40      210  |   +1.97  233 |   +0.43 1117 |  +20.63  170 |  West Virginia
+ 353  Lateef Patrick Jr         =  +2.39      306  |   +3.01   43 |   -0.62 2291 |  +11.30  614 |  Fordham
+ 354  Torey Alston              =  +2.39      252  |   +2.83   56 |   -0.44 2100 |  +15.07  390 |  VCU
+ 355  ROBBIE.AVILA              =  +2.38      132  |   +1.53  392 |   +0.86  711 |  +16.11  333 |  TCU
+ 356  Jacob Patrick             =  +2.38       97  |   +1.38  466 |   +1.01  592 |  +24.42   70 |  SMU
+ 357  Jaxon Kohler              =  +2.38      289  |   +2.05  206 |   +0.33 1232 |  +17.01  292 |  BYU
+ 358  Jaylon Dean-Vines         =  +2.37      204  |   +1.47  413 |   +0.90  679 |  +12.49  532 |  McNeese
+ 359  Patton Pinkins            =  +2.37      282  |   +0.69  972 |   +1.67  216 |  +20.42  177 |  Ole Miss
+ 360  Rubén Prey                =  +2.36      317  |   +0.81  861 |   +1.55  272 |  +16.29  326 |  St. John's (NY)
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 361  Caleb Williams            =  +2.36      240  |   +1.97  235 |   +0.40 1150 |  +15.38  369 |  Georgetown
+ 362  Ben Kopetzki              =  +2.36      308  |   +1.25  540 |   +1.11  520 |   +5.20 1084 |  App State
+ 363  Jake Fiegen               =  +2.35      347  |   +0.21 1454 |   +2.15   97 |  +10.60  663 |  Villanova
+ 364  Alvaro Folgueiras         =  +2.34      271  |   +2.07  201 |   +0.27 1321 |   +9.09  765 |  Louisville
+ 365  Jake Ensminger            =  +2.34      348  |   +0.71  954 |   +1.63  235 |   +8.70  802 |  Santa Clara
+ 366  Jaden Toombs              =  +2.33      302  |   +1.88  259 |   +0.45 1103 |  +14.61  412 |  SMU
+ 367  Jan Vide                  =  +2.33      116  |   +0.51 1146 |   +1.82  168 |  +25.54   56 |  Virginia
+ 368  Willie Burnett III        =  +2.33       94  |   +0.93  758 |   +1.39  364 |  +25.13   62 |  Mississippi St.
+ 369  Terry Copeland Jr.        =  +2.32      169  |   -0.03 1696 |   +2.35   65 |  +16.82  300 |  Seton Hall
+ 370  Benjamin Ahmed            =  +2.32      128  |   +0.83  836 |   +1.49  306 |  +23.98   81 |  Oklahoma St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 371  Braden East               =  +2.32      132  |   +1.12  621 |   +1.20  455 |  +25.44   57 |  Houston
+ 372  Martin Carrere            =  +2.32      119  |   +1.29  516 |   +1.03  582 |  +28.18   30 |  Virginia
+ 373  Kanon Catchings           =  +2.32      307  |   +0.97  720 |   +1.35  394 |  +10.02  706 |  Georgia
+ 374  Drew Cooper               =  +2.31      154  |   +1.13  610 |   +1.18  467 |   +2.31 1351 |  Southeast Mo. St.
+ 375  Rihards Vavers            =  +2.31      330  |   +1.55  376 |   +0.76  802 |   +5.89 1022 |  Memphis
+ 376  Jacobe Coleman            =  +2.31      307  |   +0.48 1175 |   +1.83  165 |   +0.33 1532 |  Sam Houston
+ 377  Matas Deniusas            =  +2.31      241  |   +1.21  572 |   +1.10  522 |  +16.24  328 |  Rhode Island
+ 378  Jakub Nečas               =  +2.31      278  |   +0.80  873 |   +1.51  290 |  +14.99  394 |  South Carolina
+ 379  Dominick Stewart          =  +2.31      320  |   +1.48  405 |   +0.83  738 |   +8.30  826 |  Richmond
+ 380  Baraka Okojie             =  +2.31      302  |   +0.43 1236 |   +1.88  148 |  +15.49  364 |  George Mason
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 381  Drew Fielder              =  +2.31      247  |   +2.24  150 |   +0.06 1535 |   +7.60  881 |  Alabama
+ 382  Alex Mack                 =  +2.30      181  |   +0.60 1057 |   +1.70  205 |   -0.21 1574 |  Canisius
+ 383  Tahaad Pettiford          =  +2.30      255  |   +1.89  257 |   +0.41 1138 |  +16.56  312 |  Auburn
+ 384  Jonah Butler              =  +2.30      141  |   +1.34  489 |   +0.96  628 |  +15.28  374 |  Stony Brook
+ 385  Tyler Johnson             =  +2.29      242  |   +0.71  953 |   +1.58  251 |  +15.88  347 |  Virginia Tech
+ 386  Jordan Burks              =  +2.29      268  |   +2.33  132 |   -0.03 1652 |  +15.54  359 |  Oklahoma St.
+ 387  Austin Herro              =  +2.29      250  |   +1.79  296 |   +0.50 1044 |   +9.20  760 |  St. Thomas (MN)
+ 388  Azavier Robinson          =  +2.29      193  |   +2.52   98 |   -0.24 1879 |  +21.85  128 |  UCLA
+ 389  Jalen Haynes              =  +2.29      325  |   +2.07  197 |   +0.21 1390 |   +8.78  795 |  Southern Ill.
+ 390  Jean Aranguren            =  +2.29      265  |   +1.71  319 |   +0.57  983 |  +19.98  186 |  George Washington
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 391  Derin Saran               =  +2.28      341  |   +2.69   72 |   -0.42 2068 |   +8.08  846 |  Richmond
+ 392  Mantas Juzenas            =  +2.27      418  |   +2.09  194 |   +0.18 1417 |   +9.00  778 |  Saint Mary's (CA)
+ 393  Emmanuel Manyuon          =  +2.27      280  |   +0.14 1526 |   +2.13  102 |   +9.41  739 |  Marshall
+ 394  Trent Lincoln             =  +2.27      145  |   +0.21 1455 |   +2.06  114 |  +22.56  109 |  TCU
+ 395  Miro Little               =  +2.25      196  |   +0.65 1012 |   +1.60  242 |  +16.62  309 |  UC Santa Barbara
+ 396  Bryson Tiller             =  +2.25      294  |   +1.09  632 |   +1.16  485 |  +16.61  310 |  Missouri
+ 397  Gallagher Placide         =  +2.25      250  |   +1.22  565 |   +1.03  579 |  +18.99  224 |  Wake Forest
+ 398  Kalu Anya                 =  +2.25      160  |   +0.60 1055 |   +1.64  225 |  +22.30  116 |  Virginia
+ 399  Xzayvier Brown            =  +2.25      274  |   +0.67  998 |   +1.58  253 |   +8.88  788 |  Oklahoma
+ 400  Alex Steen                =  +2.25      193  |   +2.39  122 |   -0.14 1779 |  +17.90  260 |  Florida St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 401  Keyshuan Tillery          =  +2.24      357  |   +1.98  228 |   +0.25 1331 |  +10.01  708 |  Charlotte
+ 402  Antwane Daniels           =  +2.23      148  |   +0.15 1508 |   +2.08  108 |  +13.22  486 |  Kennesaw St.
+ 403  Evan Ipsaro               =  +2.23      241  |   +1.40  450 |   +0.83  736 |   +9.35  745 |  Miami (OH)
+ 404  Aaron Bradshaw            =  +2.23      193  |   +0.82  859 |   +1.41  357 |   +5.80 1026 |  Tennessee St.
+ 405  Khaden Bennett            =  +2.23      321  |   +1.80  290 |   +0.43 1125 |  +13.10  492 |  Wyoming
+ 406  James Scott               =  +2.22      289  |   +1.48  404 |   +0.74  836 |  +10.95  642 |  Georgia
+ 407  Lefteris Liotopoulos      =  +2.22      192  |   +0.99  705 |   +1.23  440 |  +18.33  243 |  St. John's (NY)
+ 408  Davion Thompson           =  +2.21      299  |   +2.09  193 |   +0.12 1476 |  +14.93  398 |  Arkansas
+ 409  Bol Agu                   =  +2.21      207  |   +1.02  678 |   +1.19  461 |   +2.69 1315 |  FDU
+ 410  Jalen Cox                 =  +2.21      137  |   +0.42 1246 |   +1.79  173 |  +24.23   76 |  Southern California
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 411  Luke Moore                =  +2.21      264  |   +0.80  877 |   +1.41  358 |   +0.57 1489 |  Central Ark.
+ 412  Tahj Staveskie            =  +2.20      215  |   +0.34 1325 |   +1.86  153 |  +11.72  582 |  Akron
+ 413  Bryson Howard             =  +2.20       94  |   +0.75  916 |   +1.45  329 |  +23.52   92 |  Duke
+ 414  Zacch Wiggins             =  +2.20      312  |   +1.34  490 |   +0.86  707 |   +7.40  907 |  Old Dominion
+ 415  Jaden Matingou            =  +2.20      190  |   +0.35 1317 |   +1.85  159 |  +10.76  653 |  Hawaii
+ 416  Aaron McGee               =  +2.19      271  |   +1.19  582 |   +1.00  599 |  +10.25  686 |  Arkansas St.
+ 417  Christian Gurdak          =  +2.19      228  |   +2.03  214 |   +0.16 1436 |  +10.67  660 |  Rutgers
+ 418  Fedor Zugic               =  +2.19      235  |   +0.64 1023 |   +1.55  273 |  +11.24  619 |  Santa Clara
+ 419  Jahari Williamson         =  +2.18      303  |   +0.30 1357 |   +1.88  147 |   +7.76  872 |  Pepperdine
+ 420  Shaun Arnold              =  +2.18      206  |   +1.00  699 |   +1.18  463 |  +10.26  685 |  Tennessee Tech
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 421  Mading Kuany              =  +2.18      112  |   +1.01  683 |   +1.17  479 |  +19.44  206 |  Georgia
+ 422  Nikola Dzepina            =  +2.18      328  |   +1.44  429 |   +0.74  825 |   +6.61  962 |  Washington
+ 423  Blake Buchanan            =  +2.17      214  |   +0.10 1561 |   +2.07  111 |  +20.74  167 |  Iowa St.
+ 424  Dylan Grant               =  +2.17      213  |   +0.46 1200 |   +1.71  200 |  +14.48  420 |  Charlotte
+ 425  Jahnathan Lamothe         =  +2.17      240  |   +0.49 1160 |   +1.68  211 |  +10.17  690 |  UNCW
+ 426  Kalek House               =  +2.17      227  |   +0.66 1002 |   +1.50  293 |  +13.59  466 |  Xavier
+ 427  Cade Phillips             =  +2.17      125  |   +0.49 1166 |   +1.68  215 |  +30.42   18 |  Texas A&M
+ 428  Matt Able                 =  +2.16      317  |   +2.02  217 |   +0.14 1453 |   +7.90  860 |  North Carolina
+ 429  Micah Robinson            =  +2.16      365  |   +2.00  222 |   +0.17 1427 |  +12.99  497 |  TCU
+ 430  Wes Enis                  =  +2.16      386  |   +1.57  370 |   +0.59  970 |   +8.82  793 |  Creighton
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 431  Franck Kepnang            =  +2.15       98  |   -0.07 1731 |   +2.22   83 |  +17.91  259 |  Kentucky
+ 432  Tajh Ariza                =  +2.15      167  |   +0.85  822 |   +1.29  420 |   +9.24  754 |  Oregon
+ 433  Tyler Perkins             =  +2.14      355  |   +0.06 1601 |   +2.08  109 |   +9.24  753 |  Villanova
+ 434  Tavari Johnson            =  +2.14      300  |   +1.74  311 |   +0.40 1146 |   +5.15 1088 |  Col. of Charleston
+ 435  Jaylen Lawal              =  +2.14      268  |   +0.79  880 |   +1.35  392 |  +13.58  467 |  Tulsa
+ 436  Colben Landrew            =  +2.14      325  |   +1.14  607 |   +1.00  603 |  +13.88  452 |  UConn
+ 437  Ted Neal                  =  +2.13      178  |   +0.92  775 |   +1.22  448 |   +9.26  750 |  App State
+ 438  Jalen Jackson             =  +2.13      336  |   +1.23  549 |   +0.89  682 |  +10.10  700 |  Butler
+ 439  Logan Carey               =  +2.13      167  |   +1.13  609 |   +0.99  609 |  +12.30  539 |  Saint Joseph's
+ 440  Jordan Smith Jr           =  +2.12      303  |   +2.31  135 |   -0.19 1821 |  +12.62  523 |  Arkansas
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 441  Kaspar Sepp               =  +2.12      221  |   +1.31  510 |   +0.82  746 |   +8.86  789 |  Cornell
+ 442  Markus Burton             =  +2.12      310  |   +1.82  281 |   +0.30 1268 |  +19.29  209 |  Indiana
+ 443  Chris Loofe               =  +2.12      238  |   +0.73  939 |   +1.39  367 |  +15.11  388 |  Tulsa
+ 444  Brady Dunlap              =  +2.12      185  |   +0.42 1244 |   +1.70  207 |  +14.50  419 |  Georgia
+ 445  Roko Prkačin              =  +2.12      275  |   +1.99  227 |   +0.13 1469 |   +7.51  890 |  Penn St.
+ 446  Luke Wilson               =  +2.12      213  |   +1.37  472 |   +0.75  815 |  +15.26  375 |  Syracuse
+ 447  Fawaz "Tacko" Ifaola      =  +2.11      177  |   +2.00  221 |   +0.11 1493 |  +10.21  689 |  Fla. Atlantic
+ 448  Shon Abaev                =  +2.11      191  |   +0.87  809 |   +1.24  436 |  +21.85  127 |  Florida St.
+ 449  Frankquon Sherman         =  +2.11      217  |   +0.62 1034 |   +1.48  309 |  +17.84  262 |  High Point
+ 450  Darrion Williams          =  +2.10      254  |   +1.34  487 |   +0.76  798 |  +16.38  316 |  Texas Tech
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 451  Joah Chappelle            =  +2.10      200  |   +0.80  875 |   +1.30  416 |   +7.64  875 |  Tulane
+ 452  Jahari Long               =  +2.10      291  |   +0.47 1194 |   +1.64  232 |  +11.86  569 |  Wichita St.
+ 453  Caleb Williams            =  +2.10      194  |   +1.96  240 |   +0.14 1452 |  +16.13  332 |  Auburn
+ 454  Garwey Dual               =  +2.09      157  |   +1.45  424 |   +0.64  924 |  +11.86  570 |  Syracuse
+ 455  Jaden Henley              =  +2.09      321  |   -0.29 1942 |   +2.38   60 |  +11.72  581 |  Grand Canyon
+ 456  Evan Sterck               =  +2.09      202  |   +1.36  477 |   +0.73  841 |   -3.76 1913 |  Jacksonville
+ 457  Gabe Oldham               =  +2.09      228  |   +0.92  773 |   +1.17  477 |   +5.76 1029 |  Drake
+ 458  Petar Majstorovic         =  +2.09      299  |   +1.55  380 |   +0.54 1010 |   +7.88  861 |  Pepperdine
+ 459  Anthony Brown Jr          =  +2.09      182  |   +0.67  990 |   +1.42  351 |  +24.34   72 |  Vanderbilt
+ 460  Jason Crowe Jr            =  +2.09      344  |   +1.33  498 |   +0.76  808 |  +15.81  348 |  Missouri
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 461  Dillan Shaw               =  +2.09      380  |   +1.41  445 |   +0.67  894 |  +12.00  560 |  Arizona St.
+ 462  Fred Payne                =  +2.08      279  |   +2.83   55 |   -0.75 2419 |   +7.49  892 |  Oregon
+ 463  Arminas Vilkas            =  +2.07      227  |   +1.26  537 |   +0.82  748 |   +9.03  775 |  UT Martin
+ 464  Tylik Weeks               =  +2.07      336  |   +0.87  807 |   +1.20  456 |   +5.49 1058 |  Memphis
+ 465  CJ Brown                  =  +2.07      298  |   +0.97  716 |   +1.09  529 |  +16.44  313 |  High Point
+ 466  Denzel Aberdeen           =  +2.07      302  |   +2.04  209 |   +0.02 1583 |  +12.13  550 |  Florida
+ 467  Dez White                 =  +2.06      162  |   +1.76  307 |   +0.30 1266 |   +7.46  898 |  Temple
+ 468  Jojo McIver               =  +2.06      252  |   +0.78  888 |   +1.27  426 |   +6.66  959 |  Colorado St.
+ 469  Cole Franklin             =  +2.05      232  |   +1.03  668 |   +1.02  584 |   +7.47  897 |  North Texas
+ 470  Jacob Lanier              =  +2.05      101  |   +1.09  631 |   +0.96  629 |  +27.46   33 |  Nebraska
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 471  Christian Hammond         =  +2.05      279  |   +1.91  249 |   +0.13 1467 |  +15.73  352 |  NC State
+ 472  Avantae Parker            =  +2.05      307  |   +0.88  796 |   +1.17  478 |   +0.37 1525 |  Queens (NC)
+ 473  Trey Parker               =  +2.05      257  |   +0.21 1447 |   +1.83  164 |  +12.45  535 |  Seton Hall
+ 474  Ege Demir                 =  +2.04      207  |   +1.02  680 |   +1.03  580 |  +13.39  478 |  Duquesne
+ 475  Austin Rapp               =  +2.03      224  |   +1.26  536 |   +0.77  784 |   +9.03  774 |  Wisconsin
+ 476  T.O. Barrett              =  +2.03      146  |   -0.14 1809 |   +2.18   88 |  +25.82   51 |  Vanderbilt
+ 477  Andrea Holden             =  +2.03      241  |   +1.09  634 |   +0.95  643 |  +12.68  516 |  Wright St.
+ 478  Jonah Hinton              =  +2.03      300  |   +1.71  320 |   +0.32 1238 |  +13.94  445 |  Rhode Island
+ 479  Mason Bendinger           =  +2.03      177  |   +1.91  251 |   +0.12 1479 |  +11.76  577 |  Western Mich.
+ 480  Ayden Evans               =  +2.02      251  |   +0.31 1349 |   +1.71  199 |   +1.10 1445 |  Maine
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 481  Curtis Givens III         =  +2.02      151  |   +0.53 1124 |   +1.49  301 |  +14.22  432 |  Ohio St.
+ 482  Alex Zakheim              =  +2.02      163  |   +1.22  569 |   +0.80  760 |  +11.37  610 |  Boston U.
+ 483  Rueben Chinyelu           =  +2.02      259  |   +2.57   87 |   -0.55 2215 |  +13.88  450 |  Florida
+ 484  Zaide Lowery              =  +2.01      222  |   -0.05 1712 |   +2.06  112 |  +10.11  696 |  Dayton
+ 485  Isaia Howard              =  +2.01      243  |   +1.65  343 |   +0.36 1198 |  +14.30  425 |  Iowa
+ 486  Eric Dibami               =  +2.01      163  |   +0.77  903 |   +1.24  437 |  +17.15  286 |  UC Santa Barbara
+ 487  Zvonimir Ivisic           =  +2.01      126  |   +0.48 1181 |   +1.53  280 |  +27.49   32 |  Illinois
+ 488  Kendyl Sanders            =  +2.01      127  |   +1.40  453 |   +0.61  944 |  +18.22  249 |  Mississippi St.
+ 489  Jaden Bailes              =  +2.00      200  |   +0.68  981 |   +1.32  406 |  +15.79  349 |  Seattle U
+ 490  Justin Begg               =  +2.00      256  |   +1.35  483 |   +0.65  911 |   +0.06 1550 |  Sam Houston
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 491  Nolan Minessale           =  +2.00      209  |   +0.28 1377 |   +1.72  197 |  +19.28  210 |  Marquette
+ 492  Eduardo Klafke            =  +2.00      336  |   +2.63   80 |   -0.63 2294 |   +9.30  748 |  Butler
+ 493  Kevin Overton             =  +2.00      229  |   -0.20 1860 |   +2.21   87 |  +17.47  275 |  Auburn
+ 494  Kamai Samuels             =  +2.00      251  |   +2.31  136 |   -0.31 1954 |   +8.74  797 |  Tennessee Tech
+ 495  Jovan Milicevic           =  +2.00      314  |   +0.72  945 |   +1.28  424 |  +13.61  465 |  Xavier
+ 496  Chris Tadjo               =  +2.00      213  |   +0.68  979 |   +1.32  411 |  +12.21  546 |  Santa Clara
+ 497  Zayden High               =  +2.00      289  |   +0.57 1084 |   +1.43  341 |  +13.93  448 |  South Fla.
+ 498  Hudson Greer              =  +1.99      226  |   +0.03 1641 |   +1.97  128 |  +10.62  662 |  Creighton
+ 499  Ofri Naveh                =  +1.99      271  |   +0.99  700 |   +1.00  597 |   +2.86 1302 |  Middle Tenn.
+ 500  David Douglas Jr.         =  +1.99      311  |   +2.05  205 |   -0.06 1688 |   +5.98 1017 |  NIU
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 501  Aleks Alston              =  +1.98      205  |   +0.94  756 |   +1.04  573 |   +6.81  950 |  UAB
+ 502  Cameron Williams          =  +1.98       92  |   +0.64 1024 |   +1.34  401 |  +26.05   45 |  Duke
+ 503  Noah Taitz                =  +1.97      153  |   +0.84  830 |   +1.13  500 |   +3.14 1276 |  Lindenwood
+ 504  Ousmane Ndiaye            =  +1.97      170  |   +1.79  295 |   +0.18 1415 |  +11.21  621 |  Kentucky
+ 505  Brett Decker Jr.          =  +1.97      232  |   +1.69  326 |   +0.27 1310 |  +17.00  294 |  Baylor
+ 506  Peyton Law                =  +1.96      195  |   +0.46 1201 |   +1.50  294 |   +9.22  757 |  South Alabama
+ 507  Mike Nwoko                =  +1.96      278  |   +0.55 1095 |   +1.41  352 |  +13.77  459 |  Xavier
+ 508  C.J. Cox                  =  +1.96      297  |   +2.30  137 |   -0.34 1986 |   +8.16  839 |  Purdue
+ 509  Barrington Hargress       =  +1.96      355  |   +1.65  344 |   +0.31 1264 |   +7.35  911 |  Colorado
+ 510  Tate Sage                 =  +1.96      218  |   +1.22  566 |   +0.74  831 |  +16.36  318 |  Iowa
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 511  Dusty Stromer             =  +1.96      349  |   +1.56  373 |   +0.40 1151 |   +9.07  768 |  San Diego
+ 512  Jevon Hill                =  +1.96      229  |   +1.99  225 |   -0.04 1653 |  +11.88  567 |  San Diego
+ 513  Sharron Young             =  +1.95      291  |   +0.50 1154 |   +1.46  322 |   +3.40 1256 |  Western Ky.
+ 514  Andrew Phillips           =  +1.95      181  |   +1.93  244 |   +0.02 1593 |  +20.98  159 |  George Washington
+ 515  ZZ Clark                  =  +1.95      204  |   +1.13  612 |   +0.82  744 |   +4.39 1161 |  William & Mary
+ 516  Caleb Embeya              =  +1.95      195  |   +1.37  471 |   +0.58  979 |  +11.55  595 |  Towson
+ 517  Brandon Lee               =  +1.94      268  |   +2.05  207 |   -0.11 1736 |   +8.91  784 |  James Madison
+ 518  Andrew Meadow             =  +1.94      262  |   +1.96  236 |   -0.02 1641 |   +6.87  947 |  Oregon
+ 519  Jax Kerr                  =  +1.94      189  |   +1.88  261 |   +0.06 1544 |  +18.17  250 |  Saint Louis
+ 520  Quel'Ron House            =  +1.94      236  |   +1.62  356 |   +0.32 1239 |  +16.32  324 |  Texas St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 521  Enel St. Bernard          =  +1.93      259  |   +0.97  719 |   +0.96  626 |   +0.37 1524 |  Sam Houston
+ 522  Brayden Gross             =  +1.93      210  |   +2.17  169 |   -0.24 1883 |   +6.38  980 |  NIU
+ 523  Tristan Beckford          =  +1.93      235  |   +1.62  353 |   +0.31 1260 |   +7.48  896 |  Bowling Green
+ 524  Tre Holloman              =  +1.92      293  |   +0.96  734 |   +0.97  621 |  +10.14  692 |  Grand Canyon
+ 525  Jackson Fields            =  +1.92      260  |   +1.74  312 |   +0.19 1409 |   +9.67  727 |  Georgia Tech
+ 526  Daniel Jacobsen           =  +1.92      315  |   +1.76  304 |   +0.16 1440 |   +7.98  853 |  Purdue
+ 527  Luca Vincini              =  +1.91      133  |   +0.84  831 |   +1.07  553 |  +17.33  279 |  San Diego St.
+ 528  Brigham Rogers            =  +1.91      297  |   +0.14 1528 |   +1.77  178 |  +19.68  193 |  Murray St.
+ 529  Brogan Madson             =  +1.91      225  |   +1.10  629 |   +0.81  755 |   +9.24  755 |  St. Thomas (MN)
+ 530  Xavier Edmonds            =  +1.90      270  |   +1.01  686 |   +0.90  680 |  +14.71  408 |  TCU
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 531  Patrick Wessler           =  +1.90      320  |   +1.64  350 |   +0.27 1315 |   +9.25  752 |  UNCW
+ 532  Joe Sterling              =  +1.90      145  |   +1.26  535 |   +0.64  925 |  +24.66   66 |  Texas
+ 533  Dylan Ducommun            =  +1.90      225  |   +0.97  723 |   +0.93  654 |   +2.09 1367 |  Buffalo
+ 534  Elyjah Freeman            =  +1.90      269  |   +1.05  650 |   +0.85  721 |  +20.84  166 |  Texas
+ 535  Skyy Clark                =  +1.90      356  |   +1.86  265 |   +0.04 1570 |  +16.72  305 |  LSU
+ 536  Teodor Simic              =  +1.89      185  |   +1.33  496 |   +0.56  999 |   +4.44 1155 |  UT Arlington
+ 537  Gavin Placide             =  +1.89      357  |   +0.78  892 |   +1.11  512 |  +15.35  371 |  Wake Forest
+ 538  Anthony Felesi            =  +1.89      290  |   -0.24 1890 |   +2.13  101 |  +14.35  424 |  Oklahoma St.
+ 539  Aziz Olajuwon             =  +1.89      280  |   +1.59  364 |   +0.30 1278 |  +10.42  672 |  Stanford
+ 540  Elzie Harrington          =  +1.89      284  |   +1.20  576 |   +0.69  875 |  +12.26  540 |  San Diego St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 541  Jimmie Williams           =  +1.89      229  |   +1.48  406 |   +0.41 1141 |  +11.09  630 |  Ohio St.
+ 542  Reed Bailey               =  +1.89      140  |   +0.80  870 |   +1.08  544 |  +19.48  203 |  St. John's (NY)
+ 543  Chuck Bailey III          =  +1.88      276  |   +1.23  552 |   +0.64  921 |   +8.67  806 |  Delaware
+ 544  Austin Swartz             =  +1.87      323  |   +0.67  999 |   +1.21  452 |   +9.03  773 |  Creighton
+ 545  Bangot Dak                =  +1.87      167  |   +1.02  676 |   +0.85  717 |  +24.41   71 |  Vanderbilt
+ 546  Preston Squire            =  +1.87      226  |   +0.27 1383 |   +1.59  245 |   +7.77  871 |  Bowling Green
+ 547  Chris Davis Jr            =  +1.86      346  |   +1.44  427 |   +0.42 1129 |  +10.88  646 |  South Fla.
+ 548  Efe Demirel               =  +1.86      264  |   +0.48 1179 |   +1.39  372 |  +11.79  574 |  Grand Canyon
+ 549  Mekhi Wallace             =  +1.86       95  |   +1.25  539 |   +0.61  945 |   +3.37 1258 |  A&M-Corpus Christi
+ 550  Spencer Mahoney           =  +1.86      130  |   +0.98  713 |   +0.88  688 |   +4.66 1136 |  Denver
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 551  Boden Kapke               =  +1.85      221  |   +1.46  418 |   +0.39 1161 |  +16.07  336 |  Nebraska
+ 552  Roman Siulepa             =  +1.85      150  |   -0.11 1776 |   +1.96  129 |  +21.34  147 |  Ole Miss
+ 553  CJ Worsham                =  +1.84      171  |   +1.38  460 |   +0.46 1089 |   +2.31 1350 |  A&M-Corpus Christi
+ 554  Matthew Willenborg        =  +1.84      257  |   +1.31  507 |   +0.53 1025 |   +5.31 1076 |  Cal St. Fullerton
+ 555  DeWayne Brown II          =  +1.84      299  |   +0.17 1497 |   +1.68  213 |   +6.98  941 |  Tennessee
+ 556  Trey Green                =  +1.84      347  |   +2.11  190 |   -0.27 1912 |  +11.46  602 |  Saint Louis
+ 557  Jaden Brown               =  +1.84      135  |   +0.19 1469 |   +1.64  224 |  +12.72  513 |  Fairfield
+ 558  Iyran Francis Jr.         =  +1.83      210  |   +0.98  707 |   +0.85  716 |   +8.93  782 |  Louisiana Tech
+ 559  Nordin Kapic              =  +1.83      320  |   +1.63  352 |   +0.20 1400 |   +1.27 1434 |  Campbell
+ 560  Sekou Konneh              =  +1.83      212  |   +1.77  302 |   +0.06 1540 |  +12.94  498 |  San Diego
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 561  Corey Stephenson          =  +1.83      292  |   +0.67  997 |   +1.16  488 |  +18.29  245 |  Ole Miss
+ 562  Elias Rapieque            =  +1.82      165  |   -0.71 2355 |   +2.53   49 |   +8.81  794 |  Loyola Chicago
+ 563  Imanuel Zorgvol           =  +1.82      201  |   +0.56 1085 |   +1.26  433 |   +1.43 1420 |  Hofstra
+ 564  Acen Jimenez              =  +1.82      138  |   +1.33  497 |   +0.49 1066 |   +9.97  709 |  Dartmouth
+ 565  Austin Maurer             =  +1.82      252  |   -0.86 2488 |   +2.68   34 |   +9.20  761 |  Stanford
+ 566  Ari Fulton                =  +1.81      291  |   +0.93  760 |   +0.88  690 |  +11.49  599 |  St. Bonaventure
+ 567  Jack Benter               =  +1.81      270  |   +1.32  500 |   +0.49 1059 |   +9.01  777 |  Purdue
+ 568  Trent Perry               =  +1.81      128  |   +2.14  175 |   -0.33 1974 |  +17.57  273 |  Kansas
+ 569  Bobby Durkin              =  +1.81      266  |   +1.40  452 |   +0.41 1133 |  +11.08  632 |  Minnesota
+ 570  Mark Morano               =  +1.81      190  |   +0.70  963 |   +1.11  519 |  +19.72  192 |  Syracuse
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 571  Ilija Milijasevic         =  +1.80      252  |   +1.23  553 |   +0.57  985 |  +11.57  591 |  Wright St.
+ 572  Kash Polk                 =  +1.80      181  |   +1.12  617 |   +0.68  893 |   +4.60 1142 |  Jacksonville St.
+ 573  Martin Kalu               =  +1.80      236  |   +1.26  538 |   +0.54 1011 |   +4.60 1140 |  Col. of Charleston
+ 574  Braeden Shrewsberry       =  +1.79      373  |   +2.40  119 |   -0.60 2276 |  +10.68  657 |  Notre Dame
+ 575  Jonathan Barton           =  +1.79      181  |   -0.47 2123 |   +2.26   76 |  +10.93  643 |  Towson
+ 576  Sader Servilus            =  +1.79      118  |   +0.50 1155 |   +1.29  422 |  +12.80  508 |  Valparaiso
+ 577  Trey McKenney             =  +1.78      401  |   +2.20  158 |   -0.42 2074 |   +6.23  996 |  Michigan
+ 578  Myles Rigsby              =  +1.78      280  |   -0.22 1875 |   +2.00  124 |  +12.55  529 |  Tulsa
+ 579  Conrad Martinez           =  +1.78      176  |   +0.73  933 |   +1.04  570 |  +18.89  230 |  High Point
+ 580  DeShawn Harris-Smith      =  +1.78      327  |   +0.35 1309 |   +1.42  346 |   +6.01 1015 |  Delaware
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 581  Isaiah Elohim             =  +1.77      259  |   +1.12  614 |   +0.65  918 |  +15.17  387 |  Virginia Tech
+ 582  Aden Holloway             =  +1.77      280  |   +1.58  368 |   +0.19 1406 |   +3.71 1229 |  Alabama
+ 583  Josh Scovens              =  +1.77      385  |   +1.02  677 |   +0.75  814 |  +12.66  518 |  Davidson
+ 584  Legend Smiley             =  +1.77      317  |   +2.50  100 |   -0.73 2408 |  +16.09  334 |  Oregon St.
+ 585  Jason Scott               =  +1.77       98  |   +1.68  328 |   +0.09 1518 |   +2.91 1295 |  Cal Poly
+ 586  Braden Pierce             =  +1.76      201  |   +0.36 1300 |   +1.40  362 |   +7.19  923 |  Col. of Charleston
+ 587  RJ Johnson                =  +1.76      296  |   +0.26 1390 |   +1.50  297 |   +9.87  719 |  Mississippi St.
+ 588  Andrew Alekseyenko        =  +1.76      234  |   +0.49 1165 |   +1.27  428 |   +1.22 1437 |  Colgate
+ 589  Jeremiah Anderson         =  +1.76      227  |   +0.81  866 |   +0.96  634 |   +1.28 1432 |  Merrimack
+ 590  Logan Imes                =  +1.76      250  |   +0.73  936 |   +1.03  581 |  +10.72  656 |  Notre Dame
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 591  Tristian Ford             =  +1.76      326  |   +2.49  104 |   -0.74 2411 |   +7.92  856 |  Dayton
+ 592  Owen Freeman              =  +1.76      161  |   +2.20  163 |   -0.44 2095 |  +16.68  306 |  Auburn
+ 593  Styles Phipps             =  +1.75      284  |   +0.46 1207 |   +1.29  421 |  +12.24  541 |  Nevada
+ 594  Maper Maker               =  +1.75      100  |   +2.02  216 |   -0.28 1921 |  +21.82  129 |  Arkansas
+ 595  Trey Pearson              =  +1.75      139  |   +0.39 1274 |   +1.35  388 |  +22.13  119 |  High Point
+ 596  Cooper Bowser             =  +1.74      290  |   +0.27 1387 |   +1.47  312 |  +14.06  436 |  Arkansas
+ 597  Brad Longcor III          =  +1.74      313  |   +1.84  275 |   -0.10 1727 |   +8.24  833 |  Santa Clara
+ 598  CJ Shaw                   =  +1.73      219  |   +0.24 1412 |   +1.49  299 |  +14.77  404 |  UC Santa Barbara
+ 599  Jakub Szumert             =  +1.73      254  |   +0.30 1359 |   +1.43  340 |  +15.46  366 |  SMU
+ 600  Aaron McBride             =  +1.73      275  |   +0.46 1208 |   +1.27  427 |   +5.61 1040 |  LMU (CA)
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 601  Niccolo Moretti           =  +1.73      291  |   +1.34  493 |   +0.39 1154 |  +10.59  664 |  Lamar University
+ 602  Justin Pippen             =  +1.73      313  |   +1.85  268 |   -0.12 1757 |   +7.83  868 |  Ohio St.
+ 603  Amani Hansberry           =  +1.73      316  |   +1.68  331 |   +0.05 1562 |  +13.88  451 |  Virginia Tech
+ 604  Marcus Spears Jr.         =  +1.72      240  |   +0.23 1425 |   +1.49  298 |  +20.06  185 |  Texas
+ 605  Jaxon Johnson             =  +1.72      147  |   +1.02  679 |   +0.70  868 |   +9.38  743 |  Utah
+ 606  Arne Osojnik              =  +1.72      109  |   -0.02 1689 |   +1.74  190 |   +4.80 1121 |  Northwestern St.
+ 607  Jace Whiting              =  +1.72      218  |   +1.42  441 |   +0.30 1284 |  +10.34  682 |  UTEP
+ 608  DeMarcus Surratt          =  +1.71      201  |   +0.97  718 |   +0.74  829 |   +0.01 1553 |  Bellarmine
+ 609  Joshua Dent               =  +1.71      412  |   +1.81  286 |   -0.10 1724 |   +8.08  847 |  Saint Mary's (CA)
+ 610  KJ Younger                =  +1.71      182  |   +0.79  882 |   +0.92  665 |  +16.66  307 |  Texas St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 611  Kyle Jorgensen            =  +1.71      321  |   +0.61 1048 |   +1.10  524 |   +5.61 1043 |  Colorado St.
+ 612  Jake Wahlin               =  +1.71      266  |   +0.74  930 |   +0.97  617 |  +15.19  384 |  BYU
+ 613  Kaden Gumbs               =  +1.70      226  |   +0.96  732 |   +0.74  820 |  +19.50  202 |  Texas St.
+ 614  Eric Michaels             =  +1.70      238  |   +0.41 1250 |   +1.29  423 |   +4.40 1159 |  American
+ 615  Marcus Millender          =  +1.69      302  |   +1.30  512 |   +0.39 1156 |   +9.88  718 |  Georgia
+ 616  Chaz Watson               =  +1.69      244  |   +1.42  443 |   +0.28 1308 |   +7.73  873 |  Arkansas St.
+ 617  Qayden Samuels            =  +1.69      232  |   +1.82  283 |   -0.12 1760 |   +6.01 1014 |  Alabama
+ 618  Tyler Bike                =  +1.69      367  |   +0.33 1331 |   +1.36  387 |   +0.11 1548 |  New Hampshire
+ 619  Derwin Hodge              =  +1.69      160  |   +0.53 1126 |   +1.16  484 |   +4.31 1175 |  South Carolina St.
+ 620  Braydon Hawthorne         =  +1.69      161  |   +1.04  659 |   +0.65  917 |  +11.65  587 |  Kentucky
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 621  Layne Taylor              =  +1.69      383  |   +1.00  692 |   +0.69  881 |   +5.20 1085 |  Arkansas St.
+ 622  Max Weisbrod              =  +1.69      340  |   +3.35   21 |   -1.66 3016 |   +4.97 1110 |  NIU
+ 623  Finley Bizjack            =  +1.68      250  |   +0.57 1083 |   +1.11  513 |  +15.52  360 |  West Virginia
+ 624  Tristan Vukotic           =  +1.68      106  |   +1.20  575 |   +0.48 1073 |  +13.53  471 |  Rice
+ 625  Arden Conyers             =  +1.68      179  |   +0.94  750 |   +0.74  833 |  +14.22  431 |  Charlotte
+ 626  Samis Calderon            =  +1.68      242  |   +0.13 1540 |   +1.56  267 |   +9.60  731 |  Butler
+ 627  Cord Stansberry           =  +1.68       96  |   +1.05  647 |   +0.62  934 |  +19.18  215 |  Missouri
+ 628  Koren Johnson             =  +1.68      144  |   +0.19 1477 |   +1.49  303 |   +9.93  711 |  Portland St.
+ 629  Efeosa Oliogu-Elabor      =  +1.67      242  |   +0.83  848 |   +0.85  720 |  +15.56  357 |  George Mason
+ 630  Brooklyn Hicks            =  +1.67      302  |   +0.55 1091 |   +1.12  507 |   +2.39 1341 |  CSUN
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 631  Anthony Ponga             =  +1.67      250  |   +1.28  523 |   +0.39 1168 |   +4.35 1168 |  Cal St. Fullerton
+ 632  Panagiotis Pagonis        =  +1.67      223  |   +0.67  993 |   +1.00  601 |   +3.80 1221 |  Drexel
+ 633  Garret Dutro              =  +1.67      131  |   +0.87  805 |   +0.80  761 |   +2.07 1370 |  Montana
+ 634  Max Vanlaningham          =  +1.66      112  |   +0.17 1493 |   +1.49  300 |   +3.94 1209 |  Long Beach St.
+ 635  Jimmy Oladokun Jr.        =  +1.66      246  |   +0.14 1527 |   +1.52  284 |   +7.54  887 |  Rice
+ 636  Connor Igoe               =  +1.66      326  |   -0.10 1762 |   +1.76  181 |   +7.24  919 |  Columbia
+ 637  Michael Phillips II       =  +1.66      134  |   +0.69  973 |   +0.96  623 |  +23.11   97 |  Marquette
+ 638  Josh Pascarelli           =  +1.65      365  |   +0.33 1335 |   +1.32  407 |   +3.58 1237 |  Colorado St.
+ 639  Kobi Pearson              =  +1.65      136  |   +0.52 1136 |   +1.13  504 |  +10.83  649 |  SFA
+ 640  Jackson Keith             =  +1.65      226  |   +0.91  778 |   +0.74  832 |  +13.45  477 |  Davidson
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 641  Isaiah Sy                 =  +1.64      203  |   -0.12 1783 |   +1.76  180 |  +12.64  521 |  San Diego St.
+ 642  Rikus Schulte             =  +1.64      178  |   +1.07  640 |   +0.57  990 |  +12.93  500 |  Fordham
+ 643  Jaland Lowe               =  +1.63      384  |   +1.84  272 |   -0.21 1858 |  +10.38  680 |  Georgetown
+ 644  Filip Petkovski           =  +1.63      250  |   +0.71  951 |   +0.92  666 |   +7.36  910 |  UT Martin
+ 645  Juslin Bodo Bodo          =  +1.63      150  |   +1.15  605 |   +0.48 1075 |  +18.09  254 |  Baylor
+ 646  Emmanuel Kanga            =  +1.63      189  |   +0.24 1411 |   +1.38  374 |  +16.32  322 |  George Mason
+ 647  Eric Mahaffey             =  +1.62      176  |   +0.56 1086 |   +1.06  561 |  +14.88  401 |  Cincinnati
+ 648  Courterius Scott          =  +1.62      116  |   -0.53 2187 |   +2.15   96 |  +11.89  565 |  SFA
+ 649  Kyran Tilley              =  +1.62      288  |   +0.21 1453 |   +1.41  353 |   +6.40  976 |  Louisiana Tech
+ 650  Magoon Gwath              =  +1.62      217  |   -0.04 1703 |   +1.66  218 |  +14.20  433 |  DePaul
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 651  DJ Hudson                 =  +1.62      104  |   +1.25  544 |   +0.37 1190 |  +16.98  296 |  UIC
+ 652  Mekhi Mason               =  +1.62      364  |   +1.17  595 |   +0.44 1110 |   +8.11  843 |  San Jose St.
+ 653  Terrence Hill Jr.         =  +1.62      284  |   +0.05 1610 |   +1.56  262 |   +7.61  878 |  Tennessee
+ 654  Elisee Assui              =  +1.62      239  |   +1.12  616 |   +0.49 1061 |  +13.50  473 |  Florida St.
+ 655  Zach Bleshoy              =  +1.61      223  |   +1.65  341 |   -0.04 1654 |   +7.54  886 |  Chattanooga
+ 656  Aiden Argabright          =  +1.61      327  |   +0.87  802 |   +0.74  838 |   +7.28  915 |  Richmond
+ 657  Jayden Tyler              =  +1.60      160  |   +0.43 1233 |   +1.17  476 |   +0.50 1503 |  Youngstown St.
+ 658  Brewer Carruth            =  +1.60      111  |   -0.11 1770 |   +1.71  201 |   +4.34 1171 |  Southern Miss.
+ 659  Harry Bates               =  +1.60      219  |   +0.30 1356 |   +1.30  419 |   +0.45 1513 |  Denver
+ 660  Money Williams            =  +1.60      291  |   +1.21  573 |   +0.39 1164 |   +9.85  720 |  Boston College
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 661  Aleksas Bieliauskas       =  +1.60      261  |   +0.23 1435 |   +1.37  381 |  +11.15  625 |  South Carolina
+ 662  Noah Barnett              =  +1.59      303  |   +2.57   88 |   -0.97 2623 |   +0.78 1473 |  Vermont
+ 663  Jaxson Thompson           =  +1.59      292  |   +1.48  409 |   +0.11 1487 |   +6.17 1002 |  Rice
+ 664  Sam Hughes                =  +1.59      325  |   +0.51 1142 |   +1.08  549 |   +4.25 1178 |  Boston U.
+ 665  Justin Nordin             =  +1.59      126  |   +0.12 1546 |   +1.47  316 |   +0.96 1453 |  Navy
+ 666  Jayden Thomas             =  +1.59      159  |   +0.65 1010 |   +0.93  655 |   +3.19 1272 |  North Dakota
+ 667  Tariq Francis             =  +1.58      272  |   +1.42  444 |   +0.17 1425 |   +8.44  822 |  Rutgers
+ 668  TJ Nadeau                 =  +1.58      294  |   +1.05  652 |   +0.53 1022 |   +3.79 1223 |  Tulane
+ 669  Jake Wilkins              =  +1.58      259  |   +1.19  581 |   +0.39 1163 |   +9.32  746 |  California
+ 670  Matas Buteliauskas        =  +1.58       91  |   -0.29 1947 |   +1.88  149 |  +10.10  699 |  Buffalo
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 671  Jordan Frison             =  +1.58      254  |   +1.68  332 |   -0.10 1725 |  +10.67  661 |  Wichita St.
+ 672  Jaquay Randolph           =  +1.58      321  |   +1.21  570 |   +0.36 1195 |   +0.49 1506 |  Portland St.
+ 673  Dorian Grosber            =  +1.58      420  |   +0.92  772 |   +0.66  909 |   +0.38 1522 |  Northeastern
+ 674  Rashad King               =  +1.58      418  |   +0.68  986 |   +0.90  676 |   +0.35 1529 |  Northeastern
+ 675  Deron Rippey Jr.          =  +1.57      128  |   +0.06 1605 |   +1.51  288 |  +18.11  252 |  Duke
+ 676  Paulius Murauskas         =  +1.57      391  |   +0.99  701 |   +0.58  973 |  +11.44  604 |  Arizona St.
+ 677  Amare Bynum               =  +1.57      382  |   +2.18  168 |   -0.61 2278 |   +7.81  870 |  Ohio St.
+ 678  Riley Kugel               =  +1.57      261  |   +1.80  291 |   -0.23 1870 |   +7.39  908 |  UCF
+ 679  Ian Jackson               =  +1.57      315  |   +0.60 1053 |   +0.96  627 |  +15.20  379 |  St. John's (NY)
+ 680  Darrel Yepdo              =  +1.56      163  |   +1.07  641 |   +0.49 1056 |   +4.10 1190 |  Vermont
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 681  Macon Emory               =  +1.56      192  |   +0.72  949 |   +0.85  718 |  +14.56  415 |  Tulsa
+ 682  Gavin Sykes               =  +1.56      254  |   +0.23 1429 |   +1.34  404 |  +12.45  536 |  TCU
+ 683  AJ Levine                 =  +1.56      127  |   +0.42 1241 |   +1.14  499 |   +8.94  781 |  Penn
+ 684  Malachi Richmond          =  +1.56      195  |   +1.02  675 |   +0.54 1018 |   -2.74 1805 |  Eastern Wash.
+ 685  Alex Dickeson             =  +1.56      310  |   +1.17  599 |   +0.39 1162 |   +7.99  852 |  Colorado
+ 686  BJ Plummer                =  +1.55      208  |   -0.01 1684 |   +1.56  263 |   -0.39 1583 |  North Florida
+ 687  Justin Neely              =  +1.55      196  |   +1.99  226 |   -0.43 2086 |   +9.41  738 |  Colorado
+ 688  Yanis Bamba               =  +1.55      169  |   -0.73 2375 |   +2.28   75 |   -0.34 1580 |  Maine
+ 689  Renars Sondors            =  +1.55      179  |   +2.10  192 |   -0.55 2210 |  +12.21  545 |  Wyoming
+ 690  Davion Hill               =  +1.54      241  |   +2.04  212 |   -0.49 2156 |  +10.74  655 |  San Diego
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 691  Chase Walker              =  +1.54      191  |   +2.76   63 |   -1.22 2781 |   +8.62  809 |  Illinois St.
+ 692  Will Felton               =  +1.54      211  |   +0.40 1269 |   +1.14  497 |   +7.56  884 |  N.C. A&T
+ 693  Eli Herbert               =  +1.53      228  |   +1.52  394 |   +0.01 1601 |   +4.53 1146 |  Liberty
+ 694  Bruno Alocen              =  +1.53      163  |   +0.32 1343 |   +1.21  450 |   +9.00  779 |  Valparaiso
+ 695  Grayson Grove             =  +1.53      207  |   +1.67  335 |   -0.14 1780 |  +11.45  603 |  Minnesota
+ 696  Josh Gatete               =  +1.53      189  |   +0.95  746 |   +0.58  976 |   +5.65 1035 |  Air Force
+ 697  Mekhi Lowery              =  +1.53      281  |   +0.66 1006 |   +0.87  701 |   +8.86  790 |  UIC
+ 698  Jelani Hamilton           =  +1.53      230  |   +2.13  184 |   -0.60 2271 |   +5.29 1078 |  Fla. Atlantic
+ 699  Mark Mitchell             =  +1.52      242  |   +1.53  389 |   -0.01 1623 |  +16.33  321 |  Missouri
+ 700  Adrian Myers              =  +1.52      257  |   +0.44 1226 |   +1.08  545 |   +7.98  854 |  James Madison
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 701  Christian Jeffrey         =  +1.52      209  |   -0.70 2347 |   +2.22   84 |   +8.88  787 |  Loyola Chicago
+ 702  RJ Smith                  =  +1.52      183  |   -0.17 1834 |   +1.69  209 |  +14.26  428 |  UC Santa Barbara
+ 703  Kennard Davis Jr.         =  +1.52      294  |   +0.44 1221 |   +1.07  551 |  +13.39  479 |  Missouri
+ 704  Isaiah Brown              =  +1.52      138  |   +0.95  740 |   +0.57  995 |  +14.00  439 |  Florida
+ 705  Naithan George            =  +1.51      391  |   +0.67  988 |   +0.84  728 |  +11.79  575 |  Pittsburgh
+ 706  Jermaine Washington       =  +1.51      284  |   +0.42 1245 |   +1.09  530 |   -1.71 1715 |  New Mexico St.
+ 707  DaKari Spear              =  +1.50      157  |   -1.01 2603 |   +2.51   50 |  +23.22   95 |  Texas Tech
+ 708  Jadis Jones               =  +1.50      175  |   -0.18 1838 |   +1.68  214 |  +12.08  556 |  Southern California
+ 709  Ishan Sharma              =  +1.50      349  |   +1.85  269 |   -0.35 1996 |  +11.40  609 |  Saint Louis
+ 710  Makaih Williams           =  +1.50      173  |   +1.03  667 |   +0.47 1085 |  +15.90  346 |  Grand Canyon
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 711  Ahmere Carson             =  +1.49      259  |   +1.02  674 |   +0.47 1081 |   -0.09 1566 |  Green Bay
+ 712  Tyrell Ward               =  +1.49      115  |   +1.11  626 |   +0.38 1177 |  +19.12  218 |  VCU
+ 713  Parker Robinson           =  +1.49      123  |   +1.23  555 |   +0.26 1324 |  +20.72  168 |  Oklahoma St.
+ 714  Mason Klabo               =  +1.49      252  |   +2.28  144 |   -0.79 2453 |   +7.43  901 |  Illinois St.
+ 715  Tanner Toolson            =  +1.49      294  |   +1.96  242 |   -0.46 2128 |  +13.57  468 |  TCU
+ 716  Amarri Monroe             =  +1.49      211  |   +1.76  303 |   -0.27 1915 |  +14.05  437 |  Syracuse
+ 717  Jayden Jones              =  +1.49      187  |   -0.16 1822 |   +1.65  220 |   +1.94 1386 |  Tennessee St.
+ 718  Bubz Alvarez              =  +1.48      187  |   +0.76  910 |   +0.72  846 |   +7.45  899 |  Houston Christian
+ 719  Edwin Suarez Jr.          =  +1.48       96  |   +1.59  366 |   -0.11 1738 |   +6.18 1001 |  Temple
+ 720  Koree Cotton              =  +1.48      263  |   +0.01 1662 |   +1.47  314 |  +13.86  455 |  DePaul
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 721  Michael Zanoni            =  +1.48      368  |   +1.47  411 |   +0.01 1607 |   +3.90 1214 |  Penn
+ 722  Brayden O'Connor          =  +1.48      324  |   -0.10 1759 |   +1.57  256 |  +13.35  480 |  George Mason
+ 723  Jordy Barnes              =  +1.47      287  |   +0.47 1191 |   +1.00  596 |   +3.99 1200 |  Utah Valley
+ 724  Kajus Kublickas           =  +1.47      268  |   +0.53 1120 |   +0.94  647 |   +1.09 1447 |  South Dakota
+ 725  David Tubek               =  +1.47      246  |   +0.63 1030 |   +0.84  729 |   -1.97 1737 |  USC Upstate
+ 726  Malachi Moreno            =  +1.46      281  |   +2.20  160 |   -0.73 2409 |   +6.65  960 |  Kentucky
+ 727  Caden Wilkins             =  +1.46      233  |   +1.38  463 |   +0.08 1521 |   +7.22  921 |  St. Thomas (MN)
+ 728  M.J. Wardlow              =  +1.46      171  |   +1.53  387 |   -0.07 1693 |   +9.12  764 |  Lamar University
+ 729  Maxim Klitschko           =  +1.46      159  |   +0.82  851 |   +0.64  928 |   +6.35  984 |  East Carolina
+ 730  CJ O'Hara                 =  +1.46      267  |   +0.76  908 |   +0.69  871 |  +10.42  673 |  Wright St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 731  PJ Haggerty               =  +1.45      323  |   +0.15 1518 |   +1.31  414 |  +10.98  640 |  Texas A&M
+ 732  Teagan Moore              =  +1.45      279  |   +0.46 1206 |   +0.99  605 |   +3.31 1263 |  Western Ky.
+ 733  Chadlyn Traylor           =  +1.45      226  |   +0.96  726 |   +0.48 1074 |  +12.46  534 |  Wright St.
+ 734  Josiah Sanders            =  +1.44       99  |   +1.34  485 |   +0.10 1502 |   -0.00 1559 |  Montana
+ 735  Elliot Cadeau             =  +1.44      383  |   +0.34 1326 |   +1.10  523 |   +6.57  965 |  Michigan
+ 736  Elijah Price              =  +1.44      299  |   +1.12  620 |   +0.32 1246 |  +10.56  668 |  Nevada
+ 737  Denton Forsythe           =  +1.44      145  |   +0.50 1152 |   +0.94  649 |  +16.01  341 |  Tulsa
+ 738  Davante Hackett           =  +1.43      193  |   +1.23  558 |   +0.21 1397 |   +7.48  895 |  Tennessee Tech
+ 739  Todd Brogna               =  +1.43      252  |   -0.01 1682 |   +1.44  336 |   -0.97 1633 |  Merrimack
+ 740  Morris Ugusuk             =  +1.43      274  |   +1.73  313 |   -0.30 1946 |   +6.42  975 |  Stony Brook
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 741  Diego Trejo-Delgado       =  +1.43      163  |   +0.98  709 |   +0.45 1105 |   +2.09 1366 |  Idaho
+ 742  Dominic Eason             =  +1.42      219  |   +1.08  637 |   +0.34 1216 |   +8.18  837 |  Lamar University
+ 743  Michael Mora              =  +1.42      218  |   +0.58 1071 |   +0.84  725 |  +12.80  510 |  Wyoming
+ 744  Brant Byers               =  +1.42      232  |   +0.03 1640 |   +1.39  370 |   +6.96  943 |  Penn St.
+ 745  Lino Mark                 =  +1.42      275  |   +1.34  488 |   +0.08 1524 |   +8.24  832 |  Rutgers
+ 746  Rob Lee Jr.               =  +1.41      225  |   +1.05  648 |   +0.36 1202 |   +7.63  877 |  Western Mich.
+ 747  Rolyns Aligbe             =  +1.41      174  |   -0.21 1865 |   +1.62  238 |  +15.65  355 |  Xavier
+ 748  Roor Akhuar               =  +1.41      199  |   +0.30 1355 |   +1.10  521 |  +11.25  617 |  Fordham
+ 749  Tyler Jackson             =  +1.41      130  |   +0.95  744 |   +0.46 1095 |   -1.23 1657 |  Hampton
+ 750  Pop Isaacs                =  +1.40      297  |   +0.70  964 |   +0.71  865 |   +8.71  800 |  Oklahoma
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 751  Davion Hannah             =  +1.40      151  |   -0.54 2194 |   +1.94  135 |  +16.87  299 |  South Carolina
+ 752  Kai Shinholster           =  +1.40      151  |   +0.48 1174 |   +0.92  667 |   +6.13 1005 |  Minnesota
+ 753  Louie Semona              =  +1.40      151  |   +1.16  602 |   +0.24 1353 |  +10.38  679 |  Illinois St.
+ 754  Derek Rollins             =  +1.40      127  |   +0.61 1049 |   +0.79  772 |   +1.26 1435 |  Lindenwood
+ 755  Corneilous Williams       =  +1.39      183  |   +2.20  162 |   -0.80 2467 |   +5.32 1072 |  Memphis
+ 756  Elijah Moore              =  +1.39      296  |   +1.29  521 |   +0.11 1494 |   +7.60  879 |  McNeese
+ 757  Dominik Robinson          =  +1.39      132  |   +1.29  514 |   +0.09 1506 |   +4.35 1169 |  Washington St.
+ 758  Hayden Tibbits            =  +1.39      434  |   +1.96  239 |   -0.57 2236 |   +5.59 1045 |  St. Thomas (MN)
+ 759  Aleksa Milenkovic         =  +1.39      127  |   +0.48 1176 |   +0.91  673 |   +3.44 1254 |  California Baptist
+ 760  Kachi Nzeh                =  +1.39      286  |   +0.23 1430 |   +1.16  489 |   +5.58 1046 |  Delaware
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 761  Taj Manning               =  +1.38      151  |   +0.39 1276 |   +0.99  606 |  +20.69  169 |  Iowa St.
+ 762  Shane Pendergrass         =  +1.38      153  |   +0.64 1020 |   +0.74  823 |  +17.01  293 |  George Mason
+ 763  Derrion Reid              =  +1.38      299  |   +0.15 1512 |   +1.23  443 |   +8.93  783 |  Oklahoma
+ 764  Ladji Coulibaly           =  +1.38      132  |   +0.44 1230 |   +0.94  646 |  +15.99  343 |  Seattle U
+ 765  Rob Dockery               =  +1.38      236  |   +0.19 1472 |   +1.19  462 |   +4.39 1160 |  La Salle
+ 766  Jalen Pitre               =  +1.38      141  |   +0.91  776 |   +0.46 1090 |   +3.04 1287 |  Buffalo
+ 767  Will Heimbrodt            =  +1.38      330  |   -0.13 1798 |   +1.51  289 |  +12.23  543 |  Seattle U
+ 768  Jurian Dixon              =  +1.37       96  |   +0.90  779 |   +0.47 1084 |  +23.65   87 |  Virginia
+ 769  Garrett Johnson           =  +1.37      292  |   +1.71  322 |   -0.33 1975 |  +10.39  676 |  South Fla.
+ 770  Bubu Benjamin             =  +1.37      260  |   +0.27 1385 |   +1.10  526 |   +6.49  971 |  Old Dominion
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 771  Jeremiah Jackson          =  +1.37      319  |   +1.90  255 |   -0.53 2192 |   +6.67  958 |  Southern Ill.
+ 772  Caleb Sanders             =  +1.37      326  |   +2.70   71 |   -1.33 2848 |   +3.61 1236 |  Tennessee Tech
+ 773  Joey Chammaa              =  +1.37      366  |   +0.74  926 |   +0.62  935 |   +6.93  946 |  San Jose St.
+ 774  Augustinas Kiudulas       =  +1.36      221  |   -0.10 1768 |   +1.47  315 |   +8.52  814 |  Western Mich.
+ 775  Marcus Kell               =  +1.36      265  |   +1.70  323 |   -0.34 1985 |   +8.44  821 |  Furman
+ 776  Martin Kheil              =  +1.36      172  |   -0.21 1868 |   +1.57  254 |   +7.86  863 |  Iona
+ 777  Riccardo Greppi           =  +1.36      182  |   -0.16 1820 |   +1.51  287 |   -0.03 1562 |  Sam Houston
+ 778  Dellquan Warren           =  +1.35      266  |   +1.16  601 |   +0.19 1403 |   +8.49  817 |  McNeese
+ 779  Jamari McDowell           =  +1.35      276  |   +2.01  219 |   -0.66 2325 |  +13.80  456 |  Wake Forest
+ 780  Christian Reeves          =  +1.35      109  |   +1.30  513 |   +0.05 1550 |  +16.64  308 |  Kansas
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 781  Marcus Johnson            =  +1.35      262  |   +1.05  651 |   +0.30 1280 |   +9.65  729 |  South Carolina
+ 782  Jalin Holland             =  +1.35      264  |   -0.07 1735 |   +1.42  348 |   +7.91  857 |  Colorado
+ 783  Trent Egbiremolen         =  +1.34      472  |   +1.51  397 |   -0.17 1809 |   +6.78  953 |  Siena
+ 784  Alex Lloyd                =  +1.34      117  |   +1.28  526 |   +0.06 1546 |  +19.06  221 |  Florida
+ 785  Ade Popoola               =  +1.34      272  |   +0.84  833 |   +0.50 1050 |  +11.48  601 |  DePaul
+ 786  Kam Craft                 =  +1.34      327  |   +1.29  515 |   +0.05 1563 |   +8.28  830 |  Georgia Tech
+ 787  Taj Au-Duke               =  +1.34      331  |   +0.28 1374 |   +1.06  563 |   +9.14  763 |  St. Bonaventure
+ 788  Mervedi Miteo             =  +1.34       92  |   +0.93  767 |   +0.41 1137 |  +15.72  353 |  Rutgers
+ 789  Taylor Bol Bowen          =  +1.34      122  |   +0.95  745 |   +0.39 1166 |  +12.55  527 |  Oregon
+ 790  Kavien Jones              =  +1.33      139  |   +0.35 1313 |   +0.98  614 |   +6.09 1008 |  Tennessee St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 791  Trent Mosquera            =  +1.33      287  |   +1.41  447 |   -0.07 1694 |   +5.15 1089 |  Tennessee Tech
+ 792  Cooper Campbell           =  +1.33      251  |   +1.38  458 |   -0.05 1666 |   +3.96 1204 |  Liberty
+ 793  Johan Munch               =  +1.32      187  |   +0.82  853 |   +0.50 1053 |  +12.04  558 |  SMU
+ 794  Ven-Allen Lubin           =  +1.32      351  |   +0.75  913 |   +0.57  987 |  +12.80  509 |  NC State
+ 795  Billy White III           =  +1.32      222  |   +2.18  165 |   -0.86 2520 |  +11.70  584 |  SMU
+ 796  Ryan Jackson, Jr.         =  +1.32      110  |   +0.95  741 |   +0.37 1188 |  +12.70  514 |  UTEP
+ 797  Kolton Mitchell           =  +1.32      228  |   +1.54  381 |   -0.22 1869 |   +6.99  940 |  Ohio
+ 798  Robert Vaihola            =  +1.32      292  |   +0.37 1297 |   +0.95  638 |   +9.06  769 |  San Jose St.
+ 799  JRob Croy                 =  +1.32      203  |   +1.61  357 |   -0.29 1929 |  +15.60  356 |  Arizona St.
+ 800  Kobe McDowell-White       =  +1.32      268  |   +1.46  422 |   -0.14 1770 |   +5.17 1087 |  Chattanooga
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 801  Promis N'Landu            =  +1.32      199  |   +0.92  774 |   +0.40 1147 |  +18.70  234 |  George Washington
+ 802  Thomas Bassong            =  +1.32      244  |   +0.69  970 |   +0.62  938 |  +10.85  648 |  Mississippi St.
+ 803  Terrence Brown            =  +1.32      332  |   +0.54 1110 |   +0.77  786 |   +5.97 1018 |  North Carolina
+ 804  Arness Lawson             =  +1.31      178  |   +0.83  846 |   +0.49 1068 |  +10.39  677 |  Duquesne
+ 805  Reid Cason                =  +1.31      132  |   +0.60 1062 |   +0.72  855 |  +11.83  571 |  UTEP
+ 806  Caden Powell              =  +1.31      190  |   +0.65 1015 |   +0.66  905 |  +13.05  496 |  Baylor
+ 807  Malik Reneau              =  +1.31      207  |   +1.00  687 |   +0.30 1270 |  +16.04  338 |  Miami (FL)
+ 808  EJ Horton                 =  +1.31      131  |   -0.79 2428 |   +2.10  105 |   +9.31  747 |  North Texas
+ 809  Parker Friedrichsen       =  +1.31      139  |   +1.01  682 |   +0.29 1288 |   +9.04  771 |  Washington
+ 810  Donovan Criss             =  +1.31      145  |   +0.37 1296 |   +0.94  651 |  +13.78  458 |  UTEP
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 811  Noah Meeusen              =  +1.31      272  |   +1.23  557 |   +0.08 1526 |  +10.99  638 |  DePaul
+ 812  Nils Cooper               =  +1.30      242  |   +0.29 1371 |   +1.02  589 |   +5.71 1032 |  UC Irvine
+ 813  Owen Foxwell              =  +1.30      319  |   +0.50 1149 |   +0.80  764 |   +4.76 1127 |  Wisconsin
+ 814  Kaiden Bailey             =  +1.30      145  |   +0.43 1232 |   +0.86  704 |  +11.67  586 |  Georgia Tech
+ 815  Eli Shetlar               =  +1.30      218  |   +0.54 1103 |   +0.75  812 |   +5.57 1049 |  Drake
+ 816  AJ Bates                  =  +1.30      133  |   +0.03 1634 |   +1.26  431 |  +22.86   99 |  Utah St.
+ 817  Jacolb Fredson-Cole       =  +1.29      337  |   +1.68  329 |   -0.39 2048 |   +5.23 1081 |  Georgia St.
+ 818  Brandon Jennings          =  +1.29      266  |   +1.44  426 |   -0.15 1794 |  +10.79  651 |  VCU
+ 819  Pharaoh Compton           =  +1.29      130  |   +1.28  524 |   +0.01 1608 |   +7.12  928 |  Oregon
+ 820  Nathan De Sousa           =  +1.29      169  |   +1.87  262 |   -0.58 2250 |   +8.58  810 |  Gonzaga
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 821  Tanner Davis              =  +1.29      100  |   +1.18  593 |   +0.11 1490 |  +11.26  616 |  Utah Valley
+ 822  Marqus Marion             =  +1.28      253  |   +0.75  915 |   +0.53 1023 |   +3.89 1217 |  ETSU
+ 823  Bilal Abdur-Rahman        =  +1.28      156  |   -0.08 1743 |   +1.36  385 |   +0.78 1472 |  Alabama A&M
+ 824  Evan Chatman              =  +1.27      171  |   -0.80 2440 |   +2.07  110 |  +14.58  413 |  Baylor
+ 825  Landen Joseph             =  +1.27      287  |   +0.41 1253 |   +0.86  708 |   +6.26  990 |  Dayton
+ 826  Oskar Giltay              =  +1.27      170  |   -0.25 1898 |   +1.52  286 |  +15.50  363 |  UConn
+ 827  Lachlan Crate             =  +1.27      214  |   -0.12 1784 |   +1.39  366 |  +18.50  239 |  Murray St.
+ 828  Giannos Xanthopoulos      =  +1.27       99  |   -0.54 2202 |   +1.81  170 |   +3.92 1210 |  New Hampshire
+ 829  Davis Fogle               =  +1.27      340  |   +0.28 1376 |   +0.99  612 |   +6.73  957 |  Gonzaga
+ 830  Brayden Boe               =  +1.27      151  |   +0.76  907 |   +0.50 1047 |  +23.31   93 |  Utah St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 831  Lase Olalere              =  +1.26      234  |   +0.14 1521 |   +1.12  505 |   +2.55 1325 |  Charleston So.
+ 832  Christian Martin          =  +1.26      109  |   +0.15 1514 |   +1.11  511 |   +7.04  937 |  Massachusetts
+ 833  Kendall Campbell          =  +1.26      196  |   +0.43 1234 |   +0.83  734 |   +7.10  933 |  ETSU
+ 834  London Praytor            =  +1.26      122  |   +0.29 1365 |   +0.97  622 |   +1.98 1377 |  Montana St.
+ 835  Ben Waller                =  +1.26      147  |   +1.46  414 |   -0.21 1853 |   +1.93 1389 |  UC Riverside
+ 836  Chris Johnson             =  +1.26      282  |   +1.45  425 |   -0.19 1827 |  +15.20  380 |  Oregon St.
+ 837  Gabriel Landeira          =  +1.25      143  |   +0.77  901 |   +0.49 1071 |  +13.67  464 |  Georgetown
+ 838  Decarl Payne              =  +1.25      125  |   +0.29 1368 |   +0.96  624 |  +10.86  647 |  ETSU
+ 839  Grant Randall             =  +1.25      335  |   +1.16  603 |   +0.09 1511 |   +6.28  986 |  Dayton
+ 840  Will Garlock              =  +1.25      172  |   +0.48 1183 |   +0.77  788 |   +5.35 1069 |  Wisconsin
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 841  Mike James                =  +1.25      322  |   -0.40 2052 |   +1.64  228 |  +10.57  665 |  South Fla.
+ 842  Darnell Lloyd IV          =  +1.24      167  |   -1.01 2604 |   +2.26   77 |   +7.56  883 |  Boston U.
+ 843  Eetu Heinonen             =  +1.24      125  |   +0.07 1598 |   +1.17  475 |  +17.31  280 |  Davidson
+ 844  Moussa Konare             =  +1.24      153  |   +0.18 1478 |   +1.06  564 |   +5.00 1105 |  Western Ky.
+ 845  Drayton Jones             =  +1.24      270  |   +0.81  864 |   +0.43 1121 |   +8.71  799 |  Butler
+ 846  Kaleb Banks               =  +1.24      171  |   +0.46 1199 |   +0.78  782 |  +11.98  561 |  Tulsa
+ 847  Ian Inman                 =  +1.24      243  |   +1.07  644 |   +0.17 1423 |   +7.87  862 |  Colorado
+ 848  Alex Wilkins              =  +1.24      267  |   +1.29  520 |   -0.06 1680 |   +6.01 1013 |  Kentucky
+ 849  Zach Halligan             =  +1.23      148  |   -0.14 1800 |   +1.37  379 |  +10.56  667 |  Akron
+ 850  Ty Owens                  =  +1.22      259  |   +1.04  662 |   +0.19 1410 |   +5.01 1102 |  Tennessee Tech
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 851  Luke Gray                 =  +1.22      220  |   +0.49 1161 |   +0.72  845 |   +0.29 1537 |  Oral Roberts
+ 852  Cam Miles                 =  +1.22      326  |   +1.69  325 |   -0.48 2145 |   +1.98 1379 |  UNLV
+ 853  King Grace                =  +1.21      222  |   +1.67  334 |   -0.46 2123 |  +10.11  697 |  Mississippi St.
+ 854  Kevin Patton Jr.          =  +1.21      201  |   +1.22  568 |   -0.01 1621 |   -5.06 2040 |  Bethune-Cookman
+ 855  Braeden Smith             =  +1.21      381  |   +1.77  299 |   -0.57 2230 |  +10.51  670 |  Notre Dame
+ 856  Kobi Williams             =  +1.21      246  |   +1.54  382 |   -0.34 1982 |  +11.57  592 |  Tulsa
+ 857  Jack Janicki              =  +1.21      104  |   +0.78  891 |   +0.43 1123 |  +13.47  475 |  Wisconsin
+ 858  Landon Vanderwarker       =  +1.21      161  |   -0.38 2037 |   +1.59  250 |   +5.95 1019 |  Kent St.
+ 859  Kaden Johnson             =  +1.20      197  |   +0.07 1597 |   +1.13  502 |   +5.51 1054 |  Eastern Mich.
+ 860  Ernas Valauskas           =  +1.20      100  |   +0.44 1227 |   +0.76  803 |  +11.56  593 |  Dartmouth
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 861  Cole Cloer                =  +1.20      233  |   +0.70  961 |   +0.49 1057 |   +5.13 1092 |  Alabama
+ 862  Tyler Doyle               =  +1.20      328  |   +1.04  658 |   +0.16 1439 |   -4.39 1974 |  Bellarmine
+ 863  Josh Omojafo              =  +1.20      233  |   +1.17  597 |   +0.03 1578 |  +10.05  704 |  South Fla.
+ 864  Miles Byrd                =  +1.19      342  |   -0.18 1848 |   +1.38  377 |   +8.31  824 |  Providence
+ 865  Khoi Thurmon              =  +1.19      153  |   +0.02 1651 |   +1.17  472 |   +7.58  882 |  Old Dominion
+ 866  Jonovan Wilkinson         =  +1.19      181  |   +0.89  788 |   +0.30 1279 |   +7.17  924 |  St. Thomas (MN)
+ 867  Adrian Wooley             =  +1.19      325  |   +1.39  457 |   -0.20 1839 |   +5.37 1067 |  Louisville
+ 868  Jayden Riley              =  +1.19      104  |   +0.24 1410 |   +0.94  645 |   +3.46 1253 |  SIUE
+ 869  TJ Drain                  =  +1.18      110  |   +1.00  693 |   +0.19 1413 |   +7.90  858 |  Liberty
+ 870  Lance Waddles             =  +1.18      385  |   +1.86  266 |   -0.67 2339 |   -0.99 1637 |  Campbell
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 871  Cam Scott                 =  +1.18      292  |   +2.18  164 |   -1.00 2648 |   +0.55 1495 |  Temple
+ 872  Ryan Beasley              =  +1.18      368  |   +0.77  898 |   +0.41 1140 |   +4.73 1129 |  Washington
+ 873  Brock Mendoza             =  +1.18      152  |   +1.20  579 |   -0.02 1632 |   -0.98 1635 |  Central Mich.
+ 874  Sammy Jackson             =  +1.17       95  |   -0.35 1997 |   +1.52  285 |  +20.58  172 |  VCU
+ 875  Miles Rubin               =  +1.17      240  |   +0.65 1016 |   +0.52 1032 |   +7.49  893 |  Tennessee
+ 876  Davian Williams           =  +1.17      193  |   +0.11 1550 |   +1.05  566 |  -10.81 2539 |  Prairie View
+ 877  Braeden Carrington        =  +1.17      310  |   +0.52 1135 |   +0.65  919 |   +4.38 1163 |  Wisconsin
+ 878  Roman Domon               =  +1.17      379  |   +0.44 1222 |   +0.72  849 |  +16.34  319 |  Murray St.
+ 879  Jonathan Sanderson        =  +1.17      186  |   +1.09  630 |   +0.07 1528 |  +10.33  683 |  Notre Dame
+ 880  Sam Brown                 =  +1.16      348  |   +0.86  816 |   +0.30 1274 |  +11.41  608 |  Davidson
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 881  Darren Buchanan Jr.       =  +1.16      259  |   +0.35 1319 |   +0.81  753 |   +7.43  900 |  Rutgers
+ 882  Arrinten Page             =  +1.16      214  |   +0.63 1031 |   +0.53 1026 |   +8.19  836 |  Providence
+ 883  Anthony Nimani            =  +1.16      246  |   +0.40 1268 |   +0.76  801 |   +5.59 1044 |  Cornell
+ 884  Jayson Petty              =  +1.16      261  |   -0.05 1707 |   +1.21  453 |   -3.36 1869 |  Central Mich.
+ 885  Torian Lee                =  +1.16      111  |   +0.26 1402 |   +0.90  677 |   +9.41  741 |  UC Irvine
+ 886  Andreas Holst             =  +1.16       98  |   +1.82  280 |   -0.67 2330 |   +4.18 1186 |  FIU
+ 887  Cameron Lomax             =  +1.15      117  |   +2.04  210 |   -0.89 2546 |  +16.08  335 |  SMU
+ 888  Bryce Slay                =  +1.15      321  |   +0.66 1003 |   +0.49 1063 |   +6.45  973 |  Marshall
+ 889  Jameel Brown              =  +1.15      179  |   -0.42 2069 |   +1.57  257 |   +8.05  848 |  Delaware
+ 890  Anton Bonke               =  +1.15      132  |   -0.07 1732 |   +1.22  445 |  +16.01  340 |  Michigan St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 891  Conrad Luczynski          =  +1.15      132  |   +0.87  801 |   +0.28 1307 |   -2.26 1767 |  Central Mich.
+ 892  Ryan Mela                 =  +1.15      213  |   +0.44 1228 |   +0.71  860 |   +5.19 1086 |  Providence
+ 893  Goc Malual                =  +1.15       99  |   -1.55 2945 |   +2.69   33 |  +12.32  538 |  Colorado
+ 894  Dominick Nelson           =  +1.14      292  |   +0.32 1344 |   +0.83  739 |   +2.72 1310 |  Utah Valley
+ 895  Joaquim Boumtje Boumtje   =  +1.14      248  |   +0.18 1481 |   +0.96  633 |  +11.22  620 |  Duke
+ 896  Gicarri Harris            =  +1.14      235  |   +1.35  480 |   -0.21 1860 |   +6.79  951 |  Purdue
+ 897  Isaac Hawkins             =  +1.14      161  |   +1.34  491 |   -0.20 1843 |   +4.51 1149 |  Utah Valley
+ 898  Denis Badalau             =  +1.14      112  |   +0.02 1646 |   +1.11  514 |  +10.41  675 |  Towson
+ 899  Jerrin Samuel             =  +1.14      133  |   +0.18 1486 |   +0.96  632 |  +11.16  624 |  Furman
+ 900  Ian Platteeuw             =  +1.14      292  |   -0.21 1864 |   +1.34  396 |  +11.74  578 |  Davidson
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 901  Lathan Sommerville        =  +1.14      188  |   +1.36  473 |   -0.23 1872 |   +5.61 1042 |  Washington
+ 902  Jake DiMichele            =  +1.13      220  |   +0.81  860 |   +0.32 1248 |  +10.03  705 |  Duquesne
+ 903  Cavin Holden              =  +1.13      265  |   +1.25  543 |   -0.12 1756 |   -1.92 1729 |  Montana St.
+ 904  Trevon Lewis              =  +1.13      119  |   +0.40 1264 |   +0.72  852 |   -9.41 2420 |  Texas Southern
+ 905  Jaxon Prunty              =  +1.12      130  |   +0.83  842 |   +0.29 1292 |   -1.09 1644 |  Western Caro.
+ 906  Malik Mack                =  +1.12      368  |   +0.65 1018 |   +0.48 1079 |   +7.16  925 |  Providence
+ 907  Timothy Bollin            =  +1.12      255  |   -0.05 1713 |   +1.17  474 |   +2.37 1343 |  Brown
+ 908  Kenyon Giles              =  +1.12      294  |   +1.43  437 |   -0.31 1951 |  +10.49  671 |  Wichita St.
+ 909  Brian Harris              =  +1.12       98  |   +0.41 1252 |   +0.71  861 |   +4.50 1150 |  South Carolina St.
+ 910  Colin White               =  +1.12      108  |   +0.28 1378 |   +0.84  724 |  +10.75  654 |  Akron
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 911  Khaafiq Myers             =  +1.12      300  |   +0.55 1089 |   +0.56  997 |   +5.86 1024 |  Saint Joseph's
+ 912  Vincent Delano            =  +1.12      214  |   +0.95  736 |   +0.17 1428 |   -5.21 2057 |  Northern Colo.
+ 913  Boubacar Djigo            =  +1.12      112  |   +0.35 1308 |   +0.76  797 |  +11.05  634 |  Marshall
+ 914  Nick Townsend             =  +1.12      381  |   +0.73  940 |   +0.38 1176 |   +8.12  842 |  Stanford
+ 915  Shane Cherry              =  +1.12      228  |   +0.97  717 |   +0.14 1454 |   -2.56 1795 |  Mercer
+ 916  Trevor Mullin             =  +1.11      344  |   +0.87  810 |   +0.25 1342 |   -3.31 1867 |  Yale
+ 917  Justin Román              =  +1.11      202  |   -0.00 1676 |   +1.11  515 |   +4.36 1166 |  FIU
+ 918  Dylan Williamson          =  +1.11      293  |   +0.34 1324 |   +0.76  799 |  +11.89  566 |  Rhode Island
+ 919  Jahmere Tripp             =  +1.10      220  |   +1.23  556 |   -0.13 1762 |  +13.32  481 |  Rhode Island
+ 920  Javan Simmons             =  +1.10      240  |   +0.98  708 |   +0.12 1481 |   +5.34 1070 |  Ohio
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 921  Isaiah Henry              =  +1.10      329  |   +0.87  806 |   +0.23 1362 |   -3.56 1890 |  Queens (NC)
+ 922  Beckett Currie            =  +1.10      313  |   +0.79  887 |   +0.32 1251 |   +0.18 1544 |  Lafayette
+ 923  Vaughn Weems              =  +1.10      278  |   +0.86  818 |   +0.24 1350 |  +10.05  703 |  Nevada
+ 924  Beau Billingsley          =  +1.10      134  |   -0.43 2082 |   +1.53  281 |   +0.91 1457 |  A&M-Corpus Christi
+ 925  Cameron Fens              =  +1.10      112  |   +0.29 1370 |   +0.81  751 |   +8.84  792 |  North Carolina
+ 926  Kanaan Carlyle            =  +1.10      334  |   +1.08  636 |   +0.02 1595 |   +3.16 1274 |  Fla. Atlantic
+ 927  Jaxson Ford               =  +1.10      174  |   +0.21 1449 |   +0.88  689 |   -2.59 1798 |  East Texas A&M
+ 928  Dax Hall                  =  +1.10      196  |   +1.77  301 |   -0.68 2342 |  +11.93  564 |  New Mexico
+ 929  Benicio Leons             =  +1.09      187  |   +0.44 1229 |   +0.66  908 |   -2.99 1828 |  Stonehill
+ 930  Peyton McCollum           =  +1.09      139  |   +1.54  383 |   -0.44 2101 |  +16.32  325 |  Iowa
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 931  Tamiel Green              =  +1.09      149  |   +0.86  819 |   +0.24 1357 |   -0.47 1594 |  Northern Ariz.
+ 932  Mouhamed Sylla            =  +1.09      197  |   +0.95  737 |   +0.14 1460 |  +14.79  402 |  West Virginia
+ 933  Emmanuel Okorafor         =  +1.09      113  |   +0.87  811 |   +0.22 1373 |  +10.41  674 |  Wichita St.
+ 934  Kameron Foman             =  +1.09      262  |   +0.55 1093 |   +0.54 1015 |   -6.24 2144 |  Chicago St.
+ 935  Nino Carter-Smith         =  +1.09      111  |   +0.86  815 |   +0.23 1368 |   +7.93  855 |  NIU
+ 936  Jaylen Alexander          =  +1.09      217  |   -1.16 2715 |   +2.25   79 |   +0.39 1519 |  Kansas St.
+ 937  Luke Laczkowski           =  +1.09       94  |   +0.16 1500 |   +0.92  658 |  +16.99  295 |  Saint Louis
+ 938  Trevon Carter-Givens      =  +1.09      111  |   -0.36 2014 |   +1.44  333 |  +15.20  382 |  Creighton
+ 939  Triston Wilson            =  +1.09      316  |   +1.39  455 |   -0.31 1950 |   -3.47 1880 |  Presbyterian
+ 940  Ruben Dominguez           =  +1.08      215  |   -0.34 1992 |   +1.42  347 |  +14.36  423 |  Xavier
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 941  RaSheed Jones             =  +1.08      174  |   +0.77  902 |   +0.31 1255 |   +8.41  823 |  Rutgers
+ 942  Zach Philipkoski          =  +1.08      319  |   +1.09  633 |   -0.01 1624 |   +9.07  767 |  St. Bonaventure
+ 943  Elijah Jones              =  +1.08      216  |   +0.08 1591 |   +1.00  600 |  +13.89  449 |  George Mason
+ 944  Jaylen Benard             =  +1.07      323  |   +1.00  689 |   +0.07 1530 |   +0.53 1497 |  Longwood
+ 945  Ben Defty                 =  +1.07      192  |   -0.00 1677 |   +1.07  555 |  +14.25  429 |  Arizona St.
+ 946  Jonathan Griman           =  +1.07      125  |   +0.39 1282 |   +0.68  889 |   +8.29  828 |  Arizona St.
+ 947  Martay Barnes             =  +1.06      164  |   +0.41 1256 |   +0.65  913 |  +13.12  491 |  Florida St.
+ 948  Damon Howard Jr           =  +1.05       90  |   -0.40 2053 |   +1.45  325 |  +11.95  563 |  Tennessee St.
+ 949  Karim Rtail               =  +1.05      193  |   +2.57   86 |   -1.52 2954 |   +2.32 1347 |  Campbell
+ 950  Ronnie Harrison           =  +1.05      267  |   +0.73  934 |   +0.32 1250 |   +0.98 1451 |  Washington St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 951  Jamarion Batemon          =  +1.05      247  |   +0.62 1039 |   +0.43 1122 |  +16.03  339 |  Iowa St.
+ 952  Sheek Pearson             =  +1.05      127  |   +0.77  905 |   +0.28 1300 |  +16.74  304 |  Saint Louis
+ 953  Nedas Raupelis            =  +1.05      183  |   +0.76  909 |   +0.29 1293 |  +10.89  645 |  Rhode Island
+ 954  Michael Marcus Jr.        =  +1.05      101  |   +0.86  814 |   +0.19 1414 |  +18.25  246 |  George Mason
+ 955  Xabi Lopez                =  +1.05       97  |   +1.41  446 |   -0.36 2016 |   +4.77 1125 |  Abilene Christian
+ 956  Jaydon Young              =  +1.04      186  |   +0.89  787 |   +0.15 1447 |   +7.34  912 |  North Carolina
+ 957  Austin Parks              =  +1.04      248  |   +0.36 1305 |   +0.68  890 |   +2.26 1352 |  Toledo
+ 958  Kamden McGilveary         =  +1.04      141  |   +1.18  590 |   -0.14 1777 |   -2.10 1749 |  Ball St.
+ 959  Arturo Dean               =  +1.04      289  |   +0.78  890 |   +0.26 1327 |   +4.60 1141 |  UCF
+ 960  Amael L'Etang             =  +1.04      294  |   +0.45 1211 |   +0.59  971 |   +6.23  995 |  Dayton
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 961  Erik Makke                =  +1.04      245  |   +1.60  360 |   -0.56 2228 |   +3.76 1225 |  SFA
+ 962  Zoom Diallo               =  +1.04      282  |   +0.27 1388 |   +0.77  789 |   +6.24  994 |  Kentucky
+ 963  CJ Luster                 =  +1.03      272  |   +1.89  256 |   -0.86 2522 |   +7.68  874 |  UNCW
+ 964  Jaylen Smith              =  +1.03      351  |   +1.11  625 |   -0.08 1703 |   +3.04 1286 |  Kansas City
+ 965  Mohammad Habhab           =  +1.03      302  |   -0.05 1717 |   +1.09  541 |   +4.37 1165 |  Eastern Mich.
+ 966  Cade Norris               =  +1.03      283  |   +1.38  462 |   -0.35 1995 |   -0.18 1572 |  Samford
+ 967  Kory Mincy                =  +1.03      318  |   +0.04 1626 |   +0.99  610 |   +9.96  710 |  South Carolina
+ 968  Marcis Ponder             =  +1.02      216  |   +0.88  791 |   +0.14 1456 |  +13.80  457 |  Florida St.
+ 969  Jaion Pitt                =  +1.02      331  |   +0.39 1277 |   +0.63  929 |   +4.32 1172 |  Pacific
+ 970  Nigel James Jr.           =  +1.02      304  |   -1.01 2607 |   +2.04  118 |  +15.42  367 |  Marquette
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 971  Kruz McClure              =  +1.02      221  |   -1.08 2658 |   +2.10  106 |  +13.93  447 |  DePaul
+ 972  Brice Dessert             =  +1.02      206  |   +0.70  962 |   +0.32 1252 |  +14.56  416 |  LSU
+ 973  Max Pikaar                =  +1.01      302  |   +1.47  410 |   -0.46 2120 |   +6.14 1004 |  Southern Ill.
+ 974  Quan Lax                  =  +1.01      162  |   +1.28  528 |   -0.27 1907 |   -3.58 1894 |  North Ala.
+ 975  B.J. Edwards              =  +1.01      303  |   +0.67  994 |   +0.34 1220 |   +7.41  904 |  Oklahoma
+ 976  Amarion Dickerson         =  +1.01      229  |   +1.19  585 |   -0.18 1813 |   +7.83  869 |  Grand Canyon
+ 977  Jabez Jenkins             =  +1.01      247  |   -0.53 2190 |   +1.54  276 |   +4.05 1196 |  Belmont
+ 978  Tylen Riley               =  +1.01      196  |   +0.47 1189 |   +0.54 1017 |  +11.83  572 |  Cincinnati
+ 979  Andrew Osasuyi            =  +1.00      110  |   +0.24 1419 |   +0.77  791 |  +12.54  530 |  Georgia
+ 980  Jalen Wilson              =  +1.00      159  |   -0.44 2091 |   +1.44  338 |   -3.20 1855 |  UNI
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 981  Benny Gealer              =  +1.00      276  |   +1.03  669 |   -0.02 1643 |   +7.54  888 |  UIC
+ 982  Montana Wheeler           =  +1.00      155  |   +1.08  635 |   -0.08 1704 |   +3.91 1211 |  Kansas St.
+ 983  Jackson Rasmussen         =  +1.00       95  |   +0.47 1186 |   +0.52 1028 |  +19.97  188 |  Oregon St.
+ 984  Salim London              =  +1.00      351  |   +0.71  956 |   +0.29 1295 |   +1.85 1396 |  UAB
+ 985  Dallas Gardner            =  +0.99      408  |   +0.54 1113 |   +0.46 1096 |   +0.33 1533 |  Ga. Southern
+ 986  Dylan Darling             =  +0.99      323  |   -0.87 2493 |   +1.86  154 |  +10.02  707 |  Grand Canyon
+ 987  Ace Buckner               =  +0.99      381  |   +1.50  400 |   -0.51 2177 |   +2.26 1353 |  Clemson
+ 988  Kenyon DeMuynck           =  +0.99      215  |   +0.93  762 |   +0.06 1545 |   -5.72 2101 |  Idaho St.
+ 989  Caden Pierce              =  +0.99      255  |   +0.54 1111 |   +0.45 1102 |   +5.37 1066 |  Purdue
+ 990  LeJuan Watts              =  +0.99      322  |   +1.24  545 |   -0.26 1899 |   +4.22 1180 |  Washington
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+ 991  Fynn Lastring             =  +0.99      181  |   +0.34 1329 |   +0.65  912 |   +7.25  917 |  New Mexico
+ 992  Dontrez Williams          =  +0.99      234  |   +0.25 1409 |   +0.74  826 |   +2.87 1300 |  UNLV
+ 993  Uzziah Buntyn             =  +0.98      192  |   +1.04  664 |   -0.05 1673 |   +5.06 1097 |  NIU
+ 994  Jalen Vazquez             =  +0.98      228  |   +0.93  763 |   +0.05 1551 |   +3.90 1213 |  Lehigh
+ 995  Solomon Ominu             =  +0.98      147  |   +0.21 1448 |   +0.77  792 |   -4.92 2027 |  LSU New Orleans
+ 996  Tyus Parrish-Tillman      =  +0.98      211  |   -0.08 1748 |   +1.06  560 |   -0.76 1616 |  UC Riverside
+ 997  Isaiah Johnson-Arigu      =  +0.98      261  |   +1.85  271 |   -0.87 2530 |   -4.13 1943 |  UNI
+ 998  Kai Rogers                =  +0.98      194  |   -0.26 1913 |   +1.24  438 |   +6.39  979 |  Oklahoma
+ 999  Will Shaver               =  +0.98      218  |   +0.17 1490 |   +0.80  758 |   +0.52 1499 |  Samford
+1000  Malchiah Marable          =  +0.97      138  |   +0.08 1587 |   +0.89  681 |   -0.55 1606 |  Central Ark.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1001  Anthony Thompson          =  +0.97      223  |   +0.45 1212 |   +0.52 1031 |  +10.09  701 |  Ohio St.
+1002  D.J. Wagner               =  +0.97      306  |   +0.67  991 |   +0.30 1277 |   +7.42  903 |  Maryland
+1003  Kameron Taylor            =  +0.97      321  |   +1.76  306 |   -0.79 2454 |  +12.09  554 |  Florida St.
+1004  Jaquan Womack             =  +0.97      296  |   +0.64 1022 |   +0.33 1229 |   +7.06  935 |  Towson
+1005  Halvine Dzellat           =  +0.97      279  |   +0.04 1629 |   +0.93  656 |  +11.60  588 |  Seattle U
+1006  Jemai Lake                =  +0.97      151  |   +0.95  748 |   +0.02 1592 |  +17.47  276 |  Oregon St.
+1007  Connor Dubsky             =  +0.97      219  |   +2.04  211 |   -1.08 2701 |   -1.79 1722 |  UNC Asheville
+1008  Elton James               =  +0.97      137  |   +0.69  974 |   +0.27 1311 |   +3.20 1271 |  Ga. Southern
+1009  Tama Isaac                =  +0.97      242  |   +0.25 1407 |   +0.71  858 |   +4.44 1156 |  UC Irvine
+1010  Chansey Willis Jr.        =  +0.96      286  |   +0.79  883 |   +0.17 1422 |   +1.54 1415 |  Kent St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1011  Emmanuel Innocenti        =  +0.96      179  |   +0.71  957 |   +0.25 1337 |   +8.86  791 |  Arizona St.
+1012  Diing Maiwen              =  +0.96       95  |   +0.32 1339 |   +0.63  930 |   +2.36 1344 |  FDU
+1013  Hayden Jones              =  +0.95      136  |   +0.26 1399 |   +0.70  869 |   +2.68 1318 |  Wisconsin
+1014  Gregory Dunson Jr         =  +0.95      144  |   +0.82  850 |   +0.13 1471 |   +5.63 1038 |  Colorado St.
+1015  Jalen Haralson            =  +0.95      181  |   +1.20  578 |   -0.24 1888 |   +5.03 1100 |  Tennessee
+1016  Julien Gomez              =  +0.95      184  |   +0.51 1138 |   +0.44 1114 |   +7.04  936 |  Western Mich.
+1017  Rashaud Marshall          =  +0.95      219  |   -0.05 1706 |   +1.00  604 |   -2.37 1782 |  Austin Peay
+1018  Shane Kirker              =  +0.95      221  |   +1.23  560 |   -0.28 1923 |   -6.81 2189 |  Mercyhurst
+1019  Marqui Worthy             =  +0.95      264  |   +1.48  407 |   -0.53 2197 |   +7.86  864 |  San Diego
+1020  Devin Vanterpool          =  +0.95      116  |   +0.04 1620 |   +0.90  675 |  +11.41  607 |  Providence
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1021  Al Amadou                 =  +0.94      101  |   +1.49  402 |   -0.55 2211 |   -7.33 2238 |  Milwaukee
+1022  Aidan Cammann             =  +0.93      169  |   +0.61 1047 |   +0.32 1234 |  +11.07  633 |  Stanford
+1023  Matthieu Biembongo        =  +0.93      114  |   -0.92 2528 |   +1.85  158 |   -0.95 1632 |  Western Ill.
+1024  Isaiah Lewis              =  +0.93      148  |   -0.09 1751 |   +1.02  588 |   -0.81 1622 |  A&M-Corpus Christi
+1025  Preston Fowler            =  +0.93      301  |   +1.70  324 |   -0.76 2437 |   +6.36  982 |  James Madison
+1026  Oliver Junker             =  +0.93      109  |   +0.48 1180 |   +0.46 1098 |   -0.46 1592 |  North Dakota St.
+1027  John Carter               =  +0.93      210  |   -0.63 2284 |   +1.56  266 |  +11.81  573 |  Davidson
+1028  KJ LaMonte                =  +0.93      270  |   +0.58 1077 |   +0.35 1208 |   -4.08 1938 |  Mercer
+1029  Roddie Anderson III       =  +0.93      304  |   +0.02 1654 |   +0.91  670 |  +10.12  695 |  Seton Hall
+1030  Jackson Holt              =  +0.93      171  |   +0.31 1350 |   +0.62  940 |   -2.21 1761 |  Eastern Ky.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1031  LA Pratt                  =  +0.93      345  |   +0.94  752 |   -0.02 1630 |   -1.14 1646 |  Northwestern
+1032  Samson Aletan             =  +0.93       91  |   -0.53 2186 |   +1.45  323 |  +12.91  503 |  Providence
+1033  Grant Neal                =  +0.93      160  |   +0.47 1192 |   +0.46 1097 |   -3.17 1849 |  Bellarmine
+1034  Isaiah Williams           =  +0.93      133  |   +0.33 1333 |   +0.59  958 |  +10.13  693 |  Wright St.
+1035  Logan Duncomb             =  +0.92      312  |   +1.96  241 |   -1.03 2676 |  +11.36  611 |  Notre Dame
+1036  Marley Zeller             =  +0.92      132  |   +0.32 1341 |   +0.60  953 |   +3.94 1207 |  Cal St. Fullerton
+1037  Madden Collins            =  +0.92      356  |   +1.76  305 |   -0.84 2501 |   +0.30 1535 |  American
+1038  Obinna Ekezie Jr.         =  +0.92      155  |   +0.42 1238 |   +0.50 1055 |   +7.64  876 |  Louisville
+1039  Jaylen Thompson           =  +0.92      204  |   -0.52 2182 |   +1.44  332 |   +4.51 1148 |  Pacific
+1040  JaQualon "JQ" Roberts     =  +0.92      148  |   +0.35 1323 |   +0.57  981 |  +13.20  488 |  Davidson
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1041  EJ Vernon                 =  +0.92      175  |   -0.65 2306 |   +1.57  261 |   +6.39  978 |  Boston U.
+1042  Massamba Diop             =  +0.92      238  |   +1.31  508 |   -0.39 2051 |   +8.71  801 |  Gonzaga
+1043  Kayde Dotson              =  +0.91      149  |   +0.19 1475 |   +0.72  851 |   -1.13 1645 |  UC San Diego
+1044  Dallas Washington         =  +0.91      143  |   +0.17 1491 |   +0.74  834 |   -0.23 1576 |  UC Riverside
+1045  Anton Strelnikov          =  +0.91      158  |   +0.66 1008 |   +0.25 1332 |   +5.09 1093 |  Dartmouth
+1046  Justin Kirby              =  +0.91      228  |   +0.07 1600 |   +0.84  723 |   +6.25  991 |  Miami (OH)
+1047  Buddy Hammer Jr.          =  +0.91      133  |   +0.03 1631 |   +0.87  700 |   +9.59  732 |  Akron
+1048  Kristian Gonzalez         =  +0.90      242  |   +0.60 1052 |   +0.30 1275 |   +0.23 1542 |  Idaho
+1049  Roddy Gayle Jr.           =  +0.90      286  |   +0.14 1524 |   +0.76  800 |   +3.90 1215 |  Michigan
+1050  Jason Clarke Jr.          =  +0.90      176  |   +0.43 1237 |   +0.47 1082 |   +1.41 1423 |  IU Indy
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1051  Dylan James               =  +0.90      268  |   -0.45 2100 |   +1.34  395 |  +17.94  258 |  George Washington
+1052  Kris Keinys               =  +0.90      137  |   +0.39 1278 |   +0.51 1043 |   +8.67  805 |  Houston Christian
+1053  Adriel Nyorha             =  +0.90      365  |   +0.82  856 |   +0.08 1525 |   +4.35 1170 |  Pacific
+1054  Kerem Konan               =  +0.90      322  |   +0.76  912 |   +0.14 1458 |   +8.10  845 |  Duquesne
+1055  Jaden Daughtry            =  +0.89      228  |   +0.72  947 |   +0.17 1419 |   +5.58 1047 |  Stony Brook
+1056  Fabian Flores             =  +0.89      169  |   -0.18 1840 |   +1.07  557 |  +13.46  476 |  DePaul
+1057  Jaylin Stewart            =  +0.89      113  |   +1.39  456 |   -0.50 2163 |   +6.27  989 |  SMU
+1058  Ponce James               =  +0.89      221  |   -1.26 2778 |   +2.16   94 |   +6.19  999 |  N.C. A&T
+1059  Alonzo Dodd               =  +0.89      266  |   +0.95  743 |   -0.06 1682 |   -5.14 2048 |  East Texas A&M
+1060  Onyx Nnani                =  +0.89      293  |   -0.31 1961 |   +1.20  457 |   -4.25 1959 |  Bryant
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1061  Khalil London             =  +0.89      240  |   +0.89  790 |   +0.00 1615 |  -12.64 2675 |  ULM
+1062  Sam Orme                  =  +0.88      213  |   +0.21 1445 |   +0.66  901 |  +11.71  583 |  Nebraska
+1063  Trevon Payton             =  +0.87      254  |   -0.74 2377 |   +1.61  240 |   -0.88 1625 |  Bradley
+1064  Dai Dai Ames              =  +0.87      231  |   +0.60 1059 |   +0.27 1312 |   +5.20 1083 |  Tennessee
+1065  Lazar Milosevic           =  +0.87      201  |   +2.03  213 |   -1.16 2754 |   +0.54 1496 |  Longwood
+1066  Rene D'Amelio             =  +0.87      181  |   -0.14 1803 |   +1.01  593 |   +0.29 1536 |  California Baptist
+1067  Josh Bowman               =  +0.86      101  |   +1.22  563 |   -0.36 2010 |   +8.50  816 |  Chattanooga
+1068  Isaiah Mbeng              =  +0.86      203  |   +0.64 1027 |   +0.23 1365 |   -1.30 1670 |  Elon
+1069  Antoine Lorick III        =  +0.86      214  |   +0.18 1480 |   +0.68  891 |   +0.14 1545 |  Buffalo
+1070  Cooper Haynes             =  +0.86      103  |   +0.15 1519 |   +0.72  857 |   +6.95  945 |  Belmont
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1071  Hank Alvey                =  +0.86      258  |   +0.46 1195 |   +0.39 1158 |   +2.17 1358 |  Lehigh
+1072  Korbin Dixon              =  +0.86       98  |   -0.42 2071 |   +1.28  425 |   +2.06 1371 |  Elon
+1073  Griffen Goodbary          =  +0.85       94  |   +0.22 1442 |   +0.64  927 |   +7.29  914 |  Drake
+1074  William Whorton           =  +0.85      110  |   +0.99  703 |   -0.14 1774 |   +7.03  938 |  Memphis
+1075  Darius Bivins             =  +0.85      312  |   +0.93  765 |   -0.08 1708 |   +6.95  944 |  Saint Mary's (CA)
+1076  Bo Ogden                  =  +0.85      131  |   +0.02 1645 |   +0.82  742 |  +20.45  175 |  Texas
+1077  Zach Clemence             =  +0.85      225  |   +0.74  923 |   +0.10 1500 |  +11.43  605 |  Texas A&M
+1078  RJ Jones                  =  +0.85      151  |   +0.54 1108 |   +0.30 1269 |   +2.40 1340 |  Washington St.
+1079  Jordan Watford            =  +0.84      354  |   +1.99  224 |   -1.15 2747 |   -3.22 1858 |  Queens (NC)
+1080  Donovan Williams Jr.      =  +0.84      111  |   +1.63  351 |   -0.79 2456 |  +14.75  406 |  Georgia
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1081  Elijah Mahi               =  +0.84      278  |   +0.96  731 |   -0.12 1749 |   +5.79 1027 |  Santa Clara
+1082  Johnny Kinziger           =  +0.84      346  |   +1.00  694 |   -0.16 1799 |   +4.15 1187 |  Illinois St.
+1083  Devin Royal               =  +0.84      341  |   +0.26 1397 |   +0.58  975 |   +7.85  867 |  Villanova
+1084  Yonatan Levy              =  +0.84      189  |   +0.59 1066 |   +0.25 1344 |   +4.98 1108 |  Chattanooga
+1085  Kaden House               =  +0.84      244  |   +0.67  992 |   +0.17 1426 |   +5.27 1079 |  Maryland
+1086  Chaze Harris              =  +0.84      219  |   +1.55  379 |   -0.71 2378 |   +8.24  834 |  Charlotte
+1087  Milhan Charles            =  +0.83      131  |   +0.51 1147 |   +0.33 1230 |   +6.31  985 |  Fla. Atlantic
+1088  Eternity Eguagie          =  +0.83      221  |   +1.27  530 |   -0.43 2090 |   +6.05 1009 |  Rice
+1089  Jacob Dar                 =  +0.83      288  |   +0.35 1314 |   +0.48 1072 |   +3.35 1261 |  Rice
+1090  Dusan Makitan             =  +0.83      271  |   +1.48  408 |   -0.64 2310 |   +5.14 1091 |  Ohio
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1091  Rory Hawke                =  +0.83       94  |   +1.30  511 |   -0.47 2138 |  +13.55  470 |  Saint Mary's (CA)
+1092  Caleb Steger              =  +0.83       97  |   +0.82  857 |   +0.01 1602 |  +14.89  399 |  Texas St.
+1093  Drae Vasser               =  +0.83      121  |   +0.45 1213 |   +0.38 1183 |   +2.64 1321 |  Eastern Ky.
+1094  Luke Winkel               =  +0.83      264  |   +0.68  982 |   +0.14 1451 |   +0.60 1486 |  North Dakota
+1095  Kaleb Glenn               =  +0.82      156  |   -0.37 2030 |   +1.19  460 |  +13.09  493 |  Michigan St.
+1096  Chris Riddle              =  +0.82       92  |   +0.93  759 |   -0.11 1739 |   +1.18 1439 |  Toledo
+1097  Aginaldo Neto             =  +0.82      351  |   +0.74  927 |   +0.08 1523 |   +8.20  835 |  Boise St.
+1098  Chendall Weaver           =  +0.82      191  |   +0.41 1249 |   +0.41 1136 |  +14.44  422 |  Houston
+1099  HARRY.BEAUCHAMP           =  +0.82       99  |   +0.08 1589 |   +0.74  822 |   -1.52 1695 |  Central Ark.
+1100  Aidan Hadaway             =  +0.82      161  |   -0.63 2287 |   +1.45  327 |   -1.24 1659 |  Green Bay
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1101  Jonathan Moss             =  +0.82      162  |   +0.30 1362 |   +0.52 1033 |   +4.07 1193 |  App State
+1102  Dhani Miller              =  +0.82      251  |   -0.18 1846 |   +1.00  598 |   +1.76 1402 |  Kent St.
+1103  Brock McClure             =  +0.82       95  |   +1.20  580 |   -0.38 2034 |   +9.85  721 |  Southern Ill.
+1104  Adam Harakow              =  +0.81      237  |   +0.11 1558 |   +0.70  867 |   +6.44  974 |  Western Mich.
+1105  Walter Campbell           =  +0.81      114  |   -0.08 1746 |   +0.89  685 |   -2.46 1789 |  LSU New Orleans
+1106  Sir Issac Herron          =  +0.81      108  |   +0.24 1415 |   +0.57  989 |   +2.72 1312 |  Temple
+1107  Kamari Jones              =  +0.81      111  |   +0.23 1433 |   +0.58  974 |   -3.70 1903 |  LIU
+1108  Axton Perry               =  +0.81      168  |   +1.02  673 |   -0.22 1863 |   -4.86 2016 |  Southeast Mo. St.
+1109  Hudson Mayes              =  +0.81      245  |   +1.27  529 |   -0.47 2136 |   +8.46  820 |  New Mexico
+1110  Orlando Lovejoy           =  +0.80      299  |   +0.28 1375 |   +0.52 1030 |   -1.41 1684 |  Green Bay
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1111  Cole Certa                =  +0.80      371  |   -0.20 1861 |   +1.01  594 |   +2.12 1363 |  Clemson
+1112  Tianhao (Howie) Wu        =  +0.80      124  |   +0.41 1248 |   +0.39 1170 |  -14.56 2781 |  Mississippi Val.
+1113  Antione West              =  +0.80      295  |   +0.50 1159 |   +0.30 1272 |   +5.51 1053 |  Purdue
+1114  Douglas Langford          =  +0.80      207  |   +0.75  919 |   +0.05 1554 |   +7.28  916 |  Columbia
+1115  Chad Cook                 =  +0.79      132  |   -0.93 2544 |   +1.73  194 |   +6.38  981 |  Richmond
+1116  Omarr Smith               =  +0.79       95  |   +0.08 1588 |   +0.71  859 |   +0.83 1466 |  New Mexico St.
+1117  Pace Prosser              =  +0.79      495  |   +1.71  321 |   -0.92 2584 |   +5.61 1041 |  Siena
+1118  Jeremy Foumena            =  +0.79      128  |   +0.73  941 |   +0.06 1549 |   +4.19 1183 |  UNLV
+1119  Dasonte Bowen             =  +0.78      324  |   +1.18  587 |   -0.40 2058 |   +3.80 1222 |  Penn St.
+1120  Elmarko Jackson           =  +0.78      350  |   +2.12  188 |   -1.33 2850 |   +9.07  766 |  Georgetown
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1121  Nate Pickens              =  +0.78      187  |   +0.46 1204 |   +0.32 1235 |  +13.99  441 |  BYU
+1122  John Bol                  =  +0.78      240  |   +0.36 1307 |   +0.42 1128 |   +5.41 1064 |  UCF
+1123  Jasen Green               =  +0.78      195  |   +0.79  886 |   -0.01 1619 |   +5.41 1062 |  Creighton
+1124  Youssouf Singare          =  +0.78      198  |   -1.08 2659 |   +1.85  156 |  -14.54 2780 |  Wagner
+1125  Akai Fleming              =  +0.78       96  |   +0.53 1123 |   +0.25 1339 |  +15.28  373 |  Cincinnati
+1126  Luka Savanovic            =  +0.78      114  |   +0.79  884 |   -0.01 1627 |   +1.90 1392 |  Campbell
+1127  LJ Smith                  =  +0.77      194  |   +1.46  421 |   -0.68 2356 |   +9.92  712 |  Ohio St.
+1128  Jasai Miles               =  +0.77      343  |   +0.38 1290 |   +0.39 1155 |   +1.95 1384 |  LMU (CA)
+1129  Luke Jack                 =  +0.77      143  |   -0.37 2033 |   +1.14  496 |   -3.55 1889 |  Lipscomb
+1130  Jayden Harris             =  +0.77      283  |   +0.43 1231 |   +0.33 1224 |   +0.25 1541 |  UMass Lowell
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1131  KC Ugwuakazi              =  +0.77      222  |   -0.60 2259 |   +1.37  380 |   -5.77 2107 |  Robert Morris
+1132  Braylon Wenger            =  +0.77      308  |   -0.32 1970 |   +1.09  535 |   +4.01 1198 |  Louisiana Tech
+1133  Ben Oosterbaan            =  +0.77      195  |   -0.11 1774 |   +0.88  692 |   +8.17  838 |  San Francisco
+1134  Noah Cleveland            =  +0.77      197  |   -0.50 2145 |   +1.26  432 |   +4.31 1173 |  Illinois St.
+1135  Rytis Petraitis           =  +0.76      118  |   +0.62 1042 |   +0.15 1445 |  +10.82  650 |  New Mexico
+1136  Dante Censori-Hercules    =  +0.76      155  |   +0.02 1656 |   +0.75  816 |   -0.46 1593 |  Portland
+1137  Jeremiah Cherry           =  +0.76      248  |   +0.92  771 |   -0.16 1800 |   +9.85  722 |  San Diego St.
+1138  Nolan Groves              =  +0.76      141  |   -1.61 2976 |   +2.37   63 |  +12.10  553 |  Minnesota
+1139  Gavin Gores               =  +0.76      211  |   -0.18 1847 |   +0.94  644 |  +11.09  631 |  Wyoming
+1140  Jon Mekonnen              =  +0.76      256  |   +1.59  363 |   -0.83 2495 |   +5.95 1021 |  South Dakota St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1141  Cale Barclay              =  +0.76      210  |   +0.46 1198 |   +0.30 1282 |   -7.97 2299 |  Southern Utah
+1142  Julius Thedford           =  +0.76      185  |   +0.83  835 |   -0.08 1701 |   +4.41 1158 |  Memphis
+1143  Devin Williams            =  +0.76      220  |   +0.80  874 |   -0.04 1663 |   +9.26  751 |  Seton Hall
+1144  Vincent Neugebauer        =  +0.75      239  |   -0.33 1977 |   +1.08  550 |   +2.51 1330 |  Belmont
+1145  Joshua Obiora             =  +0.75      339  |   +1.21  571 |   -0.47 2131 |   -1.35 1675 |  Delaware St.
+1146  Milan Momcilovic          =  +0.75      355  |   +0.72  944 |   +0.03 1580 |   +4.38 1162 |  Kentucky
+1147  Tai Turnage               =  +0.75      223  |   +0.85  824 |   -0.10 1730 |   -0.80 1621 |  Quinnipiac
+1148  Gage Lattimore            =  +0.75      129  |   -0.00 1675 |   +0.75  813 |   +4.06 1194 |  James Madison
+1149  Julen Iturbe              =  +0.74      309  |   +0.48 1182 |   +0.27 1317 |   +1.06 1448 |  American
+1150  Michael Belle             =  +0.74      177  |   +0.33 1337 |   +0.41 1135 |   +9.88  717 |  VCU
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1151  Braden Frager             =  +0.74      327  |   +0.92  770 |   -0.19 1819 |  +12.65  520 |  Nebraska
+1152  Brandon Fussell           =  +0.74      137  |   +0.69  978 |   +0.05 1559 |   +1.72 1405 |  Samford
+1153  Jevon Porter              =  +0.73      339  |   +1.03  670 |   -0.29 1934 |   +2.14 1360 |  LMU (CA)
+1154  Siebe Ledegen             =  +0.73      229  |   +1.33  495 |   -0.60 2266 |   +5.32 1074 |  Ohio
+1155  Ethan Elliott             =  +0.73      193  |   -0.01 1678 |   +0.74  828 |   +2.51 1329 |  Northern Ky.
+1156  Josiah Cunningham         =  +0.73      223  |   +1.07  642 |   -0.34 1979 |   +7.40  906 |  Columbia
+1157  Dorian Finister           =  +0.73      221  |   -0.34 1990 |   +1.07  552 |   +7.41  905 |  Charlotte
+1158  Elijah Duval              =  +0.73      195  |   +0.82  858 |   -0.09 1712 |   +3.95 1205 |  UAB
+1159  Jibbe Sicking             =  +0.73      262  |   -0.87 2498 |   +1.60  241 |   +3.36 1259 |  Kansas City
+1160  Jackson Williams          =  +0.73      128  |   -0.05 1710 |   +0.78  779 |  +12.50  531 |  Duquesne
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1161  Billy Smith               =  +0.73      306  |   +1.43  438 |   -0.69 2366 |   +0.84 1465 |  IU Indy
+1162  Jamari Phillips           =  +0.73      250  |   +0.02 1648 |   +0.71  862 |   +0.86 1463 |  Washington St.
+1163  Clayton Parker            =  +0.73      282  |   +1.79  293 |   -1.06 2693 |   -3.44 1876 |  Morehead St.
+1164  Jaylen Harrell            =  +0.73      313  |   +1.64  348 |   -0.91 2568 |   -1.36 1679 |  Washington St.
+1165  Spencer Ahrens            =  +0.73      319  |   +1.90  254 |   -1.17 2759 |   +8.04  849 |  Boise St.
+1166  Josh Goodwin              =  +0.72      102  |   +0.05 1608 |   +0.67  899 |   +3.57 1240 |  Northeastern
+1167  LJ Hackman                =  +0.72      212  |   +0.88  792 |   -0.16 1805 |   +1.41 1424 |  Western Ky.
+1168  Hunter Harding            =  +0.72      147  |   +1.18  586 |   -0.47 2134 |   -3.00 1833 |  Elon
+1169  Riley Jacobs              =  +0.72      330  |   -0.03 1697 |   +0.75  817 |   -5.82 2113 |  UMBC
+1170  Jeremy Clayville          =  +0.71      118  |   -0.45 2102 |   +1.16  490 |   -3.00 1832 |  Le Moyne
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1171  Sayon Keita               =  +0.71      228  |   +0.34 1328 |   +0.37 1189 |   +5.00 1104 |  North Carolina
+1172  Keelan Steele             =  +0.71      117  |   +0.31 1348 |   +0.40 1149 |   +0.77 1474 |  Mercer
+1173  Isaiah Sutherland         =  +0.71      172  |   +0.61 1045 |   +0.09 1508 |   -1.26 1661 |  Green Bay
+1174  Chidi Chiakwelu           =  +0.71      227  |   +0.27 1382 |   +0.43 1120 |   -3.09 1842 |  Presbyterian
+1175  Katrelle Harmon           =  +0.70      252  |   +0.77  897 |   -0.07 1692 |   +7.13  926 |  Creighton
+1176  Brett Freeman             =  +0.70      140  |   -0.49 2142 |   +1.20  459 |   -1.66 1708 |  Tarleton St.
+1177  Jordan Clayton            =  +0.70      337  |   +0.42 1243 |   +0.28 1301 |   +0.12 1547 |  Massachusetts
+1178  Clyde Walters             =  +0.70       92  |   -0.11 1773 |   +0.81  749 |  +12.21  547 |  Providence
+1179  Desmond Kent Jr.          =  +0.70      169  |   +0.65 1014 |   +0.05 1561 |   -4.10 1939 |  A&M-Corpus Christi
+1180  Lee Dort                  =  +0.70      100  |   +0.79  879 |   -0.10 1726 |   +7.60  880 |  California
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1181  Zander Carter             =  +0.70      254  |   +0.75  920 |   -0.05 1671 |   +2.48 1333 |  Liberty
+1182  Reid Ducharme             =  +0.70      363  |   +1.52  395 |   -0.82 2484 |   +5.86 1025 |  Siena
+1183  Tunde Vahlberg Fasasi     =  +0.70      292  |   +0.49 1168 |   +0.21 1395 |   +8.67  807 |  New Mexico
+1184  Nick Petronio             =  +0.69      306  |   +0.70  968 |   -0.00 1618 |   +3.66 1231 |  Delaware
+1185  Kole Williams             =  +0.69      191  |   +0.38 1288 |   +0.31 1257 |   -3.74 1910 |  Le Moyne
+1186  Guillaume Grotzinger      =  +0.69      269  |   -0.23 1878 |   +0.92  664 |   +5.06 1096 |  Loyola Chicago
+1187  Xander Pintelon           =  +0.69      189  |   -0.14 1802 |   +0.83  733 |  +11.69  585 |  Wake Forest
+1188  Ryan Blount               =  +0.69      217  |   +0.38 1293 |   +0.31 1254 |   +2.31 1348 |  Tulane
+1189  Uriyah Rojas              =  +0.69      276  |   +1.56  372 |   -0.87 2536 |   +9.79  726 |  Wyoming
+1190  Evan Stinson              =  +0.69      182  |   -0.73 2374 |   +1.42  349 |   +5.50 1056 |  Stanford
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1191  Christopher Kirkpatrick   =  +0.69      289  |   +0.90  782 |   -0.21 1859 |   +1.94 1387 |  Princeton
+1192  Gasper Kocevar            =  +0.68      101  |   -0.04 1701 |   +0.73  844 |   +4.72 1131 |  Howard
+1193  Langston Redfield         =  +0.68      124  |   +0.52 1134 |   +0.16 1434 |   +4.76 1128 |  UC Irvine
+1194  Kyle Evans                =  +0.68      144  |   -0.27 1917 |   +0.95  642 |  +13.23  484 |  NC State
+1195  Josiah Shackelford        =  +0.68      244  |   +1.42  439 |   -0.74 2415 |   +4.42 1157 |  Bowling Green
+1196  Precious Idiaru           =  +0.68      255  |   +1.43  435 |   -0.75 2418 |   -0.25 1577 |  IU Indy
+1197  Demar Burton              =  +0.68      170  |   +0.54 1107 |   +0.14 1463 |   -9.99 2474 |  Eastern Ill.
+1198  Trevian Carson            =  +0.68      119  |   +0.46 1196 |   +0.21 1387 |  +13.96  443 |  Cincinnati
+1199  Derrick Green             =  +0.68      178  |   -0.88 2508 |   +1.56  264 |   -1.41 1685 |  Coastal Carolina
+1200  K.J. Windham              =  +0.67      292  |   +0.62 1037 |   +0.05 1557 |   +6.00 1016 |  James Madison
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1201  Malick Kordel             =  +0.67      151  |   -0.06 1722 |   +0.73  842 |   +9.02  776 |  Minnesota
+1202  Josh Irving               =  +0.67      147  |   -0.35 2005 |   +1.02  585 |  +15.19  383 |  Texas A&M
+1203  Chandler Watts            =  +0.67      152  |   +0.39 1272 |   +0.27 1309 |   -3.16 1848 |  Southern Miss.
+1204  Shane Blakeney            =  +0.67      129  |   +0.67  987 |   -0.01 1620 |  +11.05  635 |  South Carolina
+1205  Caleb Foster              =  +0.67      225  |   +0.45 1214 |   +0.22 1385 |   +9.39  742 |  Duke
+1206  Foday Sheriff             =  +0.67      195  |   +1.46  415 |   -0.80 2463 |   -6.81 2190 |  Chicago St.
+1207  Gabe Weis                 =  +0.66      121  |   +0.67  989 |   -0.01 1628 |   +2.41 1339 |  Western Ky.
+1208  Jonas Nichols             =  +0.66      100  |   +1.12  615 |   -0.47 2132 |   +6.51  967 |  Houston Christian
+1209  B.B. Knight               =  +0.66       91  |   +0.14 1529 |   +0.52 1036 |   +1.64 1411 |  UTRGV
+1210  Julian Bowie              =  +0.66      190  |   +1.22  561 |   -0.57 2234 |   +6.78  954 |  Boise St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1211  Armandas Bancevicius      =  +0.66      129  |   -0.07 1736 |   +0.73  843 |   +4.97 1111 |  UT Martin
+1212  Noah Lewis                =  +0.66      123  |   +0.31 1351 |   +0.35 1212 |  +10.13  694 |  Wright St.
+1213  David Terrell Jr.         =  +0.65      260  |   +0.15 1513 |   +0.50 1045 |  +10.21  688 |  SMU
+1214  Khaman Maker              =  +0.65      155  |   -0.09 1752 |   +0.74  824 |   +7.24  920 |  Marshall
+1215  Maki Johnson              =  +0.65      260  |   +2.15  174 |   -1.50 2946 |   +4.49 1151 |  ETSU
+1216  Caden Symons              =  +0.65      289  |   +0.81  862 |   -0.17 1808 |   +1.56 1414 |  Evansville
+1217  Ben Bradford              =  +0.64      298  |   -0.10 1760 |   +0.74  827 |   +1.98 1378 |  Col. of Charleston
+1218  Tyler King                =  +0.64      132  |   -0.70 2346 |   +1.34  399 |   +4.59 1143 |  SIUE
+1219  Elijah Saunders           =  +0.64      148  |   +0.95  742 |   -0.31 1953 |   +7.55  885 |  Providence
+1220  Mike Broxton jr           =  +0.64      129  |   +1.40  448 |   -0.76 2438 |   -0.91 1627 |  UTSA
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1221  Oscar Goodman             =  +0.64      110  |   +0.35 1311 |   +0.29 1297 |   +9.90  716 |  Michigan
+1222  Ryan Burbach              =  +0.64      152  |   -0.20 1859 |   +0.84  727 |   +4.61 1139 |  Cornell
+1223  Abdramane Siby            =  +0.64      140  |   +0.36 1299 |   +0.27 1313 |  +13.26  482 |  Syracuse
+1224  Alex Couto                =  +0.63       98  |   +0.16 1498 |   +0.47 1083 |   +4.18 1184 |  Oral Roberts
+1225  Nehemiah Pollard          =  +0.63       94  |   +0.62 1035 |   +0.01 1603 |   +3.27 1265 |  Portland St.
+1226  Jeremiah Johnson          =  +0.63      149  |   +0.61 1046 |   +0.02 1587 |  +12.07  557 |  Tulsa
+1227  Brayden Young             =  +0.63      221  |   -0.84 2467 |   +1.47  317 |   +0.20 1543 |  Northeastern
+1228  Will James, Jr.           =  +0.63      258  |   -0.18 1843 |   +0.81  752 |   -0.78 1617 |  Toledo
+1229  Ali Assran                =  +0.63      152  |   -0.32 1972 |   +0.95  639 |   -4.89 2020 |  Cal Poly
+1230  Bryce Heard               =  +0.62      234  |   -0.08 1750 |   +0.71  864 |   +8.71  798 |  Wichita St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1231  Gerard O'Keefe            =  +0.62      319  |   +0.71  955 |   -0.09 1715 |   +5.41 1063 |  Columbia
+1232  Gediminas Alisas          =  +0.62      207  |   +1.46  416 |   -0.84 2502 |   +3.12 1278 |  SFA
+1233  Cedric Taylor III         =  +0.62      383  |   -0.76 2409 |   +1.38  375 |   -0.40 1586 |  Howard
+1234  Chase Martin              =  +0.62      190  |   -0.06 1725 |   +0.68  888 |   +0.27 1539 |  Oral Roberts
+1235  Seven Spurlock            =  +0.62      127  |   +0.89  785 |   -0.28 1922 |   +2.55 1324 |  Oregon
+1236  Kayvaun Mulready          =  +0.61      359  |   +1.62  354 |   -1.00 2647 |   +9.22  758 |  Georgetown
+1237  Abou Magassa              =  +0.61      138  |   +1.07  639 |   -0.46 2125 |   -2.16 1754 |  UNC Asheville
+1238  Alton Hamilton IV         =  +0.61      301  |   -0.00 1674 |   +0.61  943 |   -7.22 2225 |  Eastern Wash.
+1239  Emmanuel Stephen          =  +0.61      100  |   +0.85  823 |   -0.24 1887 |   +2.92 1294 |  CSUN
+1240  Dillon Watt               =  +0.61      279  |   +0.59 1068 |   +0.02 1589 |   -0.75 1615 |  Army West Point
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1241  Xavier McKinney           =  +0.61      134  |   +1.47  412 |   -0.86 2523 |   -0.22 1575 |  Cleveland St.
+1242  Damarien Yates            =  +0.61      132  |   -0.34 1995 |   +0.95  637 |   -4.16 1944 |  North Ala.
+1243  Kris Parker               =  +0.61      158  |   -1.29 2801 |   +1.90  142 |   +8.57  811 |  Kennesaw St.
+1244  Kareem Thomas             =  +0.60      110  |   -1.29 2806 |   +1.90  141 |  +15.36  370 |  Seton Hall
+1245  Antonio Dorn              =  +0.60      108  |   +0.55 1102 |   +0.06 1548 |  +12.84  505 |  Wake Forest
+1246  Ben Shtolzberg            =  +0.60      151  |   +0.44 1224 |   +0.16 1438 |  +15.25  377 |  Murray St.
+1247  Aaron Goldstein           =  +0.60      125  |   +1.10  628 |   -0.50 2172 |   +2.46 1336 |  South Alabama
+1248  Manie Joses               =  +0.60      115  |   -0.73 2372 |   +1.33  405 |   +5.95 1020 |  Hawaii
+1249  Kaseem Watson             =  +0.60      298  |   +0.03 1635 |   +0.56  998 |   +1.73 1404 |  East Carolina
+1250  Owen Larson               =  +0.60      348  |   +0.33 1336 |   +0.27 1318 |   +2.69 1316 |  Drake
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1251  Avery Thomas II           =  +0.59      227  |   -0.29 1944 |   +0.89  686 |   +5.65 1036 |  Kennesaw St.
+1252  Isaac Celiscar            =  +0.59      235  |   -0.14 1807 |   +0.74  839 |  +10.68  658 |  Baylor
+1253  Damien Mayo Jr.           =  +0.59      291  |   +0.96  729 |   -0.37 2024 |   +5.73 1031 |  Southern Ill.
+1254  Mekai Johnson             =  +0.59      111  |   -0.52 2180 |   +1.11  518 |   +6.05 1010 |  Saint Joseph's
+1255  Amadou Doumbia            =  +0.59      214  |   -0.27 1919 |   +0.86  709 |   +4.72 1130 |  Arkansas St.
+1256  Noah Feddersen            =  +0.59      266  |   -0.82 2458 |   +1.41  356 |   +4.67 1135 |  Colorado
+1257  Joshua Dalton             =  +0.59      280  |   +0.51 1140 |   +0.07 1527 |   -4.25 1960 |  Elon
+1258  Isaiah Chappell           =  +0.58      267  |   +0.23 1424 |   +0.35 1206 |   +5.87 1023 |  UC Davis
+1259  Bradyn Hubbard            =  +0.58      224  |   +1.56  375 |   -0.98 2628 |   -1.25 1660 |  Little Rock
+1260  Christian Doerr           =  +0.58      215  |   -0.08 1740 |   +0.66  910 |   +8.01  850 |  Towson
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1261  Jaiden Glover-Toscano     =  +0.58      284  |   +0.02 1647 |   +0.55 1006 |   +6.05 1011 |  Saint Joseph's
+1262  Alonzo Clawson-Smith      =  +0.58      207  |   +0.81  867 |   -0.23 1874 |   -8.22 2322 |  Southeast Mo. St.
+1263  Devon Pryor               =  +0.58      256  |   -0.50 2146 |   +1.07  556 |   -3.12 1846 |  UTRGV
+1264  Jacob Bascom              =  +0.58      147  |   -0.92 2535 |   +1.50  296 |   -2.18 1756 |  Central Mich.
+1265  Jamie Kaiser, Jr.         =  +0.58      339  |   +0.77  899 |   -0.20 1838 |   +4.47 1153 |  Richmond
+1266  Deywilk Tavarez           =  +0.57      128  |   +1.12  618 |   -0.55 2213 |   -3.76 1912 |  Hofstra
+1267  Jonas Boulefaa            =  +0.57      149  |   +0.72  943 |   -0.15 1792 |  +14.63  411 |  Murray St.
+1268  Kai Simpson               =  +0.57      273  |   +0.28 1372 |   +0.28 1298 |   -6.33 2154 |  Northwestern St.
+1269  Armon Almuttar            =  +0.57       97  |   -0.10 1763 |   +0.67  898 |   -2.86 1818 |  Northwestern St.
+1270  TJ Power                  =  +0.57      368  |   +0.52 1132 |   +0.04 1567 |   +1.88 1394 |  Penn
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1271  Jaidyn Coon               =  +0.57      105  |   +0.09 1577 |   +0.48 1077 |  +15.54  358 |  Iowa
+1272  Boogie Fland              =  +0.57      122  |   +0.26 1400 |   +0.31 1262 |   +3.91 1212 |  Florida
+1273  Aidan McDowell            =  +0.57      312  |   +0.04 1627 |   +0.53 1027 |   -3.48 1881 |  Sam Houston
+1274  Bryson Lucas              =  +0.56      305  |   +1.94  243 |   -1.38 2879 |   -1.35 1676 |  FGCU
+1275  Darius Adams              =  +0.56      190  |   -0.38 2035 |   +0.94  652 |  +13.06  495 |  NC State
+1276  Yoav Berman               =  +0.56      330  |   +0.52 1133 |   +0.04 1569 |   +7.22  922 |  Duquesne
+1277  Zati Loubaki              =  +0.56       91  |   -0.23 1887 |   +0.79  769 |   +7.06  934 |  Utah
+1278  Sean Logan                =  +0.56      276  |   -0.85 2478 |   +1.41  355 |   +5.07 1095 |  Saint Joseph's
+1279  Amon Dörries              =  +0.56      266  |   +1.83  277 |   -1.28 2815 |   +4.77 1124 |  Richmond
+1280  Jazz Gardner              =  +0.55      147  |   -0.49 2136 |   +1.04  572 |   +8.47  819 |  Saint Mary's (CA)
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1281  Augustus Gerhart          =  +0.55      218  |   +0.46 1205 |   +0.10 1505 |   +3.20 1270 |  Penn
+1282  Tristen Guillouette       =  +0.55      104  |   +0.83  849 |   -0.28 1918 |   +5.26 1080 |  FGCU
+1283  Ashton Simmons            =  +0.55      100  |   +0.70  967 |   -0.15 1790 |   +6.51  968 |  SFA
+1284  Jahki Gupton              =  +0.55      151  |   +2.82   57 |   -2.27 3141 |   -7.46 2250 |  Norfolk St.
+1285  Adlan Elamin              =  +0.55      123  |   +0.11 1553 |   +0.44 1115 |  +12.09  555 |  Cincinnati
+1286  Curtis Williams Jr.       =  +0.55      256  |   -0.17 1836 |   +0.72  853 |  +13.47  474 |  High Point
+1287  Izan Almansa              =  +0.54      218  |   -0.63 2283 |   +1.17  481 |   +4.96 1112 |  Gonzaga
+1288  Josiah Sanders            =  +0.54      312  |   +0.84  834 |   -0.30 1938 |   +5.51 1055 |  Colorado
+1289  Jamarion Davis-Fleming    =  +0.54      104  |   -0.92 2534 |   +1.46  320 |   +5.76 1028 |  Alabama
+1290  Peyton Marshall           =  +0.53      122  |   +0.47 1190 |   +0.06 1539 |  +10.39  678 |  Charlotte
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1291  Papa Amadou Kante         =  +0.53      189  |   +0.50 1156 |   +0.03 1576 |   -0.54 1605 |  Little Rock
+1292  Stas Sivka                =  +0.53      173  |   +0.67  995 |   -0.14 1781 |   -0.05 1563 |  William & Mary
+1293  Gavin Ripp                =  +0.53      311  |   -0.29 1941 |   +0.82  747 |   +4.12 1189 |  Pacific
+1294  Dwayne Aristode           =  +0.52      150  |   +1.04  657 |   -0.52 2187 |   +4.03 1197 |  Oregon
+1295  Jaylen Fenner             =  +0.52      313  |   -0.04 1699 |   +0.56 1004 |   +3.74 1226 |  Louisiana Tech
+1296  Zion Ibekwe               =  +0.52       97  |   +0.59 1065 |   -0.08 1696 |   -1.26 1663 |  Hampton
+1297  Nick Allen                =  +0.52      113  |   -0.08 1749 |   +0.60  955 |   +6.75  956 |  Illinois St.
+1298  Terry McMorris            =  +0.51      204  |   -0.64 2303 |   +1.15  491 |   +4.69 1133 |  San Diego
+1299  Okku Federiko             =  +0.51      264  |   +0.50 1150 |   +0.01 1605 |   -1.00 1638 |  Northwestern
+1300  Paulius Narvilas          =  +0.51      248  |   +0.80  872 |   -0.29 1936 |   +2.12 1362 |  VMI
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1301  Maruan Cicic              =  +0.51      122  |   +1.00  698 |   -0.49 2155 |   -1.55 1697 |  Green Bay
+1302  Nolan Winter              =  +0.51      278  |   -0.01 1679 |   +0.51 1040 |   +3.01 1290 |  Wisconsin
+1303  Trey Harris III           =  +0.50      173  |   +0.17 1489 |   +0.33 1225 |   +0.46 1510 |  Tarleton St.
+1304  Dayton Forsythe           =  +0.50      138  |   +0.69  976 |   -0.19 1825 |   +7.49  894 |  Oklahoma
+1305  Erich Harding             =  +0.50      162  |   -1.09 2666 |   +1.59  246 |   +3.51 1248 |  Marshall
+1306  Nes Emeneke               =  +0.50      143  |   -0.28 1929 |   +0.78  780 |   +4.51 1147 |  UC Irvine
+1307  Josiah Moore              =  +0.50      275  |   -0.36 2017 |   +0.86  710 |   +2.43 1338 |  Tulane
+1308  Carter Bjerke             =  +0.50      363  |   +0.74  929 |   -0.24 1886 |   +4.94 1113 |  St. Thomas (MN)
+1309  Jamier Jones              =  +0.49      228  |   +0.22 1436 |   +0.27 1316 |   +9.50  734 |  Missouri
+1310  Brady MacAdams            =  +0.49      100  |   -0.36 2009 |   +0.85  719 |   +2.37 1342 |  Marist
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1311  Howie Keene               =  +0.49      200  |   +0.34 1327 |   +0.15 1443 |   -2.03 1741 |  Montana St.
+1312  Nyk Lewis                 =  +0.49      301  |   +0.97  721 |   -0.48 2146 |   +9.27  749 |  VCU
+1313  Dominykas Daubaris        =  +0.49      146  |   +1.17  596 |   -0.68 2348 |   +8.90  785 |  California
+1314  BJ Ward                   =  +0.49      335  |   +0.55 1094 |   -0.06 1687 |   +1.83 1398 |  ETSU
+1315  Michael Walz              =  +0.49      211  |   +0.13 1534 |   +0.36 1204 |   +6.98  942 |  Charlotte
+1316  Harrison Beauchamp        =  +0.49      100  |   +0.87  804 |   -0.38 2037 |   -5.50 2074 |  Central Ark.
+1317  Isaac Davis               =  +0.49      214  |   +0.53 1118 |   -0.05 1669 |   +2.43 1337 |  Utah Valley
+1318  Trey Williams Jr          =  +0.48      131  |   +0.16 1499 |   +0.32 1237 |   +0.93 1454 |  Missouri St.
+1319  JT Pettigrew              =  +0.48      248  |   +0.73  935 |   -0.25 1898 |   +4.05 1195 |  Valparaiso
+1320  Josh Lowe                 =  +0.48      220  |   +0.47 1185 |   +0.00 1610 |   -4.28 1963 |  Eastern Ky.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1321  Bradley Floyd             =  +0.48      207  |   -0.89 2513 |   +1.37  382 |   -3.96 1928 |  Austin Peay
+1322  Wei Lin                   =  +0.47      142  |   +0.19 1473 |   +0.28 1299 |   +5.32 1073 |  Oregon
+1323  TreVaun Clark             =  +0.47      126  |   -0.05 1711 |   +0.52 1029 |   +0.00 1555 |  UT Arlington
+1324  Pearson Carmichael        =  +0.47      225  |   +0.41 1251 |   +0.06 1547 |   +8.13  841 |  Boise St.
+1325  Liutauras Lelevicius      =  +0.47      312  |   +0.51 1148 |   -0.04 1656 |   +2.88 1298 |  Clemson
+1326  Ilia Ermakov              =  +0.47      300  |   +0.70  966 |   -0.23 1878 |   +7.50  891 |  St. Bonaventure
+1327  Jayden Pretty             =  +0.47      111  |   +0.10 1562 |   +0.37 1194 |   +0.77 1475 |  South Carolina St.
+1328  Lazar Djokovic            =  +0.46      294  |   -0.11 1769 |   +0.57  994 |   +9.06  770 |  VCU
+1329  Mookie Cook               =  +0.46      204  |   +0.57 1082 |   -0.11 1743 |   +5.43 1059 |  San Jose St.
+1330  Sean Jones                =  +0.46      377  |   +0.10 1565 |   +0.36 1199 |   -1.37 1680 |  Toledo
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1331  Cade Bennett              =  +0.46      161  |   +1.18  591 |   -0.72 2392 |   -3.80 1916 |  Northern Ariz.
+1332  Kevon Vanderhorst         =  +0.46      412  |   -0.75 2397 |   +1.21  451 |   +0.39 1518 |  Iona
+1333  Tyran Mason               =  +0.45      326  |   +0.14 1525 |   +0.31 1256 |   +2.74 1308 |  ETSU
+1334  Jeremiah Davis            =  +0.45      227  |   +1.64  349 |   -1.18 2763 |   -3.56 1891 |  Montana St.
+1335  Karl Poom                 =  +0.45      165  |   +0.93  761 |   -0.48 2149 |   -5.16 2051 |  North Dakota St.
+1336  Kiyan Anthony             =  +0.45      207  |   -0.23 1885 |   +0.69  883 |   +9.43  737 |  Syracuse
+1337  Terrance Arceneaux        =  +0.45      150  |   +0.38 1284 |   +0.07 1533 |  +16.26  327 |  George Washington
+1338  Tajuan Simpkins           =  +0.45      233  |   +1.46  417 |   -1.01 2656 |   +8.30  825 |  Mississippi St.
+1339  Dylan Bordon              =  +0.45      342  |   -0.52 2183 |   +0.97  616 |   +4.10 1192 |  San Francisco
+1340  Maksim Brnovic            =  +0.44      156  |   +0.94  757 |   -0.49 2158 |  +11.12  628 |  Arizona
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1341  Lenny Anigbata            =  +0.44      230  |   +0.54 1114 |   -0.09 1716 |   +3.10 1281 |  Chattanooga
+1342  De'Ante Green             =  +0.44      275  |   +0.68  983 |   -0.24 1880 |   +4.37 1164 |  Tennessee Tech
+1343  Brendan Coyle             =  +0.44      402  |   +0.10 1568 |   +0.35 1213 |   +5.34 1071 |  Siena
+1344  Jeff Nwankwo              =  +0.44      315  |   -0.24 1895 |   +0.68  886 |   -3.41 1872 |  Youngstown St.
+1345  Malick Diallo             =  +0.44      135  |   -0.50 2150 |   +0.94  650 |   +2.77 1307 |  Loyola Chicago
+1346  Fallou Diagne             =  +0.44       96  |   +0.55 1099 |   -0.11 1742 |   -2.04 1743 |  Southern Miss.
+1347  Federico Grani            =  +0.44      116  |   +0.06 1602 |   +0.37 1185 |   +9.91  714 |  New Mexico
+1348  Sam Walters               =  +0.44      185  |   +0.46 1203 |   -0.02 1642 |   -2.78 1810 |  Troy
+1349  Kam Burton                =  +0.43      257  |   +1.79  292 |   -1.36 2863 |   -1.03 1639 |  La Salle
+1350  Christophe Pare           =  +0.43      119  |   -1.07 2652 |   +1.50  295 |  -11.03 2562 |  UIW
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1351  Sean Cusano               =  +0.43      114  |   +1.04  656 |   -0.61 2283 |   +4.57 1144 |  Chattanooga
+1352  Brandon Rechsteiner       =  +0.43      363  |   +0.09 1574 |   +0.34 1219 |   -2.15 1753 |  Kansas St.
+1353  Jalyn Collingwood         =  +0.43       90  |   +0.15 1509 |   +0.28 1306 |   +8.95  780 |  Mississippi St.
+1354  Dillon Tingler            =  +0.43      196  |   -0.60 2260 |   +1.03  578 |   -0.83 1623 |  Drexel
+1355  Travis Perry              =  +0.43      141  |   +0.52 1130 |   -0.10 1722 |   +8.30  827 |  Dayton
+1356  Rahmir Barno              =  +0.43      171  |   +1.18  588 |   -0.76 2427 |   -1.99 1739 |  UC San Diego
+1357  DeShawn Gory              =  +0.42      347  |   +0.31 1353 |   +0.12 1482 |  +13.68  463 |  Oregon St.
+1358  Dace Pleasant             =  +0.42      183  |   -0.93 2540 |   +1.35  389 |   -7.38 2245 |  Omaha
+1359  Jay Rodgers               =  +0.42       96  |   -0.01 1685 |   +0.43 1119 |   +6.84  949 |  Penn St.
+1360  Baye Fall                 =  +0.42      122  |   +0.04 1617 |   +0.38 1180 |   +2.71 1313 |  Fresno St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1361  Tyler Harris              =  +0.42      116  |   -0.78 2415 |   +1.20  458 |   +3.12 1279 |  UNLV
+1362  Tre Powell                =  +0.42      117  |   +0.80  878 |   -0.38 2036 |  -12.27 2643 |  Alabama St.
+1363  Marcus Adams Jr.          =  +0.41      114  |   -1.20 2738 |   +1.62  237 |   +2.86 1301 |  Hawaii
+1364  Parker Jones              =  +0.41      286  |   +0.95  738 |   -0.54 2206 |   -3.55 1887 |  Colgate
+1365  Dominic Pangonis          =  +0.41      112  |   +0.62 1043 |   -0.20 1851 |  +11.49  600 |  Wright St.
+1366  Makhan Diouf              =  +0.41      161  |   -0.27 1920 |   +0.68  892 |   -2.23 1765 |  Lindenwood
+1367  Luke Rasmussen            =  +0.41      230  |   -0.22 1872 |   +0.62  937 |   +3.67 1230 |  Marshall
+1368  Jhett Carter              =  +0.41      208  |   +0.71  959 |   -0.30 1943 |   -1.05 1640 |  Wofford
+1369  Evan Ashe                 =  +0.40      174  |   +0.13 1533 |   +0.27 1320 |   -1.15 1648 |  Binghamton
+1370  Gavin Doty                =  +0.40      189  |   +0.52 1129 |   -0.13 1761 |  +12.22  544 |  Syracuse
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1371  Marin Petkov              =  +0.40      101  |   -0.32 1967 |   +0.72  856 |   +3.55 1242 |  Ohio
+1372  Jeremiah Jones            =  +0.40      248  |   +0.50 1153 |   -0.10 1732 |   +7.12  927 |  Lamar University
+1373  Abdullah Ahmed            =  +0.40      183  |   -1.25 2761 |   +1.64  230 |   -0.08 1565 |  Massachusetts
+1374  Landon Clark              =  +0.40      273  |   +0.53 1121 |   -0.13 1767 |   +0.67 1480 |  Princeton
+1375  Julius Price              =  +0.39      388  |   +0.62 1038 |   -0.23 1871 |   +6.57  963 |  Stanford
+1376  Ryan Hunt                 =  +0.39      126  |   +0.58 1076 |   -0.18 1817 |  +11.96  562 |  TCU
+1377  Nic Codie                 =  +0.39      142  |   -0.92 2533 |   +1.31  413 |   +8.16  840 |  SMU
+1378  Cooper Schwieger          =  +0.39      140  |   -0.37 2028 |   +0.76  806 |  +12.92  502 |  Florida St.
+1379  Izaiah Pasha              =  +0.39      230  |   -0.20 1858 |   +0.59  968 |   +7.32  913 |  Duquesne
+1380  Eoin Dillon               =  +0.38      165  |   -0.45 2104 |   +0.83  730 |   +0.51 1501 |  Belmont
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1381  Jaden Tengan              =  +0.38      321  |   +1.97  234 |   -1.59 2983 |   -5.78 2108 |  Long Beach St.
+1382  Evan Boisdur              =  +0.38      236  |   +0.27 1384 |   +0.11 1491 |   -2.03 1742 |  Abilene Christian
+1383  Xavier Amos               =  +0.38      131  |   -0.57 2232 |   +0.95  635 |   +6.12 1006 |  Loyola Chicago
+1384  Mikehi Williams           =  +0.38      180  |   +0.88  795 |   -0.50 2164 |   +3.51 1249 |  Cornell
+1385  Alliou Fall               =  +0.38      180  |   -0.69 2334 |   +1.06  559 |   +1.34 1430 |  Iona
+1386  Riley Massey              =  +0.37      362  |   +1.26  532 |   -0.89 2549 |   -5.67 2092 |  North Dakota St.
+1387  Matt Dann                 =  +0.37      120  |   +0.05 1614 |   +0.33 1228 |   -3.86 1921 |  Sam Houston
+1388  BJ Ranson                 =  +0.37      286  |   -0.26 1906 |   +0.63  931 |   +4.62 1138 |  Saint Joseph's
+1389  Dean Shepherd             =  +0.37      149  |   +0.07 1596 |   +0.30 1276 |   +0.83 1467 |  Delaware St.
+1390  Kaden Magwood             =  +0.37      125  |   -0.36 2008 |   +0.72  848 |  +10.55  669 |  Murray St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1391  Olivier Rioux             =  +0.37      161  |   +0.33 1334 |   +0.04 1573 |   +2.96 1292 |  UC Irvine
+1392  Jayce Nathaniel           =  +0.37      206  |   +0.18 1482 |   +0.18 1416 |   +4.98 1107 |  UIC
+1393  Chace Holley              =  +0.37      183  |   -0.44 2095 |   +0.81  756 |   +4.81 1120 |  San Diego
+1394  Jorke Aav                 =  +0.36      159  |   -0.51 2168 |   +0.87  697 |   -0.50 1598 |  Longwood
+1395  Brock Vice                =  +0.36      259  |   +0.90  784 |   -0.54 2202 |   -2.81 1813 |  Kansas St.
+1396  Nikas Stuknys             =  +0.36      172  |   +0.55 1097 |   -0.19 1828 |   +2.52 1328 |  UT Martin
+1397  Sam Wright                =  +0.36      245  |   +0.55 1096 |   -0.19 1832 |   -2.74 1806 |  Colgate
+1398  Tim Franks                =  +0.36      302  |   +0.29 1366 |   +0.07 1532 |   +3.94 1208 |  St. Thomas (MN)
+1399  Jaziah Harper             =  +0.36      186  |   +1.73  315 |   -1.37 2868 |   -5.20 2056 |  North Dakota St.
+1400  Tristan Hankins           =  +0.36      325  |   +0.74  921 |   -0.39 2047 |   -2.28 1768 |  UT Arlington
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1401  CHRIS.JONES               =  +0.36      163  |   +0.00 1668 |   +0.35 1205 |   +6.57  964 |  Georgia St.
+1402  DANIEL.JAMES              =  +0.35      162  |   -0.83 2462 |   +1.18  465 |   -1.96 1736 |  Central Conn. St.
+1403  Michael Madueme           =  +0.35      165  |   -1.15 2708 |   +1.51  291 |   +5.14 1090 |  Columbia
+1404  Mason Jones               =  +0.35      240  |   -0.96 2566 |   +1.32  412 |   -4.70 2005 |  Ball St.
+1405  Baboucarr Njie            =  +0.35      166  |   +0.26 1398 |   +0.09 1512 |   +1.11 1443 |  Temple
+1406  Dallas Thomas             =  +0.35      241  |   -0.48 2126 |   +0.83  740 |   +2.07 1369 |  Clemson
+1407  Elijah Gertrude           =  +0.35      217  |   -0.21 1870 |   +0.56 1003 |  +13.93  446 |  Virginia
+1408  Ethan Taylor              =  +0.35      127  |   +0.41 1254 |   -0.06 1690 |  +11.34  613 |  Michigan St.
+1409  Izzy Miles                =  +0.35      124  |   +0.26 1396 |   +0.09 1517 |   -5.79 2109 |  Northwestern St.
+1410  Marcus McDonald           =  +0.35      147  |   +0.04 1624 |   +0.30 1267 |   -8.46 2334 |  LSU New Orleans
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1411  Rashawn Tibby             =  +0.34       92  |   -0.11 1772 |   +0.45 1101 |   -1.74 1718 |  Central Conn. St.
+1412  Jaden Steppe              =  +0.34      195  |   +0.70  969 |   -0.36 2005 |   -2.89 1821 |  Montana St.
+1413  Tylis Jordan              =  +0.34      365  |   +1.65  345 |   -1.31 2831 |   +4.99 1106 |  Georgia Tech
+1414  A'lahn Sumler             =  +0.34      344  |   +0.15 1516 |   +0.19 1407 |   +9.52  733 |  Pittsburgh
+1415  James O'Donnell           =  +0.34      155  |   -0.06 1721 |   +0.39 1153 |   -0.52 1602 |  Portland
+1416  Ethan Lin                 =  +0.34      197  |   +1.02  672 |   -0.69 2357 |   +2.26 1354 |  Penn
+1417  Tayshawn Comer            =  +0.34      253  |   -0.74 2376 |   +1.07  554 |   +3.03 1289 |  Washington
+1418  Ty Pence                  =  +0.34      185  |   -0.35 2006 |   +0.69  879 |   +6.28  988 |  Akron
+1419  Damarion Winston          =  +0.33      122  |   -1.10 2673 |   +1.44  339 |   -4.92 2028 |  A&M-Corpus Christi
+1420  Tristan Burth             =  +0.33      213  |   -0.75 2398 |   +1.09  542 |   -1.95 1734 |  New Haven
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1421  Tijan Saine Jr.           =  +0.33      308  |   +0.45 1215 |   -0.12 1758 |   +0.36 1528 |  FIU
+1422  Kent Jackson              =  +0.33      303  |   -0.24 1896 |   +0.57  988 |   -4.76 2009 |  North Florida
+1423  Jaxson Terry              =  +0.32      126  |   +0.60 1051 |   -0.29 1928 |   +3.76 1224 |  Boston U.
+1424  Alessandro Perotti        =  +0.32      171  |   -0.85 2472 |   +1.16  483 |   -2.07 1745 |  USC Upstate
+1425  Jamal Sumlin              =  +0.32      250  |   +0.62 1040 |   -0.30 1945 |   +0.55 1493 |  Kent St.
+1426  Jaheem Webber             =  +0.32      205  |   +0.36 1302 |   -0.04 1661 |   +5.65 1037 |  Southern Ill.
+1427  Jabri Fitzpatrick         =  +0.31      253  |   +0.23 1423 |   +0.08 1522 |   +3.00 1291 |  Eastern Mich.
+1428  Aaron Ekwere              =  +0.31      288  |   -0.44 2090 |   +0.75  818 |   -3.72 1906 |  The Citadel
+1429  Mynor Strong              =  +0.31      379  |   -0.28 1928 |   +0.59  963 |   -1.65 1707 |  Toledo
+1430  Zach Kinziger             =  +0.31      134  |   +0.65 1011 |   -0.34 1989 |   +3.90 1216 |  Wisconsin
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1431  Troy Plumtree             =  +0.31      163  |   +2.07  199 |   -1.77 3043 |   -5.45 2073 |  Cal Poly
+1432  Je'Shawn Stevenson        =  +0.30      334  |   +0.49 1164 |   -0.19 1823 |   +0.91 1458 |  North Texas
+1433  Kaleb Popotte             =  +0.30       94  |   -0.74 2378 |   +1.04  574 |   -9.05 2386 |  Chicago St.
+1434  Maximo Adams              =  +0.30      264  |   -1.18 2726 |   +1.48  308 |   +4.70 1132 |  North Carolina
+1435  Brandon Garrison          =  +0.29      219  |   +1.58  367 |   -1.29 2822 |   +3.48 1252 |  Alabama
+1436  Owen Bronston, Jr.        =  +0.29      135  |   +0.09 1579 |   +0.20 1398 |   -3.27 1862 |  Cleveland St.
+1437  Ashton Reynolds           =  +0.29      174  |   -0.31 1958 |   +0.60  956 |   -7.11 2215 |  Central Conn. St.
+1438  Kany Musungay Tchanda     =  +0.29      126  |   +0.64 1026 |   -0.35 1991 |   -3.04 1835 |  Longwood
+1439  Tony Williams             =  +0.29      294  |   +0.15 1517 |   +0.14 1459 |   +2.05 1372 |  Fairfield
+1440  Danny Delgardo III        =  +0.28      254  |   -0.01 1683 |   +0.29 1290 |   +2.66 1319 |  N.C. A&T
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1441  Carlos Medlock Jr.        =  +0.28      136  |   +0.63 1028 |   -0.35 1997 |  +10.92  644 |  Michigan St.
+1442  James Morrow              =  +0.28      170  |   +0.35 1318 |   -0.07 1691 |   -8.43 2331 |  Jacksonville
+1443  Isaiah Brown              =  +0.28      129  |   +0.02 1649 |   +0.26 1328 |   -0.00 1557 |  Howard
+1444  Frederik Erichsen         =  +0.28      247  |   -0.52 2178 |   +0.79  766 |   -3.72 1908 |  Radford
+1445  Trap Johnson              =  +0.28      266  |   -0.35 2002 |   +0.63  933 |   +1.32 1431 |  VMI
+1446  Yaroslav Nikonov          =  +0.28      316  |   +0.57 1080 |   -0.30 1937 |   -1.94 1732 |  Portland St.
+1447  Yoav Vitlem               =  +0.28      314  |   -1.22 2745 |   +1.49  302 |   +3.81 1220 |  San Francisco
+1448  Bryce Ruglass Dortch      =  +0.27      136  |   -0.16 1824 |   +0.43 1118 |   +9.23  756 |  Notre Dame
+1449  Timoty van der Knaap      =  +0.27      175  |   -1.16 2709 |   +1.43  344 |   -2.37 1783 |  Bradley
+1450  Eren Banks                =  +0.27      179  |   +0.12 1549 |   +0.15 1442 |   +0.00 1556 |  App State
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1451  Chike Ndefo               =  +0.27      117  |   -2.11 3106 |   +2.37   62 |   +7.11  930 |  Towson
+1452  LaDricus Pittman          =  +0.26      302  |   +0.48 1177 |   -0.22 1862 |   -2.64 1802 |  Drexel
+1453  Myles Mayfield            =  +0.26      295  |   +0.50 1157 |   -0.23 1876 |   -4.73 2007 |  UNC Asheville
+1454  Marvin Christie III       =  +0.26      100  |   -0.26 1907 |   +0.52 1034 |   -0.91 1626 |  Jacksonville St.
+1455  Eric Parnell              =  +0.26      123  |   +0.73  938 |   -0.47 2139 |   +3.38 1257 |  Georgia St.
+1456  Jordan Marsh              =  +0.26      160  |   +0.21 1443 |   +0.04 1565 |   +0.45 1514 |  Temple
+1457  Dontae Russo-Nance        =  +0.26      169  |   -0.66 2318 |   +0.92  660 |   +7.10  932 |  Pepperdine
+1458  Kanye Clary               =  +0.25       90  |   +0.16 1503 |   +0.09 1510 |   +3.48 1251 |  Oklahoma St.
+1459  Martin Giant              =  +0.25      130  |   +0.66 1005 |   -0.41 2064 |   -5.82 2114 |  UNC Greensboro
+1460  Matt Mayock               =  +0.25      308  |   +1.00  696 |   -0.75 2417 |   -0.14 1569 |  American
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1461  Mason Lee                 =  +0.25      209  |   +0.50 1151 |   -0.25 1897 |   -1.31 1671 |  North Florida
+1462  Caleb Hollenbeck          =  +0.25      199  |   +0.98  712 |   -0.73 2403 |   +3.84 1219 |  Tennessee Tech
+1463  Christian Williams        =  +0.25      282  |   +0.50 1158 |   -0.25 1892 |   -0.01 1560 |  Cal St. Fullerton
+1464  Kaden Tate                =  +0.24      173  |   -1.61 2971 |   +1.85  157 |   -6.21 2142 |  North Dakota St.
+1465  Mujahiid Burton           =  +0.24       91  |   +0.73  942 |   -0.49 2152 |   +0.91 1456 |  N.C. A&T
+1466  Dallis Dillard            =  +0.24      167  |   +0.57 1078 |   -0.33 1976 |   -1.88 1727 |  Temple
+1467  TJ Burch                  =  +0.24      203  |   -0.37 2025 |   +0.61  947 |   +1.46 1417 |  Utah
+1468  CJ Beaumont               =  +0.24       97  |   -0.09 1756 |   +0.33 1227 |   +6.19 1000 |  Kennesaw St.
+1469  Karter Knox               =  +0.23      297  |   +0.53 1116 |   -0.30 1947 |   +1.97 1380 |  Louisville
+1470  Tanner Hayhurst           =  +0.23      251  |   -0.83 2465 |   +1.06  562 |   +4.14 1188 |  Western Mich.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1471  Elias Obenyah             =  +0.23      141  |   +0.19 1474 |   +0.04 1571 |   +4.85 1116 |  Stanford
+1472  Connor Teasley            =  +0.23      108  |   -0.07 1738 |   +0.30 1273 |  -12.53 2665 |  Bethune-Cookman
+1473  Saliou Niang              =  +0.23      265  |   +0.44 1220 |   -0.22 1864 |  +14.04  438 |  LSU
+1474  Bryce Quinet              =  +0.22      366  |   +0.76  911 |   -0.53 2200 |   +0.48 1507 |  Evansville
+1475  RJ.YOUNG                  =  +0.22      108  |   -0.57 2227 |   +0.79  770 |   -2.97 1826 |  Central Ark.
+1476  Dallas Hobbs              =  +0.22      207  |   -0.00 1673 |   +0.22 1372 |   +0.55 1491 |  Rice
+1477  Aeneas Alexander          =  +0.22      208  |   -0.10 1761 |   +0.32 1249 |   +2.04 1374 |  North Texas
+1478  Oliver Kanden             =  +0.22      128  |   +1.04  663 |   -0.82 2479 |   +1.60 1412 |  Pepperdine
+1479  Jack Graham               =  +0.21      274  |   -0.44 2094 |   +0.65  916 |   -1.61 1702 |  Marist
+1480  Josh Reed                 =  +0.21      282  |   +0.19 1471 |   +0.02 1594 |   +3.64 1234 |  Penn St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1481  Braelon Green             =  +0.21      280  |   -0.68 2326 |   +0.89  687 |   +2.86 1303 |  Eastern Mich.
+1482  Felipe Quinones           =  +0.21      323  |   +1.32  499 |   -1.12 2733 |   +1.39 1425 |  Fla. Atlantic
+1483  Sebastian Mack            =  +0.21      301  |   +0.40 1267 |   -0.19 1830 |   -0.29 1578 |  UNLV
+1484  Edward Onyia              =  +0.20      169  |   -0.28 1934 |   +0.49 1067 |   -1.17 1650 |  Marist
+1485  Dennis Parker, Jr.        =  +0.20      124  |   +0.83  843 |   -0.63 2292 |   +7.86  866 |  Kansas
+1486  Ethan Potter              =  +0.20      282  |   +0.21 1452 |   -0.01 1622 |   -6.26 2146 |  Utah Tech
+1487  Jarne Elouna Eyenga       =  +0.20      136  |   +1.23  559 |   -1.03 2667 |   +0.48 1508 |  Rice
+1488  Christian Jones           =  +0.20      217  |   +0.26 1395 |   -0.06 1686 |  +12.67  517 |  Murray St.
+1489  Jason Fontenet II         =  +0.20      266  |   +0.05 1609 |   +0.14 1450 |   +9.49  735 |  Rhode Island
+1490  Cameron Holmes            =  +0.20      181  |   +0.89  786 |   -0.70 2371 |  +10.16  691 |  Arizona
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1491  Kaia Isaac                =  +0.20      238  |   -1.02 2611 |   +1.22  446 |   -4.22 1955 |  Portland
+1492  Isaiah Watts              =  +0.20      259  |   -0.07 1728 |   +0.26 1325 |   -3.65 1899 |  UTSA
+1493  RJ Nance                  =  +0.20      220  |   -0.67 2322 |   +0.87  702 |   -3.10 1844 |  Portland
+1494  Elijah Parker             =  +0.19      167  |   +0.09 1578 |   +0.10 1499 |   -3.81 1918 |  Central Conn. St.
+1495  Kedrick Curtis            =  +0.19      300  |   +1.67  336 |   -1.48 2939 |   -0.80 1619 |  Sacred Heart
+1496  Issac Williamson          =  +0.19      204  |   -1.16 2714 |   +1.35  393 |   -1.18 1651 |  UNLV
+1497  Justin McBride            =  +0.19      108  |   +0.46 1202 |   -0.27 1913 |   +6.11 1007 |  Kentucky
+1498  Makhi Leach               =  +0.19      262  |   +1.13  611 |   -0.94 2602 |   +3.22 1267 |  Bowling Green
+1499  Ozgur Cengiz              =  +0.19      167  |   +0.95  747 |   -0.76 2435 |   +1.28 1433 |  Stony Brook
+1500  Eian Elmer                =  +0.18      215  |   -0.33 1979 |   +0.51 1038 |   +3.71 1228 |  Wisconsin
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1501  Micah Smith               =  +0.18      179  |   -0.08 1741 |   +0.26 1326 |   -9.22 2398 |  West Ga.
+1502  Cameron Grant             =  +0.18      304  |   +1.14  608 |   -0.96 2611 |   -6.62 2173 |  UNC Greensboro
+1503  Hamad Mousa               =  +0.18      287  |   +0.90  780 |   -0.72 2395 |   -8.02 2304 |  Cal Poly
+1504  EJ Walker                 =  +0.18      180  |   +0.22 1438 |   -0.05 1667 |   +0.46 1509 |  Western Ky.
+1505  Lucas Toukam              =  +0.18      242  |   +0.20 1456 |   -0.03 1649 |   -6.70 2182 |  Northern Ariz.
+1506  Jalen Langsy              =  +0.17      308  |   +0.45 1209 |   -0.28 1925 |   +1.59 1413 |  South Alabama
+1507  Cal Liston                =  +0.17      106  |   +0.23 1432 |   -0.05 1678 |   +1.67 1408 |  VMI
+1508  Will Occomy               =  +0.17       99  |   -1.36 2837 |   +1.53  279 |   -3.44 1874 |  Robert Morris
+1509  Victor Valdes             =  +0.17      279  |   +0.53 1115 |   -0.36 2018 |   +1.95 1385 |  Georgia Tech
+1510  Jefferson McLamb          =  +0.17      195  |   -0.08 1742 |   +0.25 1343 |   -2.47 1790 |  Charleston So.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1511  Tucker Anderson           =  +0.16      163  |   -0.08 1739 |   +0.24 1355 |   -4.02 1933 |  Central Ark.
+1512  Preston Turner            =  +0.16      139  |   -1.17 2724 |   +1.34  403 |   -1.49 1693 |  UTSA
+1513  Matija Samar              =  +0.16      187  |   +1.18  592 |   -1.02 2659 |   +2.88 1299 |  Kansas City
+1514  Tiefing Diawara           =  +0.16      117  |   +1.53  385 |   -1.38 2875 |   +6.79  952 |  South Fla.
+1515  Dylan Benner              =  +0.16      180  |   +0.28 1379 |   -0.12 1759 |   -2.29 1769 |  Army West Point
+1516  Christian Alston          =  +0.16      168  |   +0.93  769 |   -0.77 2441 |   -1.28 1667 |  Tennessee St.
+1517  Sasha Savkov              =  +0.15      301  |   -0.45 2107 |   +0.61  951 |   +3.53 1243 |  UT Martin
+1518  Devyn Martin              =  +0.15       93  |   -0.25 1905 |   +0.41 1142 |   -1.37 1681 |  Lipscomb
+1519  Dayton Williams           =  +0.15       93  |   +0.47 1188 |   -0.32 1962 |   +5.36 1068 |  Loyola Chicago
+1520  Ne'quan Brown             =  +0.15      207  |   +0.72  946 |   -0.57 2238 |   -2.14 1752 |  Green Bay
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1521  Ty-Laur Johnson           =  +0.15      238  |   -0.76 2411 |   +0.91  669 |   -2.36 1781 |  Tennessee St.
+1522  Cauã Pacheco              =  +0.15      211  |   -0.34 1989 |   +0.49 1069 |   -2.77 1809 |  Troy
+1523  Dominykas Pleta           =  +0.15      191  |   -0.46 2115 |   +0.61  948 |  +12.34  537 |  Iowa St.
+1524  Louis OKeefe              =  +0.15      145  |   -0.80 2446 |   +0.95  640 |   +0.80 1469 |  Princeton
+1525  Josiah Parker             =  +0.15      207  |   +0.60 1054 |   -0.46 2116 |   +7.10  931 |  Georgetown
+1526  Jacob Meyer               =  +0.14      390  |   -0.11 1771 |   +0.25 1333 |   +2.84 1304 |  Georgia St.
+1527  Aidan Rice                =  +0.14      211  |   -0.07 1727 |   +0.21 1392 |   -3.07 1838 |  UC Riverside
+1528  Jackson Hicke             =  +0.14      369  |   -0.16 1821 |   +0.30 1271 |   +0.01 1554 |  Princeton
+1529  Jameel Morris             =  +0.14      196  |   -0.13 1795 |   +0.28 1304 |  -12.07 2627 |  Bethune-Cookman
+1530  Del Jones                 =  +0.14      103  |   -0.90 2516 |   +1.04  571 |   +8.10  844 |  Seton Hall
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1531  David Torresani           =  +0.13      107  |   -1.44 2882 |   +1.57  255 |   +9.41  740 |  San Diego St.
+1532  Victor Okojie             =  +0.13      374  |   +0.13 1535 |   +0.00 1614 |   -0.45 1590 |  UMass Lowell
+1533  Ty'Reek Coleman           =  +0.13      159  |   +0.40 1266 |   -0.27 1908 |  +11.73  580 |  Iowa
+1534  Cameron Elwer             =  +0.13      224  |   +0.96  727 |   -0.83 2491 |   +6.28  987 |  Furman
+1535  Lazerek Houston           =  +0.13      331  |   +1.29  519 |   -1.16 2753 |   -2.29 1770 |  Washington St.
+1536  Charlie Dimmock           =  +0.13       98  |   -0.31 1963 |   +0.44 1109 |   -5.72 2100 |  Denver
+1537  Vasileious Pourlidas      =  +0.13      173  |   +1.23  548 |   -1.11 2724 |   +2.22 1356 |  N.C. A&T
+1538  Josh Smith                =  +0.13      206  |   +0.58 1075 |   -0.45 2108 |   -5.68 2096 |  Southern Ind.
+1539  Daniel Ogunyemi           =  +0.12      267  |   +0.40 1265 |   -0.28 1920 |   -5.16 2052 |  Yale
+1540  Deke Cooper Jr            =  +0.12      171  |   +0.59 1069 |   -0.46 2122 |   +1.38 1426 |  Army West Point
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1541  Aiden Disu                =  +0.12      275  |   -0.66 2316 |   +0.79  775 |   +1.74 1403 |  Iona
+1542  Kyle Waltz                =  +0.12      176  |   +0.78  895 |   -0.66 2321 |   +2.57 1322 |  Miami (OH)
+1543  Jasiah Jervis             =  +0.12      270  |   -0.57 2229 |   +0.69  873 |  +10.22  687 |  Michigan St.
+1544  Madison Durr              =  +0.12      294  |   -0.37 2034 |   +0.49 1060 |   -9.66 2440 |  Monmouth
+1545  Nate Malosa               =  +0.12      250  |   -1.20 2733 |   +1.32  409 |  -11.44 2590 |  Milwaukee
+1546  Anthony Isaac Jr.         =  +0.12      237  |   -0.05 1714 |   +0.17 1424 |   -4.22 1957 |  Purdue Fort Wayne
+1547  Darius Ratliff            =  +0.12      229  |   -0.05 1716 |   +0.17 1421 |  +12.93  501 |  Southern California
+1548  Dragos Lungu              =  +0.12      325  |   +0.38 1283 |   -0.27 1911 |   +1.36 1428 |  Fresno St.
+1549  Peteris Pinnis            =  +0.12      134  |   +0.17 1488 |   -0.06 1681 |  +11.51  597 |  Oregon St.
+1550  Marvin McGhee IV          =  +0.12      163  |   +0.99  704 |   -0.87 2533 |   +9.21  759 |  UC Santa Barbara
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1551  Reese Miller              =  +0.11      246  |   -0.56 2216 |   +0.67  900 |   +5.52 1052 |  UTEP
+1552  Seydina N'Diaye           =  +0.11      194  |   -0.67 2320 |   +0.78  781 |   +0.58 1488 |  FIU
+1553  Austin Williford          =  +0.11      210  |   -0.80 2438 |   +0.91  672 |   +5.53 1051 |  Saint Joseph's
+1554  Jeremy Elyzee             =  +0.11      310  |   +1.29  522 |   -1.18 2760 |   +0.55 1494 |  UAB
+1555  Will McClendon            =  +0.10      245  |   +0.88  798 |   -0.77 2442 |   +3.98 1202 |  Pepperdine
+1556  Isaiah Malone             =  +0.10      161  |   +0.62 1036 |   -0.52 2188 |   +3.09 1282 |  UCF
+1557  Justin Bolis              =  +0.10      268  |   +0.07 1594 |   +0.02 1584 |   -7.73 2279 |  Omaha
+1558  Levi Ball                 =  +0.09      199  |   -0.57 2225 |   +0.66  904 |   +5.42 1061 |  Kennesaw St.
+1559  Elijah Brooks             =  +0.09      195  |   -0.46 2113 |   +0.55 1008 |   -1.99 1738 |  FGCU
+1560  Jayden Ndjigue            =  +0.09      110  |   -0.50 2151 |   +0.59  967 |   -4.40 1975 |  Massachusetts
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1561  Zack Davidson             =  +0.09      196  |   +0.03 1643 |   +0.06 1534 |   +3.52 1244 |  Hawaii
+1562  Isaiah Howard             =  +0.09      317  |   -0.15 1818 |   +0.24 1351 |   -2.80 1812 |  Grambling
+1563  Andy Sigiscar             =  +0.09      188  |   -0.48 2128 |   +0.57  992 |   +0.85 1464 |  LMU (CA)
+1564  Blake Forrest             =  +0.09      224  |   -0.30 1954 |   +0.39 1165 |   -4.36 1971 |  Colgate
+1565  Alex Atkinson             =  +0.09      146  |   -1.36 2836 |   +1.44  331 |   +5.29 1077 |  Towson
+1566  Abijah Franklin           =  +0.08      246  |   +0.77  904 |   -0.68 2355 |   +5.49 1057 |  Furman
+1567  Tahlan Pettway            =  +0.08      344  |   +1.22  564 |   -1.14 2743 |   +5.08 1094 |  UNCW
+1568  Brennan Miller            =  +0.08      219  |   +0.51 1143 |   -0.43 2084 |   -4.20 1952 |  SIUE
+1569  Blake Nettles             =  +0.08      124  |   +0.12 1544 |   -0.04 1660 |  -12.88 2689 |  Jackson St.
+1570  Ali Diouf                 =  +0.07      103  |   +1.00  695 |   -0.92 2588 |   -3.81 1919 |  Quinnipiac
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1571  Stefanos Spartalis        =  +0.07      371  |   -0.72 2365 |   +0.79  767 |   -9.07 2388 |  Monmouth
+1572  Josh Hayes                =  +0.07      174  |   -1.01 2602 |   +1.08  547 |   -0.50 1599 |  Tarleton St.
+1573  Vice Zanki                =  +0.07      105  |   +0.14 1520 |   -0.07 1695 |   -2.72 1804 |  La Salle
+1574  Tom House                 =  +0.07      294  |   +1.25  541 |   -1.19 2766 |   +5.53 1050 |  Furman
+1575  Ognjen Stankovic          =  +0.06      263  |   -0.47 2122 |   +0.53 1019 |   -4.41 1976 |  Manhattan
+1576  Khani Rooths              =  +0.06      238  |   -1.05 2639 |   +1.12  510 |   +5.73 1030 |  Oklahoma
+1577  Kareem Watson             =  +0.06      206  |   -0.61 2265 |   +0.67  896 |  -15.21 2816 |  Wagner
+1578  Courtland Muldrew         =  +0.06      114  |   -0.25 1901 |   +0.31 1258 |  +10.10  698 |  Georgia Tech
+1579  Ethan Croley              =  +0.05      266  |   +1.07  645 |   -1.01 2658 |   -3.60 1896 |  Jacksonville St.
+1580  Jordan Pyke               =  +0.05      302  |   +0.55 1098 |   -0.49 2160 |   +5.21 1082 |  Arkansas St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1581  Ashley Sims, II           =  +0.05      282  |   -0.32 1968 |   +0.37 1184 |  -10.80 2536 |  Southeastern La.
+1582  Mikah Ballew              =  +0.05      271  |   +0.35 1321 |   -0.29 1935 |   -1.54 1696 |  CSUN
+1583  Elidjah Savane            =  +0.05      225  |   -1.04 2624 |   +1.09  540 |   -1.06 1642 |  Ga. Southern
+1584  Jayden Harrington         =  +0.05      130  |   -1.04 2625 |   +1.09  534 |   -4.31 1969 |  Colgate
+1585  Deng Garang               =  +0.05      105  |   +0.83  847 |   -0.78 2447 |   +3.51 1247 |  Illinois St.
+1586  Ryan Zan                  =  +0.05      344  |   -0.43 2078 |   +0.47 1080 |   -2.11 1751 |  New Hampshire
+1587  Jaiun Simon               =  +0.05      113  |   -0.52 2177 |   +0.56  996 |   +7.11  929 |  Dayton
+1588  Amir Taylor               =  +0.05      218  |   -0.20 1857 |   +0.25 1336 |   +3.29 1264 |  Kennesaw St.
+1589  Brock Felder              =  +0.05      110  |   +1.32  501 |   -1.27 2813 |   -8.31 2325 |  Weber St.
+1590  Adrame Diongue            =  +0.05      143  |   -1.05 2629 |   +1.09  537 |   -5.36 2067 |  New Mexico St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1591  Luke Skaljac              =  +0.04      212  |   +0.60 1056 |   -0.56 2224 |   +2.09 1365 |  Miami (OH)
+1592  Gavin Headings            =  +0.04      115  |   +0.27 1381 |   -0.23 1873 |   -4.82 2010 |  Cleveland St.
+1593  Ernest Shelton            =  +0.04      250  |   +0.72  948 |   -0.68 2344 |  +10.96  641 |  Boston College
+1594  Sasa Ciani                =  +0.04      133  |   -0.31 1956 |   +0.34 1215 |   -7.79 2286 |  Sacramento St.
+1595  Tristan Thompson          =  +0.04      260  |   -1.39 2853 |   +1.43  343 |   -5.15 2050 |  Coastal Carolina
+1596  Boden Williams            =  +0.04      282  |   +0.20 1462 |   -0.16 1804 |   -4.26 1961 |  Oral Roberts
+1597  Jack Medalie              =  +0.03      118  |   -0.57 2231 |   +0.61  949 |   -7.41 2248 |  Stonehill
+1598  Charles Johnston          =  +0.03      268  |   +0.94  753 |   -0.91 2567 |   +4.84 1117 |  Furman
+1599  Chance Trujillo           =  +0.03      280  |   -1.06 2647 |   +1.09  538 |   +2.71 1314 |  Hawaii
+1600  Jaeden Roberts            =  +0.03      212  |   +0.21 1446 |   -0.19 1820 |   -7.63 2270 |  Western Caro.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1601  Cooper Noard              =  +0.03      298  |   +0.94  749 |   -0.92 2579 |   -2.34 1778 |  Samford
+1602  DJ Sandi                  =  +0.02      134  |   -0.75 2392 |   +0.77  785 |   -1.49 1692 |  American
+1603  Linus Holmstrom           =  +0.02      280  |   +0.17 1496 |   -0.14 1785 |   -4.96 2030 |  Youngstown St.
+1604  TJ Crumble                =  +0.02      128  |   -0.86 2491 |   +0.89  684 |   +1.91 1391 |  North Texas
+1605  Jaren Curtis              =  +0.02      107  |   +0.39 1281 |   -0.36 2017 |  -14.53 2779 |  Wagner
+1606  Dalton Scantlebury        =  +0.02      130  |   +0.08 1585 |   -0.06 1684 |   +0.90 1459 |  Penn
+1607  TJ Robinson               =  +0.02      226  |   +0.16 1505 |   -0.14 1771 |   -1.43 1687 |  Longwood
+1608  Mantas Kocanas            =  +0.01      103  |   +0.14 1532 |   -0.12 1755 |   +5.03 1099 |  California
+1609  Victory Onuetu            =  +0.01      107  |   -1.29 2792 |   +1.30  418 |   +3.12 1280 |  Wisconsin
+1610  Gioacchino Panzini        =  +0.01      119  |   -0.47 2124 |   +0.49 1070 |   +3.04 1288 |  Cornell
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1611  Wyatt DeGraaf             =  +0.01      106  |   +0.13 1539 |   -0.11 1746 |   -0.44 1589 |  Brown
+1612  Tyrin Jones               =  +0.01      357  |   +0.88  797 |   -0.86 2527 |   -1.22 1655 |  UNLV
+1613  Alon Michaeli             =  +0.01      145  |   -0.51 2160 |   +0.52 1037 |   +5.71 1033 |  Saint Louis
+1614  Zsombor Maronka           =  +0.01      119  |   +0.98  706 |   -0.98 2629 |  +11.01  637 |  St. John's (NY)
+1615  Elhadji Diallo            =  +0.01      137  |   -1.45 2894 |   +1.46  321 |   -1.08 1643 |  UMass Lowell
+1616  Arterio Morris            =  +0.01      177  |   -0.49 2132 |   +0.49 1062 |   -2.26 1766 |  Tennessee St.
+1617  Brycen Blaine             =  +0.00      354  |   -0.99 2585 |   +0.99  608 |   +0.34 1531 |  East Carolina
+1618  Nate Guerengomba          =  +0.00      147  |   +0.74  924 |   -0.74 2414 |   -6.50 2168 |  Quinnipiac
+1619  Freddie Dilione V         =  -0.00      205  |   -1.88 3059 |   +1.87  151 |   +7.01  939 |  Georgia
+1620  Quentin Heady             =  -0.00      132  |   +1.34  486 |   -1.34 2857 |   -9.88 2466 |  Bethune-Cookman
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1621  Cameron Jackson           =  -0.00      179  |   +0.75  918 |   -0.75 2421 |   -3.81 1917 |  Radford
+1622  Dimitri Clerc             =  -0.00       96  |   -0.25 1903 |   +0.25 1341 |   +0.39 1517 |  Massachusetts
+1623  Jacob McFarland           =  -0.01      105  |   +0.15 1510 |   -0.16 1801 |   +1.96 1381 |  Pacific
+1624  BJ Omot                   =  -0.01      176  |   -0.23 1886 |   +0.22 1374 |   -3.44 1875 |  CSUN
+1625  Oliver Kullamäe           =  -0.01      183  |   +0.23 1427 |   -0.24 1885 |   +4.10 1191 |  San Jose St.
+1626  Frank Oguche              =  -0.01      198  |   +0.69  977 |   -0.70 2373 |   +4.35 1167 |  Charlotte
+1627  Aaron Clark               =  -0.01      290  |   +0.55 1101 |   -0.56 2225 |   -2.95 1823 |  Little Rock
+1628  Justus McNair             =  -0.01      213  |   +0.04 1630 |   -0.05 1672 |   +2.14 1359 |  Valparaiso
+1629  Jeremy Lorenz             =  -0.02      358  |   +0.83  841 |   -0.85 2507 |   +3.48 1250 |  St. Thomas (MN)
+1630  Christian King            =  -0.02      197  |   +0.65 1017 |   -0.67 2331 |   -4.25 1958 |  Montana St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1631  Chudi Dioramma            =  -0.02      160  |   +0.10 1563 |   -0.12 1752 |   +2.48 1332 |  CSU Bakersfield
+1632  Bailey Nunn               =  -0.02      216  |   -0.12 1787 |   +0.10 1498 |   +0.26 1540 |  Cal St. Fullerton
+1633  Javion Guy-King           =  -0.02      157  |   -0.58 2237 |   +0.56 1005 |   -2.30 1772 |  Ball St.
+1634  Max Majerle               =  -0.02      144  |   +1.27  531 |   -1.29 2820 |   -9.78 2456 |  Northern Ariz.
+1635  Tyler Nelson              =  -0.02      267  |   +1.36  478 |   -1.38 2881 |   +5.32 1075 |  UNCW
+1636  Bowyn Beatty              =  -0.02      119  |   +0.41 1257 |   -0.43 2089 |   -3.74 1909 |  La Salle
+1637  Shaun Wysocki             =  -0.02      387  |   +0.55 1092 |   -0.58 2242 |   -4.85 2015 |  Denver
+1638  Diego Garavaglia          =  -0.03       92  |   +0.61 1044 |   -0.64 2308 |   +8.77  796 |  Rutgers
+1639  Ryan Agarwal              =  -0.03      235  |   -0.38 2038 |   +0.35 1210 |   +2.05 1373 |  Loyola Chicago
+1640  Jackson Cooper            =  -0.03      289  |   -0.42 2072 |   +0.39 1172 |   -3.18 1851 |  Indiana St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1641  Mason Ritter              =  -0.04      263  |   +0.39 1280 |   -0.42 2076 |   +3.96 1203 |  Columbia
+1642  Josh Jones                =  -0.04      196  |   -0.68 2329 |   +0.65  920 |   -0.80 1618 |  North Dakota
+1643  Jayden Dawson             =  -0.04      234  |   -0.26 1911 |   +0.22 1378 |   +3.07 1285 |  Loyola Chicago
+1644  James Brown               =  -0.04      304  |   -0.09 1755 |   +0.05 1553 |   -1.31 1672 |  Howard
+1645  Mitchell Taylor           =  -0.04      189  |   -0.80 2437 |   +0.75  811 |   -2.33 1774 |  South Carolina St.
+1646  Mari Jordan               =  -0.04      212  |   -0.33 1975 |   +0.28 1302 |  -12.09 2628 |  Bethune-Cookman
+1647  Uriah Tenette             =  -0.05      305  |   +0.25 1405 |   -0.30 1941 |   +6.04 1012 |  New Mexico
+1648  Pharrel Payne             =  -0.05      331  |   +0.38 1287 |   -0.43 2081 |   +3.95 1206 |  Maryland
+1649  Bradey Henige             =  -0.05      269  |   +0.94  754 |   -0.99 2637 |   +0.38 1521 |  Fresno St.
+1650  Caden Bell                =  -0.05      237  |   +0.26 1394 |   -0.31 1955 |   -5.18 2053 |  UTRGV
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1651  Assane Diop               =  -0.05      320  |   +1.04  660 |   -1.09 2710 |   +1.95 1383 |  Kansas City
+1652  Jean Lafleur              =  -0.05      110  |   -0.41 2059 |   +0.36 1201 |  -18.26 2938 |  ULM
+1653  Ndewedo Newbury           =  -0.05      189  |   -1.15 2702 |   +1.10  527 |   +4.80 1122 |  San Francisco
+1654  Momo Nkugwa               =  -0.05      276  |   +0.85  821 |   -0.91 2565 |   -4.88 2019 |  Vermont
+1655  Kade Sebastian            =  -0.05      146  |   +0.38 1289 |   -0.44 2092 |   -3.01 1834 |  American
+1656  Taye Moore                =  -0.06      205  |   -0.70 2351 |   +0.64  923 |   -7.62 2267 |  Western Ill.
+1657  Chuck Love III            =  -0.06      184  |   -0.04 1698 |   -0.02 1639 |   -6.48 2166 |  Austin Peay
+1658  Christopher Parker        =  -0.06      159  |   -1.23 2751 |   +1.17  482 |   -4.53 1983 |  South Carolina St.
+1659  Quentin Duncan            =  -0.06      169  |   -0.45 2105 |   +0.39 1160 |   -8.53 2340 |  NJIT
+1660  Krisnan-Cole Ioane        =  -0.06      187  |   -0.29 1940 |   +0.23 1367 |  -15.63 2836 |  UIW
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1661  Liam McChesney            =  -0.06      185  |   +0.35 1315 |   -0.41 2066 |   -4.97 2031 |  Manhattan
+1662  Demetrius Lilley          =  -0.06      258  |   +0.03 1633 |   -0.10 1721 |   -1.18 1652 |  Binghamton
+1663  Jake Holmes               =  -0.06      178  |   +0.56 1088 |   -0.62 2288 |   -6.03 2131 |  UC San Diego
+1664  Eli Sancomb               =  -0.06      259  |   +0.66 1004 |   -0.72 2394 |   +0.38 1520 |  Liberty
+1665  Jay Tyler                 =  -0.07      213  |   -0.02 1688 |   -0.05 1676 |   +0.97 1452 |  Louisiana Tech
+1666  Camden Heide              =  -0.07      271  |   +0.41 1261 |   -0.48 2144 |   +6.25  993 |  South Carolina
+1667  Victor Payne              =  -0.07      181  |   +0.44 1225 |   -0.51 2179 |   -4.90 2022 |  Central Conn. St.
+1668  Jasraj Gill               =  -0.07      281  |   +0.20 1457 |   -0.27 1914 |   -2.34 1777 |  Lafayette
+1669  Tyler Behrend             =  -0.07      163  |   +0.14 1531 |   -0.21 1855 |   +6.51  969 |  Grand Canyon
+1670  Malik Messina-Moore       =  -0.07      271  |   +0.84  829 |   -0.92 2578 |   +1.99 1376 |  Illinois St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1671  Cam'Ron Fletcher          =  -0.08      222  |   -0.64 2299 |   +0.56 1000 |  +13.16  490 |  High Point
+1672  Kendrick De Luna          =  -0.09      165  |   -0.59 2249 |   +0.50 1049 |   -0.70 1613 |  Cal St. Fullerton
+1673  Nikola Janicic            =  -0.09      173  |   -0.79 2425 |   +0.70  870 |   +2.32 1346 |  UT Martin
+1674  Will Lovings-Watts        =  -0.09      290  |   +0.84  832 |   -0.93 2591 |   -9.87 2464 |  Chicago St.
+1675  Timotej Malovec           =  -0.09      207  |   +0.81  865 |   -0.90 2560 |   -4.84 2013 |  Kansas St.
+1676  Cam Thrower               =  -0.09      154  |   +0.06 1604 |   -0.16 1795 |   -5.02 2037 |  Elon
+1677  Kevin Paul Jr.            =  -0.09      154  |   +0.48 1178 |   -0.57 2239 |   -4.29 1964 |  Alabama A&M
+1678  Danny Carbuccia           =  -0.09      287  |   -1.15 2705 |   +1.05  565 |   +0.07 1549 |  Massachusetts
+1679  Jack Payne                =  -0.09      313  |   -0.20 1853 |   +0.10 1497 |   -6.31 2153 |  Long Beach St.
+1680  Rickey Ballard            =  -0.10      311  |   +0.32 1342 |   -0.42 2067 |   -5.69 2097 |  Queens (NC)
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1681  Zack Parks                =  -0.10      244  |   -0.06 1718 |   -0.04 1657 |   -1.70 1714 |  North Dakota
+1682  Akir Souare               =  -0.10      143  |   -0.30 1955 |   +0.21 1393 |   +7.90  859 |  Pittsburgh
+1683  Amaree Abram              =  -0.10      311  |   -1.07 2650 |   +0.97  618 |   -3.22 1857 |  Drexel
+1684  Alier Maluk               =  -0.10      200  |   +0.94  755 |   -1.04 2678 |   +4.94 1114 |  McNeese
+1685  Filip Borovicanin         =  -0.10      316  |   -0.07 1730 |   -0.03 1650 |   +8.56  812 |  Xavier
+1686  Bryson Wilson             =  -0.10      124  |   -0.50 2156 |   +0.40 1144 |   -5.82 2115 |  Saint Peter's
+1687  Oskar Stumer              =  -0.10      310  |   +0.32 1340 |   -0.42 2078 |   -5.06 2039 |  Denver
+1688  Carter Evanson            =  -0.10      276  |   -0.08 1744 |   -0.03 1647 |   -1.62 1705 |  North Dakota
+1689  Isaiah Abraham            =  -0.10      262  |   +0.09 1571 |   -0.20 1842 |   -1.29 1669 |  Kansas St.
+1690  Mert Kocagozoglu          =  -0.10      127  |   +0.75  917 |   -0.85 2514 |   -7.78 2285 |  Bucknell
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1691  Trashaun Combs-Pierce     =  -0.10       96  |   -0.59 2253 |   +0.49 1064 |   -4.98 2032 |  Louisiana Tech
+1692  Owen Mackay               =  -0.11      286  |   -0.03 1694 |   -0.08 1697 |   -6.28 2149 |  Utah Tech
+1693  Kordrick Turner           =  -0.12      208  |   -0.58 2242 |   +0.47 1087 |   -7.28 2230 |  Northwestern St.
+1694  Christian Nitu            =  -0.12      171  |   -0.28 1932 |   +0.16 1430 |   +3.98 1201 |  McNeese
+1695  Jacobe Whitted            =  -0.12      157  |   +0.22 1437 |   -0.34 1987 |   -7.76 2283 |  North Ala.
+1696  Jase Butler               =  -0.12      381  |   +1.21  574 |   -1.33 2846 |   +0.57 1490 |  Colorado St.
+1697  Carlos Varela             =  -0.12      247  |   -1.13 2693 |   +1.01  591 |   -7.13 2217 |  UMBC
+1698  Trent Middleton Jr.       =  -0.12      139  |   -0.46 2116 |   +0.34 1218 |   -4.87 2018 |  Louisiana
+1699  Aliou Maiga               =  -0.12      103  |   +0.18 1483 |   -0.30 1949 |   +5.01 1101 |  Arkansas St.
+1700  Ryan Kalambay             =  -0.12      124  |   -1.12 2684 |   +0.99  607 |   +2.25 1355 |  St. Bonaventure
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1701  Mohamed Sankhe            =  -0.12      139  |   -0.81 2450 |   +0.68  884 |   -3.18 1850 |  Washington St.
+1702  Keyon Kensie Jr.          =  -0.13      111  |   -0.17 1833 |   +0.04 1566 |   +3.33 1262 |  Nevada
+1703  Anthony Smith lll         =  -0.13      310  |   +2.21  157 |   -2.34 3151 |   -8.21 2320 |  Winthrop
+1704  Kareem Stagg              =  -0.13      218  |   +1.51  398 |   -1.64 2999 |   +4.24 1179 |  Georgia
+1705  Makuei Riek               =  -0.13      289  |   -0.63 2288 |   +0.49 1058 |   +0.88 1462 |  Evansville
+1706  Anthony Ruffolo           =  -0.13      340  |   +0.02 1650 |   -0.16 1798 |   -0.67 1612 |  Charleston So.
+1707  Jed Miller                =  -0.14      226  |   +0.23 1422 |   -0.37 2022 |   -4.30 1966 |  Montana St.
+1708  Rashund Washington Jr     =  -0.14      281  |   -0.13 1796 |   -0.00 1617 |   +4.68 1134 |  UIC
+1709  RJ Greer                  =  -0.14      140  |   +0.74  931 |   -0.87 2534 |   -3.72 1907 |  UNC Greensboro
+1710  Heri Bukinga              =  -0.14       92  |   -0.93 2542 |   +0.79  771 |  -10.92 2551 |  Omaha
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1711  Malik Abdullahi           =  -0.14      215  |   -0.38 2042 |   +0.24 1349 |   -0.61 1609 |  Princeton
+1712  Ylan Esso Essis           =  -0.14      248  |   -0.31 1957 |   +0.17 1429 |   +2.08 1368 |  UC Davis
+1713  KK Robinson               =  -0.14      132  |   -0.24 1892 |   +0.09 1507 |   -7.29 2234 |  New Mexico St.
+1714  Kota Suttle Jr.           =  -0.15      118  |   -0.13 1797 |   -0.01 1629 |   -2.30 1771 |  UNLV
+1715  Dwayne Pierce             =  -0.15      295  |   +0.19 1476 |   -0.34 1981 |   -4.61 1996 |  Grambling
+1716  Jalen Lyn                 =  -0.15      220  |   +0.87  799 |   -1.02 2666 |   -3.21 1856 |  Little Rock
+1717  Sash Gavalyugov           =  -0.15      228  |   +0.49 1163 |   -0.64 2309 |   +4.28 1176 |  Santa Clara
+1718  Andrew Ball               =  -0.15      164  |   +0.41 1259 |   -0.56 2226 |   +1.80 1400 |  Richmond
+1719  Jack Browder              =  -0.16      152  |   +0.66 1001 |   -0.82 2483 |   -3.06 1837 |  Campbell
+1720  Anquan Boldin Jr.         =  -0.16      207  |   +0.22 1440 |   -0.38 2039 |   -8.71 2356 |  Stonehill
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1721  Brenden Moss              =  -0.16      131  |   -0.40 2055 |   +0.24 1361 |   -1.59 1700 |  Kent St.
+1722  Collin O'Connor           =  -0.16      123  |   -0.02 1690 |   -0.14 1778 |   +1.70 1406 |  Stony Brook
+1723  Tyler Lundblade           =  -0.16      207  |   -0.76 2401 |   +0.59  961 |   +5.00 1103 |  Tennessee
+1724  Perry Smith Jr.           =  -0.17       98  |   -0.14 1805 |   -0.02 1644 |   -2.89 1820 |  Delaware St.
+1725  Mathis Courbon            =  -0.17      115  |   -0.49 2138 |   +0.32 1242 |  +10.78  652 |  Murray St.
+1726  Jackson Paveletzke        =  -0.17      269  |   +0.36 1301 |   -0.53 2196 |   +2.68 1317 |  Ohio
+1727  Bol Dengdit               =  -0.17      230  |   -0.61 2263 |   +0.44 1113 |   +2.78 1306 |  Hawaii
+1728  Junjie Wang               =  -0.17      284  |   -1.04 2626 |   +0.87  698 |   -1.35 1677 |  Massachusetts
+1729  Jeremiah Jenkins          =  -0.17      342  |   -0.13 1792 |   -0.04 1658 |   -1.68 1711 |  Brown
+1730  Angelo Brizzi             =  -0.17      115  |   +0.15 1511 |   -0.32 1963 |   +2.89 1297 |  North Carolina
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1731  Drew Steffe               =  -0.18      262  |   -0.26 1915 |   +0.09 1516 |   -4.01 1932 |  Buffalo
+1732  KC Ibekwe                 =  -0.18      172  |   -0.86 2489 |   +0.68  887 |   -2.57 1797 |  Portland St.
+1733  Osmar Garcia-Araujo       =  -0.18      115  |   -0.30 1948 |   +0.11 1488 |   -3.38 1870 |  Liberty
+1734  Jaylen Washington         =  -0.18      274  |   -0.75 2389 |   +0.57  993 |   +3.66 1232 |  Western Mich.
+1735  Stephen Williams          =  -0.18      251  |   +0.85  826 |   -1.03 2675 |   +1.16 1441 |  South Alabama
+1736  Nehemiah Lawrence         =  -0.19      106  |   -0.91 2525 |   +0.72  850 |  -12.78 2681 |  Hampton
+1737  Jaden Johnson             =  -0.19      256  |   +1.32  505 |   -1.50 2948 |   -2.56 1796 |  La Salle
+1738  Myles Walker              =  -0.19      109  |   -0.44 2097 |   +0.25 1330 |   +1.85 1397 |  Nevada
+1739  Phat Phat Brooks          =  -0.19      321  |   +0.53 1127 |   -0.71 2383 |   -7.04 2209 |  Central Mich.
+1740  Kenyata Carbon            =  -0.19      162  |   +0.45 1210 |   -0.64 2307 |   -2.23 1764 |  Morehead St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1741  Rashaad Williams          =  -0.19      221  |   +0.20 1464 |   -0.38 2043 |   -0.53 1604 |  Ga. Southern
+1742  Jack Karasinski           =  -0.19      230  |   +0.36 1304 |   -0.55 2214 |   -4.03 1935 |  Northwestern
+1743  Leroy Kelly IV            =  -0.19      273  |   -1.29 2799 |   +1.10  525 |   -2.80 1811 |  Tarleton St.
+1744  CJ Jones                  =  -0.19      335  |   -1.37 2840 |   +1.18  469 |   +1.66 1409 |  Pacific
+1745  Antoine Hurns             =  -0.20      140  |   -0.34 1994 |   +0.15 1448 |   +3.15 1275 |  N.C. A&T
+1746  Jaylen Colon              =  -0.20      326  |   +0.30 1363 |   -0.50 2161 |   -0.47 1596 |  App State
+1747  Anthony Robinson          =  -0.20      241  |   +1.05  653 |   -1.25 2797 |   +3.07 1283 |  Pepperdine
+1748  Youssouf Traore           =  -0.20      167  |   +0.95  739 |   -1.15 2751 |   +4.78 1123 |  UTEP
+1749  Josh Ahayere              =  -0.20      277  |   +0.73  937 |   -0.93 2595 |   -4.57 1991 |  Colgate
+1750  Sheridan Sharp            =  -0.20      272  |   -0.89 2511 |   +0.69  878 |  -10.15 2481 |  Nicholls
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1751  Colt Langdon              =  -0.20      106  |   +0.08 1586 |   -0.28 1927 |   +1.89 1393 |  Marshall
+1752  Julian Adigun             =  -0.21       92  |   -0.18 1845 |   -0.02 1645 |  -10.47 2505 |  Harvard
+1753  Victor Yimga Moukouri     =  -0.21      138  |   +0.15 1515 |   -0.36 2007 |   -4.58 1992 |  Abilene Christian
+1754  Trevor Manhertz           =  -0.21      129  |   +0.63 1033 |   -0.83 2496 |  +11.52  596 |  Indiana
+1755  Colton Watson             =  -0.21       91  |   -0.32 1971 |   +0.12 1486 |   -3.51 1883 |  Lehigh
+1756  Declan Wucherpfennig      =  -0.21      288  |   -1.48 2904 |   +1.27  430 |   +3.44 1255 |  Fairfield
+1757  Josh Harris               =  -0.21      276  |   +0.71  958 |   -0.92 2577 |   +1.11 1444 |  Fla. Atlantic
+1758  Kylan Howze               =  -0.21      201  |   -0.64 2305 |   +0.44 1116 |   +3.65 1233 |  Old Dominion
+1759  Stevie Elam               =  -0.21      215  |   +0.37 1298 |   -0.58 2240 |   +1.46 1418 |  Miami (OH)
+1760  Leo Ricketts              =  -0.21      246  |   -0.12 1778 |   -0.09 1718 |   -9.27 2404 |  Loyola Maryland
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1761  Eli Wilborn               =  -0.21      182  |   -1.62 2981 |   +1.41  360 |   -4.64 1999 |  Merrimack
+1762  Ja'Corey Lipkins          =  -0.21      225  |   -0.13 1791 |   -0.08 1706 |   -5.41 2070 |  UNC Asheville
+1763  Jarred Hall               =  -0.22      140  |   +0.78  893 |   -0.99 2644 |   -2.76 1808 |  Middle Tenn.
+1764  Noah Williams             =  -0.22      159  |   -1.33 2827 |   +1.12  509 |   -4.55 1990 |  Bradley
+1765  Cameron Ward              =  -0.22      207  |   +0.30 1358 |   -0.52 2189 |   +8.68  804 |  Michigan St.
+1766  Tey Barbour               =  -0.22      265  |   +0.16 1502 |   -0.38 2035 |   -7.75 2280 |  Harvard
+1767  Malik Ferguson            =  -0.22      169  |   -0.54 2203 |   +0.32 1233 |  -19.80 2987 |  Southern U.
+1768  Justin Moore              =  -0.22      321  |   -0.28 1936 |   +0.06 1542 |   -6.77 2184 |  Hofstra
+1769  Kelvin Amoako             =  -0.23      246  |   -0.14 1808 |   -0.08 1709 |   -5.73 2102 |  Youngstown St.
+1770  MJ Thomas                 =  -0.23      153  |   +0.02 1655 |   -0.24 1889 |   -2.23 1763 |  UNLV
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1771  Daniel Rouzan             =  -0.23      137  |   +0.69  975 |   -0.92 2583 |  -14.13 2760 |  Bethune-Cookman
+1772  Chase Cormier             =  -0.23      221  |   -0.62 2278 |   +0.39 1159 |   -5.98 2129 |  The Citadel
+1773  Luka Skoric               =  -0.23      142  |   -0.96 2558 |   +0.72  847 |   +6.50  970 |  San Diego St.
+1774  Joe Sayler                =  -0.23      300  |   +0.68  985 |   -0.91 2569 |   +3.52 1245 |  South Dakota St.
+1775  Carmelo Adkins            =  -0.24      301  |   -0.15 1814 |   -0.08 1711 |   +1.86 1395 |  Rice
+1776  Erwann Bussing            =  -0.24      157  |   -0.63 2285 |   +0.39 1167 |   -5.36 2066 |  UAlbany
+1777  Ryan Lafferty             =  -0.24      153  |   -0.47 2125 |   +0.23 1364 |   -3.55 1888 |  Idaho
+1778  Noah Otshudi              =  -0.24      340  |   -0.75 2388 |   +0.50 1048 |   +2.47 1334 |  Marshall
+1779  Gavin Lowe                =  -0.24      328  |   +0.25 1403 |   -0.50 2165 |  -11.56 2596 |  Weber St.
+1780  AJ Abrams                 =  -0.24      221  |   -0.49 2143 |   +0.25 1334 |  -22.27 3061 |  Mississippi Val.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1781  Quintero Barnett          =  -0.24      315  |   -0.79 2427 |   +0.54 1013 |   -3.50 1882 |  Middle Tenn.
+1782  Elijah Garner             =  -0.25      200  |   +0.45 1216 |   -0.69 2367 |   -9.36 2414 |  Idaho St.
+1783  Matt Bewley               =  -0.25      104  |   -0.54 2200 |   +0.30 1281 |  -10.79 2535 |  LIU
+1784  Louis Hutchinson          =  -0.25      139  |   -0.46 2111 |   +0.21 1394 |  -13.51 2722 |  West Ga.
+1785  Chance Puryear            =  -0.25      233  |   +0.21 1451 |   -0.46 2119 |   -4.11 1940 |  Indiana St.
+1786  Owen Kelly                =  -0.25      290  |   -0.33 1982 |   +0.08 1520 |   -2.63 1801 |  Lafayette
+1787  Caleb Jones               =  -0.25      355  |   +1.96  237 |   -2.21 3130 |   -7.54 2259 |  Queens (NC)
+1788  Josh Ward                 =  -0.25      308  |   +0.35 1320 |   -0.60 2269 |   -1.48 1690 |  Cal St. Fullerton
+1789  Markus Maxwell-Grimes     =  -0.26      117  |   +0.41 1262 |   -0.66 2328 |  -10.67 2524 |  Mercyhurst
+1790  Amir Lindsey              =  -0.26      284  |   -0.17 1837 |   -0.08 1707 |   +4.91 1115 |  Fordham
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1791  Filip Brankovic           =  -0.26      125  |   -0.95 2553 |   +0.69  872 |   +9.91  713 |  High Point
+1792  Brandon Ivery             =  -0.26       95  |   -0.85 2476 |   +0.59  969 |   -0.35 1581 |  N.C. A&T
+1793  Ogbe Uagboe               =  -0.26      151  |   -0.30 1950 |   +0.04 1574 |   -5.23 2058 |  Cleveland St.
+1794  Hayden Johns              =  -0.26      190  |   -0.51 2172 |   +0.25 1335 |   -5.85 2117 |  Vermont
+1795  Mayar Wol                 =  -0.26      111  |   -0.95 2555 |   +0.69  877 |   +7.42  902 |  Seton Hall
+1796  Joshua Skinner            =  -0.26      174  |   -1.42 2876 |   +1.16  487 |   -9.65 2439 |  LIU
+1797  Josiah Johnson            =  -0.27      192  |   -0.73 2371 |   +0.47 1088 |   +1.24 1436 |  UC Irvine
+1798  Tayeshaun Smith           =  -0.27      143  |   -0.51 2169 |   +0.24 1352 |   -8.88 2372 |  Western Caro.
+1799  Larry Johnson             =  -0.27      267  |   +0.79  881 |   -1.06 2694 |   +3.99 1199 |  McNeese
+1800  Colin Hardrick            =  -0.27      189  |   +0.58 1074 |   -0.85 2515 |   -0.39 1584 |  NIU
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1801  Izaiah Day                =  -0.27      128  |   +1.23  554 |   -1.50 2950 |   -7.62 2266 |  Morehead St.
+1802  Pape N'Diaye              =  -0.28      122  |   -1.02 2610 |   +0.74  837 |   -4.61 1994 |  Kansas St.
+1803  Patrick Tivnan Jr.        =  -0.28      136  |   +0.17 1494 |   -0.45 2105 |   +0.64 1482 |  Dartmouth
+1804  Tan Yildizoglu            =  -0.28      278  |   -0.50 2158 |   +0.22 1371 |   +4.19 1182 |  Siena
+1805  Felipe Patino             =  -0.28      195  |   -0.87 2499 |   +0.59  962 |   -8.19 2318 |  Stonehill
+1806  TJ Coulter                =  -0.28      145  |   +0.20 1459 |   -0.48 2151 |   +5.58 1048 |  Nevada
+1807  Kyrone Alexander          =  -0.28      376  |   -0.27 1922 |   -0.01 1625 |   +1.10 1446 |  Boston U.
+1808  Greg Jones                =  -0.28      239  |   +0.39 1279 |   -0.67 2336 |   -2.75 1807 |  American
+1809  Jaylen Hunter-Coleman     =  -0.28       97  |   -0.21 1863 |   -0.08 1702 |   +0.49 1505 |  San Francisco
+1810  Lionel Larvadain          =  -0.29      120  |   -0.98 2574 |   +0.69  876 |  -20.06 2999 |  Southern U.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1811  Luka Toews                =  -0.29      204  |   -0.74 2379 |   +0.45 1100 |   +4.45 1154 |  Furman
+1812  Mikhail Pocknett          =  -0.29      237  |   +0.26 1392 |   -0.55 2216 |  -13.07 2703 |  Gardner-Webb
+1813  Almar Atlason             =  -0.29      221  |   +0.58 1073 |   -0.87 2529 |   +1.77 1401 |  Miami (OH)
+1814  Jaiden Martin             =  -0.29      195  |   +0.49 1167 |   -0.78 2446 |   +0.45 1512 |  Eastern Mich.
+1815  Quante Berry              =  -0.29      279  |   +0.54 1109 |   -0.84 2499 |   +4.77 1126 |  Lamar University
+1816  Julius Halaifonua         =  -0.30      237  |   +0.28 1373 |   -0.58 2244 |   +8.27  831 |  Oklahoma St.
+1817  Trevor Polite             =  -0.30      147  |   +1.55  377 |   -1.85 3065 |   -2.20 1759 |  NIU
+1818  Ruey Ruey                 =  -0.30      251  |   -0.35 1998 |   +0.05 1555 |   -2.52 1794 |  Niagara
+1819  Musa Sagnia               =  -0.30      123  |   -0.52 2181 |   +0.22 1377 |   +6.53  966 |  Virginia Tech
+1820  JaVaughn Hannah           =  -0.30      302  |   +0.61 1050 |   -0.91 2566 |   +4.18 1185 |  San Jose St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1821  Nathan Kirk               =  -0.30      183  |   +0.52 1131 |   -0.83 2487 |   -0.43 1588 |  Iona
+1822  Mikhail Dulkay            =  -0.30      158  |   -0.94 2548 |   +0.64  926 |   -8.00 2301 |  Louisiana
+1823  Tiernan Stynes            =  -0.30      245  |   +1.02  671 |   -1.33 2845 |   -0.91 1629 |  Cal St. Fullerton
+1824  Luke Susko                =  -0.30      189  |   +0.24 1416 |   -0.54 2208 |   +3.20 1269 |  Southern Ill.
+1825  Myles Blackley            =  -0.30      236  |   -0.67 2321 |   +0.37 1192 |   -4.61 1995 |  New Hampshire
+1826  Rodrigo Farias            =  -0.31      127  |   -0.37 2024 |   +0.06 1541 |   -6.93 2202 |  West Florida
+1827  Terron Garrett            =  -0.31      226  |   +0.38 1285 |   -0.69 2360 |   +2.73 1309 |  Valparaiso
+1828  Ricky Liburd              =  -0.31      224  |   -0.11 1775 |   -0.19 1837 |   +2.96 1293 |  Michigan
+1829  Drew Fuquay               =  -0.31      150  |   -1.11 2679 |   +0.80  757 |   -7.60 2265 |  Coastal Carolina
+1830  Mathieu Grujicic          =  -0.31      282  |   -0.42 2066 |   +0.10 1495 |   -5.71 2099 |  Radford
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1831  Justin Houser             =  -0.31      191  |   -0.58 2234 |   +0.26 1322 |   -3.89 1924 |  FGCU
+1832  David Thomas              =  -0.32      340  |   +0.60 1063 |   -0.91 2570 |   +2.13 1361 |  Georgia St.
+1833  Easton Reagan             =  -0.32      209  |   -1.26 2775 |   +0.94  648 |   -3.25 1859 |  UC Riverside
+1834  Joe Hurlburt              =  -0.32      247  |   +0.56 1087 |   -0.88 2543 |   -5.75 2106 |  The Citadel
+1835  KJ Martin Jr.             =  -0.32      217  |   +0.51 1139 |   -0.84 2500 |   +3.63 1235 |  San Jose St.
+1836  Ryan Sabol                =  -0.33       89  |   -0.12 1780 |   -0.21 1856 |   +8.51  815 |  Providence
+1837  Chancellor Perkins        =  -0.33      102  |   -0.28 1923 |   -0.05 1674 |   -7.46 2251 |  Grambling
+1838  Sammie Yeanay             =  -0.33      223  |   -0.55 2208 |   +0.22 1376 |   +6.20  998 |  California
+1839  Alexander Leeth           =  -0.33      140  |   -0.88 2504 |   +0.55 1007 |   -1.38 1682 |  Rice
+1840  Tony Duckett              =  -0.33      234  |   -0.05 1708 |   -0.28 1924 |   -4.13 1942 |  UC Riverside
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1841  Angelo Ciaravino          =  -0.33      314  |   -0.18 1849 |   -0.14 1784 |   -2.81 1814 |  Northwestern
+1842  Simeon Wilcher            =  -0.33      177  |   -0.40 2057 |   +0.07 1531 |   +6.35  983 |  Seton Hall
+1843  Mason Fuentes             =  -0.34       94  |   -0.58 2233 |   +0.24 1358 |  -19.71 2985 |  Stetson
+1844  Jacoby Hill               =  -0.34      248  |   -0.75 2396 |   +0.41 1132 |   +3.72 1227 |  Kennesaw St.
+1845  Emanuel Richards          =  -0.34      238  |   -0.46 2110 |   +0.12 1485 |   +1.18 1440 |  Eastern Mich.
+1846  Tate McCubbin             =  -0.34      178  |   +1.36  474 |   -1.70 3023 |   -6.07 2133 |  UNI
+1847  Zaxton King               =  -0.34      141  |   -1.61 2977 |   +1.27  429 |   +1.70 1407 |  Illinois St.
+1848  BB.WASHINGTON             =  -0.34      148  |   +0.16 1501 |   -0.51 2175 |   -1.14 1647 |  FGCU
+1849  Dayan Nessah              =  -0.34      221  |   -0.35 2001 |   +0.00 1611 |   +2.81 1305 |  Loyola Chicago
+1850  Jared Taylor              =  -0.34      161  |   -1.44 2881 |   +1.09  536 |  -10.26 2491 |  Nicholls
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1851  Trent Sisley              =  -0.34      100  |   +0.30 1360 |   -0.65 2314 |  +11.21  623 |  Indiana
+1852  Jake Davis                =  -0.35      154  |   -1.30 2808 |   +0.95  636 |   -8.79 2363 |  Cal Poly
+1853  Amar Hot                  =  -0.35      102  |   +0.45 1217 |   -0.80 2462 |  -11.47 2592 |  East Texas A&M
+1854  Erik Taylor               =  -0.35      224  |   +0.10 1560 |   -0.45 2112 |   -5.91 2121 |  Presbyterian
+1855  Jackson Crawford          =  -0.35      278  |   +0.00 1665 |   -0.35 2004 |   -1.95 1733 |  Charleston So.
+1856  Brandon Hall              =  -0.36       99  |   +0.20 1458 |   -0.56 2221 |   +2.54 1327 |  Duquesne
+1857  Luca Ace-Nasteski         =  -0.36      142  |   -1.12 2691 |   +0.77  794 |   -8.80 2365 |  Harvard
+1858  Krystian Lewis            =  -0.36      385  |   +0.27 1389 |   -0.63 2293 |   +0.45 1511 |  Tulane
+1859  Ousseynou Sambe           =  -0.36      143  |   -0.68 2331 |   +0.32 1244 |   -1.27 1664 |  UT Martin
+1860  Osiris Grady              =  -0.37      204  |   -0.96 2556 |   +0.59  966 |   -9.42 2422 |  Sacramento St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1861  Juan Cranford, Jr.        =  -0.37      152  |   +0.30 1364 |   -0.66 2329 |   -1.24 1658 |  Bowling Green
+1862  Preston Vandermyde        =  -0.37      145  |   +0.19 1468 |   -0.56 2227 |  -10.76 2531 |  Utah Tech
+1863  Noah Treadwell            =  -0.37      218  |   -0.73 2370 |   +0.36 1196 |   -5.14 2049 |  South Carolina St.
+1864  Zach Howell               =  -0.37      255  |   +0.68  980 |   -1.05 2687 |   +1.49 1416 |  Bowling Green
+1865  Michelangelo Oberti       =  -0.37      266  |   +1.00  690 |   -1.37 2869 |   +0.03 1552 |  Boston U.
+1866  Terrell Wright            =  -0.37      172  |   -0.59 2246 |   +0.22 1382 |   -6.30 2151 |  UTRGV
+1867  Binael Basil              =  -0.37      147  |   -0.97 2567 |   +0.59  960 |   -8.68 2354 |  A&M-Corpus Christi
+1868  Shareef Jackson           =  -0.38      254  |   -0.60 2254 |   +0.22 1380 |   -3.08 1841 |  Lafayette
+1869  Troy Henderson            =  -0.38      111  |   +0.08 1581 |   -0.46 2129 |   +2.49 1331 |  Tennessee
+1870  Quincy Wadley             =  -0.38      107  |   +0.83  844 |   -1.21 2774 |   +3.51 1246 |  Oklahoma
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1871  Noah Pagotto              =  -0.38      351  |   -0.50 2155 |   +0.12 1478 |   -4.66 2000 |  Northern Ky.
+1872  Amire Robinson            =  -0.38       93  |   -0.03 1691 |   -0.36 2008 |   -7.20 2223 |  Oral Roberts
+1873  Alex Dupre                =  -0.38       95  |   +0.01 1658 |   -0.40 2055 |   +0.80 1470 |  Utah Tech
+1874  Adante’ Holiman           =  -0.38      244  |   +1.03  666 |   -1.42 2905 |   +2.90 1296 |  Old Dominion
+1875  Ose Okojie                =  -0.39      105  |   -0.69 2339 |   +0.30 1265 |   -3.09 1843 |  Howard
+1876  Mason Blazer              =  -0.39      180  |   +0.41 1255 |   -0.79 2461 |   -1.21 1654 |  FIU
+1877  Keyshawn Mitchell         =  -0.39      311  |   -0.37 2031 |   -0.02 1633 |   -2.06 1744 |  Iona
+1878  Truman Claytor IV         =  -0.39      415  |   -1.29 2800 |   +0.90  674 |   -2.07 1746 |  Ga. Southern
+1879  Amari McCottry            =  -0.39      308  |   -1.16 2711 |   +0.77  790 |   +5.04 1098 |  Saint Louis
+1880  Jackson Holcombe          =  -0.39      284  |   -0.51 2171 |   +0.12 1475 |   +0.44 1515 |  Utah
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1881  Andrew Urosevic           =  -0.39       91  |   -0.36 2021 |   -0.03 1646 |   -4.92 2026 |  Lehigh
+1882  Carl Daughtery Jr.        =  -0.39      222  |   -0.29 1939 |   -0.10 1729 |   -0.65 1611 |  Kansas City
+1883  Jovan Jester Jr.          =  -0.39      220  |   -0.21 1867 |   -0.18 1815 |   +0.50 1502 |  UC Irvine
+1884  Michael Eley              =  -0.40      221  |   -1.01 2600 |   +0.61  942 |  -18.14 2933 |  Prairie View
+1885  Samuel Mbingazo           =  -0.40      124  |   +0.00 1663 |   -0.40 2057 |  -12.89 2690 |  Jacksonville
+1886  Curtis Stinson Jr.        =  -0.40      236  |   -1.30 2809 |   +0.91  671 |   -7.83 2287 |  Cleveland St.
+1887  Cameron Williams          =  -0.40      141  |   +0.51 1144 |   -0.90 2562 |   -2.99 1827 |  Kent St.
+1888  Peyton Smith              =  -0.40      234  |   -0.64 2300 |   +0.24 1348 |   -0.17 1571 |  Fairfield
+1889  CJ Happy                  =  -0.40      122  |   -0.61 2270 |   +0.22 1381 |   -1.70 1713 |  Princeton
+1890  Robbie Long III           =  -0.40      159  |   -0.54 2195 |   +0.14 1461 |   -7.53 2257 |  Loyola Maryland
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1891  Lucas Lueth               =  -0.40      306  |   +0.25 1404 |   -0.65 2318 |   -0.45 1591 |  Penn
+1892  Tylon Chatman             =  -0.40      210  |   -1.07 2655 |   +0.67  895 |   -4.74 2008 |  UNC Asheville
+1893  Dezdrick Lindsay          =  -0.40      156  |   +0.20 1461 |   -0.60 2267 |   -5.54 2076 |  Kansas St.
+1894  Turk Brown                =  -0.40      248  |   +0.93  764 |   -1.33 2851 |   -3.00 1831 |  FGCU
+1895  Gus Yalden                =  -0.40      128  |   +0.13 1537 |   -0.53 2201 |   -2.20 1757 |  Vermont
+1896  Ty Robinson               =  -0.40      250  |   -0.20 1855 |   -0.20 1849 |   -6.27 2148 |  Central Ark.
+1897  Landon Williams           =  -0.41      196  |   +0.47 1187 |   -0.88 2542 |   -4.33 1970 |  Dartmouth
+1898  Darius Washington III     =  -0.41      247  |   -0.79 2433 |   +0.39 1173 |   -6.00 2130 |  Coastal Carolina
+1899  Tim Hall Jr.              =  -0.41      114  |   -0.98 2576 |   +0.57  984 |   -9.42 2421 |  West Florida
+1900  Parker Seithel            =  -0.41      117  |   -0.44 2088 |   +0.03 1581 |   -7.54 2258 |  Lindenwood
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1901  Deshaun Jackson Jr.       =  -0.41      260  |   -0.97 2570 |   +0.56 1001 |   -4.31 1968 |  South Carolina St.
+1902  Eli Pippins               =  -0.41      279  |   -0.64 2301 |   +0.23 1369 |  -21.93 3053 |  Mississippi Val.
+1903  Jaden Alexander           =  -0.41      295  |   +0.20 1460 |   -0.61 2284 |   +1.06 1449 |  CSU Bakersfield
+1904  Jake West                 =  -0.41      372  |   +0.64 1025 |   -1.05 2683 |   -3.66 1901 |  Northwestern
+1905  Alex Harper               =  -0.42      158  |   +0.14 1523 |   -0.56 2220 |   -2.85 1816 |  Charleston So.
+1906  Trey Lewis                =  -0.42      236  |   +0.41 1247 |   -0.83 2492 |   -7.75 2282 |  Ball St.
+1907  Elliot Tulip              =  -0.42      108  |   +0.00 1667 |   -0.42 2072 |   -3.07 1839 |  Southern Miss.
+1908  Cheick Sylla              =  -0.42      108  |   -0.32 1973 |   -0.10 1720 |   -3.34 1868 |  Massachusetts
+1909  Cade Kelderman            =  -0.42      390  |   +0.37 1295 |   -0.79 2457 |   -3.05 1836 |  South Dakota
+1910  Aiden Derkack             =  -0.42      346  |   -0.55 2206 |   +0.13 1474 |   +3.07 1284 |  Dayton
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1911  Ahmad Henderson II        =  -0.42      201  |   -1.16 2712 |   +0.74  835 |   +3.58 1238 |  UIC
+1912  Max Alexander             =  -0.42      242  |   +1.02  681 |   -1.44 2912 |   +0.79 1471 |  Houston Christian
+1913  Grant Best                =  -0.42      315  |   -0.55 2211 |   +0.13 1472 |   -2.59 1799 |  Air Force
+1914  Jackson Kiss              =  -0.42      187  |   -0.93 2538 |   +0.50 1051 |   -2.32 1773 |  UNLV
+1915  Jaden Jackson             =  -0.43      388  |   +0.58 1072 |   -1.01 2651 |   +1.65 1410 |  Georgia St.
+1916  Jordan Stiemke            =  -0.43      342  |   +0.12 1545 |   -0.55 2212 |   -4.66 2001 |  Jacksonville St.
+1917  Lenni Kunzewitsch         =  -0.43      183  |   +1.40  449 |   -1.83 3062 |   +0.82 1468 |  South Alabama
+1918  Felipe Minzer             =  -0.43      283  |   -1.28 2790 |   +0.85  714 |   -7.23 2226 |  Austin Peay
+1919  Jah Hatchett              =  -0.43      302  |   -0.58 2235 |   +0.14 1449 |   +0.14 1546 |  Fairfield
+1920  Amari Jedkins             =  -0.43      105  |   -0.50 2147 |   +0.06 1536 |  -10.67 2526 |  Montana
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1921  Mikey Williams            =  -0.43      138  |   -1.78 3023 |   +1.34  397 |   -8.89 2375 |  Sacramento St.
+1922  Quinn Gibson              =  -0.43      207  |   +0.83  839 |   -1.27 2809 |   +0.35 1530 |  Cornell
+1923  Keshawn Fisher            =  -0.44      364  |   +1.89  258 |   -2.33 3147 |   -9.96 2471 |  Winthrop
+1924  Ethan Kizer               =  -0.44      105  |   -0.09 1757 |   -0.35 1992 |   -2.42 1786 |  South Dakota
+1925  Leif Moeller              =  -0.44      225  |   -0.37 2022 |   -0.08 1700 |   +3.21 1268 |  UTEP
+1926  Cbo Newton                =  -0.45      104  |   -0.36 2012 |   -0.09 1713 |   -7.25 2228 |  Tennessee Tech
+1927  AJ Casey                  =  -0.45      127  |   -0.46 2114 |   +0.01 1599 |   +0.36 1527 |  Evansville
+1928  Roger Fabrega Urpina      =  -0.45      333  |   +0.29 1367 |   -0.74 2412 |   +0.89 1460 |  Fresno St.
+1929  Ousmane Ndour             =  -0.45      184  |   -0.32 1966 |   -0.13 1764 |   -1.76 1720 |  North Texas
+1930  Nick Jefferson            =  -0.45      285  |   +0.05 1611 |   -0.50 2168 |   -7.21 2224 |  Hofstra
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1931  Daemon Ely                =  -0.46      121  |   -0.55 2213 |   +0.10 1504 |   -4.93 2029 |  North Dakota
+1932  Aleksander Pachucki       =  -0.46      397  |   +0.04 1628 |   -0.50 2162 |  -10.77 2532 |  Bucknell
+1933  Chandler Jackson          =  -0.46      298  |   +0.84  827 |   -1.30 2829 |  -12.52 2663 |  Milwaukee
+1934  Jacob Beccles             =  -0.46      210  |   -0.55 2207 |   +0.09 1515 |   +2.11 1364 |  Cornell
+1935  Samuel Dada               =  -0.46      156  |   +0.54 1104 |   -1.01 2650 |   -8.99 2383 |  Western Caro.
+1936  Isaiah Walter             =  -0.47      313  |   +0.21 1444 |   -0.68 2351 |   -2.10 1748 |  UMass Lowell
+1937  Isak Homelius             =  -0.47      186  |   +0.64 1021 |   -1.11 2728 |  -10.14 2480 |  Eastern Wash.
+1938  Amar Amkou                =  -0.47      174  |   -1.12 2687 |   +0.65  915 |   -2.50 1792 |  North Texas
+1939  Andrew Hilman             =  -0.47      245  |   -0.25 1902 |   -0.22 1868 |   +2.19 1357 |  San Francisco
+1940  Colin Smith               =  -0.47      165  |   -1.28 2791 |   +0.81  754 |   -5.34 2064 |  Northwestern
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1941  Taj Walters               =  -0.48      187  |   +0.77  900 |   -1.24 2795 |   -6.17 2140 |  Little Rock
+1942  Samuel Hincapie           =  -0.48      289  |   -0.40 2050 |   -0.08 1705 |   -3.00 1829 |  North Dakota
+1943  Kaden Cooper              =  -0.48      187  |   -0.36 2019 |   -0.11 1747 |   -0.00 1558 |  East Carolina
+1944  Will Feagles              =  -0.48      132  |   +0.53 1125 |   -1.00 2649 |   -3.42 1873 |  William & Mary
+1945  Samson Reilly             =  -0.48      242  |   +1.59  365 |   -2.07 3113 |   -3.82 1920 |  Sacred Heart
+1946  Gerlouis Tokody           =  -0.48       91  |   -0.70 2353 |   +0.22 1379 |  -21.55 3038 |  UMES
+1947  Shey Eberwein             =  -0.48      193  |   -0.15 1815 |   -0.33 1972 |   -7.51 2255 |  UTSA
+1948  Connor Sevilla            =  -0.48      214  |   -0.65 2307 |   +0.16 1433 |   +4.49 1152 |  UC Davis
+1949  DJ Hubbard                =  -0.49      280  |   -1.05 2634 |   +0.56 1002 |   -2.17 1755 |  Charleston So.
+1950  Louis Bond                =  -0.49      398  |   +1.07  643 |   -1.56 2976 |   -2.95 1824 |  Northeastern
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1951  Darnez Slater             =  -0.49      130  |   -0.93 2543 |   +0.44 1108 |   -8.33 2327 |  Montana St.
+1952  Trey Miller               =  -0.49      175  |   -0.96 2559 |   +0.47 1086 |  -17.77 2927 |  Alabama St.
+1953  Jerimiyah Smith           =  -0.49      120  |   -0.44 2098 |   -0.05 1670 |   -5.68 2095 |  UT Arlington
+1954  Michael Montano           =  -0.49      112  |   -0.18 1844 |   -0.31 1957 |  -11.92 2623 |  Southern Miss.
+1955  Lincoln Goodwin           =  -0.49      313  |   +1.28  527 |   -1.77 3047 |   +1.92 1390 |  Kansas City
+1956  Spence Wewe               =  -0.49      138  |   -0.23 1882 |   -0.26 1902 |  -10.26 2492 |  Hofstra
+1957  Isaiah Wilks              =  -0.50      126  |   -1.29 2797 |   +0.79  768 |   -9.43 2423 |  Louisiana
+1958  Emondrek Erkins-Ford      =  -0.50      169  |   -0.34 1991 |   -0.16 1796 |   -3.13 1847 |  Western Ky.
+1959  Cutter Sisk               =  -0.50      158  |   +0.60 1061 |   -1.09 2713 |   -7.58 2262 |  Wofford
+1960  Eze Wali                  =  -0.50      212  |   +0.18 1487 |   -0.68 2346 |   -6.10 2136 |  West Florida
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1961  Matai Baptiste            =  -0.51      191  |   +0.51 1145 |   -1.02 2664 |   -0.52 1601 |  Boston U.
+1962  Ryan Williams             =  -0.51      116  |   +0.42 1239 |   -0.94 2596 |   -8.18 2317 |  Northeastern
+1963  T'Johnn Brown             =  -0.51      110  |   -0.33 1976 |   -0.19 1818 |   -7.68 2274 |  UTRGV
+1964  Alexander Daushvili       =  -0.51      215  |   -0.83 2464 |   +0.32 1247 |   -1.56 1698 |  VMI
+1965  Chad Moodie               =  -0.52      231  |   -0.01 1687 |   -0.50 2174 |   -2.08 1747 |  App State
+1966  Colby Duggan              =  -0.52      243  |   -0.83 2460 |   +0.31 1261 |   +6.25  992 |  Boston College
+1967  Connor Dow                =  -0.52      152  |   +0.05 1612 |   -0.57 2233 |   -4.54 1986 |  Oral Roberts
+1968  Abdoulaye Fall            =  -0.52      186  |   -1.53 2937 |   +1.01  595 |   -7.29 2233 |  UAlbany
+1969  Segun Ezekiel Obe         =  -0.53       98  |   +0.71  952 |   -1.24 2787 |  -20.01 2994 |  Rider
+1970  Derek Goodman             =  -0.53      297  |   +0.80  876 |   -1.32 2842 |   -9.89 2468 |  Mercer
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1971  Isaiah Rogers             =  -0.53      140  |   -0.51 2163 |   -0.02 1635 |   +5.42 1060 |  Stanford
+1972  Sawyer Dotson             =  -0.53      145  |   -0.44 2089 |   -0.09 1719 |  -11.01 2560 |  Lipscomb
+1973  Samuel Nosakhare          =  -0.53      246  |   +0.11 1555 |   -0.64 2304 |  -12.48 2659 |  Gardner-Webb
+1974  Justin Johnson            =  -0.54      270  |   -0.96 2563 |   +0.42 1127 |  -10.98 2557 |  LIU
+1975  Isaiah Langham            =  -0.54      200  |   +0.07 1599 |   -0.61 2279 |   -3.59 1895 |  Brown
+1976  Carter Hopoi              =  -0.54      264  |   -0.62 2279 |   +0.09 1519 |   +2.72 1311 |  Valparaiso
+1977  Cameron Hiatt             =  -0.54      202  |   +0.45 1218 |   -0.99 2636 |   -4.69 2004 |  Dartmouth
+1978  Dennis Johnson III        =  -0.54      263  |   +0.80  871 |   -1.34 2855 |   -3.87 1922 |  Portland St.
+1979  CJ Geathers               =  -0.54      147  |   +2.07  202 |   -2.61 3173 |   +1.42 1421 |  Arkansas St.
+1980  Sir Mohammed              =  -0.54       90  |   -0.69 2341 |   +0.15 1446 |   -6.68 2179 |  Penn
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1981  Tyler Mason               =  -0.54      299  |   -1.34 2830 |   +0.80  763 |  -14.85 2794 |  N.C. Central
+1982  Lucas Hobin               =  -0.54      308  |   +0.49 1171 |   -1.03 2671 |   -2.43 1788 |  Air Force
+1983  Mier Panoam               =  -0.55      328  |   +0.71  960 |   -1.25 2798 |   -4.26 1962 |  UT Arlington
+1984  TJ Johnson                =  -0.55      296  |   -0.22 1874 |   -0.33 1966 |   -0.97 1634 |  VMI
+1985  Jamar Livingston          =  -0.55      125  |   -1.51 2925 |   +0.96  625 |   -7.41 2246 |  Youngstown St.
+1986  Japhet Moupadele          =  -0.55      197  |   -0.71 2356 |   +0.16 1437 |   -7.76 2284 |  Youngstown St.
+1987  Ayden Johnson             =  -0.55      325  |   -0.06 1723 |   -0.49 2153 |   -5.81 2110 |  Merrimack
+1988  Gabriel Ferreira          =  -0.55      146  |   -1.37 2842 |   +0.82  741 |  -10.19 2485 |  Radford
+1989  Deng Deng                 =  -0.55      104  |   -0.77 2412 |   +0.22 1383 |   -4.21 1954 |  Utah Valley
+1990  Keegan Harvey             =  -0.55      302  |   -1.40 2860 |   +0.85  715 |   -7.55 2260 |  Bryant
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+1991  Tyler McKinley            =  -0.55      131  |   -0.31 1962 |   -0.24 1881 |   +3.18 1273 |  Charlotte
+1992  Ilja Kurucs               =  -0.55       94  |   +0.00 1664 |   -0.56 2219 |   -3.07 1840 |  Georgia Tech
+1993  Aaron Womack III          =  -0.55      246  |   -0.17 1830 |   -0.38 2040 |  -12.49 2661 |  Milwaukee
+1994  Neil Summers              =  -0.55       95  |   +0.60 1058 |   -1.16 2752 |   +4.83 1118 |  Wyoming
+1995  Yaniel Rivera             =  -0.55      239  |   -0.59 2244 |   +0.03 1577 |   -5.43 2071 |  Abilene Christian
+1996  Takai Simpkins            =  -0.56      266  |   +0.83  837 |   -1.39 2883 |   -8.57 2344 |  Lipscomb
+1997  Dean Hogans               =  -0.56      138  |   -0.29 1943 |   -0.26 1905 |   -3.54 1885 |  American
+1998  Logan Woods               =  -0.56      345  |   +0.59 1067 |   -1.15 2749 |   -4.16 1946 |  Niagara
+1999  Amir Danforth             =  -0.56       90  |   +0.96  735 |   -1.51 2952 |   -9.71 2447 |  North Dakota St.
+2000  Duce Paschal              =  -0.56      176  |   -0.98 2581 |   +0.42 1126 |   -4.54 1988 |  Indiana St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2001  McCaden Adams             =  -0.56      335  |   +0.25 1406 |   -0.81 2471 |   -6.93 2201 |  Long Beach St.
+2002  JoJo Wallace              =  -0.56      180  |   +0.12 1547 |   -0.68 2347 |   -1.48 1691 |  Sacred Heart
+2003  Aidan Able                =  -0.56      344  |   -1.38 2847 |   +0.82  745 |   -8.86 2370 |  UMBC
+2004  Bryce Ford                =  -0.56      116  |   +0.62 1041 |   -1.18 2762 |   +6.47  972 |  Arizona St.
+2005  Saxton Simley             =  -0.56      147  |   -0.36 2020 |   -0.20 1847 |   -0.51 1600 |  N.C. A&T
+2006  Seth Joba                 =  -0.57      222  |   +0.82  855 |   -1.39 2882 |   -3.92 1926 |  Idaho
+2007  Jaden Winston             =  -0.57      200  |   -0.23 1888 |   -0.33 1973 |   +3.56 1241 |  Pacific
+2008  Marshal Destremau         =  -0.57       92  |   -1.07 2653 |   +0.50 1052 |  -15.49 2828 |  West Ga.
+2009  Malek Gomma               =  -0.57      140  |   -0.42 2073 |   -0.15 1787 |   -1.43 1686 |  Utah
+2010  Gasper Skorjanc           =  -0.57      247  |   -1.68 3004 |   +1.11  517 |   -8.89 2374 |  East Texas A&M
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2011  Jyi Dawkins               =  -0.58      122  |   -0.21 1871 |   -0.36 2013 |   -7.93 2296 |  Wofford
+2012  Bryce Cofield             =  -0.58      247  |   -1.01 2598 |   +0.43 1124 |   +0.37 1523 |  CSU Bakersfield
+2013  Mambourou Mara            =  -0.58      183  |   -0.05 1709 |   -0.53 2195 |   +0.68 1479 |  Houston Christian
+2014  Randall Pettus II         =  -0.58      274  |   -0.28 1935 |   -0.30 1942 |   -7.34 2241 |  Elon
+2015  Ryder Bradley             =  -0.58      297  |   +0.31 1352 |   -0.89 2552 |  -16.02 2859 |  Oakland
+2016  Quinton Perkins II        =  -0.58      323  |   -0.14 1799 |   -0.45 2103 |   -9.19 2394 |  Mercer
+2017  Nehemiah Reedus           =  -0.58      107  |   -1.05 2628 |   +0.46 1092 |   -9.71 2445 |  Delaware St.
+2018  Evan Mahaffey             =  -0.58      203  |   -1.16 2717 |   +0.58  977 |   +3.14 1277 |  Akron
+2019  Kole Hanson               =  -0.59      216  |   -0.95 2552 |   +0.36 1197 |   -9.43 2424 |  Holy Cross
+2020  Makhai Valentine          =  -0.59      248  |   -0.37 2027 |   -0.22 1865 |   +8.54  813 |  George Mason
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2021  Melakih Cunningham        =  -0.59      199  |   +0.30 1361 |   -0.89 2551 |   -7.15 2220 |  Missouri St.
+2022  Ronald Jessamy            =  -0.59      135  |   -0.40 2056 |   -0.19 1833 |   +9.14  762 |  Texas St.
+2023  Terry Coner Jr.           =  -0.59      338  |   -0.21 1866 |   -0.38 2041 |   -4.06 1937 |  California Baptist
+2024  Hudson Franz              =  -0.59      338  |   -0.79 2424 |   +0.19 1404 |   -6.86 2195 |  Maine
+2025  Austin Goode              =  -0.59      203  |   -0.56 2218 |   -0.03 1651 |  -10.78 2533 |  Cal Poly
+2026  MJ Williams               =  -0.59      303  |   +0.88  793 |   -1.47 2934 |   -2.90 1822 |  Longwood
+2027  Eric Chatfield Jr         =  -0.60      178  |   +0.12 1543 |   -0.72 2390 |   -9.17 2393 |  Bryant
+2028  Josiah Dotzler            =  -0.60      312  |   -0.01 1686 |   -0.58 2251 |   -3.54 1886 |  South Dakota
+2029  Amani Lyles               =  -0.60      116  |   -1.05 2635 |   +0.45 1107 |   +6.86  948 |  Cincinnati
+2030  Noah Mendy                =  -0.60      225  |   +0.02 1652 |   -0.62 2290 |   -0.99 1636 |  FIU
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2031  Carson Johnson            =  -0.61      418  |   -0.28 1925 |   -0.33 1970 |   -5.59 2083 |  Denver
+2032  Samuel Obenjo             =  -0.61      242  |   -0.80 2444 |   +0.20 1402 |  -11.23 2579 |  Robert Morris
+2033  Dre Kindell               =  -0.61      336  |   +0.84  828 |   -1.45 2923 |   +0.58 1487 |  Drake
+2034  Jadin Collins-Roberts     =  -0.61      274  |   -1.40 2858 |   +0.79  773 |   -2.60 1800 |  Marist
+2035  Ante Beljan               =  -0.61      142  |   +0.32 1345 |   -0.93 2590 |   -6.35 2157 |  UNC Greensboro
+2036  Holden Pierre-Louis       =  -0.61       93  |   -0.99 2586 |   +0.38 1182 |  -10.34 2498 |  Quinnipiac
+2037  Tate Laczkowski           =  -0.62      257  |   -0.90 2522 |   +0.29 1296 |   -4.52 1982 |  Army West Point
+2038  DJ Dudley                 =  -0.62      249  |   -1.38 2848 |   +0.76  795 |   -8.04 2307 |  New Mexico St.
+2039  Iliam Fevry               =  -0.62      194  |   +0.18 1485 |   -0.80 2465 |   -3.25 1860 |  South Dakota
+2040  Quinn Costello            =  -0.62      248  |   +0.59 1064 |   -1.22 2778 |   +1.37 1427 |  Michigan
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2041  EJ Ryans                  =  -0.62      286  |   +0.57 1079 |   -1.20 2767 |   +2.33 1345 |  South Dakota St.
+2042  Eric Acker                =  -0.63      375  |   -0.50 2157 |   -0.12 1753 |   -6.08 2134 |  Northern Ky.
+2043  Hunter Carter             =  -0.63      116  |   -0.43 2079 |   -0.20 1848 |  -10.65 2522 |  Nicholls
+2044  Eli Greenberg             =  -0.63      196  |   -1.04 2623 |   +0.40 1143 |  -10.63 2517 |  Stonehill
+2045  Bryson Wheatfall          =  -0.63       94  |   -0.75 2394 |   +0.12 1483 |  -12.32 2649 |  A&M-Corpus Christi
+2046  Clen David Jacob Moore    =  -0.64      177  |   +0.55 1100 |   -1.18 2761 |   -6.69 2180 |  Merrimack
+2047  Edouard Benoit            =  -0.64      216  |   +0.38 1294 |   -1.01 2657 |   -1.35 1678 |  Lehigh
+2048  Kwame Evans Jr.           =  -0.64      227  |   -1.23 2753 |   +0.59  964 |   +2.46 1335 |  Villanova
+2049  Ben Brown                 =  -0.64      145  |   -0.96 2560 |   +0.32 1245 |   +0.55 1492 |  Dartmouth
+2050  Ivan Juric                =  -0.64      312  |   +0.09 1576 |   -0.73 2402 |   -0.21 1573 |  Penn St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2051  Malachi Johnson           =  -0.64      259  |   -0.45 2101 |   -0.19 1835 |   -9.56 2431 |  Idaho St.
+2052  Chris Uwayo Jr            =  -0.64      127  |   -0.86 2482 |   +0.21 1389 |   -5.68 2093 |  UTRGV
+2053  George Natsvlishvili      =  -0.64      200  |   +0.63 1032 |   -1.27 2812 |   -9.22 2399 |  Winthrop
+2054  Anderson Diaz             =  -0.64      155  |   -0.47 2118 |   -0.18 1814 |   -1.72 1716 |  Alabama
+2055  Jacob Taylor              =  -0.65      307  |   -1.26 2772 |   +0.61  941 |   -2.21 1760 |  Charleston So.
+2056  Christian Jones           =  -0.65      170  |   -1.12 2690 |   +0.48 1078 |   -7.53 2256 |  Long Beach St.
+2057  Christian Gibson          =  -0.65      283  |   +1.19  584 |   -1.84 3063 |   -7.49 2254 |  Utah Tech
+2058  Jahvin Carter             =  -0.65      314  |   +0.01 1659 |   -0.66 2326 |   -4.16 1947 |  Middle Tenn.
+2059  Paul Jones III            =  -0.65      211  |   -0.51 2164 |   -0.14 1773 |   +0.64 1483 |  James Madison
+2060  Liam Koelsch              =  -0.65      133  |   +0.26 1393 |   -0.91 2576 |   -5.81 2111 |  Northeastern
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2061  Drew Harris               =  -0.66      260  |   -0.85 2473 |   +0.19 1408 |   -3.57 1892 |  Howard
+2062  Fynn Schott               =  -0.66       91  |   +0.74  925 |   -1.40 2893 |   -5.65 2090 |  Utah
+2063  Isaiah Brown              =  -0.66      104  |   +0.23 1434 |   -0.88 2545 |  -12.22 2640 |  North Florida
+2064  Dom Aekins                =  -0.66      330  |   -0.29 1946 |   -0.37 2019 |   -6.89 2197 |  Youngstown St.
+2065  Jaden Newell              =  -0.66      101  |   +0.54 1106 |   -1.20 2769 |  -17.22 2911 |  Jacksonville
+2066  Elijah Perkins            =  -0.66      142  |   -0.98 2573 |   +0.31 1253 |   -6.73 2183 |  Saint Peter's
+2067  Isaiah Carroll            =  -0.66      100  |   -0.78 2418 |   +0.12 1484 |   -5.98 2128 |  Penn
+2068  LoLo Rudolph              =  -0.66      131  |   -0.20 1856 |   -0.46 2118 |  -10.71 2528 |  Montana
+2069  Tyler Kropp               =  -0.66      200  |   -1.46 2899 |   +0.80  762 |   -5.58 2080 |  Washington St.
+2070  Trevor Roe                =  -0.66      347  |   -0.54 2198 |   -0.12 1751 |  -10.26 2493 |  Le Moyne
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2071  Novak Manojlovic          =  -0.66      119  |   -0.53 2191 |   -0.13 1766 |   -9.76 2449 |  Manhattan
+2072  Deuce Jones               =  -0.66      292  |   +0.23 1420 |   -0.90 2557 |   -1.28 1668 |  UAB
+2073  Romari Robinson           =  -0.67      111  |   -0.32 1969 |   -0.34 1988 |  -11.54 2594 |  Sacramento St.
+2074  Semetri (TT) Carr         =  -0.67      217  |   +0.12 1548 |   -0.78 2450 |   +3.57 1239 |  California
+2075  Jayson Peterson           =  -0.67      201  |   -1.11 2683 |   +0.44 1112 |   -7.14 2218 |  UTSA
+2076  Chase DeGraffenried       =  -0.68      209  |   -0.80 2443 |   +0.13 1473 |  -10.95 2553 |  Southern Utah
+2077  Alex Egbuonu              =  -0.68      102  |   +0.06 1607 |   -0.73 2410 |   +8.90  786 |  Marquette
+2078  Jason Singleton           =  -0.68      207  |   +0.08 1584 |   -0.76 2431 |   -8.56 2342 |  Harvard
+2079  Ryan Curry                =  -0.68      361  |   +0.20 1463 |   -0.88 2538 |   -4.17 1948 |  Army West Point
+2080  Evan Ramsey               =  -0.68      195  |   -0.27 1921 |   -0.41 2065 |   -7.56 2261 |  Wofford
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2081  Luca Soroa Schaller       =  -0.68      385  |   +0.05 1615 |   -0.73 2405 |  -10.92 2550 |  Bucknell
+2082  Chris Morgan              =  -0.69      179  |   -0.32 1965 |   -0.37 2025 |   -6.57 2169 |  Purdue Fort Wayne
+2083  Markus Pastorcic-Straun   =  -0.69      166  |   +0.01 1661 |   -0.70 2369 |   -3.67 1902 |  IU Indy
+2084  Marcus Jackson            =  -0.69      122  |   -0.85 2480 |   +0.16 1431 |  -12.50 2662 |  Mercyhurst
+2085  Peter Kramer              =  -0.69      116  |   +0.39 1275 |   -1.08 2704 |   -3.20 1854 |  Lehigh
+2086  Kenyon Aguino             =  -0.69      104  |   -0.94 2545 |   +0.24 1346 |  -13.05 2701 |  Montana
+2087  Josiah LeGree             =  -0.69      160  |   +0.32 1347 |   -1.01 2654 |   -8.49 2338 |  UTSA
+2088  Caleb Smith               =  -0.69      109  |   -0.51 2170 |   -0.18 1816 |   -5.12 2045 |  CSUN
+2089  Peyton Heiss              =  -0.69      237  |   -0.63 2292 |   -0.06 1689 |   -2.88 1819 |  IU Indy
+2090  Vuk Boskovic              =  -0.70      222  |   -1.62 2983 |   +0.92  663 |  -14.61 2784 |  Bethune-Cookman
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2091  Hassan Washington         =  -0.70      157  |   -0.75 2387 |   +0.05 1558 |   -5.34 2065 |  Grambling
+2092  Abdou Yadd                =  -0.70      175  |   -0.42 2077 |   -0.27 1916 |   -5.13 2047 |  Sacred Heart
+2093  Jack Collins              =  -0.70      355  |   -1.29 2805 |   +0.59  965 |  -10.48 2506 |  Monmouth
+2094  Jaden Slaughter           =  -0.70      236  |   -0.06 1719 |   -0.65 2315 |   -3.46 1879 |  Sacred Heart
+2095  Sebastian Akins           =  -0.70      232  |   -0.90 2520 |   +0.20 1401 |   -4.48 1979 |  Washington St.
+2096  Maurice Vassel            =  -0.70      132  |   -1.09 2664 |   +0.38 1178 |  -16.12 2867 |  N.C. Central
+2097  Mike White                =  -0.71      179  |   +0.53 1117 |   -1.24 2790 |  -17.70 2923 |  ULM
+2098  Brannon Martinsen         =  -0.71      116  |   -1.49 2915 |   +0.78  778 |   +0.65 1481 |  San Diego
+2099  Levi Valdo                =  -0.71      161  |   -0.17 1832 |   -0.54 2203 |  -10.30 2495 |  UNI
+2100  Vukasin Todorovic         =  -0.71       99  |   -1.17 2721 |   +0.46 1094 |   -6.44 2164 |  Niagara
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2101  Fredy-Salam Sylla         =  -0.71      181  |   -0.66 2317 |   -0.05 1665 |   -8.61 2348 |  Southern Ind.
+2102  Chase Konieczny           =  -0.71      335  |   +0.86  820 |   -1.57 2978 |   -3.31 1865 |  FGCU
+2103  Xavier Booker             =  -0.71      174  |   +0.04 1621 |   -0.75 2426 |   +4.31 1174 |  UCLA
+2104  Aleix Sempere             =  -0.71      156  |   -0.52 2174 |   -0.20 1841 |  -13.89 2747 |  West Ga.
+2105  Franck Emmou              =  -0.71      246  |   -0.36 2018 |   -0.35 2001 |   -0.93 1630 |  Tarleton St.
+2106  KJ Torbert                =  -0.71       94  |   +1.00  697 |   -1.71 3030 |   -5.00 2035 |  Bowling Green
+2107  AJ Rodriguez              =  -0.71      160  |   -1.08 2662 |   +0.37 1191 |  -20.49 3007 |  Wagner
+2108  Steven Reynolds III       =  -0.71      197  |   -1.09 2665 |   +0.37 1186 |   -5.87 2119 |  California Baptist
+2109  Jaylin Craine             =  -0.72       94  |   -0.87 2501 |   +0.15 1441 |  -25.17 3110 |  Alcorn
+2110  Bryson Cokley             =  -0.72      234  |   +0.11 1551 |   -0.83 2493 |   -7.37 2243 |  Elon
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2111  Edwin Daniel              =  -0.72       99  |   -1.50 2916 |   +0.78  783 |   -1.63 1706 |  SFA
+2112  Peyton White              =  -0.72      227  |   -0.01 1680 |   -0.71 2384 |   +4.26 1177 |  Nevada
+2113  Isaiah Sullivan           =  -0.72      284  |   +0.24 1414 |   -0.96 2614 |   -3.92 1925 |  Delaware St.
+2114  Yoda Oke                  =  -0.72      249  |   +1.01  685 |   -1.73 3034 |   -7.31 2236 |  Sam Houston
+2115  Isaac Dye                 =  -0.73      231  |   +0.89  789 |   -1.61 2991 |   -5.39 2069 |  Abilene Christian
+2116  KiJan Robinson            =  -0.73      119  |   -1.11 2680 |   +0.39 1169 |   -4.69 2003 |  Binghamton
+2117  Christian Green           =  -0.73      199  |   -0.36 2015 |   -0.37 2027 |   -1.67 1710 |  SFA
+2118  Duane Thompson            =  -0.73      252  |   -0.15 1812 |   -0.58 2246 |   -8.10 2310 |  Bryant
+2119  Tyler Wagner              =  -0.73      168  |   -0.84 2470 |   +0.11 1489 |   -6.42 2162 |  North Dakota
+2120  Adam Oumiddoch            =  -0.73      114  |   +0.36 1306 |   -1.09 2709 |   +3.26 1266 |  Villanova
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2121  Jordan Pickett            =  -0.73      260  |   -0.80 2442 |   +0.07 1529 |   -7.06 2212 |  SIUE
+2122  Tyler Rolison             =  -0.74      364  |   +0.23 1431 |   -0.96 2616 |  -11.72 2610 |  Southeastern La.
+2123  Max Garcia-Plata          =  -0.74      110  |   -0.70 2345 |   -0.04 1662 |  -18.57 2951 |  UIW
+2124  Joseph Hunter             =  -0.74      125  |   -0.20 1852 |   -0.54 2209 |  -21.09 3026 |  Southern U.
+2125  Clayton Jewell            =  -0.74       93  |   -0.42 2065 |   -0.33 1967 |  -13.87 2746 |  Southeast Mo. St.
+2126  Donovan Rakotonanahary    =  -0.74      211  |   -0.36 2013 |   -0.39 2044 |   -6.91 2199 |  Northern Ky.
+2127  Pedro Santos              =  -0.74      223  |   -0.54 2201 |   -0.20 1845 |   -9.20 2395 |  UAlbany
+2128  Ethan Simmon              =  -0.74      179  |   -1.84 3043 |   +1.09  531 |   +0.92 1455 |  Stony Brook
+2129  ND Okafor                 =  -0.74      152  |   -1.21 2740 |   +0.46 1091 |   +4.20 1181 |  Mississippi St.
+2130  Isaiah Kerr               =  -0.75       95  |   +0.35 1312 |   -1.10 2716 |   -4.18 1950 |  Hawaii
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2131  Treyson Anderson          =  -0.75      185  |   -0.16 1823 |   -0.59 2253 |   +0.37 1526 |  Butler
+2132  Latief Lorenzano-White    =  -0.75      292  |   -0.12 1781 |   -0.63 2295 |   -5.05 2038 |  Drexel
+2133  Trey Campbell             =  -0.75      337  |   -0.12 1777 |   -0.63 2299 |   -0.13 1568 |  Utah
+2134  Brian Amuneke             =  -0.75      321  |   +1.17  598 |   -1.92 3093 |   -0.58 1607 |  Fresno St.
+2135  Kase Wynott               =  -0.75      308  |   +0.10 1566 |   -0.85 2506 |   -4.16 1945 |  Idaho
+2136  T.J. Caldwell             =  -0.76      228  |   +0.14 1530 |   -0.89 2554 |   -1.32 1673 |  UAB
+2137  Jacob Zhu                 =  -0.76      167  |   +0.28 1380 |   -1.04 2677 |   -9.77 2453 |  Western Caro.
+2138  Marcus Whitlock           =  -0.76      223  |   +0.36 1303 |   -1.12 2734 |   -5.32 2063 |  Middle Tenn.
+2139  Jaxon Richardson          =  -0.76      161  |   -0.05 1705 |   -0.71 2381 |   -1.82 1724 |  Alabama
+2140  Dylan Faulkner            =  -0.76      313  |   +0.40 1263 |   -1.17 2757 |   +0.50 1504 |  Clemson
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2141  Leopold Levillain         =  -0.76       91  |   -0.74 2383 |   -0.02 1638 |   -8.79 2362 |  New Mexico St.
+2142  Jordan Ellerbee           =  -0.76      187  |   -1.06 2645 |   +0.29 1286 |   +0.72 1477 |  Butler
+2143  Adrian Shackleton         =  -0.77      198  |   -0.71 2360 |   -0.05 1675 |   -4.83 2012 |  Tarleton St.
+2144  De'Vion Lavergne          =  -0.77      228  |   -1.03 2621 |   +0.27 1319 |   -8.60 2347 |  Louisiana
+2145  Isaiah Buckley            =  -0.77      121  |   -0.90 2517 |   +0.13 1465 |  -15.54 2832 |  N.C. Central
+2146  Zyree Collins             =  -0.77      335  |   -1.00 2590 |   +0.22 1375 |   -7.75 2281 |  Austin Peay
+2147  Bukky Oboye               =  -0.77      189  |   +0.64 1019 |   -1.41 2899 |   +7.25  918 |  Auburn
+2148  Martin Minarovjech        =  -0.77       93  |   -0.61 2262 |   -0.17 1810 |   -3.75 1911 |  Lamar University
+2149  Deuce Drake               =  -0.78      122  |   +0.54 1112 |   -1.31 2836 |   -5.66 2091 |  Temple
+2150  Amare Hereford            =  -0.78      357  |   +0.32 1346 |   -1.09 2712 |  -13.11 2706 |  Milwaukee
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2151  Ethan Sage                =  -0.78      203  |   +0.03 1632 |   -0.81 2473 |   -1.62 1704 |  Belmont
+2152  Jayden Teat               =  -0.78      265  |   -0.38 2040 |   -0.40 2053 |  -10.70 2527 |  Le Moyne
+2153  Michael Parrotta          =  -0.78      131  |   -0.88 2507 |   +0.10 1496 |   -7.02 2206 |  Quinnipiac
+2154  Kellen Hampton            =  -0.78       93  |   +0.02 1657 |   -0.80 2464 |   -2.36 1780 |  Hawaii
+2155  Isaiah Manning            =  -0.78      177  |   -1.02 2613 |   +0.24 1359 |   -9.68 2444 |  Western Caro.
+2156  Cole McCormick            =  -0.79      212  |   +0.29 1369 |   -1.07 2698 |   -7.98 2300 |  Central Ark.
+2157  Hamoudy Mashhour          =  -0.79      158  |   +0.13 1541 |   -0.91 2575 |  -18.05 2931 |  Oakland
+2158  Ray Cuevas                =  -0.79      208  |   -2.16 3117 |   +1.37  384 |   -4.91 2024 |  Brown
+2159  Grant Stubblefield        =  -0.80      275  |   -0.72 2362 |   -0.08 1698 |   -9.31 2410 |  Omaha
+2160  Brandon Stores Jr.        =  -0.80      286  |   -1.31 2814 |   +0.51 1039 |  -11.57 2597 |  NJIT
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2161  Bishop Boswell            =  -0.80      218  |   -0.68 2332 |   -0.11 1745 |   -0.71 1614 |  Maryland
+2162  Filip Radaković           =  -0.80      107  |   -0.68 2328 |   -0.12 1750 |   -2.86 1817 |  Lamar University
+2163  Aaron Gutman              =  -0.80      265  |   -0.65 2309 |   -0.15 1793 |   -2.83 1815 |  Evansville
+2164  Trevion LaBeaux           =  -0.80      161  |   +0.05 1616 |   -0.85 2509 |   -3.76 1914 |  Western Ky.
+2165  EESHER.SINGH.SARAI        =  -0.81      158  |   +0.33 1338 |   -1.13 2737 |  -15.68 2840 |  Winthrop
+2166  JJ Chaikovsky             =  -0.81      124  |   -0.28 1930 |   -0.52 2191 |   -9.21 2397 |  Long Beach St.
+2167  Mike Price                =  -0.81      302  |   +0.21 1450 |   -1.02 2660 |  -12.62 2671 |  Chicago St.
+2168  Chris Mubiru              =  -0.81      222  |   +0.82  852 |   -1.63 2994 |   -0.08 1564 |  Houston Christian
+2169  David Bolden              =  -0.81      453  |   -1.33 2823 |   +0.52 1035 |  -10.85 2543 |  NJIT
+2170  CADE.TYSON                =  -0.81       90  |   +0.22 1439 |   -1.03 2673 |  -10.90 2547 |  Minnesota
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2171  Kayden Allen              =  -0.81      141  |   +0.39 1270 |   -1.20 2772 |   -1.83 1726 |  Georgia Tech
+2172  Rickey Bradley            =  -0.81      281  |   -0.76 2410 |   -0.05 1668 |   -1.73 1717 |  VMI
+2173  LJ Wells                  =  -0.81       97  |   -0.14 1801 |   -0.67 2340 |   -2.34 1776 |  Louisville
+2174  Phoenix Gill              =  -0.81      185  |   -1.20 2731 |   +0.39 1174 |   -6.26 2147 |  Northwestern
+2175  Cole Scherer              =  -0.81      243  |   -1.15 2701 |   +0.33 1226 |  -11.71 2608 |  Eastern Wash.
+2176  Kerrington Kiel           =  -0.81      256  |   -0.13 1793 |   -0.68 2353 |   -6.49 2167 |  Troy
+2177  Ross Candelino            =  -0.81      369  |   +0.26 1391 |   -1.08 2703 |   -0.80 1620 |  Fresno St.
+2178  Jayden Williams           =  -0.82      177  |   -0.17 1831 |   -0.65 2312 |   -4.20 1953 |  Ga. Southern
+2179  Bennett Basich            =  -0.82      165  |   -1.20 2734 |   +0.38 1175 |   -2.68 1803 |  NIU
+2180  Xavier Thomas             =  -0.82      240  |   -2.00 3089 |   +1.18  468 |   -8.15 2313 |  Saint Peter's
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2181  Kole Grandison            =  -0.82       89  |   -0.18 1842 |   -0.64 2303 |   +6.63  961 |  Texas St.
+2182  Nick Coval                =  -0.82      111  |   -1.58 2962 |   +0.76  805 |   +2.55 1326 |  Davidson
+2183  Etienne Strothers         =  -0.82      251  |   -0.92 2531 |   +0.10 1501 |   -9.24 2402 |  Hampton
+2184  Hassan Koureissi          =  -0.82      188  |   -1.70 3006 |   +0.88  691 |   +0.61 1484 |  Fordham
+2185  Matt Mbole                =  -0.82       94  |   -1.36 2835 |   +0.53 1021 |   -3.40 1871 |  UAB
+2186  Thomas Batties II         =  -0.82      289  |   -1.65 2993 |   +0.83  735 |   -9.28 2405 |  Harvard
+2187  Bobby Crawford Jr         =  -0.82      181  |   -0.37 2032 |   -0.45 2109 |   -6.61 2172 |  UTRGV
+2188  Sami Pissis               =  -0.83      258  |   +0.06 1606 |   -0.89 2550 |   -6.41 2160 |  Alabama A&M
+2189  Kilian Brockhoff          =  -0.83      128  |   -0.85 2479 |   +0.02 1588 |   -3.77 1915 |  Eastern Mich.
+2190  Vince Dawson III          =  -0.83      266  |   +0.09 1573 |   -0.92 2587 |   -7.31 2235 |  Morehead St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2191  Mihailo Stijovic          =  -0.83       94  |   -1.37 2843 |   +0.54 1012 |  -19.86 2989 |  Florida A&M
+2192  Lureon Walker             =  -0.83      102  |   -1.01 2601 |   +0.18 1418 |  -13.73 2733 |  Monmouth
+2193  Trevor Best               =  -0.83      313  |   -0.82 2456 |   -0.02 1634 |   -1.41 1683 |  East Carolina
+2194  Josiah Sabino             =  -0.83      337  |   -0.23 1884 |   -0.60 2270 |   -5.57 2079 |  Manhattan
+2195  Belal El Shakery          =  -0.83      126  |   +0.38 1286 |   -1.22 2779 |  -20.21 3003 |  Oakland
+2196  Ethan Griffin             =  -0.84      112  |   -0.89 2509 |   +0.05 1556 |  -23.99 3091 |  Alcorn
+2197  Jotham Nweke              =  -0.84      113  |   -0.03 1695 |   -0.81 2469 |   -0.14 1570 |  Old Dominion
+2198  Justin Burns              =  -0.84      143  |   -0.53 2185 |   -0.31 1958 |   +0.43 1516 |  Drake
+2199  Jake Blackburn            =  -0.84      115  |   -0.44 2096 |   -0.40 2059 |   -5.62 2088 |  Binghamton
+2200  Travis Torain             =  -0.84      288  |   +0.49 1169 |   -1.33 2847 |   -8.48 2336 |  FDU
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2201  Afan Trnka                =  -0.84      230  |   -1.03 2618 |   +0.19 1411 |   -9.05 2385 |  Southern Ind.
+2202  Bo Aldridge               =  -0.84      272  |   +0.06 1603 |   -0.91 2564 |  -10.10 2477 |  East Texas A&M
+2203  Carey Booth               =  -0.85      351  |   +0.23 1426 |   -1.07 2700 |   -0.33 1579 |  Colorado St.
+2204  Elijah Hayeems            =  -0.85       92  |   -1.42 2868 |   +0.57  986 |   -8.45 2333 |  Bryant
+2205  Ray Adams                 =  -0.85      118  |   +0.14 1522 |   -0.99 2641 |   +3.84 1218 |  Seattle U
+2206  Sherman Weatherspoon IV   =  -0.85      128  |   -1.20 2732 |   +0.35 1207 |   -2.50 1791 |  Utah Valley
+2207  Najimi George             =  -0.85      113  |   -0.48 2127 |   -0.37 2023 |   -7.27 2229 |  Samford
+2208  KaiMani Murdock           =  -0.85      133  |   -1.56 2946 |   +0.70  866 |   -8.01 2303 |  Lafayette
+2209  Mike Williams III         =  -0.85      100  |   -0.94 2547 |   +0.09 1513 |   -0.42 1587 |  Tulsa
+2210  Deke Thompson             =  -0.85      271  |   -0.58 2236 |   -0.28 1919 |  -10.91 2549 |  Omaha
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2211  Justin Menard             =  -0.86      237  |   -0.14 1804 |   -0.71 2386 |   -1.20 1653 |  Colorado St.
+2212  Alex Godley               =  -0.86      191  |   +0.78  889 |   -1.64 3001 |   -8.95 2381 |  West Florida
+2213  Jalen Haynes              =  -0.86      152  |   -0.25 1897 |   -0.61 2286 |   -0.11 1567 |  Dayton
+2214  Jaylen Robinson           =  -0.86      228  |   +0.17 1495 |   -1.03 2672 |   -1.69 1712 |  Sacred Heart
+2215  Shamiere Green            =  -0.86      269  |   -1.40 2857 |   +0.54 1016 |   -6.85 2194 |  Lindenwood
+2216  Jeremiah Evans            =  -0.87      102  |   -1.06 2644 |   +0.19 1405 |  -12.83 2687 |  Louisiana
+2217  Oswin Erhunmwunse         =  -0.87      150  |   -0.62 2273 |   -0.25 1894 |   +3.36 1260 |  Creighton
+2218  Jaylen Jones              =  -0.87      163  |   +0.67  996 |   -1.54 2966 |  -14.31 2769 |  Bethune-Cookman
+2219  Jaiden Haynes             =  -0.87      356  |   -0.50 2153 |   -0.37 2026 |   -6.69 2181 |  Youngstown St.
+2220  Mateen Rafiq              =  -0.87      219  |   -0.26 1912 |   -0.61 2282 |   -0.63 1610 |  Cornell
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2221  Casmir Chavis             =  -0.87      298  |   -1.74 3015 |   +0.86  705 |   -1.61 1703 |  North Texas
+2222  Brady Shoulders           =  -0.87      343  |   -0.23 1883 |   -0.64 2305 |   -9.96 2473 |  Mercer
+2223  Ore Odutayo               =  -0.87      286  |   -1.17 2718 |   +0.29 1291 |   -1.95 1735 |  Iona
+2224  Dalen Davis               =  -0.87      152  |   -1.50 2920 |   +0.63  932 |   -5.54 2077 |  Princeton
+2225  Robert Jennings           =  -0.88      132  |   -1.20 2737 |   +0.33 1231 |   +0.28 1538 |  Maryland
+2226  Misha Bednostin           =  -0.88      110  |   -0.86 2483 |   -0.02 1637 |   -9.74 2448 |  Lafayette
+2227  Mateo Esmeraldo           =  -0.88      375  |   +0.11 1552 |   -0.99 2643 |   -8.95 2380 |  Lipscomb
+2228  Abdou Toure               =  -0.88      125  |   -0.22 1876 |   -0.66 2322 |   +8.49  818 |  Arkansas
+2229  Alec Anigbata             =  -0.88      282  |   -1.23 2757 |   +0.35 1209 |   -0.94 1631 |  Utah
+2230  Kelvin Odih               =  -0.88      169  |   -0.55 2209 |   -0.34 1980 |   -0.36 1582 |  Fordham
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2231  Regimantas Ciunys         =  -0.89      122  |   -1.49 2912 |   +0.60  954 |  -11.85 2620 |  UMBC
+2232  Timo George               =  -0.89      217  |   -0.24 1894 |   -0.65 2313 |   -7.62 2268 |  Portland
+2233  Demari Williams           =  -0.89      107  |   +0.13 1536 |   -1.02 2661 |   -8.49 2337 |  UTSA
+2234  Julius Clark              =  -0.89      122  |   -1.29 2802 |   +0.40 1145 |  -12.18 2635 |  North Ala.
+2235  Alec Squires              =  -0.89      171  |   -0.31 1960 |   -0.58 2243 |   +1.12 1442 |  South Dakota St.
+2236  Jack Whitbourn            =  -0.89      216  |   +0.09 1570 |   -0.99 2638 |   +1.42 1422 |  Fordham
+2237  David Jevtic              =  -0.90      262  |   +0.44 1223 |   -1.34 2853 |   -8.91 2377 |  FDU
+2238  Mason Nicholson           =  -0.90      118  |   -0.29 1938 |   -0.61 2281 |   -3.63 1898 |  Georgia St.
+2239  Jose Roberto Tanchyn      =  -0.90      201  |   -1.39 2852 |   +0.49 1065 |   +0.60 1485 |  San Diego
+2240  Darius Carr               =  -0.90      122  |   -0.75 2395 |   -0.15 1788 |  -10.15 2482 |  UTRGV
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2241  Roberts Blums             =  -0.90      102  |   -0.08 1747 |   -0.82 2482 |   -8.92 2379 |  Penn St.
+2242  Anthony Parker            =  -0.90      334  |   -1.15 2704 |   +0.25 1340 |   -5.70 2098 |  Delaware St.
+2243  Kosy Akametu              =  -0.90      124  |   -0.73 2368 |   -0.18 1812 |   -9.37 2415 |  Iona
+2244  Ian Imegwu                =  -0.90      110  |   -0.44 2087 |   -0.47 2135 |   -3.58 1893 |  Cornell
+2245  Mason Watkins             =  -0.91      252  |   -1.57 2958 |   +0.66  903 |   -9.36 2413 |  North Florida
+2246  Kenneth Francis Jr.       =  -0.91      111  |   +0.35 1316 |   -1.26 2804 |   -5.96 2125 |  Brown
+2247  Alessio Calamita          =  -0.91      155  |   -0.93 2536 |   +0.01 1597 |   -6.17 2141 |  Indiana St.
+2248  Taison Chatman            =  -0.91      241  |   +0.20 1466 |   -1.11 2723 |   -1.26 1662 |  Utah
+2249  Ty Davis                  =  -0.91      241  |   +0.53 1119 |   -1.44 2919 |   -4.91 2025 |  Samford
+2250  Hudson Ward               =  -0.91      236  |   +0.58 1070 |   -1.50 2944 |   -5.31 2062 |  Idaho
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2251  Roi Behar                 =  -0.92      274  |   -1.07 2651 |   +0.15 1444 |   -8.77 2360 |  Bryant
+2252  Isaac Taveras             =  -0.92      310  |   -1.88 3061 |   +0.97  619 |   -6.34 2156 |  Southern Miss.
+2253  David Wilson              =  -0.92      165  |   -0.62 2274 |   -0.30 1944 |   -9.64 2436 |  SIUE
+2254  Josh Ojianwuna            =  -0.92      114  |   +0.05 1613 |   -0.96 2617 |   +1.20 1438 |  Ohio St.
+2255  Jordan Clark              =  -0.92      245  |   -1.43 2880 |   +0.51 1042 |  -11.78 2614 |  Montana
+2256  Chace Watley              =  -0.92      314  |   +0.10 1567 |   -1.02 2665 |   -7.33 2240 |  Wofford
+2257  AJ Patterson              =  -0.92      145  |   -0.47 2119 |   -0.46 2115 |   -6.63 2176 |  Air Force
+2258  EJ Mosley                 =  -0.92      270  |   -0.10 1766 |   -0.82 2486 |   -5.68 2094 |  Purdue Fort Wayne
+2259  Isaiah Kalala             =  -0.93      100  |   -1.46 2897 |   +0.53 1024 |   -8.85 2368 |  Longwood
+2260  Neo Avdalas               =  -0.93      100  |   -0.17 1828 |   -0.76 2436 |   +2.31 1349 |  North Carolina
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2261  Luke Flynn                =  -0.93      173  |   -0.06 1720 |   -0.87 2535 |  -12.28 2645 |  Wofford
+2262  Brandin Cummings          =  -0.93      132  |   +0.39 1273 |   -1.32 2840 |   -5.58 2081 |  Memphis
+2263  Donovan Oday              =  -0.93      306  |   +0.87  808 |   -1.80 3054 |   -5.29 2061 |  Troy
+2264  Rickey Paulding III       =  -0.93      105  |   -0.80 2435 |   -0.14 1775 |  -11.04 2564 |  Drexel
+2265  Gabrielius Jokubauskas    =  -0.94      162  |   +0.18 1479 |   -1.12 2735 |   -9.67 2441 |  Northern Ky.
+2266  Darryl Simmons II         =  -0.94       99  |   -0.48 2130 |   -0.46 2114 |   +0.04 1551 |  Villanova
+2267  Dylan Sanders             =  -0.94      209  |   -0.03 1692 |   -0.91 2574 |  -14.26 2766 |  Southern Utah
+2268  Kyler D'Augustino         =  -0.94      109  |   -1.22 2748 |   +0.28 1303 |   -3.99 1930 |  Ohio
+2269  Yohandry Ortiz            =  -0.94      147  |   -0.00 1669 |   -0.94 2599 |  -14.63 2785 |  LSU New Orleans
+2270  Sano Rutatika             =  -0.94      191  |   +0.53 1122 |   -1.47 2931 |   -8.75 2358 |  West Florida
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2271  Matheo Coffi              =  -0.94      339  |   -0.80 2439 |   -0.14 1782 |  -10.85 2544 |  NJIT
+2272  Babacar Sane              =  -0.95      135  |   -0.26 1910 |   -0.69 2359 |   +5.40 1065 |  St. John's (NY)
+2273  Trey Beamer               =  -0.95      306  |   -0.60 2256 |   -0.35 1994 |   -2.20 1758 |  FIU
+2274  James Graham              =  -0.95      267  |   -0.64 2297 |   -0.31 1956 |   -6.88 2196 |  Alabama A&M
+2275  Stefan Marjanovic         =  -0.95      122  |   -1.16 2710 |   +0.20 1399 |  -13.79 2738 |  Monmouth
+2276  Vernon Collins Jr.        =  -0.95      127  |   -1.56 2952 |   +0.61  946 |  -12.61 2668 |  UNC Greensboro
+2277  Ras Elijah Godbolt        =  -0.95      129  |   -1.26 2774 |   +0.31 1259 |  -12.45 2657 |  FDU
+2278  Jalik Dunkley             =  -0.95      263  |   -0.66 2310 |   -0.30 1940 |  -10.19 2484 |  Robert Morris
+2279  Karon Boyd                =  -0.96      339  |   -0.58 2243 |   -0.38 2031 |   -8.66 2352 |  Mercer
+2280  KJ Garris Jr              =  -0.96      237  |   -0.15 1811 |   -0.81 2474 |  -12.81 2684 |  Robert Morris
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2281  Dionjahe Thomas           =  -0.96      116  |   -0.67 2324 |   -0.29 1930 |  -12.78 2682 |  Northwestern St.
+2282  TJ.COPE                   =  -0.96      211  |   -1.07 2656 |   +0.11 1492 |   -6.82 2191 |  Tarleton St.
+2283  Ian Smikle                =  -0.97      132  |   +0.35 1322 |   -1.31 2835 |  -11.61 2601 |  UNI
+2284  Rashaan Mbemba            =  -0.97      182  |   -0.40 2049 |   -0.57 2237 |   -3.52 1884 |  Colorado St.
+2285  Dwayne Wimbley, Jr.       =  -0.97      333  |   -1.51 2927 |   +0.55 1009 |   -2.35 1779 |  Massachusetts
+2286  Caden Diggs               =  -0.97      107  |   +0.24 1413 |   -1.21 2776 |  -10.84 2542 |  Troy
+2287  Jaylan Ouwinga            =  -0.97      344  |   -0.78 2422 |   -0.19 1826 |   -4.30 1965 |  Toledo
+2288  Augusto Cassia            =  -0.98      203  |   -1.85 3050 |   +0.88  696 |   +1.96 1382 |  UTEP
+2289  Cam Cole                  =  -0.98      274  |   -1.71 3009 |   +0.74  840 |   -9.50 2427 |  Navy
+2290  Matthew Hampton           =  -0.98      255  |   -0.44 2099 |   -0.53 2199 |   +0.53 1498 |  Chattanooga
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2291  Gabe Cupps                =  -0.98      233  |   -0.24 1889 |   -0.75 2416 |   +2.00 1375 |  UIC
+2292  Sentinel Moore            =  -0.98      212  |   -0.80 2434 |   -0.19 1824 |   -6.63 2177 |  Campbell
+2293  Lance Carr                =  -0.99      225  |   -1.32 2819 |   +0.34 1222 |  -17.32 2913 |  ULM
+2294  Tyler Mrus                =  -0.99      270  |   -0.10 1765 |   -0.89 2547 |   -6.97 2204 |  The Citadel
+2295  John Squire               =  -0.99      290  |   -0.58 2240 |   -0.41 2063 |   -5.12 2043 |  New Hampshire
+2296  Jovani Ruff               =  -0.99      140  |   -1.83 3041 |   +0.84  726 |   -1.17 1649 |  California
+2297  Josh Holloway             =  -1.00      134  |   -0.57 2223 |   -0.43 2080 |   -6.11 2137 |  Memphis
+2298  Alex Constanza            =  -1.00      164  |   +0.24 1417 |   -1.23 2785 |   -1.28 1666 |  Pepperdine
+2299  Evan Haywood              =  -1.00      311  |   +0.42 1242 |   -1.42 2904 |   +0.89 1461 |  Pepperdine
+2300  Jordyn Kee                =  -1.00      114  |   -1.29 2803 |   +0.29 1285 |  -10.91 2548 |  Radford
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2301  Chiante Tramble           =  -1.00      108  |   +0.04 1623 |   -1.04 2680 |  -11.72 2609 |  Northern Colo.
+2302  Cian Medley               =  -1.00      373  |   -0.72 2363 |   -0.28 1926 |   -1.51 1694 |  East Carolina
+2303  Jamese Jordan             =  -1.00      149  |   -0.81 2451 |   -0.20 1840 |  -16.08 2863 |  Norfolk St.
+2304  Cameron Love              =  -1.01      136  |   +0.09 1572 |   -1.10 2717 |   -2.38 1784 |  Kansas City
+2305  Tristan Gross             =  -1.01      300  |   -1.22 2747 |   +0.21 1396 |   -7.60 2264 |  Radford
+2306  AT Manyuon                =  -1.01      173  |   -1.30 2810 |   +0.29 1289 |  -21.04 3025 |  Jackson St.
+2307  Jordan Brathwaite         =  -1.01      296  |   -0.85 2475 |   -0.16 1806 |   -8.63 2351 |  Yale
+2308  Justin Payne              =  -1.01       92  |   -0.68 2330 |   -0.33 1971 |  -15.71 2842 |  Morehead St.
+2309  Mekhi Connor              =  -1.02      203  |   -1.31 2816 |   +0.30 1283 |  -15.97 2853 |  UIW
+2310  Junseok Yeo               =  -1.03      226  |   -1.81 3035 |   +0.79  777 |   +6.75  955 |  Seattle U
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2311  Peter Da Cruz             =  -1.03      155  |   -1.11 2682 |   +0.09 1514 |  -13.90 2750 |  Hampton
+2312  Colby Garland             =  -1.03      308  |   -0.53 2189 |   -0.50 2166 |   -1.94 1731 |  Georgia Tech
+2313  Jackson Furman            =  -1.03      272  |   -0.51 2173 |   -0.52 2186 |  -12.35 2651 |  Southeastern La.
+2314  Jaquan Johnson            =  -1.03      183  |   -0.09 1754 |   -0.94 2600 |   +6.21  997 |  Iowa St.
+2315  Jayden Cooper             =  -1.04      186  |   -1.83 3042 |   +0.80  765 |   -4.52 1981 |  ETSU
+2316  Jacob Furphy              =  -1.04      119  |   -0.39 2046 |   -0.65 2317 |   +0.51 1500 |  Boston College
+2317  Dan Mukuna                =  -1.04      221  |   -0.88 2502 |   -0.16 1807 |   -9.64 2438 |  A&M-Corpus Christi
+2318  Da'Mori Lytch             =  -1.04      168  |   -0.33 1978 |   -0.71 2379 |   -4.67 2002 |  App State
+2319  Aidan Braccia             =  -1.04      106  |   -0.69 2333 |   -0.35 2003 |   -3.11 1845 |  San Francisco
+2320  Khalon Hudson             =  -1.04      112  |   -0.63 2282 |   -0.42 2069 |  -12.48 2660 |  Presbyterian
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2321  SAM.SIMMONS               =  -1.04      116  |   -0.12 1786 |   -0.92 2582 |   -5.45 2072 |  Richmond
+2322  Andrew Alia               =  -1.04      283  |   +0.19 1470 |   -1.24 2788 |   -1.33 1674 |  Drake
+2323  Miles Mitchell            =  -1.05       96  |   -1.93 3074 |   +0.88  695 |  -17.06 2904 |  Norfolk St.
+2324  Davion Cunningham         =  -1.05      119  |   -0.00 1670 |   -1.05 2682 |  -10.64 2519 |  Morehead St.
+2325  Lucius Gibson-Savadel     =  -1.05      257  |   -1.31 2812 |   +0.25 1329 |  -22.57 3066 |  UMES
+2326  Caleb Walker              =  -1.05      346  |   +0.03 1636 |   -1.09 2707 |   -3.71 1904 |  Air Force
+2327  Brandon Hardy             =  -1.05      286  |   -0.30 1952 |   -0.76 2428 |   -5.81 2112 |  Grambling
+2328  Narit Chotikavanic        =  -1.06      254  |   -0.30 1951 |   -0.76 2430 |   -0.60 1608 |  SFA
+2329  Teshaun Steele            =  -1.06      311  |   -1.47 2902 |   +0.41 1134 |   -6.33 2155 |  New Haven
+2330  Mohamed Diakite           =  -1.06      328  |   +0.43 1235 |   -1.49 2940 |   -9.76 2450 |  East Texas A&M
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2331  Kaidon Rayfield           =  -1.06      146  |   -1.29 2798 |   +0.23 1366 |  -12.29 2648 |  Northern Colo.
+2332  Cade Orness               =  -1.06      147  |   -1.80 3030 |   +0.74  830 |  -11.11 2571 |  Mount St. Mary's
+2333  Tomas Valentiny           =  -1.06      113  |   -1.31 2813 |   +0.24 1347 |   -1.06 1641 |  Stony Brook
+2334  Ismail Habib              =  -1.07      334  |   -0.74 2381 |   -0.32 1965 |  -16.07 2861 |  UIW
+2335  Alex Doyle                =  -1.07      152  |   -0.35 2007 |   -0.71 2382 |  -21.14 3028 |  Stetson
+2336  Noah Shelby               =  -1.07      278  |   +0.54 1105 |   -1.61 2990 |   -5.18 2054 |  UT Arlington
+2337  Jayshayne Woodard         =  -1.07      116  |   -0.40 2058 |   -0.67 2332 |   -6.63 2175 |  East Carolina
+2338  Jeremiah Quigley          =  -1.07      326  |   -0.49 2137 |   -0.58 2245 |   -3.98 1929 |  Binghamton
+2339  Delyle Williams           =  -1.07      177  |   -0.37 2026 |   -0.70 2375 |  -18.24 2937 |  Jackson St.
+2340  Ethan Greenberg           =  -1.07      178  |   +0.39 1271 |   -1.47 2930 |   -5.73 2103 |  Air Force
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2341  Sam Donald                =  -1.07      328  |   +0.42 1240 |   -1.49 2943 |   -8.82 2366 |  Bellarmine
+2342  Jae'Coby Osborne          =  -1.07      299  |   -0.85 2481 |   -0.22 1866 |   -7.89 2291 |  New Mexico St.
+2343  Carson Vis                =  -1.07      317  |   +0.16 1504 |   -1.23 2786 |   -8.71 2355 |  UNI
+2344  Cameron Brown             =  -1.08      128  |   -0.52 2176 |   -0.56 2223 |  -10.35 2499 |  Little Rock
+2345  Alex Cotton               =  -1.08      261  |   -1.40 2856 |   +0.32 1240 |   -4.53 1984 |  Howard
+2346  Eric Mejia                =  -1.08      126  |   -0.84 2468 |   -0.24 1882 |   -6.97 2203 |  Fairfield
+2347  Rashawn Inglemon          =  -1.08      383  |   +1.26  534 |   -2.34 3152 |   -4.83 2011 |  Campbell
+2348  MJ Russell                =  -1.08      211  |   -0.62 2277 |   -0.46 2124 |   -2.39 1785 |  SFA
+2349  JR Jacobs                 =  -1.08      274  |   -0.29 1937 |   -0.79 2460 |   -8.90 2376 |  FDU
+2350  Thomas Allard             =  -1.08      294  |   +0.51 1141 |   -1.60 2987 |   +0.74 1476 |  Penn St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2351  Farouk Muntari            =  -1.09       94  |   -2.11 3104 |   +1.01  590 |   -8.68 2353 |  Delaware St.
+2352  Clayton Mpiana            =  -1.10      163  |   -0.62 2272 |   -0.48 2147 |  -14.92 2798 |  Montana
+2353  Samuel Shoptaw            =  -1.10      153  |   -0.52 2179 |   -0.58 2241 |   -1.79 1723 |  South Alabama
+2354  Kaan Onat                 =  -1.10      172  |   -0.96 2561 |   -0.14 1772 |   -3.19 1853 |  UT Martin
+2355  Gabrielius Bubnys         =  -1.10       96  |   -0.53 2193 |   -0.57 2232 |   -5.13 2046 |  UT Martin
+2356  Josiah Lawson             =  -1.10      206  |   -0.81 2454 |   -0.29 1931 |   -3.87 1923 |  Howard
+2357  David Simonovic           =  -1.10      202  |   +0.11 1559 |   -1.21 2775 |   -6.22 2143 |  Drexel
+2358  Bencao Vungo              =  -1.11      302  |   -0.78 2423 |   -0.32 1960 |  -17.99 2930 |  Texas Southern
+2359  Eddrin Bronson            =  -1.11      198  |   -0.74 2384 |   -0.36 2015 |   -5.83 2116 |  The Citadel
+2360  Treyvon Maddox            =  -1.11      129  |   -1.24 2760 |   +0.13 1466 |   -1.91 1728 |  UNCW
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2361  Joshua Osayanrhion        =  -1.11      123  |   -0.35 1999 |   -0.76 2433 |  -13.64 2727 |  Queens (NC)
+2362  Damarion Bonds            =  -1.11      185  |   -0.86 2485 |   -0.25 1895 |  -20.08 3000 |  Alabama St.
+2363  Anthony Finkley           =  -1.11      267  |   -0.61 2264 |   -0.50 2173 |   -4.85 2014 |  La Salle
+2364  Carson Schwieger          =  -1.11      171  |   -0.76 2406 |   -0.36 2006 |   -1.67 1709 |  Tulane
+2365  Charles Barnes            =  -1.11      196  |   -0.51 2161 |   -0.60 2277 |  -10.52 2510 |  UNC Greensboro
+2366  Chris Komin               =  -1.11      275  |   +0.74  932 |   -1.85 3068 |   -9.56 2430 |  Northern Ariz.
+2367  Caleb Zhu                 =  -1.11      135  |   -1.10 2668 |   -0.02 1636 |   -9.28 2407 |  Elon
+2368  Eli DeLaurier             =  -1.12      160  |   -0.13 1790 |   -0.99 2640 |   -5.06 2041 |  East Carolina
+2369  Kevin de Kovachich        =  -1.12       99  |   -1.06 2643 |   -0.06 1685 |   -9.71 2446 |  Middle Tenn.
+2370  Trey Patterson            =  -1.12      184  |   -0.69 2336 |   -0.43 2082 |   -9.80 2457 |  Saint Peter's
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2371  Adrian Petkovic           =  -1.12      123  |   -1.00 2595 |   -0.12 1748 |   -6.81 2188 |  Drexel
+2372  Mathok Majok              =  -1.12      128  |   -0.42 2075 |   -0.69 2368 |   -9.22 2400 |  Charleston So.
+2373  Jack Riley                =  -1.12      311  |   -0.76 2407 |   -0.36 2014 |  -10.58 2513 |  Western Ill.
+2374  RJ Taylor                 =  -1.12      251  |   -0.06 1726 |   -1.06 2689 |  -18.20 2935 |  Oakland
+2375  TRE.BLASSINGAME           =  -1.12      186  |   -0.75 2391 |   -0.37 2029 |   -9.68 2443 |  William & Mary
+2376  Chris Walker              =  -1.12      273  |   -1.39 2850 |   +0.26 1323 |  -15.06 2807 |  Norfolk St.
+2377  Tarris Bouie              =  -1.12      100  |   -0.87 2492 |   -0.26 1900 |   -2.01 1740 |  Alabama
+2378  Andre Wright Jr.          =  -1.12      372  |   -0.37 2029 |   -0.75 2425 |   -5.61 2087 |  Campbell
+2379  Josh Townley-Thomas       =  -1.12      185  |   -0.54 2196 |   -0.58 2249 |   -6.78 2186 |  South Dakota
+2380  Collin Kuhl               =  -1.13      194  |   +0.78  896 |   -1.90 3088 |  -21.72 3044 |  Stetson
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2381  David Fuchs               =  -1.13      195  |   -0.78 2419 |   -0.35 1993 |   -3.29 1863 |  Clemson
+2382  Melian Martinez           =  -1.13       90  |   -0.62 2280 |   -0.51 2178 |  -21.45 3036 |  Bethune-Cookman
+2383  Jack Smiley               =  -1.14      263  |   -0.34 1985 |   -0.81 2468 |   -3.44 1877 |  Belmont
+2384  DJ Shine                  =  -1.14      247  |   -0.69 2337 |   -0.45 2113 |   -8.73 2357 |  West Florida
+2385  Vinny Sigona              =  -1.15      215  |   -0.34 1987 |   -0.81 2472 |  -13.77 2736 |  Canisius
+2386  Jasiah Cannady            =  -1.15      291  |   -1.59 2967 |   +0.44 1111 |   -3.72 1905 |  UMass Lowell
+2387  Johann Pautsch            =  -1.15      134  |   -0.43 2083 |   -0.72 2389 |  -12.82 2685 |  Southern Ind.
+2388  Will Davies               =  -1.15      387  |   +1.04  661 |   -2.19 3128 |   -4.89 2021 |  Vermont
+2389  Hunter Te Ratana          =  -1.15      174  |   -1.11 2677 |   -0.04 1664 |  -18.39 2945 |  Mercyhurst
+2390  Raúl Villar               =  -1.15      233  |   -0.28 1933 |   -0.87 2531 |   -9.33 2411 |  Elon
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2391  Jalyke Gaines-Wyatt       =  -1.15      398  |   -0.17 1835 |   -0.98 2633 |   -6.92 2200 |  Southern Miss.
+2392  Kayden Fish               =  -1.16      124  |   -0.07 1729 |   -1.09 2708 |   -5.96 2124 |  Belmont
+2393  Caden Harris              =  -1.16      186  |   -0.36 2011 |   -0.80 2466 |  -15.99 2855 |  North Ala.
+2394  Ralfs Rudusans            =  -1.16      107  |   -1.06 2646 |   -0.10 1728 |   -8.57 2345 |  Lehigh
+2395  Parrish Edmond, Jr.       =  -1.16      188  |   +0.08 1583 |   -1.24 2793 |   -1.59 1701 |  Siena
+2396  Maleek Arington           =  -1.16      178  |   -0.62 2276 |   -0.54 2205 |   +4.53 1145 |  Seattle U
+2397  Samuele Miccoli           =  -1.16      307  |   -0.66 2314 |   -0.50 2167 |   -5.60 2085 |  Niagara
+2398  Jaevian Alston            =  -1.16      104  |   -0.34 1986 |   -0.83 2489 |  -12.61 2669 |  Coastal Carolina
+2399  Dennis Evans              =  -1.17      153  |   -0.94 2549 |   -0.22 1867 |   +6.40  977 |  Oregon St.
+2400  Yuto Yamanouchi-Williams  =  -1.17      131  |   -1.18 2727 |   +0.02 1596 |  -12.79 2683 |  Southern Ind.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2401  Jacob Hogarth             =  -1.17      135  |   -0.57 2228 |   -0.60 2264 |   -4.87 2017 |  James Madison
+2402  Xander Alarie             =  -1.17      156  |   -1.40 2861 |   +0.23 1363 |   -7.07 2214 |  Bradley
+2403  Ben Tweedy                =  -1.17      197  |   -0.81 2447 |   -0.37 2020 |   -8.35 2328 |  Manhattan
+2404  Junior Sileu              =  -1.17       97  |   -1.06 2649 |   -0.11 1741 |  -18.91 2962 |  Nicholls
+2405  Stef van Bussel           =  -1.17      211  |   -0.57 2226 |   -0.60 2274 |   -5.96 2126 |  South Dakota
+2406  Cam McDaniels             =  -1.17      186  |   -0.04 1700 |   -1.13 2742 |   +2.56 1323 |  UTEP
+2407  Tim Walker                =  -1.18      210  |   -1.53 2940 |   +0.36 1203 |   -7.64 2271 |  New Haven
+2408  Tyler Thompson            =  -1.18      238  |   -0.98 2575 |   -0.20 1846 |  -12.28 2646 |  Montana
+2409  Drew Haffner              =  -1.18      132  |   -0.42 2070 |   -0.76 2429 |   -8.79 2361 |  Abilene Christian
+2410  Max Langenfeld            =  -1.18      264  |   -0.12 1785 |   -1.06 2688 |   -3.30 1864 |  Evansville
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2411  Redd Thompson Jr.         =  -1.18      371  |   -0.81 2448 |   -0.37 2030 |   -9.37 2416 |  Mount St. Mary's
+2412  Omer Mayer                =  -1.18      150  |   -1.86 3053 |   +0.68  885 |   -3.46 1878 |  Purdue
+2413  Alijah Curry              =  -1.18       89  |   -2.35 3141 |   +1.17  480 |  -13.79 2739 |  Jacksonville St.
+2414  Zion Sensley              =  -1.18      377  |   -0.30 1953 |   -0.88 2544 |   -1.58 1699 |  LMU (CA)
+2415  Rich Barron               =  -1.19      141  |   -0.98 2580 |   -0.20 1850 |  -10.22 2488 |  Toledo
+2416  Timeo Pons                =  -1.19      201  |   +0.55 1090 |   -1.74 3037 |   -7.93 2295 |  Abilene Christian
+2417  Oliver Spence             =  -1.19      126  |   -0.49 2144 |   -0.69 2365 |  -15.45 2826 |  Morgan St.
+2418  Kellen Robinson           =  -1.19      127  |   -1.05 2633 |   -0.14 1783 |  -10.97 2556 |  Lindenwood
+2419  Deion Ware                =  -1.19      112  |   -0.19 1851 |   -1.00 2645 |  -16.06 2860 |  Louisiana
+2420  Tanner Thomas             =  -1.19      288  |   -0.73 2369 |   -0.46 2130 |   -8.86 2371 |  Hofstra
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2421  Azmar Abdullah            =  -1.20      309  |   -0.59 2250 |   -0.60 2273 |   -1.78 1721 |  Boston U.
+2422  Bastien Rieber            =  -1.20      318  |   -0.18 1839 |   -1.02 2663 |   -6.41 2159 |  Niagara
+2423  Lucas Sekasi              =  -1.20      341  |   -0.74 2385 |   -0.45 2110 |   -6.06 2132 |  Quinnipiac
+2424  Quincy Allen              =  -1.20      262  |   +0.03 1642 |   -1.22 2783 |  -13.00 2697 |  Southeastern La.
+2425  Travelle Bryson           =  -1.20      150  |   -0.44 2092 |   -0.76 2434 |  -12.63 2673 |  Western Caro.
+2426  Camaren Sparrow           =  -1.20      296  |   -1.57 2956 |   +0.37 1187 |  -15.66 2839 |  Coppin St.
+2427  Isaac Johnson             =  -1.20      145  |   -0.96 2562 |   -0.24 1884 |   -7.17 2221 |  Manhattan
+2428  Uchenna Amene             =  -1.20       90  |   -0.95 2554 |   -0.25 1896 |  -13.32 2710 |  Central Mich.
+2429  Seifeldin Hendawy         =  -1.20      313  |   -0.16 1825 |   -1.04 2679 |  -11.28 2582 |  Winthrop
+2430  RJ Smith                  =  -1.20      173  |   -1.59 2965 |   +0.39 1171 |   -7.91 2294 |  La Salle
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2431  Bobby Cannon              =  -1.21      184  |   -1.04 2622 |   -0.17 1811 |  -23.96 3089 |  Alcorn
+2432  RChaun King               =  -1.21      140  |   -1.10 2669 |   -0.11 1740 |  -25.16 3109 |  Southern U.
+2433  Antoine Almuttar          =  -1.21      240  |   -0.49 2131 |   -0.72 2393 |  -11.14 2573 |  Northwestern St.
+2434  Jordyn Buchanan           =  -1.21      185  |   -1.22 2749 |   +0.01 1598 |   -4.55 1989 |  East Carolina
+2435  Kevin Kearney             =  -1.21      133  |   -0.36 2010 |   -0.85 2513 |  -12.88 2688 |  Manhattan
+2436  Isaiah Campbell-Finch     =  -1.21      137  |   -0.22 1877 |   -0.99 2639 |   -7.58 2263 |  Samford
+2437  JJ Gray                   =  -1.21      189  |   +0.23 1428 |   -1.44 2916 |  -11.36 2586 |  Long Beach St.
+2438  Shadrak Lasu              =  -1.21      147  |   -1.48 2908 |   +0.27 1314 |  -11.44 2589 |  Eastern Ky.
+2439  Alexander Lesburt Jr.     =  -1.22      361  |   -0.88 2503 |   -0.34 1984 |   -5.59 2084 |  Merrimack
+2440  Kjay Bradley              =  -1.22      263  |   -0.70 2354 |   -0.51 2182 |   -0.91 1628 |  CSU Bakersfield
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2441  Harrison Pickett          =  -1.22      121  |   -1.63 2985 |   +0.41 1139 |  -34.93 3174 |  Ark.-Pine Bluff
+2442  Donovan Hunter            =  -1.22      155  |   -0.44 2093 |   -0.78 2449 |  -14.20 2762 |  Southern Ind.
+2443  Manasseh Stackhouse       =  -1.22      220  |   -0.63 2291 |   -0.59 2256 |   -3.96 1927 |  IU Indy
+2444  Davis Kern                =  -1.22      254  |   +0.22 1441 |   -1.44 2917 |   +0.69 1478 |  South Dakota St.
+2445  Ashton Walker             =  -1.22      309  |   -1.26 2773 |   +0.04 1572 |  -11.78 2615 |  Monmouth
+2446  Landyn Colyer             =  -1.22      208  |   -1.25 2767 |   +0.03 1579 |   -7.25 2227 |  Middle Tenn.
+2447  Isaiah Barganier          =  -1.22      124  |   -1.23 2754 |   +0.00 1613 |  -23.49 3081 |  Alabama St.
+2448  Cooper Kesler             =  -1.22      325  |   -0.50 2148 |   -0.73 2400 |   -5.55 2078 |  Lafayette
+2449  Ethan Duncan              =  -1.22      222  |   -0.43 2084 |   -0.79 2458 |   -5.91 2122 |  California Baptist
+2450  Ryan Bewley               =  -1.23      167  |   -0.87 2494 |   -0.36 2009 |  -15.03 2806 |  LIU
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2451  Jaylen Curry              =  -1.23      266  |   -0.79 2430 |   -0.44 2093 |   +4.66 1137 |  Virginia Tech
+2452  Niko Abusara              =  -1.23      154  |   +0.07 1593 |   -1.30 2827 |   -7.95 2298 |  Dartmouth
+2453  Sidi Gueye                =  -1.23      153  |   +0.52 1137 |   -1.75 3038 |   -1.83 1725 |  Santa Clara
+2454  Dylan Rowe                =  -1.23      149  |   -0.13 1788 |   -1.11 2725 |  -10.28 2494 |  Missouri St.
+2455  David Simon               =  -1.23      129  |   -0.63 2294 |   -0.60 2268 |  -18.35 2941 |  West Ga.
+2456  Hayden Wood               =  -1.24      205  |   +0.11 1554 |   -1.35 2860 |  -12.37 2652 |  Jacksonville
+2457  Kyle Marshall             =  -1.24      119  |   -0.80 2436 |   -0.44 2099 |  -17.38 2914 |  Bucknell
+2458  Matthew Zobrist           =  -1.24      162  |   -0.39 2044 |   -0.85 2512 |   -5.52 2075 |  Belmont
+2459  Christian Henry           =  -1.24      195  |   -0.72 2364 |   -0.52 2190 |   -4.98 2033 |  Kent St.
+2460  Andre Ngomabie            =  -1.24      136  |   -0.73 2367 |   -0.52 2185 |   -8.30 2324 |  South Carolina St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2461  William Kassi             =  -1.24      138  |   +0.01 1660 |   -1.25 2800 |  -22.02 3055 |  Oakland
+2462  Gage Howard               =  -1.24      144  |   -0.90 2515 |   -0.35 1990 |  -13.96 2754 |  Loyola Maryland
+2463  Carl Parrish              =  -1.25      330  |   -0.04 1702 |   -1.20 2771 |   -8.36 2329 |  Presbyterian
+2464  Mykolaus Ivanauskas       =  -1.25      125  |   -0.81 2452 |   -0.44 2091 |   -4.17 1949 |  NIU
+2465  Mark Brown                =  -1.25      263  |   +0.09 1575 |   -1.34 2852 |  -10.24 2490 |  Utah Tech
+2466  Taj Glover                =  -1.25       98  |   -0.88 2506 |   -0.37 2021 |  -15.57 2834 |  Sacramento St.
+2467  Nehemiah Turner           =  -1.25      125  |   -0.87 2500 |   -0.38 2032 |  -14.80 2793 |  Jacksonville
+2468  Tycen McDaniels           =  -1.25      205  |   -0.74 2380 |   -0.51 2176 |   -7.48 2253 |  UT Arlington
+2469  Nedas Cholevinskas        =  -1.25       90  |   -0.53 2192 |   -0.72 2391 |  -12.17 2634 |  Quinnipiac
+2470  Dylan Godfrey             =  -1.26      243  |   -0.28 1924 |   -0.98 2634 |   -5.19 2055 |  Binghamton
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2471  Hunter Vaughn             =  -1.26      175  |   -1.20 2735 |   -0.06 1683 |   -9.15 2392 |  Western Ill.
+2472  Naas Cunningham           =  -1.26      253  |   -0.49 2134 |   -0.78 2444 |   -7.71 2276 |  Jacksonville St.
+2473  Cameron Wallace           =  -1.26      262  |   -0.01 1681 |   -1.26 2802 |   -7.89 2293 |  Southern Miss.
+2474  Richie Rosa               =  -1.26      149  |   -1.33 2824 |   +0.06 1538 |  -18.46 2947 |  Rider
+2475  Jonny Jordan Jr.          =  -1.27      280  |   -0.60 2258 |   -0.67 2334 |  -11.13 2572 |  Omaha
+2476  Kaleb Siler               =  -1.27      191  |   -1.41 2865 |   +0.13 1468 |   -7.11 2216 |  Middle Tenn.
+2477  Steele Venters            =  -1.28      252  |   +0.52 1128 |   -1.80 3055 |   -0.40 1585 |  Washington
+2478  ArDarius Grayson          =  -1.28      270  |   +0.38 1292 |   -1.65 3009 |  -14.33 2770 |  Weber St.
+2479  Jerry Guerrero            =  -1.28      131  |   +0.20 1465 |   -1.47 2933 |  -15.09 2810 |  Canisius
+2480  Leo Beath                 =  -1.28      259  |   +0.03 1644 |   -1.31 2830 |   -8.06 2308 |  UC San Diego
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2481  Andre Mills               =  -1.28      228  |   -0.64 2298 |   -0.64 2306 |   +1.93 1388 |  Maryland
+2482  Nasir Muhammad            =  -1.28      301  |   -1.23 2755 |   -0.05 1677 |   -4.38 1973 |  Delaware St.
+2483  Nasir Mann                =  -1.29      450  |   +1.17  594 |   -2.46 3167 |   -7.48 2252 |  Queens (NC)
+2484  Braden Housley            =  -1.29      230  |   -0.37 2023 |   -0.92 2589 |   -3.61 1897 |  Utah Valley
+2485  Treysen Eaglestaff        =  -1.29      200  |   -0.05 1715 |   -1.24 2791 |   -9.44 2425 |  UC San Diego
+2486  Jordan Gabriel            =  -1.29      207  |   -1.03 2616 |   -0.27 1910 |   -5.02 2036 |  Marist
+2487  Robert Davis Jr.          =  -1.30      222  |   +0.08 1592 |   -1.37 2873 |   -9.81 2459 |  Troy
+2488  Ja'Caiden Cone            =  -1.30      100  |   -0.64 2302 |   -0.66 2323 |  -11.26 2580 |  South Carolina St.
+2489  Josh Scott                =  -1.30      218  |   -0.57 2224 |   -0.73 2407 |  -11.31 2583 |  Lipscomb
+2490  Bryan Ndjonga             =  -1.30      248  |   -0.80 2445 |   -0.50 2170 |   -0.48 1597 |  Stony Brook
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2491  Rich Brisco               =  -1.31      290  |   -1.06 2642 |   -0.25 1893 |  -16.09 2864 |  Rider
+2492  Iverson King              =  -1.31      156  |   -0.33 1983 |   -0.97 2624 |  -10.85 2545 |  Presbyterian
+2493  Kenyon Goodin             =  -1.31      294  |   -1.01 2597 |   -0.31 1952 |   -9.54 2429 |  Bellarmine
+2494  Zion Wilburn              =  -1.31      126  |   -0.63 2293 |   -0.68 2350 |   -2.33 1775 |  Georgia St.
+2495  Torrey Brooks Jr          =  -1.31      234  |   -0.43 2085 |   -0.88 2541 |  -11.00 2559 |  Monmouth
+2496  Isaiah Vick               =  -1.31      245  |   -1.64 2986 |   +0.32 1236 |  -10.61 2516 |  Northwestern St.
+2497  Daeshun Ruffin            =  -1.32      186  |   -1.91 3072 |   +0.59  959 |  -24.78 3104 |  Jackson St.
+2498  Wilguens Junior Exacte    =  -1.32      329  |   -0.87 2497 |   -0.45 2107 |  -10.48 2507 |  Mount St. Mary's
+2499  Chamberlain Burgess       =  -1.32      208  |   -1.44 2885 |   +0.12 1480 |  -14.23 2765 |  Weber St.
+2500  Rokas Zilys               =  -1.33      185  |   -0.10 1767 |   -1.22 2782 |   -5.12 2044 |  VMI
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2501  Omer Hamama               =  -1.33      145  |   -0.59 2245 |   -0.74 2413 |  -12.38 2653 |  Eastern Ky.
+2502  Zoumana Traore            =  -1.33      253  |   -2.82 3173 |   +1.49  305 |   -7.86 2288 |  New Haven
+2503  Fidel Rotta               =  -1.34      217  |   -0.24 1893 |   -1.10 2714 |   -8.85 2367 |  Niagara
+2504  Aidan Losiewicz           =  -1.34      132  |   -0.16 1827 |   -1.17 2758 |  -10.23 2489 |  New Haven
+2505  Derek Edmond              =  -1.34      323  |   -1.48 2906 |   +0.14 1455 |   -7.05 2210 |  USC Upstate
+2506  Erik Oliver-Bush          =  -1.34      264  |   -2.80 3172 |   +1.46  318 |   -6.85 2193 |  New Hampshire
+2507  Mazi Mosley               =  -1.34      323  |   -0.89 2510 |   -0.45 2104 |   -1.92 1730 |  LMU (CA)
+2508  Cam Lowe                  =  -1.34      276  |   +1.49  403 |   -2.83 3183 |   -9.26 2403 |  Wofford
+2509  Kam Sanders               =  -1.35      346  |   +0.48 1172 |   -1.83 3060 |   -4.53 1985 |  Air Force
+2510  Clayton Everett, Jr       =  -1.35      102  |   -1.13 2692 |   -0.21 1861 |  -12.20 2638 |  South Carolina St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2511  Bobby Montgomery Jr.      =  -1.35      213  |   -1.85 3049 |   +0.50 1054 |   -7.15 2219 |  Binghamton
+2512  Evan Morton               =  -1.35      234  |   -0.79 2432 |   -0.56 2222 |  -11.79 2616 |  UMBC
+2513  Amont'e Allen-Johnson     =  -1.35      307  |   -0.28 1926 |   -1.07 2697 |   -7.41 2247 |  USC Upstate
+2514  Courtney Wallace          =  -1.35      263  |   -1.45 2893 |   +0.10 1503 |   -7.94 2297 |  Yale
+2515  Sebastian Hartmann        =  -1.35      249  |   -0.91 2527 |   -0.44 2098 |   -3.25 1861 |  Kansas City
+2516  DeAndre Lewis             =  -1.35      162  |   -0.63 2290 |   -0.72 2398 |   -9.35 2412 |  Purdue Fort Wayne
+2517  Ayuba Bryant Jr.          =  -1.36      225  |   -0.97 2568 |   -0.39 2046 |   -9.49 2426 |  North Florida
+2518  Melvin Bell Jr.           =  -1.36      347  |   +0.49 1162 |   -1.85 3069 |   -9.28 2406 |  North Dakota St.
+2519  Reece Robinson            =  -1.36      166  |   -0.26 1908 |   -1.10 2720 |   -5.64 2089 |  North Texas
+2520  Truman Byrne              =  -1.36      234  |   -0.35 2003 |   -1.01 2655 |  -13.63 2726 |  Lipscomb
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2521  Devin Brown               =  -1.36      137  |   -1.58 2961 |   +0.22 1386 |  -13.13 2708 |  Alabama A&M
+2522  Daquan Davis              =  -1.36      395  |   -1.22 2746 |   -0.15 1786 |  -12.70 2678 |  LIU
+2523  Rylan Parsley             =  -1.37      118  |   -0.77 2413 |   -0.60 2265 |   -6.41 2161 |  Fresno St.
+2524  Brandon Arnold            =  -1.37      118  |   -1.38 2845 |   +0.01 1604 |   -9.83 2462 |  Marist
+2525  Always Wright             =  -1.37      135  |   +0.04 1618 |   -1.41 2897 |  -11.90 2621 |  UTRGV
+2526  Villiam Garcia Adsten     =  -1.37      153  |   -1.94 3079 |   +0.57  982 |  -13.36 2712 |  Maine
+2527  SIMMMARTEN.SAADI          =  -1.37      131  |   -0.24 1891 |   -1.13 2738 |  -13.49 2719 |  Central Ark.
+2528  Lucas Scroggins           =  -1.37      162  |   -0.77 2414 |   -0.60 2272 |   -1.28 1665 |  UIC
+2529  Jalen Harper              =  -1.37      104  |   -0.51 2166 |   -0.86 2526 |   +0.31 1534 |  Rhode Island
+2530  Jamil Miller              =  -1.38      312  |   -0.96 2557 |   -0.42 2079 |  -11.99 2626 |  Eastern Wash.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2531  Dani Pounds               =  -1.38      153  |   -1.75 3017 |   +0.37 1193 |  -12.94 2693 |  Louisiana
+2532  Justin McCarter           =  -1.38      183  |   +0.03 1639 |   -1.41 2898 |  -10.14 2479 |  Eastern Ky.
+2533  Kade Speckman             =  -1.38      104  |   -0.70 2352 |   -0.68 2352 |  -13.90 2748 |  Indiana St.
+2534  Jinup Dobuol              =  -1.38      135  |   -1.84 3048 |   +0.46 1093 |  -15.73 2844 |  Monmouth
+2535  Gus Etchison              =  -1.38      265  |   +0.07 1595 |   -1.46 2926 |   -5.37 2068 |  IU Indy
+2536  Bryce Eaton               =  -1.38      258  |   -1.96 3081 |   +0.58  980 |   -8.50 2339 |  Saint Peter's
+2537  PJ Farmer                 =  -1.38      195  |   +0.27 1386 |   -1.65 3010 |  -12.76 2680 |  Southeast Mo. St.
+2538  Clem Edomwonyin           =  -1.39      193  |   -0.94 2546 |   -0.45 2111 |   -9.09 2390 |  Drexel
+2539  Thomas Duchamp            =  -1.39      239  |   -1.27 2782 |   -0.12 1754 |  -12.11 2630 |  East Texas A&M
+2540  Larry Hughes II           =  -1.39      222  |   -1.45 2895 |   +0.06 1537 |  -12.45 2656 |  Sacramento St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2541  Tyler Weaver              =  -1.39      113  |   -0.72 2361 |   -0.68 2345 |   -8.22 2323 |  Utah Valley
+2542  Thomas Ndong              =  -1.40      110  |   -0.25 1899 |   -1.15 2748 |   -2.97 1825 |  Saint Mary's (CA)
+2543  Macarhy Morris            =  -1.40      298  |   -0.54 2197 |   -0.86 2518 |  -12.44 2655 |  Idaho St.
+2544  Jordan Cain               =  -1.40      111  |   -1.90 3067 |   +0.50 1046 |  -13.84 2744 |  Western Ill.
+2545  Thiago Sucatzky           =  -1.40      219  |   -0.00 1672 |   -1.40 2890 |  -22.90 3069 |  Stetson
+2546  Max Frazier               =  -1.40      300  |   -1.42 2874 |   +0.02 1586 |  -11.73 2611 |  Hampton
+2547  Willan Marie-Anais        =  -1.40      185  |   -0.71 2358 |   -0.69 2361 |   -8.04 2306 |  Abilene Christian
+2548  Jordan Briggs             =  -1.40      185  |   -1.05 2636 |   -0.35 1998 |  -16.68 2892 |  Detroit Mercy
+2549  Edir Ortiz                =  -1.40      206  |   -0.25 1900 |   -1.15 2750 |   -9.94 2469 |  Purdue Fort Wayne
+2550  Rashaad Davis             =  -1.40      288  |   +0.24 1418 |   -1.64 3000 |  -14.37 2774 |  Southern Utah
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2551  Benjamin Thornbrue        =  -1.40      192  |   -1.05 2638 |   -0.35 2002 |   -8.77 2359 |  Bradley
+2552  Nas Hart                  =  -1.40      227  |   -1.44 2883 |   +0.03 1575 |   -6.17 2139 |  Quinnipiac
+2553  Chip Brunt                =  -1.41      100  |   -1.25 2762 |   -0.16 1802 |  -23.64 3085 |  Jackson St.
+2554  Marcus Banks              =  -1.41      259  |   -0.55 2212 |   -0.85 2516 |   -8.17 2316 |  The Citadel
+2555  Malik Olafioye            =  -1.41      154  |   -1.05 2631 |   -0.36 2012 |  -14.87 2795 |  Chicago St.
+2556  Joshua Ingram             =  -1.41      244  |   -0.56 2219 |   -0.85 2510 |   -4.03 1934 |  Lehigh
+2557  Reece Hagy                =  -1.42      100  |   -1.02 2614 |   -0.39 2050 |  -11.65 2605 |  IU Indy
+2558  Jean Paul Ndong           =  -1.42      112  |   -0.92 2529 |   -0.50 2169 |  -16.39 2879 |  UMBC
+2559  Makhi Myles               =  -1.42      145  |   +0.98  715 |   -2.39 3159 |  -24.75 3103 |  Stetson
+2560  Deshawn Jean-Charles      =  -1.42      180  |   -0.55 2210 |   -0.87 2528 |  -14.70 2788 |  LIU
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2561  Daivion Traylor           =  -1.42      238  |   -0.42 2067 |   -1.00 2646 |  -13.10 2705 |  Western Ill.
+2562  Jayden Wright             =  -1.42      232  |   -0.50 2149 |   -0.92 2586 |  -16.57 2887 |  Eastern Ill.
+2563  Max Green                 =  -1.42      247  |   -0.78 2417 |   -0.64 2311 |   -3.31 1866 |  Col. of Charleston
+2564  Isaiah Alexander          =  -1.42      229  |   -0.45 2109 |   -0.97 2621 |   -7.89 2292 |  West Florida
+2565  Logan Threatt             =  -1.42      141  |   -0.53 2188 |   -0.89 2555 |  -11.64 2604 |  Denver
+2566  Jeremiah Hammond          =  -1.42      193  |   +0.12 1542 |   -1.55 2971 |  -13.07 2704 |  Northern Colo.
+2567  Miles Goodman             =  -1.43      101  |   -0.76 2402 |   -0.67 2335 |  -12.19 2636 |  UT Arlington
+2568  Spencer Elliott           =  -1.43      130  |   -1.11 2674 |   -0.32 1964 |   -3.65 1900 |  UNCW
+2569  DJ Daniel                 =  -1.43      156  |   -0.76 2405 |   -0.68 2341 |  -13.47 2717 |  Gardner-Webb
+2570  Joao Panzo                =  -1.43       95  |   -1.67 2999 |   +0.24 1354 |  -10.09 2476 |  VMI
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2571  Daniil Glazkov            =  -1.44      113  |   -1.44 2888 |   +0.01 1606 |  -13.92 2752 |  Vermont
+2572  Will Mortimore            =  -1.44      140  |   +0.04 1625 |   -1.48 2937 |   -8.21 2319 |  Col. of Charleston
+2573  Ryan Abelman              =  -1.44      259  |   +0.80  869 |   -2.24 3135 |  -10.51 2509 |  Northern Ariz.
+2574  Vophcy Prophete           =  -1.44      164  |   -0.49 2141 |   -0.95 2604 |  -13.44 2716 |  FDU
+2575  Ahmed Nedal Abdelrahman   =  -1.44      185  |   -0.13 1794 |   -1.31 2833 |  -20.50 3008 |  Texas Southern
+2576  Noah Amenhauser           =  -1.44      215  |   +0.35 1310 |   -1.80 3051 |  -10.65 2521 |  Long Beach St.
+2577  Leandro Gysel             =  -1.45      256  |   -1.39 2854 |   -0.06 1679 |  -12.65 2676 |  Le Moyne
+2578  Jaelyn Lee                =  -1.45      161  |   -0.15 1813 |   -1.30 2826 |  -23.14 3074 |  Prairie View
+2579  Elton Smith               =  -1.45      110  |   -0.62 2271 |   -0.83 2494 |   -9.95 2470 |  ETSU
+2580  Mikkel Tyne               =  -1.45      199  |   -0.33 1974 |   -1.12 2736 |   -7.03 2208 |  Buffalo
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2581  Miikka Muurinen           =  -1.45      202  |   -0.21 1862 |   -1.25 2796 |   +5.62 1039 |  Arkansas
+2582  Carson Smith              =  -1.45      111  |   +0.41 1260 |   -1.86 3071 |  -16.33 2877 |  North Dakota St.
+2583  Jon Mani                  =  -1.45      272  |   -1.51 2928 |   +0.06 1543 |  -11.14 2574 |  UNC Greensboro
+2584  Darius Kane               =  -1.46      246  |   -1.17 2719 |   -0.29 1932 |  -17.08 2905 |  N.C. Central
+2585  Antonio Shannon           =  -1.46      220  |   -0.06 1724 |   -1.39 2886 |   -8.62 2349 |  Grambling
+2586  Robert Hinton             =  -1.46      284  |   -0.66 2315 |   -0.79 2459 |  -10.83 2540 |  Harvard
+2587  Zach Matulu               =  -1.46      271  |   -0.51 2162 |   -0.95 2607 |   -9.31 2409 |  UAlbany
+2588  Noah Collier              =  -1.46      267  |   -0.22 1873 |   -1.24 2794 |   -5.26 2059 |  La Salle
+2589  Miles Klapper             =  -1.46      299  |   +0.10 1564 |   -1.56 2977 |   -5.98 2127 |  Idaho
+2590  Vasean Allette            =  -1.46      231  |   -1.03 2619 |   -0.43 2087 |  -14.06 2757 |  LIU
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2591  Josh Akpovwa              =  -1.46      115  |   -1.42 2877 |   -0.04 1655 |  -26.36 3123 |  Texas Southern
+2592  Declan Ryan               =  -1.46      105  |   -1.00 2594 |   -0.46 2121 |  -15.54 2833 |  Holy Cross
+2593  Jerry Ashley Jr.          =  -1.47      252  |   -0.93 2537 |   -0.54 2207 |   -9.64 2437 |  Navy
+2594  Assane Mbaye              =  -1.47      156  |   -1.68 3002 |   +0.21 1391 |  -23.62 3084 |  Florida A&M
+2595  Trey Moss                 =  -1.47      201  |   +0.08 1580 |   -1.55 2973 |   -7.28 2231 |  La Salle
+2596  N'famara Dabo             =  -1.47      302  |   -1.00 2596 |   -0.46 2127 |   -4.38 1972 |  Brown
+2597  Xander Wedlow             =  -1.47      128  |   -1.37 2841 |   -0.10 1723 |  -19.74 2986 |  Texas Southern
+2598  Greyson Uelmen            =  -1.47      301  |   +0.45 1219 |   -1.92 3092 |   -9.40 2419 |  UNI
+2599  Malachi Brown             =  -1.47      213  |   -1.22 2750 |   -0.25 1891 |  -12.27 2644 |  Western Caro.
+2600  Daniel Thomas             =  -1.47      285  |   -0.66 2311 |   -0.82 2476 |   -9.38 2417 |  UNC Asheville
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2601  Alex Kazanecki            =  -1.47      119  |   -1.02 2608 |   -0.46 2117 |   -7.71 2277 |  Delaware
+2602  Karmani Gregory           =  -1.48      304  |   -1.27 2781 |   -0.21 1857 |   -5.27 2060 |  Indiana St.
+2603  Jermaurhiyun Anderson     =  -1.48      103  |   -1.57 2960 |   +0.09 1509 |  -13.64 2728 |  UNC Asheville
+2604  Langston Hackworth        =  -1.48      102  |   -0.63 2286 |   -0.85 2517 |  -16.32 2876 |  Presbyterian
+2605  Maguire Mitchell          =  -1.49      302  |   -1.72 3013 |   +0.24 1360 |   -6.36 2158 |  Indiana St.
+2606  Ladji Dembele             =  -1.49      182  |   +0.08 1582 |   -1.57 2980 |   -9.77 2454 |  Washington St.
+2607  Ashton Williamson         =  -1.49      135  |   -0.83 2463 |   -0.66 2327 |  -12.94 2692 |  Purdue Fort Wayne
+2608  Caleb McAbee              =  -1.49      100  |   -0.90 2519 |   -0.59 2258 |  -14.92 2799 |  Campbell
+2609  Jaelon Germany            =  -1.49      284  |   -1.35 2833 |   -0.15 1789 |  -10.83 2541 |  Holy Cross
+2610  Ebenezer Ogoh             =  -1.49       96  |   -0.72 2366 |   -0.77 2440 |  -24.94 3107 |  UMES
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2611  Griffin Barrouk           =  -1.50      320  |   +1.12  622 |   -2.62 3174 |   -4.61 1997 |  Sacred Heart
+2612  Alex Bruskotter           =  -1.50      149  |   -1.48 2909 |   -0.02 1631 |  -15.08 2809 |  Cleveland St.
+2613  Jalen Kampen              =  -1.50      197  |   -0.32 1964 |   -1.19 2764 |  -10.97 2555 |  Central Mich.
+2614  Zion Stanford             =  -1.50      287  |   -0.81 2453 |   -0.69 2362 |   +1.82 1399 |  Towson
+2615  Ziyade Ndancky            =  -1.50      210  |   -0.58 2241 |   -0.92 2585 |  -18.09 2932 |  ULM
+2616  Cole Kirouac              =  -1.51      137  |   -1.42 2870 |   -0.08 1710 |   -4.05 1936 |  Georgia Tech
+2617  Carl Thompson III         =  -1.51      172  |   -0.86 2484 |   -0.65 2316 |  -10.05 2475 |  Purdue Fort Wayne
+2618  Corey Caulker             =  -1.51      243  |   -0.76 2404 |   -0.75 2424 |   -4.62 1998 |  FIU
+2619  Davee Flowers             =  -1.51      166  |   -0.20 1854 |   -1.31 2832 |  -15.64 2837 |  Western Ill.
+2620  Joven Dulay               =  -1.51      128  |   +0.33 1330 |   -1.85 3066 |  -14.23 2764 |  Idaho St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2621  Marcus Eaves              =  -1.51      184  |   +0.47 1184 |   -1.99 3101 |  -15.25 2819 |  Southeast Mo. St.
+2622  Arius Alijosius           =  -1.51      256  |   -1.94 3078 |   +0.42 1130 |  -11.09 2568 |  Holy Cross
+2623  Doyel Cockrill III        =  -1.52      272  |   -0.80 2441 |   -0.72 2388 |  -12.61 2667 |  Nicholls
+2624  Dalman Alexander          =  -1.52      197  |   -0.83 2466 |   -0.68 2354 |  -11.10 2570 |  Morehead St.
+2625  John Broom                =  -1.52      322  |   +1.40  451 |   -2.92 3186 |   -4.70 2006 |  Vermont
+2626  Nasir Whitlock            =  -1.52      247  |   -1.05 2630 |   -0.47 2142 |   -1.46 1688 |  Georgia Tech
+2627  Lyndell Buckingham Jr.    =  -1.52      130  |   -0.45 2108 |   -1.07 2696 |  -19.58 2980 |  Jacksonville
+2628  Delang Muon               =  -1.52      215  |   -1.10 2672 |   -0.42 2075 |   -1.23 1656 |  Arkansas St.
+2629  Jaylen Peterson           =  -1.52      323  |   -0.85 2477 |   -0.67 2337 |   -9.76 2451 |  Presbyterian
+2630  Josiah Davis              =  -1.52      298  |   -0.99 2587 |   -0.53 2198 |   -5.74 2104 |  CSUN
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2631  Max Iversen               =  -1.53      386  |   +0.91  777 |   -2.44 3164 |   -8.88 2373 |  North Dakota St.
+2632  Sean Griffin              =  -1.53      143  |   -0.81 2449 |   -0.72 2397 |  -13.50 2721 |  Navy
+2633  EJ Smith                  =  -1.53      140  |   -0.00 1671 |   -1.53 2964 |  -14.36 2771 |  Presbyterian
+2634  Matar Diop                =  -1.54       96  |   -1.10 2670 |   -0.44 2097 |  -21.36 3034 |  Lindenwood
+2635  Garrett Shoemaker         =  -1.54      264  |   +0.33 1332 |   -1.87 3075 |  -13.75 2735 |  Southeastern La.
+2636  Mason Blackwood           =  -1.54      142  |   -0.56 2220 |   -0.98 2627 |   -5.86 2118 |  St. Bonaventure
+2637  Levi Beckwith             =  -1.54      198  |   -1.12 2685 |   -0.43 2083 |  -23.85 3087 |  UMES
+2638  Yanis Ndjonga             =  -1.54      279  |   -0.79 2431 |   -0.75 2422 |  -12.34 2650 |  Southeastern La.
+2639  Parby Kabamba             =  -1.55      109  |   -0.64 2304 |   -0.90 2561 |  -13.66 2729 |  Radford
+2640  Makai Kvamme              =  -1.55      356  |   -0.48 2129 |   -1.07 2695 |  -10.79 2534 |  Western Ill.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2641  Luke Hunger               =  -1.55      200  |   -0.18 1841 |   -1.37 2872 |   +1.00 1450 |  Boston College
+2642  Mike Evbagharu            =  -1.55      215  |   +0.30 1354 |   -1.86 3070 |  -16.40 2881 |  North Ala.
+2643  Cameron Simpson           =  -1.56      129  |   -0.71 2357 |   -0.85 2505 |  -17.97 2929 |  Nicholls
+2644  Mobi Ikegwuruka           =  -1.56      150  |   -0.50 2152 |   -1.06 2690 |  -11.10 2569 |  Troy
+2645  O'Marion Harvey           =  -1.56      141  |   -0.43 2081 |   -1.13 2741 |  -16.22 2873 |  Monmouth
+2646  Tom Beattie               =  -1.56      183  |   -0.04 1704 |   -1.52 2956 |   -9.78 2455 |  UC San Diego
+2647  Camarion Bead             =  -1.57       94  |   -0.95 2551 |   -0.62 2289 |  -18.29 2939 |  Central Ark.
+2648  K'Jei Parker              =  -1.57      160  |   -1.61 2980 |   +0.04 1568 |   -9.23 2401 |  Ball St.
+2649  Darrion Baker             =  -1.57      180  |   -1.31 2811 |   -0.27 1909 |  -10.45 2503 |  SIUE
+2650  John Awoke                =  -1.57      156  |   +0.08 1590 |   -1.65 3008 |  -11.27 2581 |  Morgan St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2651  Andrija Radojevic         =  -1.57      110  |   -0.39 2045 |   -1.19 2765 |  -12.94 2694 |  North Dakota
+2652  Jace Posey                =  -1.58      267  |   +0.20 1467 |   -1.77 3045 |   -8.16 2315 |  UTRGV
+2653  Diego Roman               =  -1.58      192  |   -1.29 2794 |   -0.29 1933 |   -4.00 1931 |  South Alabama
+2654  Trey Pettigrew            =  -1.58      133  |   -1.72 3011 |   +0.14 1464 |  -17.20 2910 |  Morgan St.
+2655  EJ King                   =  -1.58       99  |   -0.38 2039 |   -1.20 2768 |  -18.38 2944 |  North Ala.
+2656  Jamari Piercy             =  -1.59      219  |   -1.87 3056 |   +0.29 1294 |  -17.75 2926 |  Coppin St.
+2657  Stephen Osei              =  -1.59      108  |   -0.92 2530 |   -0.67 2333 |  -21.12 3027 |  Monmouth
+2658  Trey Simmons              =  -1.60       92  |   -1.27 2783 |   -0.33 1969 |   -8.56 2343 |  Bowling Green
+2659  Jasir Rencher             =  -1.61       97  |   -1.11 2678 |   -0.50 2171 |   -8.10 2309 |  Washington
+2660  Chuck Hare                =  -1.62      161  |   -0.70 2348 |   -0.92 2580 |  -15.65 2838 |  Holy Cross
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2661  Josh Dixon                =  -1.62      188  |   -0.07 1734 |   -1.54 2970 |   -7.05 2211 |  Ga. Southern
+2662  Tyrese Lacey              =  -1.62      206  |   -0.59 2248 |   -1.03 2670 |   -8.42 2330 |  Little Rock
+2663  Justin Redmond            =  -1.62      237  |   -0.67 2323 |   -0.95 2605 |  -15.90 2851 |  West Ga.
+2664  Christian Barnes          =  -1.62       95  |   -1.13 2697 |   -0.48 2150 |  -16.39 2880 |  South Carolina St.
+2665  Gavin Welch               =  -1.62      295  |   -0.35 1996 |   -1.27 2811 |  -17.71 2924 |  Eastern Ill.
+2666  Ryan Tolliver             =  -1.62      195  |   -0.78 2421 |   -0.83 2497 |  -11.91 2622 |  Northern Ky.
+2667  Kyrell Shaw               =  -1.62      125  |   -0.42 2068 |   -1.20 2770 |  -15.07 2808 |  Morehead St.
+2668  Ace Meeks                 =  -1.62      131  |   -1.59 2969 |   -0.03 1648 |   -6.11 2138 |  James Madison
+2669  Cam Gillus                =  -1.62      369  |   -2.31 3137 |   +0.69  880 |   -4.20 1951 |  Howard
+2670  Marcus Wilson             =  -1.62      222  |   -0.71 2359 |   -0.91 2573 |  -13.00 2698 |  Sacramento St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2671  Josh Pickett              =  -1.62      252  |   -2.02 3092 |   +0.39 1157 |  -13.79 2740 |  LIU
+2672  Wyatt Triestman           =  -1.62      148  |   -1.65 2990 |   +0.02 1585 |  -13.27 2709 |  Maine
+2673  Will Fowler               =  -1.63      157  |   -1.62 2982 |   -0.01 1626 |  -14.47 2778 |  Canisius
+2674  Lohan Stephane Djiya      =  -1.63      147  |   -1.40 2855 |   -0.23 1877 |  -19.06 2965 |  Chicago St.
+2675  Leon Horner               =  -1.63      280  |   +0.79  885 |   -2.42 3163 |   -6.66 2178 |  Jacksonville St.
+2676  Kyle Grill                =  -1.63      155  |   -1.76 3021 |   +0.13 1470 |   -8.54 2341 |  Bradley
+2677  Yvens Paul                =  -1.64      168  |   -1.07 2657 |   -0.57 2231 |  -14.42 2776 |  Eastern Ky.
+2678  Samu Adler                =  -1.64      221  |   -1.38 2846 |   -0.26 1904 |   -1.46 1689 |  Butler
+2679  Ben Ndour                 =  -1.64      247  |   -2.63 3159 |   +0.98  613 |  -20.58 3013 |  Florida A&M
+2680  Chris Tshibola            =  -1.64      221  |   -1.56 2948 |   -0.09 1714 |   -4.90 2023 |  Lehigh
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2681  Mooda Gittens             =  -1.65      143  |   -0.60 2255 |   -1.05 2684 |  -10.87 2546 |  Sacred Heart
+2682  Mekhi Fitts               =  -1.65      237  |   -1.44 2889 |   -0.21 1852 |  -10.64 2518 |  Grambling
+2683  Jon Carroll               =  -1.65      299  |   -0.84 2469 |   -0.81 2470 |   -2.21 1762 |  Drake
+2684  Dehrio McCaskill          =  -1.65      216  |   -0.96 2564 |   -0.69 2363 |  -10.21 2486 |  SIUE
+2685  Jayden Williams           =  -1.65      322  |   -1.52 2932 |   -0.13 1768 |  -13.39 2714 |  Bucknell
+2686  Landren Blocker           =  -1.66      147  |   -1.23 2752 |   -0.43 2088 |  -19.37 2974 |  Southeast Mo. St.
+2687  Sebastian Robinson        =  -1.66      173  |   +0.63 1029 |   -2.29 3144 |  -13.49 2720 |  A&M-Corpus Christi
+2688  Zavier Fitch              =  -1.66      197  |   -0.43 2086 |   -1.23 2784 |  -13.77 2737 |  UNC Greensboro
+2689  Daylon Dickerson          =  -1.66      202  |   -0.34 1988 |   -1.33 2843 |  -10.36 2500 |  West Florida
+2690  Jahki Howard              =  -1.67      274  |   +0.70  965 |   -2.37 3155 |  -13.01 2699 |  LIU
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2691  Omer Suljanovic           =  -1.67      118  |   -0.15 1810 |   -1.52 2957 |   -4.45 1978 |  UC Davis
+2692  Jacob Huggins             =  -1.67      186  |   -0.66 2313 |   -1.01 2652 |   -6.30 2152 |  Princeton
+2693  Jordan Mathews            =  -1.67      143  |   -1.04 2627 |   -0.63 2296 |  -13.95 2753 |  Saint Peter's
+2694  Danny Young               =  -1.68      201  |   -1.57 2959 |   -0.10 1733 |   -9.58 2432 |  New Haven
+2695  Cameron McNamee           =  -1.68      206  |   +0.66 1000 |   -2.34 3153 |   -6.79 2187 |  Dartmouth
+2696  Kam Martin                =  -1.68      333  |   -0.60 2257 |   -1.08 2702 |   -8.02 2305 |  Denver
+2697  Antoine Shannon           =  -1.68      130  |   -1.33 2826 |   -0.35 1999 |  -15.33 2821 |  Grambling
+2698  Hugo Tidare               =  -1.68      232  |   -0.41 2063 |   -1.27 2810 |  -12.52 2664 |  Lipscomb
+2699  Yesan Warren              =  -1.68      118  |   -1.13 2695 |   -0.55 2218 |  -15.19 2815 |  Southern Ind.
+2700  Martins Kilups            =  -1.69      123  |   -0.23 1879 |   -1.46 2927 |  -15.70 2841 |  Oral Roberts
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2701  Chris Lockett Jr.         =  -1.69      353  |   -0.40 2054 |   -1.29 2823 |   -6.59 2170 |  Jacksonville St.
+2702  Cal Furnish               =  -1.69      236  |   -0.76 2400 |   -0.93 2593 |   -9.09 2389 |  Oral Roberts
+2703  Robert Cowherd            =  -1.69      196  |   -0.23 1880 |   -1.46 2928 |  -20.78 3019 |  ULM
+2704  Ayomi Odetoyinbo          =  -1.70       93  |   -1.82 3037 |   +0.12 1477 |  -18.21 2936 |  Colgate
+2705  All Wright                =  -1.70      339  |   -0.74 2386 |   -0.96 2610 |   -2.51 1793 |  LMU (CA)
+2706  Collin Tanner             =  -1.70      108  |   -1.25 2771 |   -0.44 2102 |   -8.13 2312 |  Richmond
+2707  Ty Tabales                =  -1.70      203  |   -0.62 2281 |   -1.08 2705 |  -12.25 2642 |  Bryant
+2708  Gustav Knudsen            =  -1.71      307  |   -1.52 2931 |   -0.19 1822 |   -0.52 1603 |  San Francisco
+2709  Will Shortt               =  -1.71      171  |   -0.92 2532 |   -0.79 2455 |  -13.33 2711 |  Northern Ky.
+2710  Jaden Schutt              =  -1.71      351  |   -1.20 2729 |   -0.51 2183 |   -5.92 2123 |  Kansas St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2711  Campbell Blogg            =  -1.71       96  |   -2.30 3136 |   +0.59  972 |  -20.67 3016 |  Northern Colo.
+2712  Ethan Connery             =  -1.71      203  |   +0.10 1569 |   -1.81 3056 |  -12.29 2647 |  William & Mary
+2713  Seth Brown                =  -1.71      264  |   -1.11 2675 |   -0.61 2280 |  -16.28 2875 |  Gardner-Webb
+2714  Elijah Kelly              =  -1.72      191  |   -1.64 2988 |   -0.08 1699 |   -7.46 2249 |  Longwood
+2715  Thomas Zorbas             =  -1.72      106  |   -0.79 2429 |   -0.93 2592 |  -16.00 2856 |  Oral Roberts
+2716  Keon Mitchell             =  -1.72      145  |   -1.25 2769 |   -0.47 2137 |  -21.82 3046 |  Norfolk St.
+2717  Yakhya Diop               =  -1.72      248  |   -1.39 2851 |   -0.34 1983 |  -10.80 2537 |  Mount St. Mary's
+2718  KyeRon Lindsay-Martin     =  -1.73      126  |   +0.15 1507 |   -1.88 3080 |  -10.65 2520 |  UAB
+2719  Christian Matos           =  -1.73      125  |   -0.35 2004 |   -1.38 2876 |   -8.10 2311 |  Chattanooga
+2720  Jordan Blair              =  -1.73      112  |   -1.60 2970 |   -0.14 1769 |  -16.15 2870 |  Missouri St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2721  Casey Jones               =  -1.74      130  |   -1.15 2707 |   -0.59 2254 |  -11.60 2599 |  Washington St.
+2722  Niko Bundalo              =  -1.74      170  |   -1.08 2661 |   -0.66 2324 |  -11.83 2618 |  UT Arlington
+2723  Sublime Gbiegba           =  -1.74      181  |   -0.30 1949 |   -1.45 2921 |  -11.63 2602 |  Vermont
+2724  Jalen Calloway            =  -1.74      251  |   -0.47 2117 |   -1.28 2817 |  -16.44 2884 |  Eastern Ill.
+2725  Isaac Ondekane            =  -1.75      201  |   -0.33 1980 |   -1.41 2900 |  -15.30 2820 |  Omaha
+2726  Je'kel Cotton             =  -1.75      111  |   +0.13 1538 |   -1.88 3078 |  -20.79 3020 |  Detroit Mercy
+2727  Jayden Joseph             =  -1.75      154  |   -1.35 2834 |   -0.41 2061 |  -21.60 3042 |  Florida A&M
+2728  Josh Ibukunoluwa          =  -1.76      119  |   -2.05 3098 |   +0.29 1287 |  -13.91 2751 |  Bradley
+2729  Jalyn Patterson           =  -1.76      309  |   -2.09 3102 |   +0.34 1223 |   -8.80 2364 |  USC Upstate
+2730  David Castillo            =  -1.76      264  |   -0.40 2051 |   -1.36 2865 |   -0.47 1595 |  Santa Clara
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2731  Halon Rawlins             =  -1.76      240  |   -1.29 2804 |   -0.47 2133 |   -3.00 1830 |  Fairfield
+2732  Dylan Anderson            =  -1.76      100  |   -1.05 2632 |   -0.71 2380 |  -22.40 3063 |  Northern Ariz.
+2733  Tamaje Izuagbe            =  -1.76      151  |   -0.21 1869 |   -1.55 2972 |   -9.28 2408 |  Purdue Fort Wayne
+2734  Alex Chaikin              =  -1.77      174  |   +0.87  812 |   -2.64 3175 |  -12.64 2674 |  UC San Diego
+2735  Ky Pernell                =  -1.78      110  |   -0.08 1745 |   -1.70 3022 |   -0.01 1561 |  Texas St.
+2736  Connor Dick               =  -1.78       99  |   -1.46 2898 |   -0.32 1959 |  -22.69 3068 |  Montana
+2737  James Evans Jr.           =  -1.78       96  |   -1.80 3031 |   +0.03 1582 |  -16.11 2866 |  UC Riverside
+2738  Jah'Likai King            =  -1.78      315  |   +0.47 1193 |   -2.25 3137 |   -7.18 2222 |  Little Rock
+2739  Brady Kennison            =  -1.78       90  |   -0.26 1916 |   -1.52 2955 |  -16.93 2899 |  Idaho
+2740  Fontaine Williams, Jr.    =  -1.78      296  |   -1.05 2640 |   -0.73 2404 |  -14.71 2789 |  Southeast Mo. St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2741  Saxby Sunderland          =  -1.78      227  |   -0.76 2403 |   -1.03 2668 |  -23.81 3086 |  Alcorn
+2742  Jasteven Walker           =  -1.79      108  |   -1.08 2660 |   -0.71 2377 |  -27.86 3137 |  Alabama St.
+2743  Jaxon Olvera              =  -1.79      314  |   -0.69 2340 |   -1.10 2715 |   -7.88 2290 |  Portland
+2744  Andrej Shoshkikj          =  -1.79      192  |   -0.42 2076 |   -1.36 2866 |   +1.43 1419 |  South Fla.
+2745  Max Gaspa                 =  -1.79      204  |   -1.43 2879 |   -0.36 2011 |   -8.45 2332 |  Bradley
+2746  Ace Talbert               =  -1.79      208  |   -0.93 2541 |   -0.86 2521 |  -16.55 2886 |  Gardner-Webb
+2747  Dionte Neal               =  -1.80      304  |   -0.39 2047 |   -1.41 2895 |  -10.93 2552 |  UNC Greensboro
+2748  Clarence Payia            =  -1.80      106  |   -0.83 2461 |   -0.97 2622 |  -16.24 2874 |  Green Bay
+2749  Andrew Crawford           =  -1.80      240  |   -1.21 2744 |   -0.59 2255 |  -13.56 2724 |  Northern Colo.
+2750  D'Andre Harrison          =  -1.80      207  |   -1.11 2676 |   -0.70 2370 |  -15.09 2811 |  Loyola Maryland
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2751  Dylan Warlick             =  -1.81      351  |   -0.41 2060 |   -1.40 2889 |  -15.46 2827 |  Weber St.
+2752  Eltramon Smith            =  -1.81      385  |   -0.39 2048 |   -1.42 2901 |   -4.49 1980 |  Ga. Southern
+2753  Ben Eisendrath            =  -1.81      260  |   -1.14 2698 |   -0.67 2338 |  -11.51 2593 |  Harvard
+2754  Jayden Thomas             =  -1.81      165  |   -0.31 1959 |   -1.50 2949 |  -21.24 3031 |  UIW
+2755  Gianni Cobb               =  -1.81      249  |   -1.82 3036 |   +0.00 1612 |   -9.80 2458 |  SIUE
+2756  Tameron Ferguson          =  -1.81      343  |   -0.07 1733 |   -1.74 3036 |   +1.35 1429 |  Arkansas St.
+2757  Akira Jacobs              =  -1.81      217  |   -0.49 2133 |   -1.33 2844 |   -1.75 1719 |  Fordham
+2758  Aleksa Ristic             =  -1.82      162  |   -0.51 2167 |   -1.30 2828 |   -9.53 2428 |  Belmont
+2759  Greg Grays Jr.            =  -1.82      120  |   -0.86 2487 |   -0.96 2612 |  -21.14 3029 |  Detroit Mercy
+2760  Atuka Bakhtadze           =  -1.82      195  |   -0.51 2159 |   -1.32 2838 |   -5.61 2086 |  Kansas City
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2761  Xavier Spencer            =  -1.82      267  |   -1.59 2968 |   -0.23 1875 |  -10.66 2523 |  Lindenwood
+2762  Gavin Griffiths           =  -1.83      290  |   -0.12 1782 |   -1.71 3026 |   -6.09 2135 |  Temple
+2763  Wyatt Nausadis            =  -1.83      235  |   -1.29 2795 |   -0.54 2204 |   -7.67 2272 |  American
+2764  Jaden Zimmerman           =  -1.83      153  |   -0.26 1914 |   -1.57 2979 |   -2.42 1787 |  Grand Canyon
+2765  Christian Winborne        =  -1.83      199  |   -0.61 2269 |   -1.22 2780 |  -12.42 2654 |  Nicholls
+2766  Marcus Hall               =  -1.83      350  |   -0.07 1737 |   -1.76 3042 |   -7.35 2242 |  Green Bay
+2767  D'Aundre Samuels          =  -1.84      189  |   -0.49 2140 |   -1.35 2859 |   -5.11 2042 |  Houston Christian
+2768  Cam Ryans                 =  -1.84      255  |   -1.24 2759 |   -0.60 2275 |  -10.67 2525 |  Austin Peay
+2769  Haki Muhammad II          =  -1.84       91  |   -0.56 2217 |   -1.29 2819 |  -26.93 3129 |  Southeastern La.
+2770  Maxime Carrio             =  -1.84      107  |   -1.21 2739 |   -0.64 2302 |  -17.91 2928 |  East Texas A&M
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2771  Isaiah Dorceus            =  -1.85      159  |   -1.28 2788 |   -0.57 2235 |  -18.85 2960 |  Milwaukee
+2772  Malek Archie              =  -1.85      107  |   -0.91 2524 |   -0.94 2598 |  -23.12 3072 |  Lindenwood
+2773  JaJuan Nicholls           =  -1.85      203  |   -1.44 2887 |   -0.41 2062 |  -15.39 2825 |  Southern Utah
+2774  Rajan Roberts             =  -1.85      138  |   -0.57 2230 |   -1.28 2818 |   -4.13 1941 |  Valparaiso
+2775  Lewis Walker              =  -1.86      143  |   +0.18 1484 |   -2.04 3107 |   -3.19 1852 |  UCF
+2776  Xavier Abreu              =  -1.86      213  |   -0.34 1993 |   -1.52 2958 |   -6.24 2145 |  Col. of Charleston
+2777  Jacob Wassler             =  -1.87      245  |   -0.09 1753 |   -1.78 3048 |  -11.76 2613 |  Bellarmine
+2778  Cole Edelen               =  -1.87      140  |   -1.85 3051 |   -0.02 1640 |   -4.58 1993 |  Fairfield
+2779  Justas Stonkus            =  -1.88      279  |   -0.58 2238 |   -1.30 2825 |   -7.32 2237 |  California Baptist
+2780  Meechie White             =  -1.88      178  |   -1.01 2605 |   -0.86 2525 |   -9.67 2442 |  Indiana St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2781  KJ Greene                 =  -1.88      371  |   -0.38 2043 |   -1.49 2942 |   -2.10 1750 |  Tulane
+2782  Ezenwa Nwakamma           =  -1.88      168  |   -0.50 2154 |   -1.38 2877 |  -14.98 2803 |  LSU New Orleans
+2783  Josh Smith                =  -1.88      137  |   -0.59 2251 |   -1.29 2821 |   -4.22 1956 |  Duquesne
+2784  Anastasios Rozakeas       =  -1.88      151  |   -1.93 3075 |   +0.05 1560 |  -15.15 2812 |  Mount St. Mary's
+2785  Ollie Engen               =  -1.89      432  |   -1.30 2807 |   -0.59 2261 |   -7.87 2289 |  UAlbany
+2786  Jahni Summers             =  -1.89      312  |   -0.78 2416 |   -1.11 2729 |   -5.75 2105 |  South Dakota
+2787  Ace Flagg                 =  -1.89      339  |   -1.56 2949 |   -0.34 1978 |  -10.50 2508 |  Maine
+2788  Julius Gizzi              =  -1.89      161  |   -0.25 1904 |   -1.64 3002 |  -15.78 2847 |  Bellarmine
+2789  Magnus Entenmann          =  -1.90      229  |   -0.42 2074 |   -1.47 2935 |  -24.56 3100 |  Stetson
+2790  AJ Dixon                  =  -1.90       98  |   -0.78 2420 |   -1.12 2731 |  -13.48 2718 |  Utah Valley
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2791  Aaron Powell              =  -1.90      212  |   -1.86 3052 |   -0.04 1659 |  -15.87 2850 |  Weber St.
+2792  Dan Civello               =  -1.90      126  |   -0.36 2016 |   -1.54 2969 |  -12.21 2639 |  Dartmouth
+2793  Ryan Pettis               =  -1.90      151  |   -1.71 3008 |   -0.19 1836 |  -24.53 3098 |  Wagner
+2794  Aaron Bliss               =  -1.90      108  |   -0.55 2214 |   -1.35 2861 |  -20.55 3011 |  Utah Tech
+2795  Zion Pipkin               =  -1.91      237  |   -1.49 2910 |   -0.42 2073 |  -10.60 2514 |  Sam Houston
+2796  Caleb Crawford            =  -1.91      191  |   -0.49 2139 |   -1.42 2902 |  -11.74 2612 |  Maine
+2797  Adam Tokpah               =  -1.91      166  |   -2.33 3140 |   +0.42 1131 |  -26.40 3124 |  Alcorn
+2798  Jalen StClair             =  -1.91      146  |   -1.53 2935 |   -0.39 2045 |  -11.22 2577 |  Delaware St.
+2799  Kingston McKoy            =  -1.92      242  |   -1.45 2890 |   -0.47 2140 |   -9.60 2434 |  Colgate
+2800  Stephaun Walker           =  -1.92      240  |   -1.14 2700 |   -0.78 2443 |   -9.88 2465 |  Alabama A&M
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2801  Rayzhon Bergersen         =  -1.92      151  |   -1.43 2878 |   -0.49 2157 |   -0.84 1624 |  Boise St.
+2802  Quaran McPherson          =  -1.93      183  |   -1.19 2728 |   -0.73 2406 |  -18.87 2961 |  ULM
+2803  Iker Garmendia            =  -1.93      139  |   -1.82 3040 |   -0.10 1734 |  -14.97 2802 |  Elon
+2804  Luke Soden                =  -1.93      273  |   +0.03 1637 |   -1.97 3098 |  -13.83 2742 |  Bucknell
+2805  Phillip Tillman           =  -1.94      335  |   -1.49 2911 |   -0.45 2106 |  -19.22 2967 |  ULM
+2806  Kaden Brown               =  -1.94      248  |   -2.32 3139 |   +0.38 1181 |  -11.64 2603 |  Southern Ind.
+2807  Hunter Adam               =  -1.94      354  |   -0.54 2199 |   -1.40 2892 |   -7.69 2275 |  Portland
+2808  Kevin McCarthy            =  -1.94      186  |   -0.16 1826 |   -1.78 3049 |  -14.37 2772 |  Army West Point
+2809  Jeremy Nyakundi           =  -1.94      104  |   -1.52 2933 |   -0.42 2070 |  -35.09 3175 |  Ark.-Pine Bluff
+2810  Duor Duor                 =  -1.94      236  |   -1.12 2688 |   -0.82 2485 |  -18.69 2956 |  N.C. Central
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2811  Elijah Crispin            =  -1.95      122  |   -2.12 3110 |   +0.17 1420 |  -20.58 3014 |  Bryant
+2812  Cristian Sanon            =  -1.95      323  |   -1.10 2671 |   -0.85 2508 |  -16.96 2901 |  N.C. Central
+2813  DaJohn Craig              =  -1.95      126  |   -1.25 2765 |   -0.70 2372 |  -15.37 2824 |  Coastal Carolina
+2814  Trey Simpson              =  -1.96      134  |   -1.59 2966 |   -0.37 2028 |   -9.82 2461 |  Kennesaw St.
+2815  Eddie Placer              =  -1.96      219  |   -0.47 2120 |   -1.49 2941 |  -10.98 2558 |  North Florida
+2816  Dywane Chess              =  -1.96      263  |   -0.98 2583 |   -0.98 2630 |   -6.84 2192 |  Marist
+2817  Abdou Khadre Kébé         =  -1.97      369  |   -1.27 2784 |   -0.70 2374 |  -11.04 2565 |  Mount St. Mary's
+2818  Riley Fox                 =  -1.98      325  |   -1.46 2900 |   -0.51 2184 |   -9.21 2396 |  Yale
+2819  Keith Richard             =  -1.98      298  |   -1.88 3058 |   -0.10 1731 |  -11.94 2624 |  Morgan St.
+2820  Rocco Lamuno              =  -1.98      322  |   -1.21 2742 |   -0.77 2439 |  -13.71 2732 |  Bucknell
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2821  Abdullah Amzil            =  -1.98      150  |   -1.51 2924 |   -0.48 2143 |  -17.65 2920 |  Loyola Maryland
+2822  Max Ortega                =  -1.98      101  |   -1.61 2974 |   -0.38 2033 |  -21.76 3045 |  Loyola Maryland
+2823  Tuscan Onuoha             =  -1.99      106  |   -1.71 3010 |   -0.27 1917 |  -29.09 3143 |  Florida A&M
+2824  David Burnett             =  -1.99      302  |   -1.03 2615 |   -0.97 2619 |  -11.33 2584 |  Navy
+2825  Jael Martin               =  -1.99      215  |   -1.01 2599 |   -0.98 2635 |   -8.63 2350 |  CSUN
+2826  Brandon McCreesh          =  -2.00      330  |   -1.53 2941 |   -0.46 2126 |  -19.28 2972 |  UIW
+2827  Damone King               =  -2.00      217  |   -0.41 2062 |   -1.59 2984 |  -12.10 2629 |  Eastern Ky.
+2828  Andrew Nagy               =  -2.00      257  |   -0.14 1806 |   -1.86 3072 |  -13.12 2707 |  North Dakota St.
+2829  Miles Webb                =  -2.00      251  |   -0.61 2267 |   -1.39 2885 |  -10.40 2502 |  USC Upstate
+2830  Daniel Michelini-Jackson  =  -2.01      250  |   -0.75 2393 |   -1.26 2805 |  -11.38 2587 |  A&M-Corpus Christi
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2831  Mason Porter-Brown        =  -2.01      165  |   -1.32 2822 |   -0.69 2358 |   -8.01 2302 |  Fla. Atlantic
+2832  Jaden Vance               =  -2.01      135  |   -0.35 2000 |   -1.66 3015 |  -15.73 2843 |  UC San Diego
+2833  Cam Estevez               =  -2.02      238  |   -1.91 3069 |   -0.11 1737 |  -23.50 3082 |  Wagner
+2834  Anthony Igiede            =  -2.02      349  |   -0.09 1758 |   -1.93 3094 |   -8.59 2346 |  Southern Miss.
+2835  Jamie Phillips Jr.        =  -2.02      280  |   +0.38 1291 |   -2.40 3161 |  -14.98 2804 |  Jacksonville
+2836  Nasir Washington          =  -2.02       90  |   -1.16 2713 |   -0.86 2524 |  -30.24 3156 |  Rider
+2837  Brock Scholl              =  -2.03      109  |   -1.05 2641 |   -0.98 2632 |  -22.07 3056 |  Omaha
+2838  Jeromy Davis              =  -2.04      233  |   -0.69 2342 |   -1.34 2856 |   -7.67 2273 |  Ga. Southern
+2839  Hunter Caldwell           =  -2.04      216  |   -0.56 2221 |   -1.48 2936 |  -14.09 2758 |  Northern Colo.
+2840  Angel Montas Jr.          =  -2.04      273  |   -0.61 2268 |   -1.43 2908 |   -8.97 2382 |  Toledo
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2841  Mike Williams             =  -2.05      280  |   -2.19 3121 |   +0.14 1457 |  -23.46 3078 |  Jackson St.
+2842  Qadir Martin              =  -2.05      168  |   -0.68 2325 |   -1.37 2870 |   -8.31 2326 |  Fairfield
+2843  KJ Tenner                 =  -2.05      344  |   -0.54 2204 |   -1.51 2951 |   -7.33 2239 |  UTSA
+2844  Marquintez Dixon          =  -2.06      131  |   -1.40 2862 |   -0.65 2319 |  -25.92 3118 |  Alabama St.
+2845  Adam Boyd                 =  -2.06      213  |   -1.34 2831 |   -0.71 2385 |   -6.42 2163 |  Louisiana Tech
+2846  Caleb Middleton           =  -2.06      146  |   -0.15 1817 |   -1.91 3091 |  -15.24 2818 |  Coastal Carolina
+2847  Xinyi Li                  =  -2.07      108  |   -0.99 2584 |   -1.09 2706 |  -23.98 3090 |  LIU
+2848  Cham Okey                 =  -2.07      238  |   -0.66 2312 |   -1.41 2896 |  -13.69 2731 |  LSU New Orleans
+2849  Veniamin Abosi            =  -2.07      163  |   -2.41 3146 |   +0.34 1221 |   -4.43 1977 |  UC Davis
+2850  Kaleb Myers               =  -2.07       96  |   -1.59 2964 |   -0.49 2154 |  -21.14 3030 |  New Hampshire
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2851  Joel Cwik                 =  -2.08      179  |   -1.32 2820 |   -0.75 2423 |  -20.90 3022 |  Winthrop
+2852  Roman Miller              =  -2.08       97  |   -0.98 2572 |   -1.10 2722 |  -31.10 3159 |  Stetson
+2853  Darren Williams           =  -2.08      241  |   -1.56 2947 |   -0.53 2193 |   -8.91 2378 |  FGCU
+2854  Sean Morgan               =  -2.08      137  |   -0.60 2261 |   -1.48 2938 |  -29.09 3144 |  Stetson
+2855  Emil Skytta               =  -2.09      142  |   -1.79 3027 |   -0.30 1939 |  -12.97 2695 |  Portland St.
+2856  Trey Perry                =  -2.09      287  |   -1.67 2996 |   -0.42 2071 |  -10.31 2496 |  Coastal Carolina
+2857  Andrej Acimovic           =  -2.09      195  |   -0.88 2505 |   -1.21 2773 |  -12.68 2677 |  Missouri St.
+2858  Ta'Zir Smith              =  -2.09      276  |   -1.89 3062 |   -0.20 1844 |  -13.06 2702 |  Robert Morris
+2859  Emmett Marquardt          =  -2.09      283  |   -1.51 2926 |   -0.59 2252 |  -14.05 2755 |  Eastern Wash.
+2860  Jordan Wright             =  -2.11      101  |   -1.91 3071 |   -0.19 1834 |  -12.62 2670 |  Eastern Mich.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2861  Fazl Oshodi               =  -2.11      162  |   -1.16 2716 |   -0.94 2601 |   -6.63 2174 |  Marshall
+2862  Sean Blake                =  -2.11      252  |   -2.11 3107 |   +0.01 1609 |  -10.96 2554 |  Ball St.
+2863  Jaylen Cross              =  -2.11      266  |   -1.05 2637 |   -1.06 2691 |   -9.59 2433 |  Coastal Carolina
+2864  Ja'Corey Robinson         =  -2.11      213  |   -1.97 3084 |   -0.14 1776 |  -13.52 2723 |  Radford
+2865  Riley Parker              =  -2.11      309  |   -1.42 2869 |   -0.69 2364 |   -9.05 2384 |  Portland
+2866  Josh Baldwin              =  -2.12      202  |   -0.70 2349 |   -1.42 2903 |  -14.09 2759 |  William & Mary
+2867  Miles Rose                =  -2.12      161  |   +0.49 1170 |   -2.61 3172 |  -11.07 2567 |  UAlbany
+2868  Tre Norman                =  -2.12      327  |   -0.69 2343 |   -1.43 2909 |  -16.59 2888 |  Milwaukee
+2869  Titas Sargiunas           =  -2.13      325  |   -0.76 2399 |   -1.37 2871 |  -11.17 2575 |  Lipscomb
+2870  Deandre Jones             =  -2.14      147  |   -1.65 2989 |   -0.49 2159 |  -18.57 2950 |  Cleveland St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2871  Gio Sanford               =  -2.14      197  |   -2.05 3099 |   -0.09 1717 |  -17.23 2912 |  Southeastern La.
+2872  Cameron Johnson           =  -2.15      276  |   -2.04 3095 |   -0.11 1744 |  -15.81 2848 |  Mercyhurst
+2873  Danilo Jovanovich         =  -2.15      370  |   +0.17 1492 |   -2.32 3145 |  -16.02 2858 |  Milwaukee
+2874  Jess Esso Essis           =  -2.15      274  |   -1.57 2957 |   -0.58 2248 |  -13.38 2713 |  Cal Poly
+2875  Jaylen Wharton            =  -2.15      127  |   -1.01 2606 |   -1.14 2744 |  -30.07 3153 |  Prairie View
+2876  Dyllan Thompson           =  -2.15      155  |   -0.26 1909 |   -1.89 3083 |  -20.09 3001 |  Weber St.
+2877  Nathan Amoran             =  -2.15      224  |   -1.75 3019 |   -0.40 2060 |  -14.89 2796 |  Idaho St.
+2878  Chris Arias               =  -2.15      251  |   -0.43 2080 |   -1.73 3032 |  -10.18 2483 |  Wofford
+2879  Jamyron Keller            =  -2.16      206  |   -1.44 2886 |   -0.72 2387 |  -12.99 2696 |  Louisiana
+2880  Dylan Veillette           =  -2.16      110  |   -0.99 2588 |   -1.16 2756 |  -19.54 2979 |  Merrimack
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2881  Raphel Laurent            =  -2.16      278  |   -1.34 2828 |   -0.83 2488 |  -11.35 2585 |  Central Conn. St.
+2882  Austin Ball               =  -2.16      190  |   -1.25 2766 |   -0.91 2572 |  -13.90 2749 |  Eastern Ky.
+2883  Roderick Williams Jr      =  -2.16      123  |   -0.84 2471 |   -1.32 2839 |  -11.95 2625 |  South Alabama
+2884  Ahmad Torrence            =  -2.17      114  |   -1.69 3005 |   -0.48 2148 |  -23.24 3076 |  Norfolk St.
+2885  Ty Bevins                 =  -2.18      303  |   -0.29 1945 |   -1.88 3081 |  -17.69 2922 |  Rider
+2886  Semaj Carter              =  -2.18      103  |   -1.36 2838 |   -0.82 2477 |  -24.85 3105 |  Montana
+2887  Christian Thompson        =  -2.18      100  |   -1.71 3007 |   -0.47 2141 |  -19.23 2969 |  Missouri St.
+2888  Dom Clay                  =  -2.18      177  |   -2.23 3128 |   +0.05 1552 |  -14.44 2777 |  Lindenwood
+2889  Will Gerdes               =  -2.18      124  |   -1.07 2654 |   -1.11 2730 |  -18.67 2954 |  UNI
+2890  Caleb Cameron             =  -2.19      324  |   -0.89 2512 |   -1.29 2824 |  -25.72 3115 |  Mississippi Val.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2891  Nick Richart              =  -2.19      137  |   -0.85 2474 |   -1.34 2858 |  -12.23 2641 |  California Baptist
+2892  Christian Jones           =  -2.20      370  |   -0.82 2455 |   -1.38 2878 |   -4.54 1987 |  UMass Lowell
+2893  Damien King               =  -2.20      189  |   -1.50 2919 |   -0.70 2376 |  -17.72 2925 |  Le Moyne
+2894  Keziah Ekissi             =  -2.21      234  |   -1.00 2589 |   -1.21 2777 |   -7.62 2269 |  CSUN
+2895  Kam Wylie                 =  -2.21      144  |   -1.26 2776 |   -0.95 2606 |  -23.22 3075 |  Rider
+2896  Myles Parker              =  -2.22      152  |   -2.09 3101 |   -0.13 1763 |  -10.75 2530 |  Marist
+2897  Raysean Johnson           =  -2.22      143  |   -1.54 2943 |   -0.68 2343 |  -18.64 2953 |  FDU
+2898  Mark Lavrenov             =  -2.22      241  |   -1.98 3085 |   -0.25 1890 |  -12.12 2631 |  New Mexico St.
+2899  Isaiah Coleman            =  -2.23      189  |   +0.04 1622 |   -2.27 3140 |  -10.57 2511 |  UTSA
+2900  Latif Diouf               =  -2.24      207  |   -0.53 2184 |   -1.71 3027 |   -8.21 2321 |  Kent St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2901  Davis Bynum               =  -2.24      149  |   -1.68 3001 |   -0.57 2229 |  -26.26 3121 |  Prairie View
+2902  Jalen Carruth             =  -2.24      105  |   -0.13 1789 |   -2.11 3121 |  -19.22 2968 |  Alabama A&M
+2903  Tyler Ringgold            =  -2.25      280  |   -0.16 1819 |   -2.09 3116 |   -4.31 1967 |  Tulane
+2904  Kevin Stubblefield Jr     =  -2.25      204  |   -2.12 3108 |   -0.13 1765 |  -12.56 2666 |  Missouri St.
+2905  Brett Wright              =  -2.26      191  |   -0.41 2061 |   -1.84 3064 |  -13.04 2700 |  Long Beach St.
+2906  Jacob Daniels             =  -2.26      283  |   -0.56 2215 |   -1.71 3024 |   -9.38 2418 |  Wofford
+2907  Josiah Dunham             =  -2.26      177  |   -1.38 2849 |   -0.88 2540 |  -16.70 2893 |  Southern Ind.
+2908  Isaiah Griffin            =  -2.26      287  |   -1.12 2686 |   -1.14 2746 |  -22.99 3070 |  UMES
+2909  Aris Rodriguez            =  -2.26      197  |   -1.37 2839 |   -0.90 2558 |  -14.94 2800 |  Utah Tech
+2910  Rocco Awad                =  -2.27      230  |   -2.66 3165 |   +0.40 1148 |  -17.01 2903 |  NJIT
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2911  Seth Hubbard              =  -2.27      295  |   -0.93 2539 |   -1.34 2854 |  -13.43 2715 |  Hampton
+2912  Jaden Smith               =  -2.27      145  |   -1.92 3073 |   -0.35 2000 |  -17.11 2906 |  Ball St.
+2913  Anthony Breland           =  -2.27      184  |   -1.02 2609 |   -1.26 2803 |  -18.31 2940 |  Southern Utah
+2914  Jack Sullivan             =  -2.28      259  |   -1.02 2612 |   -1.25 2801 |  -11.67 2606 |  Yale
+2915  Jayden Moore              =  -2.28      194  |   -1.88 3060 |   -0.39 2052 |  -10.73 2529 |  North Dakota
+2916  Jhace Johnson             =  -2.28      234  |   -1.75 3018 |   -0.53 2194 |  -13.68 2730 |  Central Conn. St.
+2917  Brady Loughlin            =  -2.28      292  |   -1.42 2871 |   -0.86 2519 |   -6.44 2165 |  Brown
+2918  Nassim Mashhour           =  -2.28      380  |   -0.10 1764 |   -2.18 3126 |  -19.98 2992 |  Oakland
+2919  Marsai Mason              =  -2.29      211  |   -2.50 3152 |   +0.21 1388 |  -13.81 2741 |  Lindenwood
+2920  Tanner Cuff               =  -2.29      176  |   -1.21 2743 |   -1.07 2699 |   -4.99 2034 |  Hawaii
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2921  Mason Abittan             =  -2.29      294  |   -0.46 2112 |   -1.83 3061 |  -15.53 2831 |  Weber St.
+2922  Sebastien Emenalo         =  -2.30      185  |   -1.40 2863 |   -0.90 2559 |  -17.52 2918 |  Loyola Maryland
+2923  Jonas Zilinskas           =  -2.30      137  |   -0.94 2550 |   -1.36 2862 |  -13.87 2745 |  California Baptist
+2924  Daniel Johnson            =  -2.30      230  |   -0.98 2577 |   -1.32 2841 |  -19.86 2988 |  Bethune-Cookman
+2925  Darius Lopes              =  -2.30      310  |   -1.87 3055 |   -0.44 2094 |  -11.23 2578 |  Maine
+2926  Kelcy Phipps              =  -2.31      239  |   -1.17 2723 |   -1.13 2739 |  -12.14 2632 |  UNC Asheville
+2927  Sayed Sayed               =  -2.31      142  |   -2.65 3163 |   +0.34 1214 |  -24.55 3099 |  Texas Southern
+2928  Baasil Saunders           =  -2.31      239  |   -2.15 3114 |   -0.16 1803 |  -19.94 2990 |  Coppin St.
+2929  Julien Smith              =  -2.31      108  |   -2.93 3180 |   +0.62  936 |  -20.49 3006 |  Mount St. Mary's
+2930  Ken Walker                =  -2.31      129  |   -0.86 2490 |   -1.45 2922 |  -16.99 2902 |  Saint Peter's
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2931  Jalen Griffith            =  -2.32      161  |   -1.50 2918 |   -0.82 2478 |  -19.71 2983 |  Eastern Wash.
+2932  Cayden Ward               =  -2.32      180  |   -0.41 2064 |   -1.90 3089 |  -18.76 2957 |  Cal Poly
+2933  Camden Thompson           =  -2.32      213  |   -0.76 2408 |   -1.56 2975 |  -22.56 3065 |  Oakland
+2934  Luke Jungers              =  -2.33      250  |   -1.57 2955 |   -0.76 2432 |   -7.37 2244 |  Iona
+2935  Alfred Worrell Jr.        =  -2.33      332  |   -1.40 2859 |   -0.93 2594 |  -12.90 2691 |  Morgan St.
+2936  Jakai Sanders             =  -2.33      209  |   -1.61 2973 |   -0.73 2399 |  -18.55 2949 |  Monmouth
+2937  Dante Kearse              =  -2.34      209  |   -0.28 1927 |   -2.05 3112 |  -15.52 2830 |  Queens (NC)
+2938  Jamias Ferere             =  -2.34      190  |   +0.41 1258 |   -2.75 3180 |  -20.00 2993 |  Gardner-Webb
+2939  Favour Aire               =  -2.34      108  |   -1.66 2995 |   -0.68 2349 |  -30.71 3158 |  Coppin St.
+2940  Petar Ivancic             =  -2.35      118  |   -1.73 3014 |   -0.62 2287 |  -10.13 2478 |  CSU Bakersfield
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2941  De'Undrae Perteete        =  -2.35      159  |   -1.53 2938 |   -0.82 2480 |  -14.58 2782 |  UC Riverside
+2942  Kameron Tinsley           =  -2.35      289  |   -0.69 2338 |   -1.66 3012 |   -5.90 2120 |  IU Indy
+2943  Jozohn Price              =  -2.36      128  |   -0.70 2350 |   -1.66 3013 |  -26.75 3127 |  N.C. Central
+2944  Jaxson Whitaker           =  -2.36      294  |   +0.03 1638 |   -2.40 3160 |  -12.17 2633 |  Central Mich.
+2945  Coen Collier              =  -2.38      165  |   -2.17 3119 |   -0.21 1854 |  -13.83 2743 |  USC Upstate
+2946  Christian Valarezo        =  -2.38      149  |   -0.57 2222 |   -1.81 3057 |  -16.14 2869 |  West Florida
+2947  Jamai Felt                =  -2.38      139  |   -1.41 2864 |   -0.98 2626 |  -14.67 2787 |  Little Rock
+2948  Luke Kearney              =  -2.39      147  |   -0.45 2106 |   -1.94 3096 |  -16.64 2890 |  Portland St.
+2949  Tybo Bailey               =  -2.39      197  |   -1.27 2787 |   -1.12 2732 |  -16.70 2894 |  Southeastern La.
+2950  Kyle Morgan               =  -2.39      224  |   -0.87 2495 |   -1.52 2959 |  -15.98 2854 |  Winthrop
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2951  JJ Starling               =  -2.40      248  |   -1.49 2914 |   -0.91 2563 |   -8.85 2369 |  Buffalo
+2952  Olavi Suutela             =  -2.40      135  |   -0.69 2335 |   -1.71 3025 |  -16.00 2857 |  UC San Diego
+2953  Elijah Mitchell           =  -2.40      254  |   -1.52 2929 |   -0.89 2548 |  -23.47 3079 |  Prairie View
+2954  Trey Brown                =  -2.41      288  |   -2.15 3115 |   -0.26 1901 |  -19.71 2984 |  N.C. Central
+2955  Noah Limol                =  -2.41      129  |   -1.80 3028 |   -0.61 2285 |  -18.49 2948 |  Mount St. Mary's
+2956  John Roland               =  -2.42      106  |   -0.98 2578 |   -1.44 2915 |  -23.13 3073 |  William & Mary
+2957  Shay Stephens             =  -2.42      254  |   -0.98 2582 |   -1.44 2913 |  -15.37 2823 |  Western Ill.
+2958  Sean Van Dorn Jr.         =  -2.42      105  |   -0.19 1850 |   -2.24 3134 |  -35.78 3179 |  Southern U.
+2959  Spence Sims               =  -2.43      358  |   +0.04 1619 |   -2.48 3168 |  -12.20 2637 |  Winthrop
+2960  Chol Machot               =  -2.45      125  |   -1.62 2984 |   -0.83 2490 |   -6.78 2185 |  Georgetown
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2961  Royal Blue Smith          =  -2.45      122  |   -0.64 2295 |   -1.81 3058 |  -10.45 2504 |  Arkansas St.
+2962  Deven Bates               =  -2.45       93  |   -1.17 2722 |   -1.28 2816 |  -18.92 2963 |  Louisiana Tech
+2963  Jinwoo Kim                =  -2.45      335  |   -0.91 2526 |   -1.54 2968 |  -11.69 2607 |  Navy
+2964  Jaiden Feroah             =  -2.45      323  |   -1.67 2997 |   -0.78 2451 |  -16.17 2871 |  Southern Utah
+2965  John St. Germain III      =  -2.46      131  |   -2.27 3132 |   -0.19 1831 |  -20.52 3009 |  Holy Cross
+2966  Justin Jones              =  -2.47      231  |   -2.31 3138 |   -0.16 1797 |  -20.06 2998 |  Norfolk St.
+2967  Elijah Hernandez          =  -2.47      125  |   -1.84 3044 |   -0.63 2297 |  -41.26 3189 |  Ark.-Pine Bluff
+2968  Zine Eddine Bedri         =  -2.48      148  |   -0.59 2247 |   -1.89 3082 |   -7.02 2207 |  San Jose St.
+2969  Tyler Jones               =  -2.48      378  |   -2.29 3134 |   -0.19 1829 |   -9.63 2435 |  UAlbany
+2970  Josiah Coleman            =  -2.48      290  |   -3.61 3192 |   +1.13  501 |   -9.81 2460 |  New Hampshire
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2971  Pearse McGuinn            =  -2.48      106  |   -0.23 1881 |   -2.25 3136 |  -25.73 3116 |  Stonehill
+2972  Chase Dawson              =  -2.48      316  |   -0.55 2205 |   -1.93 3095 |  -10.57 2512 |  Morehead St.
+2973  Quron Elliott             =  -2.48      249  |   -0.12 1779 |   -2.36 3154 |   -9.89 2467 |  Manhattan
+2974  Jaylin Payne              =  -2.48      104  |   -1.59 2963 |   -0.89 2553 |  -14.15 2761 |  FIU
+2975  Justyn Fernandez          =  -2.48      243  |   -1.51 2922 |   -0.98 2625 |   -5.59 2082 |  UAB
+2976  U-Mier Graham             =  -2.48      317  |   -1.61 2979 |   -0.87 2532 |  -11.61 2600 |  UAlbany
+2977  Ayden Carter              =  -2.49      224  |   -0.38 2036 |   -2.11 3120 |  -18.81 2958 |  Detroit Mercy
+2978  Terrence Hampton Jr.      =  -2.50      159  |   -1.53 2939 |   -0.97 2618 |  -27.70 3135 |  Alabama St.
+2979  Tai Hamilton              =  -2.50      108  |   -1.91 3068 |   -0.59 2259 |  -24.23 3095 |  Winthrop
+2980  Brendan Johnson           =  -2.50      370  |   -1.56 2953 |   -0.94 2597 |  -18.82 2959 |  Coppin St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2981  Mike Loughnane            =  -2.50      369  |   -0.75 2390 |   -1.76 3041 |   -6.59 2171 |  Northeastern
+2982  Manning Shareef           =  -2.51      179  |   -1.06 2648 |   -1.45 2924 |  -17.38 2915 |  Northern Colo.
+2983  Nick Jones                =  -2.51      217  |   -0.86 2486 |   -1.65 3011 |  -16.12 2868 |  LSU New Orleans
+2984  Darius Livingston         =  -2.52      322  |   -2.20 3122 |   -0.32 1961 |  -14.80 2792 |  Robert Morris
+2985  Guzman Vasilic            =  -2.52      217  |   -0.87 2496 |   -1.65 3006 |  -16.41 2882 |  Cal Poly
+2986  Jake Lemelman             =  -2.52      370  |   -0.91 2523 |   -1.61 2989 |  -15.01 2805 |  Mercyhurst
+2987  Jackson Seastrunk         =  -2.52      116  |   -0.73 2373 |   -1.79 3050 |  -18.36 2942 |  Bradley
+2988  Ace Valentine             =  -2.53      244  |   -0.90 2521 |   -1.62 2992 |  -16.76 2895 |  Robert Morris
+2989  Tanner Vogel              =  -2.53      220  |   -0.15 1816 |   -2.37 3158 |  -24.14 3093 |  Eastern Ill.
+2990  Cam Amboree               =  -2.53      131  |   -0.90 2518 |   -1.63 2993 |  -32.41 3166 |  Southern U.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+2991  Jordan Muller             =  -2.53      314  |   -0.49 2135 |   -2.04 3110 |   -7.72 2278 |  California Baptist
+2992  Devon Malcolm             =  -2.54      140  |   -3.28 3187 |   +0.74  821 |  -14.95 2801 |  UC Riverside
+2993  B.J. Davis-Ray            =  -2.54      367  |   -1.82 3038 |   -0.72 2396 |   -9.06 2387 |  Northern Ky.
+2994  Justin Hinds              =  -2.55      144  |   -0.97 2571 |   -1.57 2981 |  -11.59 2598 |  Air Force
+2995  Makoi Mabor Makoi         =  -2.55      241  |   -1.68 3003 |   -0.88 2537 |  -15.82 2849 |  Mercer
+2996  Devin Dinkins             =  -2.55      150  |   -1.61 2975 |   -0.94 2603 |  -11.43 2588 |  Delaware
+2997  Jeremiah Kwarteng         =  -2.56      256  |   -1.65 2991 |   -0.91 2571 |  -15.62 2835 |  Morgan St.
+2998  Rontavious Blackshear     =  -2.56      109  |   -1.51 2923 |   -1.05 2686 |  -21.59 3041 |  Niagara
+2999  Taj Bryant                =  -2.56      231  |   -3.17 3185 |   +0.61  950 |  -24.39 3097 |  Wagner
+3000  Anton Safin               =  -2.56       97  |   -1.23 2756 |   -1.33 2849 |  -20.62 3015 |  California Baptist
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3001  Jovan Ristic              =  -2.56      278  |   -2.17 3118 |   -0.40 2056 |  -14.37 2773 |  UMBC
+3002  Michael Collins           =  -2.57      180  |   -0.67 2319 |   -1.90 3085 |   -7.29 2232 |  Lamar University
+3003  Keith McKnight            =  -2.58      321  |   -0.68 2327 |   -1.90 3086 |   -9.11 2391 |  Quinnipiac
+3004  DJ Davis                  =  -2.58      173  |   -1.13 2694 |   -1.44 2920 |  -27.14 3131 |  Jackson St.
+3005  Jayden Kelsey             =  -2.58      168  |   -1.32 2817 |   -1.26 2807 |  -12.46 2658 |  Binghamton
+3006  Kedrick Osby              =  -2.58      255  |   -1.56 2954 |   -1.02 2662 |  -15.50 2829 |  LSU New Orleans
+3007  Trenton Walters           =  -2.58       94  |   -1.80 3029 |   -0.79 2452 |  -26.77 3128 |  Niagara
+3008  Chandler Thomas           =  -2.59       99  |   -1.11 2681 |   -1.47 2932 |  -29.86 3152 |  N.C. Central
+3009  Cahmai Crosby             =  -2.59      256  |   -1.48 2905 |   -1.11 2727 |  -16.80 2896 |  Omaha
+3010  Shelton Henton            =  -2.59      171  |   -1.00 2592 |   -1.59 2986 |  -11.45 2591 |  Lafayette
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3011  Jo Van Buggenhout         =  -2.60       92  |   -1.56 2951 |   -1.04 2681 |  -21.62 3043 |  Sacred Heart
+3012  Jacoi Hutchinson          =  -2.60      280  |   -1.44 2884 |   -1.16 2755 |  -11.55 2595 |  Troy
+3013  DeAndre Williams          =  -2.60      376  |   -0.74 2382 |   -1.86 3073 |  -11.81 2617 |  Maine
+3014  JJ Kelly                  =  -2.61      273  |   -1.21 2741 |   -1.39 2888 |  -10.81 2538 |  UTSA
+3015  Shaedon Simpson           =  -2.62      104  |   -1.53 2934 |   -1.10 2718 |  -21.89 3049 |  Saint Peter's
+3016  Cornelius Robinson Jr.    =  -2.63      183  |   -1.68 3000 |   -0.95 2609 |  -19.42 2975 |  Hampton
+3017  Andrew Austin             =  -2.63       98  |   -1.79 3026 |   -0.84 2503 |  -29.25 3147 |  Eastern Ill.
+3018  Kieran Mullen             =  -2.63      149  |   -2.00 3090 |   -0.63 2298 |  -11.02 2561 |  Fla. Atlantic
+3019  Darrae Goodwin            =  -2.65      341  |   -1.66 2994 |   -0.99 2642 |  -20.06 2997 |  UIW
+3020  Chase Rawlins             =  -2.65      220  |   -1.37 2844 |   -1.27 2814 |   -6.29 2150 |  UC Davis
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3021  Aaron Hall                =  -2.65       93  |   -2.06 3100 |   -0.59 2260 |  -37.53 3183 |  Southern U.
+3022  Kenneth Chime             =  -2.66      238  |   -0.61 2266 |   -2.05 3111 |  -19.67 2981 |  West Ga.
+3023  Langston Reynolds         =  -2.66      292  |   -1.42 2873 |   -1.24 2789 |  -13.74 2734 |  Northern Colo.
+3024  Derrian Ford              =  -2.66      294  |   -0.62 2275 |   -2.04 3109 |   -8.16 2314 |  Temple
+3025  Jordan Pennick            =  -2.66      308  |   -1.13 2696 |   -1.53 2963 |  -10.21 2487 |  Navy
+3026  Warren Marshall IV        =  -2.67      261  |   -1.03 2617 |   -1.64 2998 |  -21.51 3037 |  Oakland
+3027  Alex Montes               =  -2.67      157  |   -0.83 2459 |   -1.85 3067 |  -27.84 3136 |  Florida A&M
+3028  Trevor Hennig             =  -2.67      221  |   -1.25 2770 |   -1.42 2906 |   -7.07 2213 |  ETSU
+3029  Tayeshawn Cunningham-Pemb =  -2.69      248  |   -1.42 2872 |   -1.26 2808 |  -10.39 2501 |  Quinnipiac
+3030  Antonio Baker Jr.         =  -2.69       96  |   -0.70 2344 |   -2.00 3103 |  -37.44 3182 |  Florida A&M
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3031  Bobby Gardner             =  -2.70      323  |   -1.74 3016 |   -0.96 2613 |  -23.51 3083 |  UMES
+3032  Ewan Steele               =  -2.71      128  |   -2.12 3109 |   -0.59 2262 |  -25.34 3112 |  Stonehill
+3033  Alphonzo Billups III      =  -2.71      323  |   -1.18 2725 |   -1.53 2965 |   -6.90 2198 |  Longwood
+3034  Victor Vanderstraeten     =  -2.72      411  |   -1.48 2907 |   -1.24 2792 |  -14.30 2768 |  NJIT
+3035  Sadiku Ibine Ayo          =  -2.73      197  |   -0.98 2579 |   -1.75 3039 |  -11.19 2576 |  Iona
+3036  Nigel Thomas              =  -2.73      126  |   -1.47 2903 |   -1.26 2806 |  -35.25 3176 |  Alcorn
+3037  Daniel Ntambwe            =  -2.74      185  |   -1.78 3025 |   -0.95 2608 |  -20.04 2996 |  Eastern Ill.
+3038  Geon Hutchins             =  -2.74      180  |   -1.89 3063 |   -0.85 2511 |  -16.47 2885 |  UNI
+3039  Dramane Camara            =  -2.75      215  |   -1.00 2591 |   -1.75 3040 |  -20.56 3012 |  Norfolk St.
+3040  Ty Francis                =  -2.76      293  |   -2.78 3171 |   +0.02 1591 |  -14.38 2775 |  Le Moyne
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3041  Aaron Davis               =  -2.76      177  |   -2.18 3120 |   -0.58 2247 |  -19.20 2966 |  Hampton
+3042  Tafara Gapare             =  -2.77      298  |   -1.93 3076 |   -0.84 2498 |  -19.49 2977 |  Coppin St.
+3043  Ibrahima Traore           =  -2.77      253  |   -2.22 3125 |   -0.55 2217 |  -14.05 2756 |  Morgan St.
+3044  Jude Haigh                =  -2.77      142  |   -1.32 2818 |   -1.45 2925 |  -22.61 3067 |  Holy Cross
+3045  Carlos Lopez              =  -2.80       92  |   -0.79 2426 |   -2.01 3105 |  -25.54 3114 |  Hofstra
+3046  Elijah Elliott            =  -2.80      218  |   -1.29 2793 |   -1.52 2953 |  -15.16 2814 |  North Florida
+3047  Eddie Cooke III           =  -2.81      223  |   -3.15 3184 |   +0.35 1211 |  -17.13 2908 |  Robert Morris
+3048  Tyrell Bowles             =  -2.81      257  |   -2.41 3148 |   -0.40 2054 |  -16.63 2889 |  LIU
+3049  London Maiden             =  -2.81      215  |   -2.21 3124 |   -0.60 2263 |  -20.96 3023 |  Detroit Mercy
+3050  Jason Kimbrough Jr.       =  -2.82      287  |   -0.59 2252 |   -2.23 3132 |  -21.55 3040 |  Texas Southern
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3051  Kahlil Singleton          =  -2.85      302  |   -1.35 2832 |   -1.50 2947 |  -14.59 2783 |  LSU New Orleans
+3052  Devon Arlington           =  -2.85      227  |   -2.41 3147 |   -0.44 2096 |  -16.21 2872 |  Stonehill
+3053  Hussain Williams          =  -2.88      194  |   -1.42 2867 |   -1.46 2929 |  -22.33 3062 |  Coppin St.
+3054  Joel Mokweza              =  -2.88       89  |   -0.63 2289 |   -2.25 3139 |  -40.53 3187 |  Florida A&M
+3055  Jordan Lowery             =  -2.88      173  |   -1.15 2703 |   -1.73 3035 |  -20.75 3018 |  Cleveland St.
+3056  Drey Carter               =  -2.89      204  |   -0.17 1829 |   -2.72 3178 |  -20.69 3017 |  North Ala.
+3057  JR Bartelus               =  -2.89      180  |   -2.59 3156 |   -0.30 1948 |  -19.37 2973 |  North Florida
+3058  Khalil Williams           =  -2.90      271  |   -1.50 2917 |   -1.40 2894 |  -15.22 2817 |  Le Moyne
+3059  Mark Butler               =  -2.90      310  |   -1.25 2768 |   -1.65 3005 |  -20.36 3005 |  Rider
+3060  Joshua DeCady             =  -2.91      285  |   -1.26 2777 |   -1.65 3004 |  -12.75 2679 |  Hofstra
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3061  Ethan Blackmon            =  -2.91      110  |   -1.93 3077 |   -0.98 2631 |  -19.25 2970 |  Louisiana Tech
+3062  Khayri Dunn               =  -2.92      193  |   -0.64 2296 |   -2.28 3142 |  -17.13 2907 |  UNC Asheville
+3063  Tyler Spratt              =  -2.92      259  |   -1.54 2942 |   -1.37 2874 |  -20.54 3010 |  Detroit Mercy
+3064  Willie Foster             =  -2.92      223  |   -1.52 2930 |   -1.40 2891 |  -16.09 2865 |  Northern Ky.
+3065  Calvin Sirmans            =  -2.92      282  |   -1.28 2789 |   -1.64 2997 |  -29.10 3145 |  Alcorn
+3066  Augustine Ekwe            =  -2.93      358  |   -1.97 3083 |   -0.97 2620 |  -16.91 2897 |  Weber St.
+3067  Tayvion Tangiora          =  -2.94      124  |   -1.81 3032 |   -1.13 2740 |  -20.17 3002 |  Morehead St.
+3068  Devin Booker              =  -2.94      239  |   -1.27 2780 |   -1.68 3020 |  -12.62 2672 |  La Salle
+3069  Keenan Garner             =  -2.95      308  |   -0.58 2239 |   -2.37 3157 |  -12.83 2686 |  Central Mich.
+3070  Jayden Mott               =  -2.95      167  |   -1.99 3088 |   -0.96 2615 |  -19.69 2982 |  Central Conn. St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3071  Christian Richardson      =  -2.96      159  |   -1.25 2764 |   -1.71 3028 |  -36.18 3181 |  Alcorn
+3072  Nate Fouts                =  -2.96      279  |   -1.65 2992 |   -1.31 2837 |  -15.91 2852 |  Canisius
+3073  Kendall Blue              =  -2.97      199  |   -0.51 2165 |   -2.46 3166 |   -7.00 2205 |  St. Thomas (MN)
+3074  Tayshaun Wells            =  -2.97      214  |   -1.61 2972 |   -1.36 2864 |  -21.35 3032 |  Gardner-Webb
+3075  Xavier Istomin-Monroe     =  -2.98      148  |   -0.97 2569 |   -2.01 3104 |  -28.68 3139 |  Detroit Mercy
+3076  Jah-Mel Bruce             =  -2.98      185  |   -1.45 2892 |   -1.53 2960 |  -20.32 3004 |  Nicholls
+3077  Denver Anglin             =  -2.99      343  |   -0.82 2457 |   -2.17 3125 |   -9.96 2472 |  Merrimack
+3078  Jaden Ellis               =  -2.99      132  |   -1.46 2901 |   -1.53 2961 |  -18.68 2955 |  Army West Point
+3079  Bahsil Laster             =  -3.00      327  |   -1.61 2978 |   -1.38 2880 |  -18.17 2934 |  Norfolk St.
+3080  Ryan Archey               =  -3.00      181  |   -1.23 2758 |   -1.77 3044 |  -23.48 3080 |  N.C. Central
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3081  James Dyson-Merwe         =  -3.01       97  |   -1.27 2786 |   -1.73 3033 |  -23.05 3071 |  Evansville
+3082  Jayme Mitchell Jr.        =  -3.01      153  |   -2.75 3168 |   -0.26 1906 |  -22.14 3059 |  Hampton
+3083  Kehlin Farooq             =  -3.02      241  |   -0.28 1931 |   -2.74 3179 |  -23.95 3088 |  Texas Southern
+3084  Cole Farrell              =  -3.02      211  |   -1.99 3087 |   -1.03 2674 |  -16.07 2862 |  Niagara
+3085  Trent Edwards             =  -3.03      324  |   -2.93 3179 |   -0.11 1735 |  -14.65 2786 |  Morgan St.
+3086  Kaden Rickard             =  -3.05      141  |   -1.42 2875 |   -1.63 2995 |   -9.86 2463 |  Kennesaw St.
+3087  AJ Dent                   =  -3.07      309  |   -2.67 3166 |   -0.39 2049 |  -14.90 2797 |  Nicholls
+3088  Kobe Edwards              =  -3.08      100  |   -1.41 2866 |   -1.67 3018 |  -21.91 3051 |  Col. of Charleston
+3089  Arman Madi                =  -3.09      120  |   -2.22 3126 |   -0.88 2539 |  -24.57 3101 |  Sacramento St.
+3090  Justin Page               =  -3.10      167  |   -0.65 2308 |   -2.45 3165 |  -32.13 3165 |  Southern U.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3091  Gabe Pickens              =  -3.10      120  |   -1.45 2891 |   -1.65 3007 |  -22.49 3064 |  New Mexico St.
+3092  Teon Tindal               =  -3.13      127  |   -1.15 2706 |   -1.98 3100 |  -20.88 3021 |  South Carolina St.
+3093  Devin Davenport           =  -3.13      133  |   -1.87 3057 |   -1.25 2799 |  -33.01 3167 |  Eastern Ill.
+3094  Cortez Graham-Howard      =  -3.15      136  |   -1.72 3012 |   -1.43 2910 |  -28.86 3140 |  North Ala.
+3095  Armari Carraway           =  -3.16      139  |   -1.17 2720 |   -1.99 3102 |  -27.04 3130 |  Chicago St.
+3096  Devin Ceaser              =  -3.16      225  |   -2.65 3162 |   -0.51 2181 |  -16.95 2900 |  UMBC
+3097  Lance Stone               =  -3.19      222  |   -1.53 2936 |   -1.66 3014 |  -22.24 3060 |  Detroit Mercy
+3098  John Kelly                =  -3.19      260  |   -2.61 3157 |   -0.59 2257 |  -18.92 2964 |  NJIT
+3099  Ries Naugle               =  -3.20      337  |   -1.76 3022 |   -1.43 2911 |  -11.04 2563 |  USC Upstate
+3100  Godswill Erheriene        =  -3.20      317  |   -1.08 2663 |   -2.12 3122 |  -21.43 3035 |  UIW
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3101  Caleb Williams            =  -3.20      226  |   -1.12 2689 |   -2.08 3114 |  -20.02 2995 |  Jacksonville
+3102  Geoff Sprouse             =  -3.20      319  |   -2.47 3151 |   -0.73 2401 |  -17.43 2916 |  Mercyhurst
+3103  Khalil Farmer             =  -3.20      331  |   -1.32 2821 |   -1.88 3079 |  -19.94 2991 |  Rider
+3104  Rob Diaz III              =  -3.22      303  |   -1.14 2699 |   -2.08 3115 |  -14.20 2763 |  North Dakota St.
+3105  Juaquin Dixon             =  -3.24      163  |   -2.10 3103 |   -1.14 2745 |  -24.85 3106 |  West Ga.
+3106  Tymias Williams           =  -3.26      333  |   -1.95 3080 |   -1.31 2834 |  -27.69 3134 |  Mississippi Val.
+3107  DeAndre Craig             =  -3.28      307  |   -0.52 2175 |   -2.77 3181 |  -10.34 2497 |  Purdue Fort Wayne
+3108  Chris Fields Jr.          =  -3.29      385  |   -0.96 2565 |   -2.33 3149 |  -21.92 3052 |  Oakland
+3109  Paul McMillan IV          =  -3.29      242  |   -1.27 2785 |   -2.02 3106 |  -26.31 3122 |  Alabama St.
+3110  Daveyon Lydner            =  -3.31      124  |   -1.87 3054 |   -1.44 2914 |  -29.45 3148 |  Coppin St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3111  Marko Markovic            =  -3.32      105  |   -2.54 3154 |   -0.78 2448 |  -30.09 3154 |  East Texas A&M
+3112  Nathan Ojukwu             =  -3.32      130  |   -1.00 2593 |   -2.32 3146 |  -25.99 3119 |  Northwestern St.
+3113  Everett Barnes            =  -3.34      163  |   -2.24 3129 |   -1.11 2726 |  -23.27 3077 |  Loyola Maryland
+3114  Anthony Arrington, Jr.    =  -3.35      290  |   -1.25 2763 |   -2.11 3119 |  -15.75 2845 |  Mount St. Mary's
+3115  Ralph Martino Jr.         =  -3.36      211  |   -1.46 2896 |   -1.90 3087 |  -28.87 3141 |  Florida A&M
+3116  Tory James Jr.            =  -3.36      204  |   -1.64 2987 |   -1.72 3031 |  -31.21 3160 |  Mississippi Val.
+3117  Khalil Badru              =  -3.39      225  |   -0.47 2121 |   -2.92 3187 |  -14.29 2767 |  Vermont
+3118  Ben Kalonji               =  -3.40      221  |   -2.62 3158 |   -0.78 2445 |  -21.91 3050 |  Chicago St.
+3119  Tristen Wilson            =  -3.40      308  |   -2.65 3161 |   -0.75 2420 |  -15.36 2822 |  Holy Cross
+3120  Matt Anglo                =  -3.42      146  |   -1.20 2736 |   -2.22 3131 |  -35.47 3178 |  Mississippi Val.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3121  Zach Kraft                =  -3.43      244  |   -1.20 2730 |   -2.23 3133 |  -11.84 2619 |  North Dakota
+3122  Jermaine Coleman          =  -3.43      132  |   -1.84 3045 |   -1.59 2985 |  -26.57 3125 |  Youngstown St.
+3123  Jordan Skyers             =  -3.44      348  |   -1.67 2998 |   -1.77 3046 |  -18.59 2952 |  Norfolk St.
+3124  Gideon Ekukwai            =  -3.45      190  |   -1.31 2815 |   -2.14 3123 |  -15.16 2813 |  Delaware St.
+3125  Danny Stephens            =  -3.46      239  |   -2.54 3153 |   -0.92 2581 |  -16.42 2883 |  Western Ill.
+3126  Rex Stirling              =  -3.47      117  |   -1.78 3024 |   -1.68 3021 |  -33.26 3168 |  Jacksonville
+3127  Andre Pasha               =  -3.47      298  |   -2.41 3145 |   -1.06 2692 |  -14.76 2791 |  Bryant
+3128  Dorian McMillian          =  -3.48      345  |   -2.83 3174 |   -0.65 2320 |  -24.01 3092 |  Jackson St.
+3129  Michael Wilson Jr.        =  -3.50      378  |   -1.97 3082 |   -1.53 2962 |  -14.74 2790 |  Canisius
+3130  Victor Ezeh               =  -3.50      255  |   -2.45 3150 |   -1.05 2685 |  -25.75 3117 |  UMES
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3131  Jacen Holloway            =  -3.56      332  |   -2.74 3167 |   -0.81 2475 |   -9.77 2452 |  Army West Point
+3132  Chas Lewless              =  -3.58      256  |   -1.91 3070 |   -1.67 3017 |  -21.35 3033 |  West Ga.
+3133  James Jones               =  -3.59      229  |   -2.95 3182 |   -0.63 2300 |  -18.37 2943 |  Central Conn. St.
+3134  Grant Whitaker            =  -3.59      132  |   -1.03 2620 |   -2.56 3170 |  -28.25 3138 |  Bellarmine
+3135  Deraje Agbaosi            =  -3.61      295  |   -2.77 3170 |   -0.84 2504 |  -19.51 2978 |  Mercyhurst
+3136  Mike James                =  -3.64      198  |   -1.84 3047 |   -1.80 3052 |  -31.33 3161 |  Alabama St.
+3137  Trenton Ruth              =  -3.64      235  |   -2.11 3105 |   -1.54 2967 |  -19.27 2971 |  Stonehill
+3138  Deondrea Lindsey          =  -3.65      178  |   -2.56 3155 |   -1.09 2711 |  -18.40 2946 |  Tennessee St.
+3139  Jahmari Hamilton-Brown    =  -3.65      157  |   -2.15 3116 |   -1.50 2945 |  -45.96 3192 |  Ark.-Pine Bluff
+3140  Brandon Weston            =  -3.66      217  |   -1.56 2950 |   -2.10 3117 |  -17.15 2909 |  Southern Miss.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3141  Kaden Stuckey             =  -3.66      146  |   -1.34 2829 |   -2.33 3148 |  -30.15 3155 |  Le Moyne
+3142  Carter Berg-McLean        =  -3.67      269  |   -2.04 3096 |   -1.63 2996 |  -17.68 2921 |  Loyola Maryland
+3143  Malek Robinson            =  -3.68      296  |   -2.13 3112 |   -1.55 2974 |  -19.46 2976 |  Chicago St.
+3144  Braylon Johnson           =  -3.69      195  |   -1.29 2796 |   -2.40 3162 |  -41.45 3190 |  Ark.-Pine Bluff
+3145  Nicholas McLean           =  -3.69      181  |   -1.50 2921 |   -2.19 3127 |  -21.01 3024 |  Queens (NC)
+3146  Jalen Brown               =  -3.69      200  |   -2.27 3131 |   -1.43 2907 |  -21.86 3048 |  Montana
+3147  Jackson Skipper           =  -3.72      181  |   -1.76 3020 |   -1.95 3097 |  -25.23 3111 |  Gardner-Webb
+3148  Mario Tatum, Jr.          =  -3.72      369  |   -1.84 3046 |   -1.88 3077 |  -16.37 2878 |  NJIT
+3149  Flash Burton              =  -3.72      294  |   -2.28 3133 |   -1.44 2918 |  -17.52 2917 |  UMBC
+3150  Aidan Richard             =  -3.73      320  |   -3.30 3189 |   -0.42 2077 |  -15.77 2846 |  Holy Cross
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3151  Davius Loury              =  -3.73      156  |   -2.63 3160 |   -1.10 2721 |  -29.49 3149 |  Chicago St.
+3152  Alvin Cole                =  -3.74      235  |   -2.85 3175 |   -0.89 2556 |  -28.99 3142 |  UMES
+3153  Braylhan Thomas           =  -3.74      177  |   -2.14 3113 |   -1.60 2988 |  -34.51 3173 |  Alcorn
+3154  Nikk Williams             =  -3.75      193  |   -3.12 3183 |   -0.64 2301 |  -31.86 3164 |  Jackson St.
+3155  Chandler Davis            =  -3.76      200  |   -2.37 3143 |   -1.39 2887 |  -29.81 3151 |  Florida A&M
+3156  Josh Powell               =  -3.76      164  |   -2.12 3111 |   -1.64 3003 |  -35.81 3180 |  Alcorn
+3157  Karris Bilal              =  -3.79      357  |   -2.40 3144 |   -1.39 2884 |  -21.83 3047 |  Texas Southern
+3158  Luke Mayberry             =  -3.85      141  |   -2.75 3169 |   -1.10 2719 |  -25.08 3108 |  Navy
+3159  Jesse Mcintosh            =  -3.87      163  |   -0.45 2103 |   -3.43 3193 |  -24.35 3096 |  William & Mary
+3160  Rayvon Griffith           =  -3.90      195  |   -0.34 1984 |   -3.57 3194 |  -21.55 3039 |  Cleveland St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3161  Tajae Jones               =  -3.94      160  |   -2.91 3178 |   -1.03 2669 |  -35.31 3177 |  Wagner
+3162  Juok Riak                 =  -3.94      148  |   -1.26 2779 |   -2.68 3176 |  -29.67 3150 |  Southern Utah
+3163  Daniel Dormu              =  -3.98      190  |   -1.81 3034 |   -2.17 3124 |  -33.44 3169 |  Southern U.
+3164  Darrion Sutton            =  -4.02      208  |   -1.33 2825 |   -2.69 3177 |  -25.43 3113 |  Southeast Mo. St.
+3165  Trey Thomas               =  -4.08      294  |   -1.98 3086 |   -2.10 3118 |  -29.13 3146 |  Alcorn
+3166  MACALEAB.RICH             =  -4.09      140  |   -2.29 3135 |   -1.80 3053 |  -46.53 3194 |  Ark.-Pine Bluff
+3167  Vince Buzelis             =  -4.11      330  |   -1.82 3039 |   -2.28 3143 |  -11.06 2566 |  South Dakota
+3168  Kean Webb                 =  -4.11      187  |   -2.20 3123 |   -1.91 3090 |  -24.15 3094 |  UAlbany
+3169  Jaden Miller              =  -4.13      172  |   -0.90 2514 |   -3.23 3192 |  -33.55 3170 |  Eastern Ill.
+3170  Josh Pratt                =  -4.14      236  |   -2.25 3130 |   -1.89 3084 |   -8.46 2335 |  Columbia
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3171  Ben Pearce                =  -4.20      324  |   -2.23 3127 |   -1.97 3099 |  -13.58 2725 |  Manhattan
+3172  Jai’chaunn Hayes          =  -4.21      297  |   -2.02 3091 |   -2.20 3129 |  -39.95 3186 |  Ark.-Pine Bluff
+3173  Jahseem Felton            =  -4.23      136  |   -1.90 3066 |   -2.33 3150 |  -40.91 3188 |  Alcorn
+3174  Drew McKenna              =  -4.27      236  |   -3.26 3186 |   -1.01 2653 |  -17.64 2919 |  New Hampshire
+3175  Clarence Massamba         =  -4.30      227  |   -2.05 3097 |   -2.25 3138 |  -10.60 2515 |  UC Davis
+3176  Bryce Baker               =  -4.30      359  |   -1.09 2667 |   -3.21 3191 |  -22.11 3058 |  Rider
+3177  Pavle Stosic              =  -4.32      140  |   -1.55 2944 |   -2.78 3182 |  -30.33 3157 |  FDU
+3178  Treven Raymon             =  -4.36      162  |   -2.65 3164 |   -1.71 3029 |  -21.96 3054 |  South Carolina St.
+3179  Gabriel Martinez          =  -4.37      289  |   -1.90 3065 |   -2.48 3169 |  -31.81 3163 |  Mississippi Val.
+3180  CJ Smith                  =  -4.39      282  |   -1.81 3033 |   -2.58 3171 |  -39.68 3185 |  Ark.-Pine Bluff
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3181  Micah Bell                =  -4.47      209  |   -2.42 3149 |   -2.04 3108 |  -31.37 3162 |  Prairie View
+3182  Preist Ryan               =  -4.52      360  |   -2.85 3176 |   -1.67 3019 |  -16.67 2891 |  Canisius
+3183  Patrick O'Brien           =  -4.53      194  |   -3.71 3195 |   -0.82 2481 |  -25.99 3120 |  Bucknell
+3184  Dayjaun Anderson          =  -4.65      398  |   -1.49 2913 |   -3.16 3190 |  -22.09 3057 |  ULM
+3185  Ma'Kye Taylor             =  -4.74      252  |   -2.86 3177 |   -1.87 3076 |  -34.00 3171 |  Alcorn
+3186  Killian Gribben           =  -4.77      186  |   -2.95 3181 |   -1.82 3059 |  -26.70 3126 |  Maine
+3187  Clinton Efinda            =  -4.80      367  |   -1.89 3064 |   -2.91 3185 |  -16.91 2898 |  Canisius
+3188  Markus Blackwell          =  -4.89      111  |   -3.32 3190 |   -1.57 2982 |  -45.98 3193 |  Eastern Ill.
+3189  Daisean Williford         =  -4.90      333  |   -2.03 3094 |   -2.87 3184 |  -27.60 3132 |  Florida A&M
+3190  Marqueas Bell             =  -4.99      240  |   -2.03 3093 |   -2.96 3188 |  -24.58 3102 |  Southeast Mo. St.
+
+
+2026-27 Men's D-I (WINVAL-style replica)    through games of 2026 December 15
+                               WINVAL/40  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
+3191  Jaden Kempson             =  -5.07      343  |   -3.70 3194 |   -1.37 2867 |  -27.68 3133 |  Florida A&M
+3192  Jalen Tatum               =  -5.17      405  |   -3.29 3188 |   -1.87 3074 |  -38.01 3184 |  Ark.-Pine Bluff
+3193  Kalli Johnson             =  -5.44      243  |   -2.36 3142 |   -3.08 3189 |  -43.90 3191 |  Ark.-Pine Bluff
+3194  Saadiq Moore              =  -5.99      248  |   -3.62 3193 |   -2.37 3156 |  -34.34 3172 |  UMES
+3195  Creed Williamson          =  -7.41      323  |   -3.57 3191 |   -3.84 3195 |  -47.99 3195 |  Ark.-Pine Bluff
 ```
