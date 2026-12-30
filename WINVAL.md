@@ -2,7 +2,7 @@
 
 Adjusted plus-minus in the spirit of WINVAL, the system Wayne Winston and Jeff Sagarin built for the Dallas Mavericks. **Not their system and not affiliated with them**; its formula was never published. [How it works and how well it predicts](docs/WINVAL.md) · Other tables: [Men's D-I](WINVAL_MEN.md) · [Women's D-I](WINVAL_WOMEN.md) · [College team ratings](README.md)
 
-Through 2026-12-28. Regenerate with `python -m winval page --markdown > WINVAL.md`.
+Through 2026-12-29. Regenerate with `python -m winval page --markdown > WINVAL.md`.
 
 ```
 WINVAL-STYLE NBA PLAYER RATINGS 2026-27 - an independent replica
@@ -11,7 +11,7 @@ WINVAL was the player-rating system Wayne Winston and Jeff Sagarin built for the
 2002. Its formula was never published; this rebuilds the idea from what is public (adjusted plus-minus) and
 is NOT their system or affiliated with them. Method and tests: docs/WINVAL.md
 
-Through games of 2026 December 28 Monday, 480 games.
+Through games of 2026 December 29 Tuesday, 489 games.
 
 Every possession is explained by the ten players on the floor. A player's WINVAL is how many points per
 48 minutes his team is better with him on the floor than with an average player, after allowing for every
@@ -23,487 +23,487 @@ evidence (ridge regression), so short-minute players sit near zero. Home court =
 per 48 minutes; pace = 97.6 possessions per team per game.
 
 ________________________________________________________________________________________________________________________
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-   1  Victor Wembanyama         =  +6.77      957  |   +2.04   27 |   +4.72    2 |  +20.13    1 |  SAS
-   2  Zach Edey                 =  +5.33      576  |   +2.31   18 |   +3.02    6 |  +18.13    3 |  MEM
-   3  Dyson Daniels             =  +4.96     1000  |   +0.03  179 |   +4.93    1 |   +7.34   48 |  ATL
-   4  Derrick White             =  +4.88      914  |   +2.45   13 |   +2.43    9 |  +15.97    6 |  BOS
-   5  Paul George               =  +4.81      793  |   +3.07    4 |   +1.74   23 |  +17.68    5 |  BOS
-   6  Alex Caruso               =  +4.72      459  |   +1.50   49 |   +3.22    4 |  +15.26    8 |  OKC
-   7  Stephen Curry             =  +4.70      543  |   +3.18    3 |   +1.52   33 |   +9.56   25 |  GSW
-   8  De'Aaron Fox              =  +4.70      653  |   +2.77    9 |   +1.93   17 |  +19.11    2 |  SAS
-   9  Luka Dončić               =  +4.52      897  |   +3.67    2 |   +0.85   69 |  +10.34   20 |  LAL
-  10  Neemias Queta             =  +4.05      687  |   +1.68   40 |   +2.38   10 |  +17.80    4 |  BOS
+   1  Victor Wembanyama         =  +6.97      985  |   +2.18   24 |   +4.79    2 |  +20.32    1 |  SAS
+   2  Dyson Daniels             =  +5.11     1036  |   +0.05  171 |   +5.06    1 |   +7.44   46 |  ATL
+   3  Alex Caruso               =  +5.02      488  |   +1.52   47 |   +3.50    4 |  +16.25    5 |  OKC
+   4  Derrick White             =  +4.89      914  |   +2.44   17 |   +2.45    9 |  +15.97    7 |  BOS
+   5  Luka Dončić               =  +4.88      932  |   +3.93    1 |   +0.96   63 |  +10.89   17 |  LAL
+   6  Paul George               =  +4.82      793  |   +3.08    5 |   +1.74   27 |  +17.67    4 |  BOS
+   7  Zach Edey                 =  +4.74      597  |   +2.09   27 |   +2.65    8 |  +15.98    6 |  MEM
+   8  Stephen Curry             =  +4.70      543  |   +3.17    3 |   +1.53   33 |   +9.55   24 |  GSW
+   9  De'Aaron Fox              =  +4.54      653  |   +2.64   10 |   +1.90   19 |  +19.11    2 |  SAS
+  10  Cooper Flagg              =  +4.46     1060  |   +2.57   11 |   +1.89   20 |   +8.10   38 |  DAL
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  11  Landry Shamet             =  +3.99      791  |   +1.82   37 |   +2.16   14 |   +9.42   26 |  NYK
-  12  Cooper Flagg              =  +3.94     1023  |   +2.32   17 |   +1.62   31 |   +7.19   50 |  DAL
-  13  Alperen Sengun            =  +3.86      935  |   +2.98    5 |   +0.88   65 |  +12.85   13 |  HOU
-  14  Dylan Harper              =  +3.76      828  |   +2.03   28 |   +1.72   24 |  +15.59    7 |  SAS
-  15  Jamal Murray              =  +3.75     1074  |   +2.89    7 |   +0.86   67 |   +7.64   45 |  DEN
-  16  Damian Lillard            =  +3.52      540  |   +2.13   26 |   +1.39   36 |   +9.95   21 |  POR
-  17  Karl-Anthony Towns        =  +3.42      995  |   +3.89    1 |   -0.47  230 |   +6.65   55 |  NYK
-  18  Sam Merrill               =  +3.31      688  |   +1.96   33 |   +1.34   38 |   +5.91   62 |  CLE
-  19  Kevin Durant              =  +3.28     1032  |   +2.38   16 |   +0.90   62 |  +11.73   15 |  HOU
-  20  Austin Reaves             =  +3.28      931  |   +2.78    8 |   +0.49  108 |   +8.53   34 |  LAL
+  11  Neemias Queta             =  +4.07      687  |   +1.70   40 |   +2.38   11 |  +17.79    3 |  BOS
+  12  Landry Shamet             =  +3.99      791  |   +1.82   37 |   +2.17   14 |   +9.42   25 |  NYK
+  13  Alperen Sengun            =  +3.87      973  |   +3.12    4 |   +0.75   82 |  +11.82   14 |  HOU
+  14  Damian Lillard            =  +3.86      566  |   +2.16   26 |   +1.70   28 |  +11.00   16 |  POR
+  15  Jamal Murray              =  +3.76     1074  |   +2.89    6 |   +0.87   69 |   +7.64   43 |  DEN
+  16  Stephon Castle            =  +3.52     1069  |   +1.83   36 |   +1.69   29 |  +14.12    9 |  SAS
+  17  Karl-Anthony Towns        =  +3.46      995  |   +3.91    2 |   -0.45  229 |   +6.65   51 |  NYK
+  18  Dylan Harper              =  +3.31      861  |   +1.73   38 |   +1.58   32 |  +14.77    8 |  SAS
+  19  Sam Merrill               =  +3.31      688  |   +1.96   32 |   +1.35   38 |   +5.91   60 |  CLE
+  20  Austin Reaves             =  +3.27      966  |   +2.78    7 |   +0.50  113 |   +8.66   34 |  LAL
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  21  Jaden McDaniels           =  +3.28     1131  |   +1.53   47 |   +1.75   22 |   +8.30   36 |  MIN
-  22  Stephon Castle            =  +3.20     1040  |   +1.55   45 |   +1.65   29 |  +13.54    9 |  SAS
-  23  LaMelo Ball               =  +3.15      799  |   +0.89   91 |   +2.25   13 |   +9.38   27 |  MIN
-  24  Walker Kessler            =  +3.05      985  |   +2.27   21 |   +0.78   74 |   +9.00   30 |  LAL
-  25  Fred VanVleet             =  +3.05      768  |   +2.95    6 |   +0.10  161 |  +13.26   10 |  HOU
-  26  Paul Reed                 =  +2.85      632  |   +0.56  119 |   +2.29   11 |   +9.20   28 |  DET
-  27  Andrew Nembhard           =  +2.72      902  |   +1.86   36 |   +0.85   68 |   +4.71   80 |  IND
-  28  Sam Hauser                =  +2.62      664  |   +2.71   10 |   -0.09  189 |  +12.80   14 |  BOS
-  29  Klay Thompson             =  +2.58      761  |   +1.88   35 |   +0.70   83 |   +6.05   61 |  MIA
-  30  Derrick Jones Jr.         =  +2.55      797  |   -0.43  231 |   +2.98    7 |   -0.32  173 |  DEN
+  21  Jaden McDaniels           =  +3.26     1131  |   +1.51   49 |   +1.76   24 |   +8.30   36 |  MIN
+  22  LaMelo Ball               =  +3.18      799  |   +0.91   89 |   +2.27   13 |   +9.38   26 |  MIN
+  23  Walker Kessler            =  +3.09     1018  |   +2.28   21 |   +0.81   74 |   +9.25   28 |  LAL
+  24  Fred VanVleet             =  +3.03      798  |   +2.71    8 |   +0.32  129 |  +12.21   12 |  HOU
+  25  Andrew Nembhard           =  +2.93      935  |   +2.05   28 |   +0.88   68 |   +5.23   71 |  IND
+  26  Paul Reed                 =  +2.87      632  |   +0.57  115 |   +2.30   12 |   +9.20   29 |  DET
+  27  Kevin Durant              =  +2.84     1065  |   +2.27   22 |   +0.57   98 |  +10.38   21 |  HOU
+  28  Devin Vassell             =  +2.78     1008  |   +0.90   90 |   +1.88   22 |  +13.78   10 |  SAS
+  29  Donovan Clingan           =  +2.68      897  |   +1.46   50 |   +1.22   47 |   +6.01   59 |  POR
+  30  Sam Hauser                =  +2.61      664  |   +2.70    9 |   -0.09  187 |  +12.80   11 |  BOS
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  31  Gui Santos                =  +2.50      650  |   +1.52   48 |   +0.98   58 |   +4.41   85 |  GSW
-  32  Cam Spencer               =  +2.49      904  |   +2.38   15 |   +0.11  159 |   +8.48   35 |  MEM
-  33  Patrick Williams          =  +2.48      441  |   +1.33   56 |   +1.15   48 |   +6.84   54 |  CHI
-  34  Jayson Tatum              =  +2.44     1015  |   +1.01   81 |   +1.43   34 |  +10.72   18 |  BOS
-  35  Daniss Jenkins            =  +2.36     1006  |   +1.93   34 |   +0.43  114 |   +5.27   69 |  DET
-  36  Day'Ron Sharpe            =  +2.35      804  |   +1.66   41 |   +0.69   84 |   +1.80  130 |  BKN
-  37  Devin Vassell             =  +2.34      979  |   +0.66  108 |   +1.68   28 |  +12.98   12 |  SAS
-  38  Donovan Clingan           =  +2.31      868  |   +1.34   55 |   +0.98   59 |   +5.05   73 |  POR
-  39  Deni Avdija               =  +2.31     1010  |   +2.28   20 |   +0.03  169 |   +4.36   88 |  POR
-  40  Baylor Scheierman         =  +2.30      608  |   -0.41  228 |   +2.70    8 |  +11.43   16 |  BOS
+  31  Patrick Williams          =  +2.57      447  |   +1.36   58 |   +1.21   48 |   +6.84   50 |  CHI
+  32  Cedric Coward             =  +2.55     1009  |   +2.48   14 |   +0.07  161 |   +7.85   40 |  MEM
+  33  Derrick Jones Jr.         =  +2.52      797  |   -0.46  233 |   +2.98    6 |   -0.32  174 |  DEN
+  34  Klay Thompson             =  +2.52      787  |   +1.99   29 |   +0.52  106 |   +5.39   67 |  MIA
+  35  Gui Santos                =  +2.51      650  |   +1.51   48 |   +1.00   60 |   +4.41   85 |  GSW
+  36  Jayson Tatum              =  +2.46     1015  |   +1.01   81 |   +1.45   35 |  +10.72   19 |  BOS
+  37  Jrue Holiday              =  +2.39      804  |   +2.48   15 |   -0.09  186 |   +5.27   69 |  POR
+  38  Daniss Jenkins            =  +2.37     1006  |   +1.93   33 |   +0.44  117 |   +5.26   70 |  DET
+  39  Cam Spencer               =  +2.31      938  |   +2.33   19 |   -0.02  174 |   +7.56   45 |  MEM
+  40  Baylor Scheierman         =  +2.29      608  |   -0.41  226 |   +2.70    7 |  +11.42   15 |  BOS
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  41  Jrue Holiday              =  +2.28      774  |   +2.15   25 |   +0.13  156 |   +5.04   74 |  POR
-  42  Ryan Dunn                 =  +2.27      544  |   +0.37  134 |   +1.90   18 |   +4.87   75 |  PHX
-  43  Desmond Bane              =  +2.26     1024  |   +0.95   86 |   +1.30   43 |   +4.71   79 |  ORL
-  44  Duncan Robinson           =  +2.18      749  |   +2.43   14 |   -0.25  198 |   +5.78   64 |  DET
-  45  Cedric Coward             =  +2.12      975  |   +2.30   19 |   -0.18  196 |   +7.81   41 |  MEM
-  46  Ausar Thompson            =  +2.10      924  |   +1.32   58 |   +0.78   73 |   +5.29   68 |  DET
-  47  Joan Beringer             =  +2.10      439  |   +1.97   32 |   +0.13  157 |   +9.76   22 |  MIN
-  48  Jordan Goodwin            =  +2.07      604  |   +1.72   38 |   +0.35  120 |   +4.39   86 |  PHX
-  49  Trendon Watford           =  +2.06      336  |   -0.96  279 |   +3.02    5 |   +4.82   77 |  NOP
-  50  Brandin Podziemski        =  +2.04     1033  |   +1.15   68 |   +0.89   64 |   +0.78  143 |  GSW
+  41  Duncan Robinson           =  +2.26      749  |   +2.47   16 |   -0.21  197 |   +5.78   62 |  DET
+  42  Ryan Dunn                 =  +2.26      544  |   +0.34  141 |   +1.91   18 |   +4.87   79 |  PHX
+  43  Ausar Thompson            =  +2.13      924  |   +1.33   60 |   +0.80   76 |   +5.29   68 |  DET
+  44  Day'Ron Sharpe            =  +2.13      833  |   +1.62   43 |   +0.51  109 |   +0.52  150 |  BKN
+  45  Joan Beringer             =  +2.11      439  |   +1.96   31 |   +0.15  149 |   +9.76   22 |  MIN
+  46  Kris Murray               =  +2.09      582  |   -0.33  219 |   +2.42   10 |  +10.59   20 |  MEM
+  47  Kevin Porter Jr.          =  +2.07      236  |   +0.79  101 |   +1.28   45 |  +11.94   13 |  ORL
+  48  Jordan Goodwin            =  +2.07      604  |   +1.70   39 |   +0.37  123 |   +4.39   86 |  PHX
+  49  Brandin Podziemski        =  +2.04     1033  |   +1.13   70 |   +0.90   65 |   +0.78  147 |  GSW
+  50  Trendon Watford           =  +2.03      336  |   -0.97  279 |   +3.01    5 |   +4.82   80 |  NOP
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  51  Nikola Jokić              =  +1.95     1108  |   +0.62  111 |   +1.33   39 |   +5.22   70 |  DEN
-  52  Kris Murray               =  +1.95      582  |   -0.32  218 |   +2.28   12 |  +10.59   19 |  MEM
-  53  Kevin Porter Jr.          =  +1.90      212  |   +0.86   94 |   +1.04   54 |  +13.07   11 |  ORL
-  54  Herbert Jones             =  +1.90      750  |   -1.85  330 |   +3.75    3 |   +0.27  156 |  NOP
-  55  Jabari Smith Jr.          =  +1.84      943  |   +1.59   43 |   +0.25  137 |   +9.70   23 |  HOU
-  56  Zuby Ejiofor              =  +1.81      405  |   +0.91   89 |   +0.91   61 |   +8.63   32 |  ATL
-  57  Ace Bailey                =  +1.80     1016  |   +1.54   46 |   +0.26  132 |   -3.13  223 |  UTA
-  58  Josh Hart                 =  +1.80      864  |   +0.01  182 |   +1.79   21 |   +4.05   90 |  NYK
-  59  Scottie Barnes            =  +1.78      699  |   +1.02   79 |   +0.76   78 |   +2.70  112 |  TOR
-  60  Cameron Johnson           =  +1.75      773  |   +2.16   24 |   -0.41  223 |   +5.76   65 |  DEN
+  51  Zuby Ejiofor              =  +2.03      431  |   +0.88   91 |   +1.14   52 |   +8.87   31 |  ATL
+  52  Deni Avdija               =  +2.03     1046  |   +2.22   23 |   -0.19  195 |   +4.37   88 |  POR
+  53  Nikola Jokić              =  +1.97     1108  |   +0.62  113 |   +1.35   39 |   +5.22   72 |  DEN
+  54  Santi Aldama              =  +1.93      398  |   +2.32   20 |   -0.38  221 |   +9.28   27 |  DAL
+  55  Jabari Smith Jr.          =  +1.92      976  |   +1.38   55 |   +0.53  104 |   +9.02   30 |  HOU
+  56  Herbert Jones             =  +1.89      750  |   -1.87  332 |   +3.76    3 |   +0.27  155 |  NOP
+  57  VJ Edgecombe              =  +1.86     1090  |   +1.36   57 |   +0.50  112 |   +2.46  118 |  PHI
+  58  Ace Bailey                =  +1.82     1016  |   +1.53   46 |   +0.29  133 |   -3.13  225 |  UTA
+  59  Scottie Barnes            =  +1.82      699  |   +1.03   78 |   +0.78   78 |   +2.70  112 |  TOR
+  60  Toumani Camara            =  +1.81     1073  |   -0.07  190 |   +1.88   21 |   +4.28   89 |  POR
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  61  Gary Payton II            =  +1.69      443  |   +0.39  132 |   +1.31   42 |   +4.80   78 |  GSW
-  62  Bobby Portis Jr.          =  +1.60      581  |   +0.84   96 |   +0.76   77 |   +3.76   97 |  MIA
-  63  Jahmai Mashack            =  +1.57      225  |   +0.37  135 |   +1.20   46 |   +8.86   31 |  MEM
-  64  Ajay Mitchell             =  +1.54      722  |   +0.70  105 |   +0.84   70 |   +5.54   67 |  OKC
-  65  Santi Aldama              =  +1.53      366  |   +2.17   23 |   -0.64  236 |   +8.10   38 |  DAL
-  66  Toumani Camara            =  +1.52     1036  |   -0.19  199 |   +1.71   27 |   +3.57  100 |  POR
-  67  VJ Edgecombe              =  +1.51     1060  |   +1.27   59 |   +0.24  140 |   +0.87  141 |  PHI
-  68  Giannis Antetokounmpo     =  +1.51      958  |   +1.25   62 |   +0.25  139 |   +3.49  103 |  MIA
-  69  Kyrie Irving              =  +1.48      615  |   +1.02   80 |   +0.47  109 |   +3.96   93 |  DAL
-  70  Nic Claxton               =  +1.47      466  |   +0.54  122 |   +0.94   60 |   +3.14  109 |  CHI
+  61  Josh Hart                 =  +1.80      864  |   +0.00  177 |   +1.80   23 |   +4.05   94 |  NYK
+  62  Cameron Johnson           =  +1.77      773  |   +2.17   25 |   -0.40  222 |   +5.76   63 |  DEN
+  63  Gary Payton II            =  +1.69      443  |   +0.38  135 |   +1.31   41 |   +4.80   81 |  GSW
+  64  Desmond Bane              =  +1.68     1051  |   +0.67  105 |   +1.01   58 |   +3.20  105 |  ORL
+  65  Jahmai Mashack            =  +1.65      225  |   +0.35  140 |   +1.31   42 |   +8.86   32 |  MEM
+  66  Isaiah Hartenstein        =  +1.58      827  |   +1.62   42 |   -0.04  178 |   +4.88   77 |  OKC
+  67  LeBron James              =  +1.57      811  |   +0.79  100 |   +0.78   80 |   +2.71  111 |  PHI
+  68  Pascal Siakam             =  +1.51      978  |   +1.27   62 |   +0.24  141 |   +3.34  103 |  IND
+  69  Ajay Mitchell             =  +1.45      722  |   +0.61  114 |   +0.84   72 |   +5.54   65 |  OKC
+  70  Jakob Poeltl              =  +1.44      700  |   +0.88   92 |   +0.56  100 |   +1.63  131 |  TOR
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  71  Wendell Carter Jr.        =  +1.46      947  |   +0.78  101 |   +0.68   87 |   +3.73   98 |  ORL
-  72  Trey Lyles                =  +1.43      715  |   +1.45   51 |   -0.02  177 |   +7.12   52 |  MIN
-  73  Jakob Poeltl              =  +1.41      700  |   +0.86   93 |   +0.54  101 |   +1.63  131 |  TOR
-  74  Christian Braun           =  +1.36      947  |   +1.11   72 |   +0.25  138 |   +5.75   66 |  DEN
-  75  Daniel Gafford            =  +1.35      748  |   +2.66   11 |   -1.31  301 |   +4.84   76 |  DAL
-  76  Aaron Wiggins             =  +1.35      670  |   -0.36  223 |   +1.71   26 |   +3.97   92 |  ATL
-  77  Jonathan Kuminga          =  +1.33      980  |   +0.06  172 |   +1.27   44 |   +6.61   56 |  MIN
-  78  Isaiah Hartenstein        =  +1.32      795  |   +1.46   50 |   -0.13  192 |   +3.98   91 |  OKC
-  79  Corey Kispert             =  +1.29      392  |   +0.69  106 |   +0.59   98 |   +7.70   43 |  ATL
-  80  Taylor Hendricks          =  +1.25      504  |   +1.03   77 |   +0.22  146 |   +6.08   58 |  MEM
+  71  Trey Lyles                =  +1.43      715  |   +1.44   52 |   -0.00  171 |   +7.12   47 |  MIN
+  72  Davion Mitchell           =  +1.42     1113  |   +2.33   18 |   -0.92  263 |   +1.81  128 |  MIA
+  73  Goga Bitadze              =  +1.41      473  |   +0.76  102 |   +0.64   88 |   +4.44   84 |  ORL
+  74  Aaron Wiggins             =  +1.39      670  |   -0.23  206 |   +1.62   31 |   +3.97   95 |  ATL
+  75  Christian Braun           =  +1.37      947  |   +1.11   72 |   +0.26  138 |   +5.75   64 |  DEN
+  76  Jalen Slawson             =  +1.36      428  |   +1.24   65 |   +0.13  156 |   +4.06   93 |  IND
+  77  Bam Adebayo               =  +1.36     1092  |   +1.57   45 |   -0.20  196 |   +2.00  127 |  MIA
+  78  Kyrie Irving              =  +1.36      615  |   +0.94   87 |   +0.41  121 |   +3.96   96 |  DAL
+  79  Franz Wagner              =  +1.35      818  |   +1.07   76 |   +0.28  135 |   +2.38  122 |  ORL
+  80  Gradey Dick               =  +1.34      387  |   +0.18  155 |   +1.16   51 |   +0.81  146 |  LAC
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  81  Bennett Stirtz            =  +1.23      672  |   +0.15  160 |   +1.08   51 |   +3.76   96 |  OKC
-  82  Shai Gilgeous-Alexander   =  +1.21     1037  |   +2.56   12 |   -1.35  303 |   +3.92   94 |  OKC
-  83  Goga Bitadze              =  +1.21      473  |   +0.59  117 |   +0.62   95 |   +4.44   84 |  ORL
-  84  Davion Mitchell           =  +1.20     1076  |   +2.20   22 |   -1.00  274 |   +1.92  126 |  MIA
-  85  Danny Wolf                =  +1.20      651  |   +0.51  123 |   +0.69   86 |   +0.64  145 |  BKN
-  86  Jalen Slawson             =  +1.15      416  |   +1.12   71 |   +0.04  168 |   +3.33  106 |  IND
-  87  Marcus Smart              =  +1.14      557  |   -0.68  252 |   +1.82   20 |   +9.02   29 |  HOU
-  88  Tyrese Haliburton         =  +1.12      214  |   +0.61  113 |   +0.51  106 |   +9.65   24 |  IND
-  89  Josh Green                =  +1.12      397  |   +0.37  136 |   +0.75   80 |   -1.03  186 |  UTA
-  90  Gradey Dick               =  +1.10      372  |   -0.11  195 |   +1.22   45 |   +0.18  159 |  LAC
+  81  Jonathan Kuminga          =  +1.32      980  |   +0.04  172 |   +1.28   44 |   +6.61   53 |  MIN
+  82  Marcus Smart              =  +1.29      573  |   -0.46  232 |   +1.75   25 |   +8.71   33 |  HOU
+  83  Noa Essengue              =  +1.26      380  |   +1.33   61 |   -0.07  183 |   +3.89   97 |  CHI
+  84  Dean Wade                 =  +1.24      526  |   +1.09   74 |   +0.15  151 |   +3.44  102 |  PHI
+  85  Bobby Portis Jr.          =  +1.24      585  |   +0.64  109 |   +0.60   95 |   +2.48  117 |  MIA
+  86  Matisse Thybulle          =  +1.24      753  |   +0.55  118 |   +0.69   85 |   +8.48   35 |  LAL
+  87  Shai Gilgeous-Alexander   =  +1.21     1072  |   +2.54   12 |   -1.34  299 |   +4.38   87 |  OKC
+  88  Wendell Carter Jr.        =  +1.16      975  |   +0.53  119 |   +0.64   91 |   +2.51  116 |  ORL
+  89  Josh Green                =  +1.14      397  |   +0.36  139 |   +0.78   79 |   -1.03  191 |  UTA
+  90  Taylor Hendricks          =  +1.14      528  |   +1.10   73 |   +0.04  166 |   +5.17   73 |  MEM
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
-  91  Ryan Kalkbrenner          =  +1.07      571  |   +2.01   30 |   -0.94  268 |   +1.38  136 |  CHA
-  92  Dean Wade                 =  +1.04      511  |   +1.10   73 |   -0.06  182 |   +2.14  123 |  PHI
-  93  Noa Essengue              =  +1.04      364  |   +1.44   52 |   -0.40  221 |   +3.53  102 |  CHI
-  94  Alex Sarr                 =  +1.04      859  |   -0.61  248 |   +1.64   30 |   -3.04  221 |  WAS
-  95  LeBron James              =  +1.01      788  |   +0.62  112 |   +0.40  118 |   +0.51  148 |  PHI
-  96  Zion Williamson           =  +1.01     1013  |   +1.71   39 |   -0.70  241 |   -3.40  226 |  NOP
-  97  Franz Wagner              =  +1.01      818  |   +0.79  100 |   +0.22  147 |   +2.38  118 |  ORL
-  98  Pascal Siakam             =  +1.00      945  |   +0.85   95 |   +0.15  154 |   +2.35  119 |  IND
-  99  Jalen Suggs               =  +0.96      670  |   -0.42  230 |   +1.38   37 |   +4.39   87 |  ORL
- 100  Miles Bridges             =  +0.94      965  |   +1.00   83 |   -0.06  181 |   -2.11  203 |  PHX
+  91  Brook Lopez               =  +1.12      774  |   -0.63  250 |   +1.75   26 |   -2.75  217 |  LAC
+  92  Tyrese Haliburton         =  +1.11      214  |   +0.57  116 |   +0.54  103 |   +9.65   23 |  IND
+  93  Alex Sarr                 =  +1.07      859  |   -0.59  246 |   +1.66   30 |   -3.04  223 |  WAS
+  94  Nic Claxton               =  +1.04      493  |   +0.13  159 |   +0.91   64 |   +1.47  134 |  CHI
+  95  Zion Williamson           =  +0.97     1013  |   +1.69   41 |   -0.72  245 |   -3.40  227 |  NOP
+  96  Morez Johnson Jr.         =  +0.95      608  |   -0.24  207 |   +1.19   49 |   +4.88   78 |  DAL
+  97  Christian Anderson        =  +0.95      533  |   +0.39  131 |   +0.56   99 |   +1.59  132 |  CHA
+  98  Miles Bridges             =  +0.94      965  |   +1.00   82 |   -0.05  180 |   -2.11  205 |  PHX
+  99  Bennett Stirtz            =  +0.92      696  |   +0.05  170 |   +0.88   67 |   +3.44  101 |  OKC
+ 100  Tari Eason                =  +0.92      751  |   +0.38  136 |   +0.54  101 |   +8.20   37 |  HOU
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 101  Matisse Thybulle          =  +0.94      729  |   +0.31  144 |   +0.64   89 |   +7.71   42 |  LAL
- 102  Collin Murray-Boyles      =  +0.92      646  |   +1.27   60 |   -0.35  212 |   +0.55  147 |  TOR
- 103  Christian Anderson        =  +0.89      508  |   +0.55  121 |   +0.34  122 |   +1.18  139 |  CHA
- 104  Reed Sheppard             =  +0.88      541  |   +0.81   98 |   +0.08  165 |   +8.60   33 |  HOU
- 105  Caleb Martin              =  +0.86      550  |   +2.02   29 |   -1.16  286 |   +6.07   59 |  DAL
- 106  Collin Gillespie          =  +0.85      686  |   +1.26   61 |   -0.41  222 |   +1.54  134 |  PHX
- 107  James Harden              =  +0.79     1055  |   +0.16  159 |   +0.63   91 |   -0.21  171 |  CLE
- 108  Jake LaRavia              =  +0.77      820  |   -0.25  209 |   +1.02   56 |   +6.07   60 |  LAL
- 109  Bam Adebayo               =  +0.75     1056  |   +1.14   70 |   -0.38  219 |   +1.63  132 |  MIA
- 110  Jarrett Allen             =  +0.75      844  |   +0.98   85 |   -0.23  197 |   +0.48  149 |  CLE
+ 101  Aday Mara                 =  +0.90      691  |   +1.01   80 |   -0.11  189 |   +4.14   91 |  OKC
+ 102  Collin Murray-Boyles      =  +0.89      646  |   +1.24   64 |   -0.35  216 |   +0.55  149 |  TOR
+ 103  Ty Jerome                 =  +0.88      554  |   -1.10  289 |   +1.97   17 |   +5.89   61 |  MEM
+ 104  Collin Gillespie          =  +0.86      686  |   +1.26   63 |   -0.40  223 |   +1.54  133 |  PHX
+ 105  Corey Kispert             =  +0.85      415  |   +0.43  129 |   +0.42  120 |   +6.34   55 |  ATL
+ 106  Brandon Miller            =  +0.82      953  |   +1.38   56 |   -0.56  234 |   -1.10  192 |  CHA
+ 107  Joel Embiid               =  +0.82      727  |   -0.01  182 |   +0.83   73 |   +2.44  120 |  PHI
+ 108  Giannis Antetokounmpo     =  +0.81      992  |   +0.85   97 |   -0.04  179 |   +2.04  126 |  MIA
+ 109  Danny Wolf                =  +0.81      678  |   +0.30  145 |   +0.50  111 |   -0.96  188 |  BKN
+ 110  James Harden              =  +0.80     1055  |   +0.16  157 |   +0.64   89 |   -0.21  170 |  CLE
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 111  Aday Mara                 =  +0.74      661  |   +0.91   88 |   -0.17  195 |   +3.45  104 |  OKC
- 112  Olivier-Maxence Prosper   =  +0.74      250  |   +0.41  131 |   +0.33  123 |   +7.88   40 |  MEM
- 113  Ty Jerome                 =  +0.73      554  |   -1.13  293 |   +1.86   19 |   +5.89   63 |  MEM
- 114  Jusuf Nurkić              =  +0.71      253  |   +1.06   76 |   -0.35  214 |   -0.62  179 |  UTA
- 115  Buddy Hield               =  +0.71      556  |   +0.60  115 |   +0.11  160 |   +0.02  161 |  CHI
- 116  Morez Johnson Jr.         =  +0.71      581  |   -0.36  222 |   +1.07   52 |   +3.69   99 |  DAL
- 117  Zyon Pullin               =  +0.69      236  |   -0.10  192 |   +0.79   72 |   +7.59   46 |  MIN
- 118  Tari Eason                =  +0.69      751  |   +0.34  137 |   +0.34  121 |   +8.20   37 |  HOU
- 119  Luka Garza                =  +0.67      374  |   +0.99   84 |   -0.33  205 |   +8.00   39 |  BOS
- 120  Mo Bamba                  =  +0.66      341  |   +0.21  153 |   +0.45  111 |   -2.08  202 |  UTA
+ 111  Buddy Hield               =  +0.78      579  |   +0.65  107 |   +0.13  155 |   +0.04  160 |  CHI
+ 112  Caleb Martin              =  +0.77      573  |   +1.85   35 |   -1.08  278 |   +6.08   58 |  DAL
+ 113  Daniel Gafford            =  +0.77      780  |   +2.49   13 |   -1.72  317 |   +4.11   92 |  DAL
+ 114  Jake LaRavia              =  +0.75      838  |   -0.62  249 |   +1.37   37 |   +6.33   56 |  LAL
+ 115  Jarrett Allen             =  +0.75      844  |   +0.96   84 |   -0.22  198 |   +0.48  151 |  CLE
+ 116  Jusuf Nurkić              =  +0.72      253  |   +1.06   77 |   -0.34  213 |   -0.62  181 |  UTA
+ 117  Quentin Grimes            =  +0.72      910  |   +0.36  138 |   +0.35  125 |   +4.96   76 |  LAL
+ 118  Jerami Grant              =  +0.70      545  |   +0.39  130 |   +0.31  131 |   +6.65   52 |  MEM
+ 119  Adem Bona                 =  +0.70      369  |   +0.38  132 |   +0.32  130 |   +0.57  148 |  PHI
+ 120  Zyon Pullin               =  +0.69      236  |   -0.10  192 |   +0.79   77 |   +7.59   44 |  MIN
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 121  Jerami Grant              =  +0.62      524  |   +0.42  130 |   +0.20  150 |   +7.16   51 |  MEM
- 122  Javonte Green             =  +0.60      454  |   -0.50  237 |   +1.10   49 |   +4.51   83 |  DET
- 123  Khaman Maluach            =  +0.59      651  |   +1.35   54 |   -0.75  251 |   -0.08  166 |  PHX
- 124  Onyeka Okongwu            =  +0.59      943  |   +0.30  145 |   +0.29  127 |   +1.25  138 |  ATL
- 125  Brook Lopez               =  +0.59      751  |   -0.94  275 |   +1.52   32 |   -3.60  228 |  LAC
- 126  Isaiah Joe                =  +0.57      564  |   +1.42   53 |   -0.85  259 |   +3.17  108 |  DET
- 127  Quentin Grimes            =  +0.56      880  |   -0.04  187 |   +0.61   97 |   +4.54   82 |  LAL
- 128  Cameron Boozer            =  +0.56      580  |   +1.32   57 |   -0.76  252 |   +6.35   57 |  MEM
- 129  Ryan Conwell              =  +0.54      597  |   +0.50  125 |   +0.04  167 |   +2.04  124 |  MIA
- 130  Alijah Martin             =  +0.53      415  |   -0.45  233 |   +0.98   57 |   -0.06  165 |  TOR
+ 121  Mo Bamba                  =  +0.69      341  |   +0.21  152 |   +0.48  115 |   -2.08  204 |  UTA
+ 122  Dennis Schröder           =  +0.66      530  |   -0.33  217 |   +0.99   62 |   +0.83  143 |  CHA
+ 123  Luka Garza                =  +0.65      374  |   +0.98   83 |   -0.34  212 |   +8.00   39 |  BOS
+ 124  Ryan Kalkbrenner          =  +0.65      583  |   +1.89   34 |   -1.24  295 |   +0.83  144 |  CHA
+ 125  Onyeka Okongwu            =  +0.61      972  |   +0.28  148 |   +0.33  127 |   +1.45  135 |  ATL
+ 126  Javonte Green             =  +0.60      454  |   -0.49  236 |   +1.09   54 |   +4.51   83 |  DET
+ 127  Khaman Maluach            =  +0.60      651  |   +1.34   59 |   -0.74  248 |   -0.08  165 |  PHX
+ 128  Isaiah Joe                =  +0.56      564  |   +1.42   53 |   -0.87  258 |   +3.17  106 |  DET
+ 129  Olivier-Maxence Prosper   =  +0.55      257  |   +0.45  127 |   +0.10  159 |   +6.50   54 |  MEM
+ 130  Alijah Martin             =  +0.55      415  |   -0.45  231 |   +1.00   61 |   -0.06  164 |  TOR
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 131  Jaylen Clark              =  +0.52      242  |   -0.37  225 |   +0.89   63 |   +7.02   53 |  MIN
- 132  Jordan Hawkins            =  +0.51      249  |   +0.77  103 |   -0.26  199 |   +1.80  129 |  CHI
- 133  Ayo Dosunmu               =  +0.50     1129  |   -0.82  265 |   +1.33   40 |   +5.13   71 |  MIN
- 134  Kevin Huerter             =  +0.43      842  |   -1.65  318 |   +2.08   16 |   +2.44  115 |  DET
- 135  Grant Williams            =  +0.43      382  |   +1.16   66 |   -0.73  246 |   -0.04  163 |  CHA
- 136  Jordan Walsh              =  +0.43      468  |   +0.11  166 |   +0.32  124 |  +10.78   17 |  BOS
- 137  T.J. McConnell            =  +0.42      272  |   +0.17  158 |   +0.26  135 |   +2.29  120 |  IND
- 138  Joel Embiid               =  +0.42      699  |   -0.09  191 |   +0.51  105 |   +0.34  153 |  PHI
- 139  Keldon Johnson            =  +0.41      582  |   -0.09  190 |   +0.50  107 |   +7.68   44 |  SAS
- 140  Larry Nance Jr.           =  +0.40      346  |   -0.92  274 |   +1.32   41 |   +3.30  107 |  IND
+ 131  Jaylen Clark              =  +0.53      242  |   -0.37  222 |   +0.90   66 |   +7.02   48 |  MIN
+ 132  Jordan Hawkins            =  +0.52      249  |   +0.83   98 |   -0.31  207 |   +1.80  130 |  CHI
+ 133  Ayo Dosunmu               =  +0.52     1129  |   -0.82  265 |   +1.34   40 |   +5.12   74 |  MIN
+ 134  Reed Sheppard             =  +0.47      564  |   +0.87   94 |   -0.40  224 |   +7.00   49 |  HOU
+ 135  Jordan Walsh              =  +0.44      468  |   +0.12  161 |   +0.32  128 |  +10.77   18 |  BOS
+ 136  Kevin Huerter             =  +0.43      842  |   -1.65  322 |   +2.08   16 |   +2.44  119 |  DET
+ 137  Zach Collins              =  +0.42      238  |   +0.07  168 |   +0.35  126 |   -0.82  183 |  CHI
+ 138  Brandon Williams          =  +0.41      424  |   +1.17   67 |   -0.75  250 |   -0.39  175 |  GSW
+ 139  Cameron Boozer            =  +0.40      605  |   +1.15   68 |   -0.75  251 |   +5.48   66 |  MEM
+ 140  Kelly Oubre Jr.           =  +0.39      826  |   +1.12   71 |   -0.73  247 |   +2.29  124 |  IND
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 141  Brandon Williams          =  +0.40      424  |   +1.17   65 |   -0.77  253 |   -0.39  174 |  GSW
- 142  Allen Graves              =  +0.40      662  |   +0.19  155 |   +0.21  149 |   -0.60  178 |  TOR
- 143  Brandon Miller            =  +0.34      927  |   +1.08   74 |   -0.73  247 |   -2.50  210 |  CHA
- 144  Kelly Oubre Jr.           =  +0.32      793  |   +1.06   75 |   -0.73  248 |   +2.03  125 |  IND
- 145  Jamison Battle            =  +0.31      574  |   +0.32  142 |   -0.01  175 |   +0.17  160 |  TOR
- 146  Julius Randle             =  +0.30     1086  |   +1.02   78 |   -0.71  243 |   -2.58  212 |  BKN
- 147  Isaiah Collier            =  +0.30      330  |   -0.56  244 |   +0.86   66 |   -2.54  211 |  UTA
- 148  Cade Cunningham           =  +0.30      524  |   +0.33  139 |   -0.04  179 |   +2.55  114 |  DET
- 149  Kris Dunn                 =  +0.21      733  |   -0.56  243 |   +0.77   75 |   -2.80  216 |  DEN
- 150  Tyler Kolek               =  +0.19      321  |   +0.51  124 |   -0.31  203 |   +4.20   89 |  NYK
+ 141  Max Christie              =  +0.39      480  |   -0.24  208 |   +0.63   93 |   +2.96  109 |  DAL
+ 142  Jalen Suggs               =  +0.38      702  |   -0.87  270 |   +1.25   46 |   +2.33  123 |  ORL
+ 143  Allen Graves              =  +0.38      662  |   +0.17  156 |   +0.21  145 |   -0.60  179 |  TOR
+ 144  Cade Cunningham           =  +0.37      524  |   +0.38  133 |   -0.01  172 |   +2.55  115 |  DET
+ 145  Jamison Battle            =  +0.34      574  |   +0.33  144 |   +0.02  169 |   +0.17  159 |  TOR
+ 146  Jared McCain              =  +0.33      963  |   +1.39   54 |   -1.06  275 |   +3.05  107 |  OKC
+ 147  Naz Reid                  =  +0.32     1029  |   -0.54  240 |   +0.86   71 |   -1.87  199 |  CHA
+ 148  Isaiah Collier            =  +0.29      330  |   -0.58  244 |   +0.87   70 |   -2.54  214 |  UTA
+ 149  Keldon Johnson            =  +0.27      582  |   -0.22  203 |   +0.49  114 |   +7.68   42 |  SAS
+ 150  Ryan Conwell              =  +0.27      601  |   +0.33  143 |   -0.07  181 |   +1.02  140 |  MIA
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 151  Adem Bona                 =  +0.19      351  |   +0.18  156 |   +0.01  174 |   -1.87  197 |  PHI
- 152  Tidjane Salaün            =  +0.19      360  |   +0.17  157 |   +0.02  172 |   -1.55  194 |  CHA
- 153  Bryce McGowens            =  +0.18      303  |   -0.19  200 |   +0.37  119 |   -2.66  214 |  NOP
- 154  Immanuel Quickley         =  +0.16      933  |   -0.01  186 |   +0.17  151 |   -0.51  177 |  TOR
- 155  Jared McCain              =  +0.16      931  |   +1.25   63 |   -1.09  279 |   +2.28  121 |  OKC
- 156  Tre Jones                 =  +0.16      634  |   -0.89  272 |   +1.05   53 |   -0.68  180 |  CHI
- 157  Kenrich Williams          =  +0.14      748  |   -0.56  242 |   +0.70   82 |   +2.28  122 |  OKC
- 158  Zach Collins              =  +0.14      220  |   +0.12  165 |   +0.02  173 |   -1.95  200 |  CHI
- 159  Pete Nance                =  +0.13      334  |   +1.60   42 |   -1.48  308 |   -8.33  297 |  MIL
- 160  Naz Reid                  =  +0.12      998  |   -0.49  236 |   +0.61   96 |   -2.86  217 |  CHA
+ 151  Dylan Cardwell            =  +0.24      255  |   -0.30  213 |   +0.54  102 |   -4.86  246 |  SAC
+ 152  Grant Williams            =  +0.21      405  |   +0.96   86 |   -0.75  249 |   -0.19  168 |  CHA
+ 153  Tyler Kolek               =  +0.20      321  |   +0.51  121 |   -0.31  208 |   +4.20   90 |  NYK
+ 154  Immanuel Quickley         =  +0.17      933  |   -0.00  180 |   +0.18  147 |   -0.51  177 |  TOR
+ 155  Kris Dunn                 =  +0.17      733  |   -0.64  251 |   +0.80   75 |   -2.80  218 |  DEN
+ 156  Daeqwon Plowden           =  +0.17      220  |   -0.06  189 |   +0.22  142 |   -5.55  260 |  SAC
+ 157  Bryce McGowens            =  +0.17      303  |   -0.21  201 |   +0.38  122 |   -2.65  216 |  NOP
+ 158  Jay Huff                  =  +0.14      343  |   -0.91  275 |   +1.05   56 |   +0.91  142 |  IND
+ 159  OG Anunoby                =  +0.14      865  |   -0.29  212 |   +0.43  118 |   +1.80  129 |  NYK
+ 160  Kenrich Williams          =  +0.10      771  |   -0.56  243 |   +0.66   86 |   +2.65  113 |  OKC
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 161  OG Anunoby                =  +0.11      865  |   -0.30  215 |   +0.42  116 |   +1.80  128 |  NYK
- 162  Dennis Schröder           =  +0.08      502  |   -0.38  226 |   +0.46  110 |   -1.41  191 |  CHA
- 163  Craig Porter Jr.          =  +0.08      309  |   -0.20  203 |   +0.28  129 |   -0.06  164 |  CLE
- 164  Terrence Shannon Jr       =  +0.07      568  |   +0.49  126 |   -0.42  225 |   +5.10   72 |  MIN
- 165  Max Christie              =  +0.06      461  |   -0.20  202 |   +0.26  133 |   +1.53  135 |  DAL
- 166  Jay Huff                  =  +0.06      340  |   -0.97  280 |   +1.03   55 |   +0.35  152 |  IND
- 167  Svi Mykhailiuk            =  +0.06      575  |   +0.47  127 |   -0.42  224 |   -3.87  229 |  UTA
- 168  Dylan Cardwell            =  +0.05      240  |   -0.58  246 |   +0.63   92 |   -5.39  257 |  SAC
- 169  Mikel Brown Jr.           =  +0.02      729  |   -0.61  249 |   +0.63   90 |   -2.73  215 |  BKN
- 170  Jericho Sims              =  -0.00      205  |   -0.12  196 |   +0.11  158 |   -9.07  304 |  MIL
+ 161  Craig Porter Jr.          =  +0.08      309  |   -0.20  200 |   +0.28  136 |   -0.06  163 |  CLE
+ 162  Terrence Shannon Jr       =  +0.08      568  |   +0.48  123 |   -0.40  225 |   +5.10   75 |  MIN
+ 163  Jericho Sims              =  +0.06      217  |   -0.13  193 |   +0.19  146 |   -8.75  300 |  MIL
+ 164  Svi Mykhailiuk            =  +0.04      575  |   +0.46  124 |   -0.42  227 |   -3.87  234 |  UTA
+ 165  Larry Nance Jr.           =  +0.02      354  |   -1.02  282 |   +1.03   57 |   +2.12  125 |  IND
+ 166  T.J. McConnell            =  +0.00      287  |   +0.02  173 |   -0.01  173 |   +0.31  154 |  IND
+ 167  Dillon Brooks             =  -0.02      787  |   +1.18   66 |   -1.20  291 |   -4.17  236 |  PHX
+ 168  Julius Randle             =  -0.04     1121  |   +0.88   93 |   -0.92  264 |   -3.59  230 |  BKN
+ 169  Kyle Filipowski           =  -0.05      208  |   -0.33  218 |   +0.28  137 |   -1.52  197 |  UTA
+ 170  Dominick Barlow           =  -0.07      290  |   -1.07  285 |   +1.00   59 |   +0.22  158 |  PHI
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 171  Jabari Walker             =  -0.00      366  |   +0.05  175 |   -0.05  180 |   -1.59  195 |  PHI
- 172  Amen Thompson             =  -0.01      972  |   +0.05  174 |   -0.06  183 |   +7.24   49 |  HOU
- 173  P.J. Washington           =  -0.02      672  |   -0.46  234 |   +0.44  113 |   +0.26  157 |  DAL
- 174  Obi Toppin                =  -0.04      588  |   +0.03  177 |   -0.07  184 |   +0.83  142 |  IND
- 175  Dillon Brooks             =  -0.04      787  |   +1.16   67 |   -1.20  289 |   -4.17  232 |  PHX
- 176  Kyle Filipowski           =  -0.05      208  |   -0.32  216 |   +0.27  131 |   -1.52  193 |  UTA
- 177  Josh Dix                  =  -0.07      243  |   -0.84  266 |   +0.76   76 |   -0.42  175 |  OKC
- 178  Jalen Smith               =  -0.09      613  |   +0.60  114 |   -0.69  240 |   -5.75  258 |  CHI
- 179  Scotty Pippen Jr.         =  -0.09      250  |   -0.91  273 |   +0.82   71 |   +2.38  117 |  MEM
- 180  Kyle Kuzma                =  -0.11      722  |   -0.73  258 |   +0.62   94 |   -8.17  295 |  MIL
+ 171  Kyle Kuzma                =  -0.08      722  |   -0.72  256 |   +0.64   90 |   -8.17  296 |  MIL
+ 172  Pete Nance                =  -0.09      345  |   +1.45   51 |   -1.54  309 |   -9.09  304 |  MIL
+ 173  Tidjane Salaün            =  -0.09      368  |   +0.09  165 |   -0.18  194 |   -2.07  203 |  CHA
+ 174  Tre Jones                 =  -0.10      655  |   -1.15  294 |   +1.05   55 |   -1.30  196 |  CHI
+ 175  Donovan Mitchell          =  -0.11     1092  |   +1.99   30 |   -2.09  333 |   -1.29  195 |  CLE
+ 176  Trae Young                =  -0.13     1123  |   -0.78  262 |   +0.65   87 |   -5.27  256 |  WAS
+ 177  Norman Powell             =  -0.13      643  |   -0.22  204 |   +0.09  160 |   -6.03  268 |  CHI
+ 178  Kyshawn George            =  -0.14     1047  |   +1.03   79 |   -1.17  285 |   -4.98  249 |  WAS
+ 179  Jalen Smith               =  -0.15      613  |   +0.62  112 |   -0.77  253 |   -5.75  261 |  CHI
+ 180  P.J. Washington           =  -0.16      672  |   -0.52  237 |   +0.36  124 |   +0.26  156 |  DAL
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 181  Daeqwon Plowden           =  -0.12      212  |   -0.21  206 |   +0.09  163 |   -6.65  277 |  SAC
- 182  Donovan Mitchell          =  -0.14     1092  |   +1.98   31 |   -2.12  331 |   -1.29  190 |  CLE
- 183  Kyshawn George            =  -0.16     1047  |   +1.01   82 |   -1.16  285 |   -4.98  246 |  WAS
- 184  Trae Young                =  -0.16     1123  |   -0.79  264 |   +0.63   93 |   -5.27  255 |  WAS
- 185  Thomas Bryant             =  -0.16      343  |   +0.69  107 |   -0.85  260 |   -2.32  208 |  CLE
- 186  Coby White                =  -0.16      536  |   +1.14   69 |   -1.30  299 |   -4.18  233 |  CHA
- 187  Norman Powell             =  -0.17      616  |   -0.20  204 |   +0.03  170 |   -6.09  265 |  CHI
- 188  Jaylen Brown              =  -0.18      677  |   -0.61  250 |   +0.43  115 |   -0.17  169 |  PHI
- 189  Nickeil Alexander-Walker  =  -0.19      981  |   +0.25  149 |   -0.44  226 |   -0.46  176 |  ATL
- 190  Ryan Rollins              =  -0.19      813  |   -0.63  251 |   +0.44  112 |   -8.45  299 |  MIL
+ 181  Nickeil Alexander-Walker  =  -0.16     1013  |   +0.10  163 |   -0.26  204 |   -0.22  171 |  ATL
+ 182  Josh Dix                  =  -0.17      247  |   -0.91  276 |   +0.74   83 |   -0.81  182 |  OKC
+ 183  Ryan Rollins              =  -0.18      813  |   -0.65  252 |   +0.46  116 |   -8.45  299 |  MIL
+ 184  Micah Peavy               =  -0.19      354  |   -0.44  230 |   +0.25  140 |   +0.23  157 |  OKC
+ 185  Thomas Bryant             =  -0.19      343  |   +0.68  104 |   -0.87  259 |   -2.32  210 |  CLE
+ 186  Ja Morant                 =  -0.21      523  |   +0.67  106 |   -0.87  260 |   +1.15  137 |  POR
+ 187  Mikel Brown Jr.           =  -0.21      757  |   -0.73  257 |   +0.52  108 |   -3.87  233 |  BKN
+ 188  Ja'Kobe Walter            =  -0.22      990  |   +0.65  108 |   -0.87  256 |   -1.87  200 |  TOR
+ 189  Luke Kennard              =  -0.22      436  |   +0.12  162 |   -0.34  214 |   -0.27  173 |  PHX
+ 190  Obi Toppin                =  -0.23      609  |   -0.05  187 |   -0.18  192 |   +0.32  153 |  IND
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 191  Micah Peavy               =  -0.19      354  |   -0.41  227 |   +0.21  148 |   +0.23  158 |  OKC
- 192  Luke Kennard              =  -0.21      436  |   +0.14  163 |   -0.34  211 |   -0.27  172 |  PHX
- 193  Ja'Kobe Walter            =  -0.21      990  |   +0.65  110 |   -0.87  262 |   -1.87  198 |  TOR
- 194  Kobe Sanders              =  -0.23      591  |   +0.65  109 |   -0.89  263 |   -5.14  250 |  LAC
- 195  Jaylen Wells              =  -0.31      854  |   -0.54  241 |   +0.24  141 |   +3.90   95 |  MEM
- 196  Rudy Gobert               =  -0.31      998  |   -1.73  324 |   +1.42   35 |   +4.58   81 |  MIN
- 197  Julian Strawther          =  -0.32      290  |   +0.06  170 |   -0.38  218 |   -0.91  184 |  DEN
- 198  Scoot Henderson           =  -0.32      816  |   -2.04  337 |   +1.71   25 |   +0.42  150 |  POR
- 199  Karlo Matković            =  -0.33      323  |   -0.86  267 |   +0.52  102 |   -4.64  240 |  NOP
- 200  Tristan da Silva          =  -0.34      884  |   +0.21  154 |   -0.54  231 |   +0.60  146 |  ORL
+ 191  Jabari Walker             =  -0.25      378  |   -0.03  184 |   -0.23  199 |   -1.92  201 |  PHI
+ 192  Amen Thompson             =  -0.27     1009  |   -0.02  183 |   -0.25  202 |   +6.10   57 |  HOU
+ 193  Grant Nelson              =  -0.28      255  |   -0.03  185 |   -0.25  200 |   -5.30  258 |  BKN
+ 194  Nikola Jović              =  -0.30      368  |   -0.43  227 |   +0.12  157 |   -1.02  190 |  MIA
+ 195  Isaiah Jackson            =  -0.30      418  |   +0.83   99 |   -1.13  281 |   -7.63  290 |  LAC
+ 196  Jordan McLaughlin         =  -0.31      271  |   -0.60  247 |   +0.29  132 |   +3.32  104 |  SAS
+ 197  Rudy Gobert               =  -0.32      998  |   -1.74  324 |   +1.41   36 |   +4.58   82 |  MIN
+ 198  Julian Strawther          =  -0.32      290  |   +0.06  169 |   -0.38  220 |   -0.91  187 |  DEN
+ 199  Jaylen Wells              =  -0.32      879  |   -0.38  224 |   +0.06  162 |   +3.53  100 |  MEM
+ 200  Karlo Matković            =  -0.35      323  |   -0.88  271 |   +0.53  105 |   -4.64  242 |  NOP
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 201  Al Horford                =  -0.35      467  |   -2.50  341 |   +2.15   15 |   -2.00  201 |  GSW
- 202  Isaiah Jackson            =  -0.36      418  |   +0.83   97 |   -1.19  288 |   -7.63  290 |  LAC
- 203  Jevon Carter              =  -0.43      333  |   -0.27  210 |   -0.16  194 |   +0.74  144 |  ORL
- 204  Quenton Jackson           =  -0.46      441  |   -1.01  284 |   +0.55  100 |   -0.87  182 |  IND
- 205  Jaylon Tyson              =  -0.47      385  |   -0.14  198 |   -0.33  208 |   -2.92  218 |  CLE
- 206  Ja Morant                 =  -0.51      492  |   +0.32  141 |   -0.83  257 |   -0.11  167 |  POR
- 207  CJ McCollum               =  -0.55      369  |   -0.10  193 |   -0.45  227 |   +1.30  137 |  ATL
- 208  Michael Porter Jr.        =  -0.57     1020  |   +0.90   90 |   -1.47  307 |   -4.64  241 |  NOP
- 209  Nikola Jović              =  -0.62      346  |   -0.33  219 |   -0.29  200 |   -1.77  196 |  MIA
- 210  Javon Small               =  -0.62      463  |   +1.57   44 |   -2.19  337 |   +1.83  127 |  MEM
+ 201  Al Horford                =  -0.35      467  |   -2.52  341 |   +2.17   15 |   -2.00  202 |  GSW
+ 202  Tyrese Maxey              =  -0.37     1113  |   +0.24  149 |   -0.61  240 |   -0.27  172 |  PHI
+ 203  Zaccharie Risacher        =  -0.40      765  |   -0.90  273 |   +0.50  110 |   +1.37  136 |  DAL
+ 204  Michael Porter Jr.        =  -0.42     1020  |   +0.96   85 |   -1.38  302 |   -4.64  243 |  NOP
+ 205  Coby White                =  -0.42      536  |   +1.08   75 |   -1.50  308 |   -4.18  237 |  CHA
+ 206  Tristan da Silva          =  -0.43      919  |   -0.01  181 |   -0.42  226 |   -0.17  167 |  ORL
+ 207  Quenton Jackson           =  -0.43      441  |   -1.04  284 |   +0.61   94 |   -0.87  185 |  IND
+ 208  Jevon Carter              =  -0.44      337  |   -0.19  198 |   -0.25  201 |   +0.43  152 |  ORL
+ 209  Jaylon Tyson              =  -0.47      385  |   -0.14  197 |   -0.33  210 |   -2.92  221 |  CLE
+ 210  Jaylen Brown              =  -0.55      677  |   -0.70  254 |   +0.15  150 |   -0.17  166 |  PHI
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 211  Luguentz Dort             =  -0.63      748  |   +0.58  118 |   -1.21  291 |   -0.89  183 |  ATL
- 212  Jaime Jaquez Jr.          =  -0.63      664  |   +0.10  168 |   -0.73  244 |   -9.17  306 |  MIL
- 213  Keyonte George            =  -0.63     1095  |   +0.34  138 |   -0.97  270 |   -6.00  264 |  UTA
- 214  Aaron Gordon              =  -0.64      755  |   +0.45  129 |   -1.09  280 |   +1.60  133 |  LAC
- 215  Grant Nelson              =  -0.66      246  |   -0.19  201 |   -0.47  229 |   -7.19  285 |  BKN
- 216  Ivica Zubac               =  -0.66      709  |   -0.01  185 |   -0.65  238 |   -0.94  185 |  IND
- 217  Bones Hyland              =  -0.69      522  |   +1.18   64 |   -1.86  323 |   +2.98  110 |  MIN
- 218  Will Riley                =  -0.69      434  |   -1.09  290 |   +0.40  117 |   -6.99  282 |  WAS
- 219  Meleek Thomas             =  -0.69      593  |   +0.92   87 |   -1.61  314 |   -2.44  209 |  CLE
- 220  Evan Mobley               =  -0.70      717  |   +0.29  146 |   -0.99  272 |   -2.24  206 |  CLE
+ 211  Keyonte George            =  -0.62     1095  |   +0.33  142 |   -0.95  267 |   -6.00  266 |  UTA
+ 212  Scoot Henderson           =  -0.62      830  |   -2.13  337 |   +1.51   34 |   +0.01  162 |  POR
+ 213  Julian Champagnie         =  -0.62     1002  |   +0.38  134 |   -1.00  272 |   +7.81   41 |  SAS
+ 214  Luguentz Dort             =  -0.63      777  |   +0.45  126 |   -1.08  279 |   -0.60  180 |  ATL
+ 215  Kobe Sanders              =  -0.64      618  |   +0.50  122 |   -1.14  282 |   -5.82  262 |  LAC
+ 216  Jaime Jaquez Jr.          =  -0.64      664  |   +0.09  166 |   -0.72  246 |   -9.17  306 |  MIL
+ 217  Evan Mobley               =  -0.66      717  |   +0.30  146 |   -0.97  268 |   -2.24  208 |  CLE
+ 218  Tim Hardaway Jr.          =  -0.68      253  |   -0.35  221 |   -0.33  209 |   -2.84  219 |  MIA
+ 219  Meleek Thomas             =  -0.68      593  |   +0.93   88 |   -1.61  313 |   -2.44  212 |  CLE
+ 220  Will Riley                =  -0.70      434  |   -1.12  290 |   +0.43  119 |   -6.99  284 |  WAS
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 221  De'Anthony Melton         =  -0.73      558  |   -0.88  271 |   +0.15  153 |   -4.23  235 |  GSW
- 222  Yves Missi                =  -0.73      428  |   -0.72  257 |   -0.01  176 |   -7.96  294 |  NOP
- 223  Zaccharie Risacher        =  -0.75      738  |   -1.02  286 |   +0.27  130 |   +0.28  155 |  DAL
- 224  Julian Champagnie         =  -0.77      974  |   +0.23  150 |   -1.00  273 |   +7.38   47 |  SAS
- 225  Miles McBride             =  -0.78      378  |   -0.41  229 |   -0.36  216 |   +0.02  162 |  NYK
- 226  Emanuel Sharp             =  -0.78      511  |   -1.01  282 |   +0.22  144 |   -9.49  310 |  SAC
- 227  Tyrese Maxey              =  -0.78     1090  |   +0.05  173 |   -0.84  258 |   -1.91  199 |  PHI
- 228  Dominick Barlow           =  -0.79      261  |   -1.02  285 |   +0.23  143 |   -5.16  252 |  PHI
- 229  Domantas Sabonis          =  -0.80      908  |   +0.72  104 |   -1.52  309 |  -11.17  324 |  SAC
- 230  Braden Smith              =  -0.81      264  |   -1.45  311 |   +0.64   88 |   -6.50  271 |  IND
+ 221  Bones Hyland              =  -0.71      522  |   +1.14   69 |   -1.85  323 |   +2.98  108 |  MIN
+ 222  Emanuel Sharp             =  -0.71      533  |   -0.83  266 |   +0.11  158 |   -9.78  313 |  SAC
+ 223  Yves Missi                =  -0.72      428  |   -0.73  258 |   +0.01  170 |   -7.96  295 |  NOP
+ 224  Aaron Gordon              =  -0.73      784  |   +0.44  128 |   -1.17  286 |   +1.09  138 |  LAC
+ 225  De'Anthony Melton         =  -0.74      558  |   -0.90  274 |   +0.17  148 |   -4.23  238 |  GSW
+ 226  Miles McBride             =  -0.74      378  |   -0.38  223 |   -0.36  217 |   +0.02  161 |  NYK
+ 227  Javon Small               =  -0.74      477  |   +1.57   44 |   -2.32  339 |   +1.02  139 |  MEM
+ 228  Jalen Brunson             =  -0.81     1097  |   -0.48  235 |   -0.33  211 |   +0.97  141 |  NYK
+ 229  CJ McCollum               =  -0.82      387  |   -0.23  205 |   -0.59  237 |   +0.81  145 |  ATL
+ 230  Braden Smith              =  -0.82      264  |   -1.46  313 |   +0.64   92 |   -6.50  277 |  IND
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 231  Robert Williams III       =  -0.81      410  |   +0.78  102 |   -1.59  313 |   -2.96  219 |  POR
- 232  Jalen Brunson             =  -0.82     1097  |   -0.48  235 |   -0.34  210 |   +0.97  140 |  NYK
- 233  Trey Murphy III           =  -0.84      763  |   +0.32  143 |   -1.15  283 |   -5.15  251 |  BKN
- 234  Jalen Johnson             =  -0.85      694  |   -1.11  291 |   +0.26  134 |   -1.17  189 |  ATL
- 235  Walter Clayton Jr.        =  -0.86      467  |   +0.03  178 |   -0.89  264 |   +0.30  154 |  DAL
- 236  Tre Johnson               =  -0.88      566  |   -0.51  238 |   -0.37  217 |   -6.80  279 |  WAS
- 237  Peyton Watson             =  -0.91      755  |   -0.34  221 |   -0.57  233 |   -2.23  205 |  CLE
- 238  Jordan McLaughlin         =  -0.92      263  |   -1.15  295 |   +0.24  142 |   +0.41  151 |  SAS
- 239  Anthony Davis             =  -0.99      934  |   +0.27  148 |   -1.26  296 |   -6.52  272 |  WAS
- 240  Keon Ellis                =  -1.00      540  |   -1.27  300 |   +0.28  128 |   -6.37  268 |  BKN
+ 231  Domantas Sabonis          =  -0.85      928  |   +0.52  120 |   -1.37  301 |  -12.24  330 |  SAC
+ 232  Jalen Johnson             =  -0.87      694  |   -1.01  281 |   +0.14  153 |   -1.17  194 |  ATL
+ 233  Tre Johnson               =  -0.88      566  |   -0.52  238 |   -0.36  219 |   -6.80  282 |  WAS
+ 234  Peyton Watson             =  -0.89      755  |   -0.33  220 |   -0.56  233 |   -2.23  207 |  CLE
+ 235  Grayson Allen             =  -0.89      764  |   -0.04  186 |   -0.85  255 |   -3.07  224 |  CHA
+ 236  Keon Ellis                =  -0.89      543  |   -1.15  293 |   +0.26  139 |   -6.23  271 |  BKN
+ 237  Aaron Nesmith             =  -0.91      847  |   -0.13  194 |   -0.77  252 |   -0.55  178 |  IND
+ 238  Carter Bryant             =  -0.95      563  |   -0.47  234 |   -0.48  231 |   +3.85   98 |  SAS
+ 239  Anthony Davis             =  -0.97      934  |   +0.29  147 |   -1.26  297 |   -6.52  278 |  WAS
+ 240  Robert Williams III       =  -1.03      427  |   +0.86   95 |   -1.89  324 |   -3.56  229 |  POR
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 241  Jarred Vanderbilt         =  -1.00      247  |   -1.22  298 |   +0.22  145 |   -4.56  239 |  LAL
- 242  Kentavious Caldwell-Pope  =  -1.00      751  |   -0.22  207 |   -0.78  255 |   -3.01  220 |  PHI
- 243  Carter Bryant             =  -1.00      542  |   -0.44  232 |   -0.56  232 |   +3.44  105 |  SAS
- 244  Georges Niang             =  -1.02      583  |   +0.21  152 |   -1.23  293 |   -2.60  213 |  GSW
- 245  Brandon Ingram            =  -1.04      416  |   -1.13  292 |   +0.09  162 |  -10.09  315 |  LAC
- 246  Malik Monk                =  -1.04      410  |   -0.70  255 |   -0.34  209 |  -10.78  318 |  SAC
- 247  Tim Hardaway Jr.          =  -1.07      235  |   -0.32  217 |   -0.75  250 |   -4.22  234 |  MIA
- 248  Rui Hachimura             =  -1.12      738  |   +0.02  180 |   -1.14  282 |   -6.38  269 |  DEN
- 249  Jase Richardson           =  -1.13      276  |   -1.42  309 |   +0.30  125 |   -4.73  242 |  ORL
- 250  Hugo González             =  -1.15      448  |   -1.87  333 |   +0.72   81 |   +2.63  113 |  BOS
+ 241  Georges Niang             =  -1.04      583  |   +0.18  154 |   -1.22  294 |   -2.60  215 |  GSW
+ 242  Jarred Vanderbilt         =  -1.04      247  |   -1.26  300 |   +0.22  143 |   -4.56  241 |  LAL
+ 243  Matas Buzelis             =  -1.08      900  |   +0.56  117 |   -1.64  315 |   -6.22  270 |  CHI
+ 244  Jordan Poole              =  -1.09      557  |   +0.64  110 |   -1.74  319 |   -6.50  276 |  BKN
+ 245  Scotty Pippen Jr.         =  -1.10      268  |   -1.07  286 |   -0.03  176 |   -2.84  220 |  MEM
+ 246  Myron Gardner             =  -1.10      264  |   -0.99  280 |   -0.12  190 |   -5.02  251 |  MIA
+ 247  Isaac Okoro               =  -1.12      806  |   -0.85  268 |   -0.27  205 |   -6.32  273 |  CHI
+ 248  Rui Hachimura             =  -1.15      738  |   +0.00  178 |   -1.15  283 |   -6.38  275 |  DEN
+ 249  Malik Monk                =  -1.15      438  |   -0.54  242 |   -0.61  239 |  -11.27  322 |  SAC
+ 250  Hugo González             =  -1.17      448  |   -1.88  333 |   +0.71   84 |   +2.63  114 |  BOS
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 251  AJ Dybantsa               =  -1.16      997  |   -0.30  213 |   -0.86  261 |   -7.24  286 |  WAS
- 252  Josh Giddey               =  -1.17      832  |   +0.88   92 |   -2.05  329 |   -7.11  284 |  CHI
- 253  Aaron Nesmith             =  -1.21      812  |   -0.28  212 |   -0.93  267 |   -1.42  192 |  IND
- 254  Saddiq Bey                =  -1.21      966  |   +0.06  171 |   -1.27  298 |   -5.05  249 |  NOP
- 255  Zach LaVine               =  -1.22      736  |   +0.59  116 |   -1.81  321 |  -11.64  328 |  SAC
- 256  Gary Trent Jr.            =  -1.22      228  |   -1.30  303 |   +0.08  164 |  -11.22  325 |  POR
- 257  Anfernee Simons           =  -1.23      688  |   -0.57  245 |   -0.66  239 |   -3.33  224 |  PHI
- 258  Jordan Poole              =  -1.25      538  |   +0.29  147 |   -1.54  311 |   -6.84  280 |  BKN
- 259  Mitchell Robinson         =  -1.26      476  |   -1.84  329 |   +0.58   99 |   +3.56  101 |  BOS
- 260  Grayson Allen             =  -1.26      738  |   -0.12  197 |   -1.14  281 |   -4.39  238 |  CHA
+ 251  Jase Richardson           =  -1.17      280  |   -1.39  308 |   +0.22  144 |   -5.04  252 |  ORL
+ 252  Trey Murphy III           =  -1.18      792  |   +0.22  151 |   -1.40  305 |   -6.07  269 |  BKN
+ 253  Keaton Wagler             =  -1.18      676  |   -1.15  295 |   -0.02  175 |   -6.78  281 |  LAC
+ 254  AJ Dybantsa               =  -1.18      997  |   -0.32  216 |   -0.87  257 |   -7.24  286 |  WAS
+ 255  Saddiq Bey                =  -1.19      966  |   +0.01  174 |   -1.21  293 |   -5.05  254 |  NOP
+ 256  Kentavious Caldwell-Pope  =  -1.20      760  |   -0.26  210 |   -0.93  265 |   -2.41  211 |  PHI
+ 257  Josh Giddey               =  -1.22      862  |   +0.85   96 |   -2.07  332 |   -7.09  285 |  CHI
+ 258  Keegan Murray             =  -1.24      522  |   -0.60  248 |   -0.63  242 |  -12.02  327 |  SAC
+ 259  Brandon Ingram            =  -1.25      451  |   -1.28  301 |   +0.03  168 |  -10.30  316 |  LAC
+ 260  Mitchell Robinson         =  -1.25      476  |   -1.84  329 |   +0.59   96 |   +3.56   99 |  BOS
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 261  Keaton Wagler             =  -1.26      647  |   -1.23  299 |   -0.04  178 |   -7.06  283 |  LAC
- 262  Myron Gardner             =  -1.27      238  |   -0.94  276 |   -0.32  204 |   -5.76  259 |  MIA
- 263  Sandro Mamukelashvili     =  -1.27      634  |   +0.03  176 |   -1.30  300 |   -0.14  168 |  LAL
- 264  Sion James                =  -1.28      619  |   -1.43  310 |   +0.16  152 |   -5.27  254 |  CHA
- 265  Isaac Okoro               =  -1.29      784  |   -0.96  278 |   -0.33  207 |   -6.56  274 |  CHI
- 266  Matas Buzelis             =  -1.31      868  |   +0.55  120 |   -1.87  324 |   -6.53  273 |  CHI
- 267  Dejounte Murray           =  -1.32      523  |   -0.08  189 |   -1.24  294 |   -6.60  275 |  PHX
- 268  Ousmane Dieng             =  -1.34      394  |   +0.79   99 |   -2.13  332 |  -11.76  331 |  MIL
- 269  Harrison Barnes           =  -1.36      398  |   -1.65  321 |   +0.29  126 |   +2.75  111 |  SAS
- 270  Darryn Peterson           =  -1.36      826  |   -1.29  301 |   -0.08  187 |   -7.82  292 |  UTA
+ 261  Egor Dëmin                =  -1.27      569  |   +0.64  111 |   -1.91  325 |   -6.02  267 |  BKN
+ 262  Brayden Burries           =  -1.28      862  |   +0.14  158 |   -1.42  306 |  -10.90  321 |  MIL
+ 263  Anfernee Simons           =  -1.28      714  |   -0.77  260 |   -0.51  232 |   -2.44  213 |  PHI
+ 264  Dejounte Murray           =  -1.28      523  |   -0.09  191 |   -1.19  288 |   -6.60  279 |  PHX
+ 265  Anthony Black             =  -1.29      882  |   -0.31  215 |   -0.98  269 |   -1.01  189 |  ORL
+ 266  Darryn Peterson           =  -1.34      826  |   -1.31  302 |   -0.04  177 |   -7.82  293 |  UTA
+ 267  Ivica Zubac               =  -1.36      734  |   -0.43  228 |   -0.93  266 |   -1.84  198 |  IND
+ 268  Gary Trent Jr.            =  -1.38      238  |   -1.12  291 |   -0.26  203 |  -11.30  323 |  POR
+ 269  Tyrese Proctor            =  -1.39      498  |   +0.01  175 |   -1.40  303 |   -5.94  265 |  CLE
+ 270  Sion James                =  -1.39      643  |   -1.43  312 |   +0.04  164 |   -4.70  244 |  CHA
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 271  Tyrese Proctor            =  -1.37      498  |   +0.01  181 |   -1.38  304 |   -5.94  263 |  CLE
- 272  Myles Turner              =  -1.41      497  |   -1.34  305 |   -0.07  185 |  -11.67  329 |  MIL
- 273  James Wiseman             =  -1.41      215  |   -2.61  342 |   +1.20   47 |   -8.85  303 |  NYK
- 274  Trevon Brazile            =  -1.44      450  |   -0.86  268 |   -0.58  234 |   -4.09  230 |  DEN
- 275  Brayden Burries           =  -1.44      825  |   +0.00  183 |   -1.44  306 |  -10.96  320 |  MIL
- 276  Jarace Walker             =  -1.45      381  |   -1.30  304 |   -0.14  193 |   -4.28  236 |  IND
- 277  Jaxson Hayes              =  -1.46      675  |   -1.51  313 |   +0.05  166 |   -9.16  305 |  UTA
- 278  Anthony Black             =  -1.46      852  |   -0.30  214 |   -1.16  284 |   -0.75  181 |  ORL
- 279  Khris Middleton           =  -1.47      321  |   -1.39  306 |   -0.08  186 |   -9.59  312 |  WAS
- 280  Pelle Larsson             =  -1.49      770  |   -1.74  325 |   +0.26  136 |   -0.19  170 |  MIA
+ 271  Walter Clayton Jr.        =  -1.41      476  |   -0.14  196 |   -1.27  298 |   -0.85  184 |  DAL
+ 272  Myles Turner              =  -1.43      497  |   -1.35  305 |   -0.08  185 |  -11.67  325 |  MIL
+ 273  Trevon Brazile            =  -1.45      450  |   -0.86  269 |   -0.59  236 |   -4.08  235 |  DEN
+ 274  James Wiseman             =  -1.45      215  |   -2.63  342 |   +1.18   50 |   -8.85  302 |  NYK
+ 275  Khris Middleton           =  -1.45      321  |   -1.38  307 |   -0.07  182 |   -9.59  311 |  WAS
+ 276  Jarace Walker             =  -1.46      381  |   -1.33  304 |   -0.12  191 |   -4.28  239 |  IND
+ 277  Sandro Mamukelashvili     =  -1.47      654  |   -0.28  211 |   -1.20  289 |   -0.19  169 |  LAL
+ 278  Zach LaVine               =  -1.47      756  |   +0.09  164 |   -1.57  310 |  -13.07  336 |  SAC
+ 279  Andre Drummond            =  -1.48      283  |   -2.00  335 |   +0.52  107 |   -5.05  253 |  NYK
+ 280  Pelle Larsson             =  -1.48      788  |   -1.62  318 |   +0.14  154 |   -0.48  176 |  MIA
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 281  Andre Drummond            =  -1.50      283  |   -2.02  336 |   +0.51  104 |   -5.05  248 |  NYK
- 282  Oso Ighodaro              =  -1.51      689  |   -1.07  287 |   -0.45  228 |   -5.91  262 |  PHX
- 283  Charles Bassey            =  -1.51      561  |   -0.78  262 |   -0.74  249 |   -4.74  243 |  GSW
- 284  Draymond Green            =  -1.56      622  |   -0.95  277 |   -0.62  235 |   -4.98  245 |  GSW
- 285  Keegan Murray             =  -1.59      522  |   -0.86  269 |   -0.73  245 |  -12.02  334 |  SAC
- 286  Noah Clowney              =  -1.64      701  |   +0.10  167 |   -1.74  317 |   -7.40  289 |  BKN
- 287  Egor Dëmin                =  -1.66      556  |   +0.38  133 |   -2.04  328 |   -6.69  278 |  BKN
- 288  Bilal Coulibaly           =  -1.70      750  |   -0.53  239 |   -1.17  287 |   -7.72  291 |  WAS
- 289  Chaney Johnson            =  -1.70      248  |   -2.39  340 |   +0.69   85 |  -14.03  340 |  BKN
- 290  Ronald Holland II         =  -1.72      483  |   -1.86  332 |   +0.14  155 |   -2.15  204 |  DET
+ 281  Jaxson Hayes              =  -1.48      675  |   -1.53  314 |   +0.04  165 |   -9.16  305 |  UTA
+ 282  Harrison Barnes           =  -1.49      398  |   -1.77  327 |   +0.28  134 |   +2.75  110 |  SAS
+ 283  Ousmane Dieng             =  -1.50      417  |   +0.69  103 |   -2.20  335 |  -12.31  331 |  MIL
+ 284  Charles Bassey            =  -1.51      561  |   -0.79  263 |   -0.72  244 |   -4.74  245 |  GSW
+ 285  Oso Ighodaro              =  -1.51      689  |   -1.07  287 |   -0.44  228 |   -5.91  264 |  PHX
+ 286  Noah Clowney              =  -1.52      709  |   +0.07  167 |   -1.59  311 |   -7.30  287 |  BKN
+ 287  Moussa Diabaté            =  -1.58      771  |   -2.86  343 |   +1.28   43 |   -5.45  259 |  CHA
+ 288  Draymond Green            =  -1.58      622  |   -0.96  277 |   -0.61  241 |   -4.98  248 |  GSW
+ 289  Leaky Black               =  -1.59      397  |   -2.17  338 |   +0.59   97 |  -12.97  334 |  SAC
+ 290  Chaney Johnson            =  -1.65      248  |   -2.40  340 |   +0.75   81 |  -14.03  341 |  BKN
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 291  Nikola Vučević            =  -1.76      443  |   -0.68  253 |   -1.07  277 |   -3.09  222 |  ORL
- 292  RJ Barrett                =  -1.76      773  |   -1.40  307 |   -0.36  215 |   -5.27  256 |  TOR
- 293  Devin Booker              =  -1.76     1127  |   -0.00  184 |   -1.76  319 |   -4.91  244 |  PHX
- 294  Jayson Kent               =  -1.77      307  |   -1.65  319 |   -0.12  191 |   -6.97  281 |  POR
- 295  Baba Miller               =  -1.78      309  |   -0.37  224 |   -1.41  305 |  -11.06  323 |  LAC
- 296  Marvin Bagley III         =  -1.79      407  |   -0.70  256 |   -1.09  278 |   -7.89  293 |  DEN
- 297  Jaylin Williams           =  -1.80      207  |   -0.75  260 |   -1.04  276 |   -8.44  298 |  OKC
- 298  Leaky Black               =  -1.80      397  |   -2.32  339 |   +0.52  103 |  -12.97  337 |  SAC
- 299  Nolan Traore              =  -1.81      312  |   +0.33  140 |   -2.14  333 |  -10.44  317 |  BKN
- 300  Bub Carrington            =  -1.83      404  |   -0.20  205 |   -1.63  315 |  -10.10  316 |  WAS
+ 291  Nolan Traore              =  -1.69      312  |   +0.37  137 |   -2.06  331 |  -10.44  318 |  BKN
+ 292  Baba Miller               =  -1.69      328  |   -0.21  202 |   -1.48  307 |  -10.38  317 |  LAC
+ 293  Bilal Coulibaly           =  -1.69      750  |   -0.52  239 |   -1.17  284 |   -7.72  291 |  WAS
+ 294  Ronald Holland II         =  -1.72      483  |   -1.87  331 |   +0.15  152 |   -2.15  206 |  DET
+ 295  Devin Booker              =  -1.76     1127  |   -0.00  179 |   -1.75  320 |   -4.91  247 |  PHX
+ 296  Jayson Kent               =  -1.77      307  |   -1.70  323 |   -0.07  184 |   -6.97  283 |  POR
+ 297  RJ Barrett                =  -1.78      773  |   -1.41  311 |   -0.36  218 |   -5.27  257 |  TOR
+ 298  Marvin Bagley III         =  -1.79      407  |   -0.72  255 |   -1.07  277 |   -7.89  294 |  DEN
+ 299  Jaylin Williams           =  -1.80      207  |   -0.76  259 |   -1.05  274 |   -8.44  298 |  OKC
+ 300  Bub Carrington            =  -1.81      404  |   -0.20  199 |   -1.61  314 |  -10.10  315 |  WAS
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 301  Jose Alvarado             =  -1.83      310  |   -1.85  331 |   +0.03  171 |   -7.35  287 |  NYK
- 302  Deandre Ayton             =  -1.84      323  |   -0.59  247 |   -1.25  295 |  -11.46  326 |  WAS
- 303  Josh Okogie               =  -1.84      513  |   -2.92  344 |   +1.09   50 |   -9.72  313 |  UTA
- 304  Derik Queen               =  -1.84      732  |   -1.20  297 |   -0.64  237 |   -6.31  266 |  NOP
- 305  Kasparas Jakučionis       =  -1.87      379  |   -1.47  312 |   -0.40  220 |  -12.74  336 |  MIL
- 306  Mikal Bridges             =  -1.95      981  |   -1.65  322 |   -0.30  201 |   -1.12  188 |  NYK
- 307  De'Andre Hunter           =  -1.98      951  |   -1.65  320 |   -0.33  206 |  -11.74  330 |  SAC
- 308  Jamal Shead               =  -2.02      752  |   -0.24  208 |   -1.78  320 |   -4.99  247 |  TOR
- 309  Ziaire Williams           =  -2.02      633  |   +0.15  161 |   -2.17  335 |   -1.11  187 |  LAL
- 310  Jamal Cain                =  -2.04      282  |   -1.95  334 |   -0.09  190 |   -8.64  300 |  ORL
+ 301  Jose Alvarado             =  -1.83      310  |   -1.86  330 |   +0.04  167 |   -7.35  288 |  NYK
+ 302  Josh Okogie               =  -1.83      513  |   -2.94  344 |   +1.11   53 |   -9.71  312 |  UTA
+ 303  Deandre Ayton             =  -1.84      323  |   -0.59  245 |   -1.25  296 |  -11.46  324 |  WAS
+ 304  Jamal Cain                =  -1.85      306  |   -1.89  334 |   +0.05  163 |   -7.53  289 |  ORL
+ 305  Nikola Vučević            =  -1.85      468  |   -0.83  267 |   -1.02  273 |   -3.74  231 |  ORL
+ 306  Derik Queen               =  -1.85      732  |   -1.26  299 |   -0.59  238 |   -6.31  272 |  NOP
+ 307  Mikal Bridges             =  -1.92      981  |   -1.65  321 |   -0.28  206 |   -1.12  193 |  NYK
+ 308  Kasparas Jakučionis       =  -1.93      396  |   -1.58  315 |   -0.35  215 |  -12.84  333 |  MIL
+ 309  Jamal Shead               =  -2.01      752  |   -0.24  209 |   -1.77  321 |   -4.99  250 |  TOR
+ 310  Nate Ament                =  -2.05      542  |   +0.22  150 |   -2.27  337 |  -13.87  340 |  MIL
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 311  Lauri Markkanen           =  -2.06      537  |   -0.05  188 |   -2.01  326 |  -10.82  319 |  UTA
- 312  Kel'el Ware               =  -2.09      779  |   -1.16  296 |   -0.93  266 |  -11.92  332 |  MIL
- 313  Royce O'Neale             =  -2.11      370  |   -1.76  326 |   -0.35  213 |   -9.47  309 |  CHA
- 314  Tyler Herro               =  -2.12      852  |   +0.47  128 |   -2.59  341 |  -11.49  327 |  MIL
- 315  Moussa Diabaté            =  -2.12      740  |   -2.87  343 |   +0.75   79 |   -7.38  288 |  CHA
- 316  Jock Landale              =  -2.13      285  |   -0.11  194 |   -2.02  327 |   -8.81  302 |  ATL
- 317  Bogdan Bogdanović         =  -2.18      308  |   +0.14  162 |   -2.32  338 |   -3.50  227 |  HOU
- 318  Spencer Jones             =  -2.23      216  |   -1.40  308 |   -0.83  256 |  -16.70  344 |  DEN
- 319  Nate Ament                =  -2.28      515  |   +0.14  164 |   -2.42  340 |  -14.30  342 |  MIL
- 320  John Collins              =  -2.30      784  |   -1.09  288 |   -1.21  290 |   -2.29  207 |  DET
+ 311  Lauri Markkanen           =  -2.08      537  |   -0.05  188 |   -2.02  328 |  -10.82  320 |  UTA
+ 312  Ziaire Williams           =  -2.09      649  |   +0.19  153 |   -2.28  338 |   -0.87  186 |  LAL
+ 313  Bogdan Bogdanović         =  -2.13      308  |   +0.12  160 |   -2.26  336 |   -3.50  228 |  HOU
+ 314  Tyler Herro               =  -2.13      888  |   +0.46  125 |   -2.59  341 |  -11.71  326 |  MIL
+ 315  Naji Marshall             =  -2.13      603  |   -2.03  336 |   -0.10  188 |   -3.00  222 |  DAL
+ 316  Kel'el Ware               =  -2.17      815  |   -1.19  297 |   -0.98  270 |  -12.14  328 |  MIL
+ 317  Royce O'Neale             =  -2.22      370  |   -1.76  326 |   -0.46  230 |   -9.47  309 |  CHA
+ 318  Spencer Jones             =  -2.23      216  |   -1.41  310 |   -0.82  254 |  -16.70  344 |  DEN
+ 319  John Collins              =  -2.28      784  |   -1.08  288 |   -1.20  292 |   -2.29  209 |  DET
+ 320  Collin Sexton             =  -2.30      548  |   -1.40  309 |   -0.90  261 |   -3.35  226 |  LAL
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 321  Leonard Miller            =  -2.30      246  |   -1.29  302 |   -1.01  275 |  -12.42  335 |  CHI
- 322  Darius Acuff Jr.          =  -2.30     1098  |   -0.76  261 |   -1.54  310 |  -11.96  333 |  SAC
- 323  DeMar DeRozan             =  -2.35      538  |   -1.14  294 |   -1.21  292 |   -6.61  276 |  DEN
- 324  Caleb Wilson              =  -2.43      329  |   -0.27  211 |   -2.15  334 |  -14.12  341 |  CHI
- 325  Naji Marshall             =  -2.43      579  |   -2.12  338 |   -0.31  202 |   -4.33  237 |  DAL
- 326  Max Strus                 =  -2.49      631  |   -1.79  328 |   -0.70  242 |  -11.03  321 |  LAC
- 327  Will Richard              =  -2.50      528  |   -0.68  254 |   -1.82  322 |   -8.19  296 |  GSW
- 328  Moritz Wagner             =  -2.51      349  |   -1.62  317 |   -0.90  265 |  -13.72  338 |  BKN
- 329  Collin Sexton             =  -2.52      540  |   -1.56  315 |   -0.96  269 |   -4.14  231 |  LAL
- 330  Kingston Flemings         =  -2.52      710  |   -0.34  220 |   -2.19  336 |   -5.24  253 |  ATL
+ 321  Leonard Miller            =  -2.30      246  |   -1.24  298 |   -1.06  276 |  -12.42  332 |  CHI
+ 322  Max Strus                 =  -2.32      662  |   -1.64  319 |   -0.68  243 |  -10.52  319 |  LAC
+ 323  DeMar DeRozan             =  -2.36      538  |   -1.16  296 |   -1.20  290 |   -6.61  280 |  DEN
+ 324  Kingston Flemings         =  -2.38      740  |   -0.43  229 |   -1.95  326 |   -4.50  240 |  ATL
+ 325  Jock Landale              =  -2.42      303  |   -0.30  214 |   -2.12  334 |   -8.97  303 |  ATL
+ 326  Caleb Wilson              =  -2.43      348  |   -0.40  225 |   -2.04  329 |  -13.73  339 |  CHI
+ 327  Moritz Wagner             =  -2.44      360  |   -1.31  303 |   -1.13  280 |  -13.35  337 |  BKN
+ 328  Darius Acuff Jr.          =  -2.45     1128  |   -0.78  261 |   -1.67  316 |  -13.03  335 |  SAC
+ 329  Will Richard              =  -2.49      528  |   -0.69  253 |   -1.80  322 |   -8.19  297 |  GSW
+ 330  Mario Hezonja             =  -2.57      411  |   -0.97  278 |   -1.60  312 |   -9.22  307 |  CLE
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 331  Isaiah Stewart            =  -2.55      526  |   -1.78  327 |   -0.77  254 |   -3.36  225 |  MEM
- 332  Mario Hezonja             =  -2.56      411  |   -0.97  281 |   -1.59  312 |   -9.22  307 |  CLE
- 333  Brice Sensabaugh          =  -2.63      683  |   -0.88  270 |   -1.75  318 |   -9.56  311 |  UTA
- 334  Payton Pritchard          =  -2.63      832  |   -1.65  323 |   -0.98  271 |   +2.42  116 |  BOS
- 335  Precious Achiuwa          =  -2.73      671  |   -1.09  289 |   -1.64  316 |  -14.01  339 |  SAC
- 336  Jaren Jackson Jr.         =  -2.75      237  |   -0.79  263 |   -1.96  325 |  -18.02  345 |  UTA
- 337  Jalen Green               =  -2.93      877  |   -1.59  316 |   -1.34  302 |   -9.27  308 |  NOP
- 338  Yaxel Lendeborg           =  -3.08     1061  |   -1.01  283 |   -2.07  330 |   -5.83  261 |  GSW
- 339  AJ Green                  =  -3.25      551  |   -1.99  335 |   -1.27  297 |  -16.08  343 |  MIL
- 340  Darius Garland            =  -3.36      877  |   +0.09  169 |   -3.45  344 |  -10.04  314 |  LAC
+ 331  Brice Sensabaugh          =  -2.62      683  |   -0.89  272 |   -1.73  318 |   -9.55  310 |  UTA
+ 332  Payton Pritchard          =  -2.64      832  |   -1.64  320 |   -1.00  271 |   +2.42  121 |  BOS
+ 333  Isaiah Stewart            =  -2.65      543  |   -1.75  325 |   -0.90  262 |   -3.78  232 |  MEM
+ 334  Jaren Jackson Jr.         =  -2.78      237  |   -0.80  264 |   -1.98  327 |  -18.02  345 |  UTA
+ 335  De'Andre Hunter           =  -2.87      981  |   -2.28  339 |   -0.58  235 |  -13.70  338 |  SAC
+ 336  Precious Achiuwa          =  -2.96      692  |   -1.59  316 |   -1.37  300 |  -15.20  342 |  SAC
+ 337  AJ Green                  =  -2.99      584  |   -1.81  328 |   -1.18  287 |  -15.45  343 |  MIL
+ 338  Jalen Green               =  -3.01      877  |   -1.62  317 |   -1.40  304 |   -9.27  308 |  NOP
+ 339  Yaxel Lendeborg           =  -3.08     1061  |   -1.03  283 |   -2.05  330 |   -5.83  263 |  GSW
+ 340  Darius Garland            =  -3.43      877  |   +0.01  176 |   -3.44  344 |  -10.04  314 |  LAC
 
 
-2026-27 NBA (WINVAL-style replica)    through games of 2026 December 28
+2026-27 NBA (WINVAL-style replica)    through games of 2026 December 29
                                WINVAL/48  MINUTES  |     OFFENSE    |     DEFENSE    |     RAW +/-    |  TEAM
- 341  Nique Clifford            =  -3.47      371  |   -0.73  259 |   -2.73  342 |  -11.05  322 |  OKC
- 342  Jeremiah Fears            =  -3.54     1059  |   -0.53  240 |   -3.00  343 |   -8.79  301 |  NOP
- 343  Andrew Wiggins            =  -3.70      710  |   +0.23  151 |   -3.92  345 |   -6.49  270 |  MIA
- 344  Luke Kornet               =  -3.88      458  |   -1.54  314 |   -2.33  339 |   -5.78  260 |  SAS
- 345  Sidy Cissoko              =  -4.19      792  |   -4.11  345 |   -0.08  188 |   -6.32  267 |  POR
+ 341  Jeremiah Fears            =  -3.53     1059  |   -0.54  241 |   -2.99  343 |   -8.79  301 |  NOP
+ 342  Luke Kornet               =  -3.84      478  |   -1.37  306 |   -2.46  340 |   -5.16  255 |  SAS
+ 343  Nique Clifford            =  -3.97      384  |   -1.13  292 |   -2.84  342 |  -12.17  329 |  OKC
+ 344  Andrew Wiggins            =  -4.21      716  |   -0.14  195 |   -4.08  345 |   -7.73  292 |  MIA
+ 345  Sidy Cissoko              =  -4.28      803  |   -4.10  345 |   -0.18  193 |   -6.34  274 |  POR
 ```
